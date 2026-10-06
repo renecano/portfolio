@@ -2,6 +2,14 @@ import { defineConfig, devices } from "@playwright/test";
 
 const PORT = Number(process.env.E2E_PORT ?? 3200);
 const baseURL = process.env.E2E_BASE_URL ?? `http://localhost:${PORT}`;
+// Segundo servidor con los proveedores de prueba (AI_MOCK=true) para las pruebas del chat.
+// El servidor principal corre sin llaves: el chat debe mostrar "Próximamente".
+const MOCK_PORT = Number(process.env.E2E_MOCK_PORT ?? 3201);
+const mockURL = process.env.E2E_MOCK_BASE_URL ?? `http://localhost:${MOCK_PORT}`;
+process.env.E2E_MOCK_BASE_URL = mockURL;
+
+// Ninguna llave real llega a las pruebas, aunque existan en el entorno local.
+const NO_KEYS = { ANTHROPIC_API_KEY: "", ELEVENLABS_API_KEY: "", ELEVENLABS_VOICE_ID: "", UPSTASH_REDIS_REST_URL: "", UPSTASH_REDIS_REST_TOKEN: "", KV_REST_API_URL: "", KV_REST_API_TOKEN: "" };
 
 export default defineConfig({
   testDir: "e2e",
@@ -23,5 +31,8 @@ export default defineConfig({
   ],
   webServer: process.env.E2E_BASE_URL
     ? undefined
-    : { command: `npx next start -p ${PORT}`, url: `${baseURL}/es`, reuseExistingServer: !process.env.CI, timeout: 120_000 },
+    : [
+        { command: `npx next start -p ${PORT}`, url: `${baseURL}/es`, reuseExistingServer: !process.env.CI, timeout: 120_000, env: { ...NO_KEYS, AI_MOCK: "" } },
+        { command: `npx next start -p ${MOCK_PORT}`, url: `${mockURL}/es`, reuseExistingServer: !process.env.CI, timeout: 120_000, env: { ...NO_KEYS, AI_MOCK: "true", CHAT_RATE_LIMIT_PER_MINUTE: "600", CHAT_RATE_LIMIT_PER_DAY: "10000" } },
+      ],
 });

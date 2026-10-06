@@ -34,7 +34,7 @@ export async function Hero({ locale }: { locale: Locale }) {
         </a>
         <a href="#chat" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line bg-surface px-4.5 text-[15px] font-semibold no-underline hover:border-ink/40">
           {t("ctaChat")}
-          <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent-text">{t("comingSoon")}</span>
+          <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent-text">{t("chatBadge")}</span>
         </a>
       </div>
 

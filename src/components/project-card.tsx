@@ -79,22 +79,22 @@ export async function ProjectRow({ project, locale }: { project: Project; locale
   const area = project.areas[0];
 
   return (
-    <li data-areas={project.areas.join(" ")} className="border-b border-line last:border-0">
-      <a
-        href={href}
-        aria-label={t("readCaseLabel", { title: project.title })}
-        className="grid grid-cols-[2.5rem_minmax(0,1fr)] items-center gap-x-4 gap-y-1 px-5 py-4 no-underline hover:bg-subtle sm:grid-cols-[2.5rem_minmax(0,1fr)_auto]"
-      >
-        <span className="font-mono text-[13px] text-muted">{project.rank}</span>
-        <span className="min-w-0">
-          <span className="block font-semibold">{project.title}</span>
-          <span className="block text-sm text-muted">{project.summary}</span>
-        </span>
-        <span className="col-start-2 inline-flex items-center gap-1.5 text-[13px] text-muted sm:col-start-3">
-          <span aria-hidden="true" className={`size-1.5 rounded-full ${AREA_DOT[area]}`} />
-          {t(`areas.${area}`)}
-        </span>
-      </a>
+    <li
+      data-areas={project.areas.join(" ")}
+      className="relative grid grid-cols-[2.5rem_minmax(0,1fr)] items-center gap-x-4 gap-y-1 border-b border-line px-5 py-4 last:border-0 focus-within:bg-subtle hover:bg-subtle sm:grid-cols-[2.5rem_minmax(0,1fr)_auto]"
+    >
+      <span className="font-mono text-[13px] text-muted">{project.rank}</span>
+      <span className="min-w-0">
+        {/* El link cubre toda la fila con ::after; su nombre accesible incluye el texto visible (WCAG 2.5.3). */}
+        <a href={href} aria-label={t("readCaseLabel", { title: project.title })} className="block font-semibold no-underline after:absolute after:inset-0 after:content-['']">
+          {project.title}
+        </a>
+        <span className="block text-sm text-muted">{project.summary}</span>
+      </span>
+      <span className="col-start-2 inline-flex items-center gap-1.5 text-[13px] text-muted sm:col-start-3">
+        <span aria-hidden="true" className={`size-1.5 rounded-full ${AREA_DOT[area]}`} />
+        {t(`areas.${area}`)}
+      </span>
     </li>
   );
 }

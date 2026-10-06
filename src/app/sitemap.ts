@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const hrefs = [
     { href: "/" as const, priority: 1 },
     ...getProjectSlugs().map((slug) => ({ href: { pathname: "/projects/[slug]" as const, params: { slug } }, priority: 0.8 })),
+    { href: { pathname: "/how-the-chat-works" as const, params: {} }, priority: 0.3 },
   ];
   return hrefs.flatMap(({ href, priority }) =>
     routing.locales.map((locale) => ({

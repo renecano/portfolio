@@ -1,5 +1,9 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { assertMockAllowed } from "./src/lib/ai/config";
+
+// El chat con proveedores de prueba (AI_MOCK=true) nunca puede construirse para producción.
+assertMockAllowed(process.env);
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
@@ -27,7 +31,7 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
-  // El micrófono se habilitará solo para este origen cuando exista el chat por voz (Fase 4).
+  // Micrófono solo para este origen: lo usa el chat por voz.
   { key: "Permissions-Policy", value: "camera=(), geolocation=(), microphone=(self), payment=(), usb=()" },
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
 ];

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { Achievements } from "@/components/achievements";
 import { Certifications } from "@/components/certifications";
-import { ChatTeaser } from "@/components/chat-teaser";
+import { ChatSection } from "@/components/chat/chat-section";
 import { Contact } from "@/components/contact";
 import { Experience } from "@/components/experience";
 import { Hero } from "@/components/hero";
@@ -33,7 +33,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <PersonJsonLd locale={locale} />
       <Hero locale={locale} />
       <ProjectsSection locale={locale} />
-      <ChatTeaser locale={locale} />
+      <ChatSection locale={locale} />
       <Certifications locale={locale} />
       <Achievements locale={locale} />
       <Experience locale={locale} />
