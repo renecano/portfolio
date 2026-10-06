@@ -1,0 +1,695 @@
+{
+  "oci-2025-generative-ai-professional": {
+    "full": {
+      "src": "/certs/oci-2025-generative-ai-professional.webp",
+      "width": 1400,
+      "height": 1082,
+      "bytes": 102756
+    },
+    "thumb": {
+      "src": "/certs/oci-2025-generative-ai-professional-thumb.webp",
+      "width": 480,
+      "height": 371,
+      "bytes": 14588
+    },
+    "redactions": [
+      {
+        "reason": "oracle-candidate-id",
+        "box": [
+          1725,
+          1449,
+          2002,
+          1494
+        ],
+        "imageSize": [
+          2200,
+          1700
+        ]
+      }
+    ]
+  },
+  "oci-2025-data-science-professional": {
+    "full": {
+      "src": "/certs/oci-2025-data-science-professional.webp",
+      "width": 1400,
+      "height": 1082,
+      "bytes": 104088
+    },
+    "thumb": {
+      "src": "/certs/oci-2025-data-science-professional-thumb.webp",
+      "width": 480,
+      "height": 371,
+      "bytes": 14702
+    },
+    "redactions": [
+      {
+        "reason": "oracle-candidate-id",
+        "box": [
+          1725,
+          1449,
+          1994,
+          1494
+        ],
+        "imageSize": [
+          2200,
+          1700
+        ]
+      }
+    ]
+  },
+  "oci-2025-ai-foundations-associate": {
+    "full": {
+      "src": "/certs/oci-2025-ai-foundations-associate.webp",
+      "width": 1400,
+      "height": 1082,
+      "bytes": 107354
+    },
+    "thumb": {
+      "src": "/certs/oci-2025-ai-foundations-associate-thumb.webp",
+      "width": 480,
+      "height": 371,
+      "bytes": 15160
+    },
+    "redactions": [
+      {
+        "reason": "oracle-candidate-id",
+        "box": [
+          1725,
+          1449,
+          1981,
+          1494
+        ],
+        "imageSize": [
+          2200,
+          1700
+        ]
+      }
+    ]
+  },
+  "anthropic-claude-code-in-action": {
+    "full": {
+      "src": "/certs/anthropic-claude-code-in-action.webp",
+      "width": 1400,
+      "height": 1082,
+      "bytes": 16366
+    },
+    "thumb": {
+      "src": "/certs/anthropic-claude-code-in-action-thumb.webp",
+      "width": 480,
+      "height": 371,
+      "bytes": 4148
+    },
+    "redactions": []
+  },
+  "oracle-fusion-ai-agent-studio-foundations": {
+    "full": {
+      "src": "/certs/oracle-fusion-ai-agent-studio-foundations.webp",
+      "width": 1400,
+      "height": 1082,
+      "bytes": 101408
+    },
+    "thumb": {
+      "src": "/certs/oracle-fusion-ai-agent-studio-foundations-thumb.webp",
+      "width": 480,
+      "height": 371,
+      "bytes": 14526
+    },
+    "redactions": [
+      {
+        "reason": "oracle-candidate-id",
+        "box": [
+          1725,
+          1449,
+          1972,
+          1494
+        ],
+        "imageSize": [
+          2200,
+          1700
+        ]
+      }
+    ]
+  },
+  "google-cloud-intro-generative-ai": {
+    "full": {
+      "src": "/certs/google-cloud-intro-generative-ai.webp",
+      "width": 1400,
+      "height": 1082,
+      "bytes": 52012
+    },
+    "thumb": {
+      "src": "/certs/google-cloud-intro-generative-ai-thumb.webp",
+      "width": 480,
+      "height": 371,
+      "bytes": 9076
+    },
+    "redactions": []
+  },
+  "udemy-python-data-science-ml-bootcamp": {
+    "full": {
+      "src": "/certs/udemy-python-data-science-ml-bootcamp.webp",
+      "width": 1400,
+      "height": 1041,
+      "bytes": 35966
+    },
+    "thumb": {
+      "src": "/certs/udemy-python-data-science-ml-bootcamp-thumb.webp",
+      "width": 480,
+      "height": 357,
+      "bytes": 10486
+    },
+    "redactions": []
+  },
+  "oci-2025-foundations-associate": {
+    "full": {
+      "src": "/certs/oci-2025-foundations-associate.webp",
+      "width": 1400,
+      "height": 1082,
+      "bytes": 103918
+    },
+    "thumb": {
+      "src": "/certs/oci-2025-foundations-associate-thumb.webp",
+      "width": 480,
+      "height": 371,
+      "bytes": 14488
+    },
+    "redactions": [
+      {
+        "reason": "oracle-candidate-id",
+        "box": [
+          1725,
+          1449,
+          2005,
+          1494
+        ],
+        "imageSize": [
+          2200,
+          1700
+        ]
+      }
+    ]
+  },
+  "oracle-autonomous-database-2025-professional": {
+    "full": {
+      "src": "/certs/oracle-autonomous-database-2025-professional.webp",
+      "width": 1400,
+      "height": 1082,
+      "bytes": 102974
+    },
+    "thumb": {
+      "src": "/certs/oracle-autonomous-database-2025-professional-thumb.webp",
+      "width": 480,
+      "height": 371,
+      "bytes": 14616
+    },
+    "redactions": [
+      {
+        "reason": "oracle-candidate-id",
+        "box": [
+          1725,
+          1449,
+          1986,
+          1494
+        ],
+        "imageSize": [
+          2200,
+          1700
+        ]
+      }
+    ]
+  },
+  "oracle-data-platform-2025-foundations": {
+    "full": {
+      "src": "/certs/oracle-data-platform-2025-foundations.webp",
+      "width": 1400,
+      "height": 1082,
+      "bytes": 106856
+    },
+    "thumb": {
+      "src": "/certs/oracle-data-platform-2025-foundations-thumb.webp",
+      "width": 480,
+      "height": 371,
+      "bytes": 15022
+    },
+    "redactions": [
+      {
+        "reason": "oracle-candidate-id",
+        "box": [
+          1725,
+          1449,
+          1976,
+          1494
+        ],
+        "imageSize": [
+          2200,
+          1700
+        ]
+      }
+    ]
+  },
+  "oci-sunbird-ed-specialty": {
+    "full": {
+      "src": "/certs/oci-sunbird-ed-specialty.webp",
+      "width": 1400,
+      "height": 1082,
+      "bytes": 102984
+    },
+    "thumb": {
+      "src": "/certs/oci-sunbird-ed-specialty-thumb.webp",
+      "width": 480,
+      "height": 371,
+      "bytes": 14598
+    },
+    "redactions": [
+      {
+        "reason": "oracle-candidate-id",
+        "box": [
+          1725,
+          1449,
+          1951,
+          1494
+        ],
+        "imageSize": [
+          2200,
+          1700
+        ]
+      }
+    ]
+  },
+  "ibm-what-is-data-science": {
+    "full": {
+      "src": "/certs/ibm-what-is-data-science.webp",
+      "width": 1400,
+      "height": 1082,
+      "bytes": 53082
+    },
+    "thumb": {
+      "src": "/certs/ibm-what-is-data-science-thumb.webp",
+      "width": 480,
+      "height": 371,
+      "bytes": 8536
+    },
+    "redactions": []
+  },
+  "ibm-tools-for-data-science": {
+    "full": {
+      "src": "/certs/ibm-tools-for-data-science.webp",
+      "width": 1400,
+      "height": 1082,
+      "bytes": 47602
+    },
+    "thumb": {
+      "src": "/certs/ibm-tools-for-data-science-thumb.webp",
+      "width": 480,
+      "height": 371,
+      "bytes": 7848
+    },
+    "redactions": []
+  },
+  "santander-power-bi": {
+    "full": {
+      "src": "/certs/santander-power-bi.webp",
+      "width": 1400,
+      "height": 875,
+      "bytes": 54636
+    },
+    "thumb": {
+      "src": "/certs/santander-power-bi-thumb.webp",
+      "width": 480,
+      "height": 300,
+      "bytes": 5764
+    },
+    "redactions": []
+  },
+  "santander-excel": {
+    "full": {
+      "src": "/certs/santander-excel.webp",
+      "width": 1400,
+      "height": 875,
+      "bytes": 53898
+    },
+    "thumb": {
+      "src": "/certs/santander-excel-thumb.webp",
+      "width": 480,
+      "height": 300,
+      "bytes": 5560
+    },
+    "redactions": []
+  },
+  "cisco-ccna-introduction-to-networks": {
+    "full": {
+      "src": "/certs/cisco-ccna-introduction-to-networks.webp",
+      "width": 1400,
+      "height": 948,
+      "bytes": 60606
+    },
+    "thumb": {
+      "src": "/certs/cisco-ccna-introduction-to-networks-thumb.webp",
+      "width": 480,
+      "height": 325,
+      "bytes": 10638
+    },
+    "redactions": []
+  },
+  "santander-ibm-fundamentos-ciberseguridad": {
+    "full": {
+      "src": "/certs/santander-ibm-fundamentos-ciberseguridad.webp",
+      "width": 1400,
+      "height": 875,
+      "bytes": 60456
+    },
+    "thumb": {
+      "src": "/certs/santander-ibm-fundamentos-ciberseguridad-thumb.webp",
+      "width": 480,
+      "height": 300,
+      "bytes": 7230
+    },
+    "redactions": []
+  },
+  "oracle-academy-java-programming": {
+    "full": {
+      "src": "/certs/oracle-academy-java-programming.webp",
+      "width": 1400,
+      "height": 1082,
+      "bytes": 54472
+    },
+    "thumb": {
+      "src": "/certs/oracle-academy-java-programming-thumb.webp",
+      "width": 480,
+      "height": 371,
+      "bytes": 11972
+    },
+    "redactions": []
+  },
+  "oracle-academy-java-fundamentals": {
+    "full": {
+      "src": "/certs/oracle-academy-java-fundamentals.webp",
+      "width": 1400,
+      "height": 1082,
+      "bytes": 54774
+    },
+    "thumb": {
+      "src": "/certs/oracle-academy-java-fundamentals-thumb.webp",
+      "width": 480,
+      "height": 371,
+      "bytes": 12110
+    },
+    "redactions": []
+  },
+  "oracle-academy-java-foundations": {
+    "full": {
+      "src": "/certs/oracle-academy-java-foundations.webp",
+      "width": 1400,
+      "height": 1082,
+      "bytes": 55686
+    },
+    "thumb": {
+      "src": "/certs/oracle-academy-java-foundations-thumb.webp",
+      "width": 480,
+      "height": 371,
+      "bytes": 12288
+    },
+    "redactions": []
+  },
+  "udemy-python-total": {
+    "full": {
+      "src": "/certs/udemy-python-total.webp",
+      "width": 1400,
+      "height": 1041,
+      "bytes": 36494
+    },
+    "thumb": {
+      "src": "/certs/udemy-python-total-thumb.webp",
+      "width": 480,
+      "height": 357,
+      "bytes": 10140
+    },
+    "redactions": []
+  },
+  "santander-cursor-python": {
+    "full": {
+      "src": "/certs/santander-cursor-python.webp",
+      "width": 1400,
+      "height": 875,
+      "bytes": 60570
+    },
+    "thumb": {
+      "src": "/certs/santander-cursor-python-thumb.webp",
+      "width": 480,
+      "height": 300,
+      "bytes": 6774
+    },
+    "redactions": []
+  },
+  "oracle-fusion-hcm-process-essentials": {
+    "full": {
+      "src": "/certs/oracle-fusion-hcm-process-essentials.webp",
+      "width": 1400,
+      "height": 1082,
+      "bytes": 99216
+    },
+    "thumb": {
+      "src": "/certs/oracle-fusion-hcm-process-essentials-thumb.webp",
+      "width": 480,
+      "height": 371,
+      "bytes": 13664
+    },
+    "redactions": [
+      {
+        "reason": "oracle-candidate-id",
+        "box": [
+          1725,
+          1449,
+          2024,
+          1494
+        ],
+        "imageSize": [
+          2200,
+          1700
+        ]
+      }
+    ]
+  },
+  "oracle-fusion-erp-process-essentials": {
+    "full": {
+      "src": "/certs/oracle-fusion-erp-process-essentials.webp",
+      "width": 1400,
+      "height": 1082,
+      "bytes": 99264
+    },
+    "thumb": {
+      "src": "/certs/oracle-fusion-erp-process-essentials-thumb.webp",
+      "width": 480,
+      "height": 371,
+      "bytes": 13650
+    },
+    "redactions": [
+      {
+        "reason": "oracle-candidate-id",
+        "box": [
+          1725,
+          1449,
+          2019,
+          1494
+        ],
+        "imageSize": [
+          2200,
+          1700
+        ]
+      }
+    ]
+  },
+  "oracle-fusion-scm-process-essentials": {
+    "full": {
+      "src": "/certs/oracle-fusion-scm-process-essentials.webp",
+      "width": 1400,
+      "height": 1082,
+      "bytes": 99432
+    },
+    "thumb": {
+      "src": "/certs/oracle-fusion-scm-process-essentials-thumb.webp",
+      "width": 480,
+      "height": 371,
+      "bytes": 13662
+    },
+    "redactions": [
+      {
+        "reason": "oracle-candidate-id",
+        "box": [
+          1725,
+          1449,
+          2023,
+          1494
+        ],
+        "imageSize": [
+          2200,
+          1700
+        ]
+      }
+    ]
+  },
+  "oracle-fusion-cx-process-essentials": {
+    "full": {
+      "src": "/certs/oracle-fusion-cx-process-essentials.webp",
+      "width": 1400,
+      "height": 1082,
+      "bytes": 99190
+    },
+    "thumb": {
+      "src": "/certs/oracle-fusion-cx-process-essentials-thumb.webp",
+      "width": 480,
+      "height": 371,
+      "bytes": 13610
+    },
+    "redactions": [
+      {
+        "reason": "oracle-candidate-id",
+        "box": [
+          1725,
+          1449,
+          2004,
+          1494
+        ],
+        "imageSize": [
+          2200,
+          1700
+        ]
+      }
+    ]
+  },
+  "rutgers-supply-chain-excellence": {
+    "full": {
+      "src": "/certs/rutgers-supply-chain-excellence.webp",
+      "width": 1400,
+      "height": 1082,
+      "bytes": 57154
+    },
+    "thumb": {
+      "src": "/certs/rutgers-supply-chain-excellence-thumb.webp",
+      "width": 480,
+      "height": 371,
+      "bytes": 10580
+    },
+    "redactions": []
+  },
+  "santander-chatgpt-fundamentals": {
+    "full": {
+      "src": "/certs/santander-chatgpt-fundamentals.webp",
+      "width": 1400,
+      "height": 875,
+      "bytes": 55536
+    },
+    "thumb": {
+      "src": "/certs/santander-chatgpt-fundamentals-thumb.webp",
+      "width": 480,
+      "height": 300,
+      "bytes": 6036
+    },
+    "redactions": []
+  },
+  "santander-microsoft-prompting-responsable": {
+    "full": {
+      "src": "/certs/santander-microsoft-prompting-responsable.webp",
+      "width": 1400,
+      "height": 875,
+      "bytes": 64626
+    },
+    "thumb": {
+      "src": "/certs/santander-microsoft-prompting-responsable-thumb.webp",
+      "width": 480,
+      "height": 300,
+      "bytes": 7808
+    },
+    "redactions": []
+  },
+  "santander-copilot-microsoft-365": {
+    "full": {
+      "src": "/certs/santander-copilot-microsoft-365.webp",
+      "width": 1400,
+      "height": 875,
+      "bytes": 58402
+    },
+    "thumb": {
+      "src": "/certs/santander-copilot-microsoft-365-thumb.webp",
+      "width": 480,
+      "height": 300,
+      "bytes": 6542
+    },
+    "redactions": []
+  },
+  "santander-google-ia-productividad": {
+    "full": {
+      "src": "/certs/santander-google-ia-productividad.webp",
+      "width": 1400,
+      "height": 875,
+      "bytes": 64630
+    },
+    "thumb": {
+      "src": "/certs/santander-google-ia-productividad-thumb.webp",
+      "width": 480,
+      "height": 300,
+      "bytes": 7742
+    },
+    "redactions": []
+  },
+  "santander-business-english-1": {
+    "full": {
+      "src": "/certs/santander-business-english-1.webp",
+      "width": 1400,
+      "height": 875,
+      "bytes": 56122
+    },
+    "thumb": {
+      "src": "/certs/santander-business-english-1-thumb.webp",
+      "width": 480,
+      "height": 300,
+      "bytes": 6090
+    },
+    "redactions": []
+  },
+  "expo-ingenierias-2025-pd03-3rd-place": {
+    "full": {
+      "src": "/certs/expo-ingenierias-2025-pd03-3rd-place.webp",
+      "width": 1400,
+      "height": 1082,
+      "bytes": 81504
+    },
+    "thumb": {
+      "src": "/certs/expo-ingenierias-2025-pd03-3rd-place-thumb.webp",
+      "width": 480,
+      "height": 371,
+      "bytes": 15812
+    },
+    "redactions": []
+  },
+  "nextwave-hackathon-2026-participation": {
+    "full": {
+      "src": "/certs/nextwave-hackathon-2026-participation.webp",
+      "width": 1400,
+      "height": 990,
+      "bytes": 30610
+    },
+    "thumb": {
+      "src": "/certs/nextwave-hackathon-2026-participation-thumb.webp",
+      "width": 480,
+      "height": 339,
+      "bytes": 7458
+    },
+    "redactions": []
+  },
+  "the-warriors-recognition-2025": {
+    "full": {
+      "src": "/certs/the-warriors-recognition-2025.webp",
+      "width": 1400,
+      "height": 990,
+      "bytes": 77982
+    },
+    "thumb": {
+      "src": "/certs/the-warriors-recognition-2025-thumb.webp",
+      "width": 480,
+      "height": 339,
+      "bytes": 16662
+    },
+    "redactions": []
+  }
+}

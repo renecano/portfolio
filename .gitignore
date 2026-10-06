@@ -1,0 +1,33 @@
+# Dependencias y builds
+node_modules/
+.next/
+out/
+dist/
+
+# Secretos: nunca se versionan
+.env
+.env.*
+!.env.example
+
+# Originales de certificados: viven solo en la carpeta local de René
+*.pdf
+
+# Reportes de red (cambian en cada corrida)
+content/generated/link-report.json
+
+# Sistema
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.venv/
+.next-lighthouse/
+test-results/
+playwright-report/
+
+# Documentos de trabajo privados (evaluaciones, hallazgos de seguridad, preguntas pendientes)
+private/
+
+# Generados por TypeScript/Next
+*.tsbuildinfo
+next-env.d.ts

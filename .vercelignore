@@ -1,0 +1,9 @@
+# Lo que no necesita el build de Vercel.
+.next
+.next-lighthouse
+test-results
+playwright-report
+docs/screenshots
+.env
+.env.*
+!.env.example

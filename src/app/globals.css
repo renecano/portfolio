@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Tokens de la dirección A (Hoja técnica). Contrastes verificados con axe en los tests e2e. */
+:root {
+  --bg: #f4f6f5;
+  --surface: #ffffff;
+  --ink: #111417;
+  --muted: #4a5560;
+  --line: #d5dbdf;
+  --line-strong: #111417;
+  --accent: #0b6e4c;
+  --accent-ink: #ffffff;
+  --chip: #e6ece9;
+  --paper: #ffffff;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0d1112;
+  --surface: #151b1d;
+  --ink: #e8edea;
+  --muted: #a3b0ab;
+  --line: #2a3336;
+  --line-strong: #e8edea;
+  --accent: #3dd39b;
+  --accent-ink: #06291c;
+  --chip: #1e2729;
+  /* Los diagramas son claros: en modo oscuro se montan sobre papel claro. */
+  --paper: #eef1ef;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-chip: var(--chip);
+  --color-paper: var(--paper);
+}
+
+html {
+  scroll-padding-top: 1.5rem;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-feature-settings: "kern", "liga";
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 50;
+  padding: 0.75rem 1rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Entrada sutil; desaparece con prefers-reduced-motion. Solo desplaza (sin opacidad 0):
+   así el texto del hero cuenta para el LCP desde el primer pintado. */
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .rise-1 { animation-delay: 0.08s; }
+  .rise-2 { animation-delay: 0.16s; }
+  .rise-3 { animation-delay: 0.24s; }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(12px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Secciones bajo el pliegue: el navegador omite su layout hasta que se acercan al viewport. */
+.defer-render {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+/* Cuerpo de los casos de estudio (Markdown). */
+.prose-case h2 {
+  margin-top: 3.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line-strong);
+  font-size: 1.625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.prose-case p,
+.prose-case ul {
+  margin-top: 1.25rem;
+  max-width: 68ch;
+}
+.prose-case ul {
+  list-style: none;
+  padding: 0;
+}
+.prose-case li {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-top: 0.6rem;
+}
+.prose-case li::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 0.75em;
+  width: 0.55rem;
+  height: 1px;
+  background: var(--accent);
+}
+.prose-case a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-case code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  padding: 0.1em 0.35em;
+  background: var(--chip);
+}
+.prose-case strong {
+  font-weight: 600;
+}
+.prose-case table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.prose-case th,
+.prose-case td {
+  text-align: left;
+  padding: 0.7rem 1rem 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.prose-case th {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  border-bottom-color: var(--line-strong);
+}
+.prose-case td:not(:first-child) {
+  font-family: var(--font-mono);
+}

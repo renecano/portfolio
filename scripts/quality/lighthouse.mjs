@@ -1,0 +1,112 @@
+// Mide Lighthouse (móvil y escritorio) en ambos idiomas sobre un build de producción indexable
+// y falla si alguna categoría queda por debajo de 95. Escribe docs/lighthouse/results.{json,md}.
+//
+// Uso: npm run quality:lighthouse            (compila en .next-lighthouse y levanta el servidor)
+//      LH_BASE_URL=https://... npm run quality:lighthouse   (mide un despliegue existente)
+import { spawn, spawnSync } from "node:child_process";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import * as chromeLauncher from "chrome-launcher";
+import lighthouse from "lighthouse";
+import desktopConfig from "lighthouse/core/config/desktop-config.js";
+
+const root = resolve(import.meta.dirname, "..", "..");
+const THRESHOLD = 95;
+const PORT = 3300;
+const CATEGORIES = ["performance", "accessibility", "best-practices", "seo"];
+// Todas las páginas del sitio, en ambos idiomas, a partir del contenido.
+const featured = JSON.parse(readFileSync(join(root, "content", "projects.es.json"), "utf8")).featured.map((p) => p.slug);
+const PAGES = ["/es", "/en", ...featured.flatMap((s) => [`/es/proyectos/${s}`, `/en/projects/${s}`])];
+const RUNS = Number(process.env.LH_RUNS ?? 3); // mediana de varias corridas para reducir ruido
+
+let server;
+let base = process.env.LH_BASE_URL?.replace(/\/$/, "");
+
+if (!base) {
+  base = `http://localhost:${PORT}`;
+  const env = { ...process.env, NEXT_DIST_DIR: ".next-lighthouse", SITE_INDEXABLE: "true", NEXT_PUBLIC_SITE_URL: base };
+  console.log("Compilando build de medición…");
+  const build = spawnSync("npx", ["next", "build"], { cwd: root, env, stdio: "inherit", shell: true });
+  if (build.status !== 0) process.exit(build.status ?? 1);
+  server = spawn("npx", ["next", "start", "-p", String(PORT)], { cwd: root, env, shell: true });
+  for (let i = 0; i < 60; i++) {
+    try {
+      if ((await fetch(`${base}/es`)).ok) break;
+    } catch {}
+    await new Promise((r) => setTimeout(r, 1000));
+  }
+}
+
+const chrome = await chromeLauncher.launch({ chromeFlags: ["--headless=new", "--no-sandbox"] });
+const median = (xs) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
+const results = [];
+
+try {
+  for (const formFactor of ["mobile", "desktop"]) {
+    for (const path of PAGES) {
+      const runs = [];
+      for (let i = 0; i < RUNS; i++) {
+        const { lhr } = await lighthouse(
+          `${base}${path}`,
+          { port: chrome.port, output: "json", logLevel: "error", onlyCategories: CATEGORIES },
+          formFactor === "desktop" ? desktopConfig : undefined,
+        );
+        runs.push(lhr);
+      }
+      const scores = Object.fromEntries(CATEGORIES.map((c) => [c, median(runs.map((r) => Math.round(r.categories[c].score * 100)))]));
+      const metrics = {
+        lcp: median(runs.map((r) => r.audits["largest-contentful-paint"].numericValue)),
+        cls: median(runs.map((r) => r.audits["cumulative-layout-shift"].numericValue)),
+        tbt: median(runs.map((r) => r.audits["total-blocking-time"].numericValue)),
+      };
+      const failing = runs.at(-1);
+      const issues = CATEGORIES.flatMap((c) =>
+        failing.categories[c].auditRefs
+          .map((ref) => failing.audits[ref.id])
+          .filter((a) => a.score !== null && a.score < 1 && a.scoreDisplayMode !== "informative" && a.scoreDisplayMode !== "manual")
+          .map((a) => `${c}: ${a.id}`),
+      );
+      results.push({ formFactor, path, scores, metrics, issues });
+      console.log(`${formFactor.padEnd(7)} ${path.padEnd(28)} ${CATEGORIES.map((c) => `${c.slice(0, 4)} ${scores[c]}`).join("  ")}`);
+    }
+  }
+} finally {
+  await chrome.kill();
+  if (server) server.kill();
+  if (server && process.platform === "win32") spawnSync("cmd", ["/c", `for /f "tokens=5" %a in ('netstat -ano ^| findstr :${PORT} ^| findstr LISTENING') do taskkill /F /PID %a`], { shell: true });
+}
+
+const outDir = join(root, "docs", "lighthouse");
+mkdirSync(outDir, { recursive: true });
+const measuredAt = new Date().toISOString();
+writeFileSync(join(outDir, "results.json"), JSON.stringify({ measuredAt, base, runsPerPage: RUNS, threshold: THRESHOLD, results }, null, 2) + "\n");
+
+const rows = results.map(
+  (r) =>
+    `| ${r.formFactor === "mobile" ? "Móvil" : "Escritorio"} | \`${r.path}\` | ${CATEGORIES.map((c) => r.scores[c]).join(" | ")} | ${(r.metrics.lcp / 1000).toFixed(2)} s | ${r.metrics.cls.toFixed(3)} | ${Math.round(r.metrics.tbt)} ms |`,
+);
+writeFileSync(
+  join(outDir, "results.md"),
+  [
+    `Medido el ${measuredAt.slice(0, 10)} con Lighthouse ${JSON.parse(readFileSync(join(root, "node_modules", "lighthouse", "package.json"), "utf8")).version} sobre un build de producción local (${base}), mediana de ${RUNS} corridas por página. Móvil: Moto G Power emulado con CPU 4× más lenta y red 4G lenta simulada.`,
+    "",
+    "| Dispositivo | Página | Rendimiento | Accesibilidad | Buenas prácticas | SEO | LCP | CLS | TBT |",
+    "|---|---|---|---|---|---|---|---|---|",
+    ...rows,
+    "",
+  ].join("\n"),
+);
+
+// Copia la tabla al README entre los marcadores, para que la documentación muestre la última medición.
+const readmePath = join(root, "README.md");
+const readme = readFileSync(readmePath, "utf8");
+const table = readFileSync(join(outDir, "results.md"), "utf8").trim();
+writeFileSync(readmePath, readme.replace(/<!-- LIGHTHOUSE:START -->[\s\S]*<!-- LIGHTHOUSE:END -->/, `<!-- LIGHTHOUSE:START -->\n${table}\n<!-- LIGHTHOUSE:END -->`));
+
+const below = results.filter((r) => CATEGORIES.some((c) => r.scores[c] < THRESHOLD));
+if (below.length) {
+  console.error(`\n${below.length} medición(es) por debajo de ${THRESHOLD}:`);
+  for (const r of below) console.error(`  ${r.formFactor} ${r.path}: ${JSON.stringify(r.scores)}\n    ${r.issues.join("\n    ")}`);
+  process.exit(1);
+}
+console.log(`\nTodas las categorías ≥ ${THRESHOLD}. Resultados en docs/lighthouse/.`);

@@ -1,0 +1,17 @@
+flowchart LR
+  H["Person"] -->|"email OTP → JWT"| AUTH["Authentication<br/>OTP · JWT · roles · ownership"]:::mine
+  H -->|"Ed25519 signature"| M["Signed mandate"]:::team
+  AG["Buying agent<br/>(LLM)"]:::team --> API["FastAPI API"]:::team
+  M --> API
+  AUTH --> API
+  API --> V["Fail-closed verifier<br/>signature · constraints · budget · revocation"]:::mine
+  V -->|"approved"| T["Scoped virtual token"]:::team --> MER["Merchant"]
+  V -->|"in doubt"| ESC["Escalation to the person"]:::team
+  V --> LOG[("Hash-chained log<br/>SHA-256")]:::team
+  classDef mine fill:#d9f2e6,stroke:#1f7a52,stroke-width:2px,color:#0b3d27
+  classDef team fill:#eef0f3,stroke:#8a94a3,color:#2b3340
+  subgraph legend["Legend"]
+    direction TB
+    L1["My hardening"]:::mine
+    L2["Team protocol"]:::team
+  end

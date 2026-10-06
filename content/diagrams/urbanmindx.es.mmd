@@ -1,0 +1,16 @@
+flowchart LR
+  subgraph datos["Datos del cruce"]
+    Q["Aforos Quivera<br/>(UAEM, 2022)"]
+    N["Red Carranza × Pino Suárez"]
+  end
+  Q --> S["SUMO"]
+  N --> S
+  S <-->|TraCI| A["Envoltorio de simulación<br/>trafico_api.py"]
+  A --> E1["Entorno Gymnasium<br/>semáforo"]
+  A --> E2["Entorno Gymnasium<br/>vehículo"]
+  E1 --> P1["Agente PPO<br/>semáforo"]
+  E2 --> P2["Agente PPO<br/>vehículo"]
+  P1 --> EV["Evaluador<br/>6 escenarios × 5 episodios"]
+  P2 --> EV
+  B["Semáforo de tiempo fijo<br/>(línea base)"] --> EV
+  EV --> D["Dashboard Three.js<br/>Netlify"]

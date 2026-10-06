@@ -1,0 +1,106 @@
+import Image from "next/image";
+import { getTranslations } from "next-intl/server";
+import type { Locale } from "@/i18n/routing";
+import { formatDate, type CertView } from "@/lib/certifications";
+import { getCertifications } from "@/lib/content";
+import { SectionHeading } from "./section-heading";
+
+async function CertCard({ c, locale }: { c: CertView; locale: Locale }) {
+  const t = await getTranslations({ locale, namespace: "certifications" });
+  return (
+    <li className="flex min-w-0 flex-col border border-line bg-surface">
+      {c.thumb && c.full ? (
+        <a href={c.full.src} target="_blank" rel="noopener" aria-label={t("viewFullLabel", { name: c.name })} className="block border-b border-line bg-paper">
+          <Image src={c.thumb.src} alt={c.alt} width={c.thumb.width} height={c.thumb.height} sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 100vw" className="h-auto w-full" />
+        </a>
+      ) : null}
+      <div className="flex flex-1 flex-col gap-1 p-4">
+        <h4 className="leading-snug font-medium">{c.name}</h4>
+        <p className="text-sm text-muted">{c.issuer}</p>
+        <p className="font-mono text-[13px] text-muted">
+          {t("issued")} {formatDate(c.issued, locale)}
+          {c.expires ? ` · ${t("expires")} ${formatDate(c.expires, locale)}` : ""}
+        </p>
+        <div className="mt-auto pt-3">
+          {c.verifyUrl ? (
+            <a
+              href={c.verifyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t("verifyLabel", { name: c.name })}
+              className="inline-flex min-h-11 items-center border border-ink px-3.5 text-sm font-medium no-underline hover:bg-ink hover:text-bg"
+            >
+              {t("verify")} <span aria-hidden="true">&nbsp;↗</span>
+            </a>
+          ) : (
+            <span className="text-sm text-muted">{t("noVerify")}</span>
+          )}
+        </div>
+      </div>
+    </li>
+  );
+}
+
+async function CourseRow({ c, locale }: { c: CertView; locale: Locale }) {
+  const t = await getTranslations({ locale, namespace: "certifications" });
+  return (
+    <li className="flex items-center gap-4 border-b border-line py-3">
+      {c.thumb && c.full ? (
+        <a href={c.full.src} target="_blank" rel="noopener" aria-label={t("viewFullLabel", { name: c.name })} className="block w-20 shrink-0 bg-paper">
+          <Image src={c.thumb.src} alt={c.alt} width={c.thumb.width} height={c.thumb.height} sizes="80px" className="h-auto w-full" />
+        </a>
+      ) : null}
+      <div className="min-w-0 flex-1">
+        <p className="leading-snug font-medium">{c.name}</p>
+        <p className="text-sm text-muted">
+          {c.issuer} · {formatDate(c.issued, locale) ?? t("noExpiry")}
+          {c.hours ? ` · ${t("hours", { hours: c.hours })}` : ""}
+        </p>
+      </div>
+      {c.verifyUrl ? (
+        <a href={c.verifyUrl} target="_blank" rel="noopener noreferrer" aria-label={t("verifyLabel", { name: c.name })} className="shrink-0 text-sm font-medium text-accent">
+          {t("verify")} <span aria-hidden="true">↗</span>
+        </a>
+      ) : null}
+    </li>
+  );
+}
+
+export async function Certifications({ locale }: { locale: Locale }) {
+  const t = await getTranslations({ locale, namespace: "certifications" });
+  const groups = getCertifications(locale);
+
+  return (
+    <section aria-labelledby="certifications" className="defer-render mx-auto max-w-[1200px] px-5 py-12 sm:px-8">
+      <SectionHeading id="certifications" title={t("title")} />
+      <div className="mt-6 flex flex-col gap-12">
+        {groups.map((g) => (
+          <section key={g.id} aria-labelledby={`cert-${g.id}`}>
+            <h3 id={`cert-${g.id}`} className="font-mono text-sm tracking-[0.06em] text-muted uppercase">
+              {g.label}
+            </h3>
+            {g.certifications.length ? (
+              <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {g.certifications.map((c) => (
+                  <CertCard key={c.id} c={c} locale={locale} />
+                ))}
+              </ul>
+            ) : null}
+            {g.courses.length ? (
+              <details className="mt-4 border-t border-line" open={!g.certifications.length}>
+                <summary className="flex min-h-11 cursor-pointer items-center font-medium">
+                  {t("coursesHeading")} ({g.courses.length})
+                </summary>
+                <ul>
+                  {g.courses.map((c) => (
+                    <CourseRow key={c.id} c={c} locale={locale} />
+                  ))}
+                </ul>
+              </details>
+            ) : null}
+          </section>
+        ))}
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,326 @@
+{
+  "locale": "en",
+  "featured": [
+    {
+      "slug": "urbanmindx",
+      "title": "UrbanMind X",
+      "subtitle": "Traffic light control with reinforcement learning",
+      "badge": "1st place · Expo Ingenierías 2026",
+      "period": "May – Jun 2026",
+      "role": "Lead author (a teammate built the SUMO network)",
+      "summary": "Two PPO agents, a traffic light and a vehicle, trained in SUMO on the Carranza × Pino Suárez intersection in Toluca, with a live dashboard.",
+      "fact": {
+        "label": "Evaluation",
+        "value": "6 scenarios vs. fixed-time"
+      },
+      "tags": [
+        "PPO",
+        "Stable-Baselines3",
+        "Gymnasium",
+        "SUMO",
+        "Three.js"
+      ],
+      "media": [],
+      "links": {
+        "demo": "https://urbanmindx.netlify.app",
+        "repo": "https://github.com/renecano/UrbanMindX"
+      },
+      "src": [
+        "ach.urbanmindx-1st",
+        "umx.agents",
+        "umx.intersection",
+        "umx.demo",
+        "umx.authorship",
+        "umx.dates",
+        "umx.stack",
+        "umx.eval"
+      ]
+    },
+    {
+      "slug": "livhire",
+      "title": "LivHire",
+      "subtitle": "Talent acquisition copilot · LiverHack 2026",
+      "badge": "El Puerto de Liverpool challenge",
+      "period": "Sep 2026",
+      "role": "Process-domain backend · team of 4",
+      "summary": "Internal recruiting platform from requisition to offer: a 6-stage state machine, business-day SLAs and human decisions with a mandatory justification.",
+      "fact": {
+        "label": "My part",
+        "value": "Process domain · ~28%"
+      },
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "Supabase",
+        "RLS",
+        "OpenAI"
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/livhire/login.webp",
+          "width": 1440,
+          "height": 900,
+          "alt": "LivHire sign-in screen: on the left the headline “El copiloto de tu proceso de talento” (the copilot for your talent process) with three benefits, and on the right the corporate account sign-in form."
+        }
+      ],
+      "links": {
+        "demo": "https://liverhack.vercel.app",
+        "repo": "https://github.com/renecano/liverhack"
+      },
+      "src": [
+        "ach.liverhack",
+        "lh.flow",
+        "lh.governance",
+        "lh.mine",
+        "lh.share",
+        "lh.stack",
+        "lh.demo"
+      ]
+    },
+    {
+      "slug": "agentbuyer",
+      "title": "AgentBuyer",
+      "subtitle": "Safe purchasing for AI agents · NextWave Hackathon 2026",
+      "badge": "Hackathon + security hardening",
+      "period": "Aug – Sep 2026",
+      "role": "Co-developer at the hackathon; solo hardening afterwards",
+      "summary": "A protocol that lets an agent buy on a person's behalf using signed mandates. After the hackathon I added authentication, closed a signature bypass and grew the suite from 68 to 231 tests.",
+      "fact": {
+        "label": "Tests",
+        "value": "68 → 231, green CI"
+      },
+      "tags": [
+        "FastAPI",
+        "Ed25519",
+        "JWT",
+        "React",
+        "GitHub Actions"
+      ],
+      "media": [],
+      "links": {
+        "demo": null,
+        "repo": "https://github.com/renecano/AgentBuyer",
+        "original": "https://github.com/anapaolaoviedo/AgentBuyer"
+      },
+      "src": [
+        "ab.context",
+        "ab.protocol",
+        "ab.team-share",
+        "ab.snapshot",
+        "ab.sigfix",
+        "ab.tests",
+        "ab.stack",
+        "ab.ci"
+      ]
+    },
+    {
+      "slug": "cesvi-rat",
+      "title": "CESVI RAT",
+      "subtitle": "Accident reconstruction database · CESVI México",
+      "badge": "Built for CESVI México",
+      "period": "Feb – Apr 2026",
+      "role": "Database coordinator · team of 6",
+      "summary": "A 54-table relational schema for CESVI México's forensic reconstruction module, with migrations, Eloquent models and a data dictionary.",
+      "fact": {
+        "label": "Data model",
+        "value": "54 tables · 7 groups"
+      },
+      "tags": [
+        "MySQL",
+        "Lumen",
+        "Eloquent",
+        "Relational modeling"
+      ],
+      "media": [],
+      "links": {
+        "demo": null,
+        "repo": "https://github.com/IsoleucineDev/CESVI-PROYECTO"
+      },
+      "src": [
+        "exp.cesvi-role",
+        "exp.cesvi-dates",
+        "cs.context",
+        "cs.schema",
+        "cs.team",
+        "cs.stack",
+        "cs.public"
+      ]
+    }
+  ],
+  "secondary": [
+    {
+      "slug": "helada",
+      "title": "Helada",
+      "highlight": true,
+      "badge": "4th place · Mexico hub · World Bank Small AI for Development",
+      "summary": "Parcel-level frost warnings sent as WhatsApp voice notes to maize farmers in the Toluca valley, with the model running on the phone without signal.",
+      "myRole": "We built it as a team (SysCallOx4, 4 people). I focused on the problem statement, the video script and phone testing with farmers.",
+      "tags": [
+        "Hackathon",
+        "Small AI",
+        "Agriculture"
+      ],
+      "links": {
+        "demo": "https://helada.app",
+        "repo": "https://github.com/frogzdany/helada-app"
+      },
+      "src": [
+        "ach.helada-4th",
+        "hl.context",
+        "hl.what",
+        "hl.role",
+        "hl.team",
+        "hl.demo"
+      ]
+    },
+    {
+      "slug": "packflow",
+      "title": "PackFlow",
+      "summary": "3D truck loading with reinforcement learning: a voxel environment with gravity, weight, fragility and delivery order, MaskablePPO with a 3D CNN and a react-three-fiber view.",
+      "tags": [
+        "MaskablePPO",
+        "Gymnasium",
+        "FastAPI",
+        "react-three-fiber"
+      ],
+      "links": {
+        "demo": null,
+        "repo": "https://github.com/renecano/packflow"
+      },
+      "status": "Training and greedy baseline comparison pending",
+      "src": [
+        "pf.env",
+        "pf.train",
+        "pf.api",
+        "pf.tests"
+      ]
+    },
+    {
+      "slug": "fork-join-visualizer",
+      "title": "Fork/Join DAG Visualizer",
+      "badge": "3rd place · Expo Ingenierías 2025",
+      "summary": "A JavaFX tool that lays out precedence graphs by level, generates FORK/JOIN pseudocode and animates its execution.",
+      "tags": [
+        "Java",
+        "JavaFX",
+        "Graphs",
+        "Concurrency"
+      ],
+      "links": {
+        "demo": null,
+        "repo": "https://github.com/renecano/grafos-fork-join-visualizer"
+      },
+      "src": [
+        "ach.forkjoin-3rd",
+        "fj.what"
+      ]
+    },
+    {
+      "slug": "home-inventory",
+      "title": "Home Inventory System",
+      "summary": "A household inventory that estimates how many days each product has left based on the last 14 days of use.",
+      "tags": [
+        "FastAPI",
+        "Next.js",
+        "PostgreSQL",
+        "Docker"
+      ],
+      "links": {
+        "demo": null,
+        "repo": "https://github.com/renecano/home-inventory-system"
+      },
+      "src": [
+        "hi.what"
+      ]
+    },
+    {
+      "slug": "fakenews-detector",
+      "title": "FakeNewsDetector AI",
+      "summary": "A news classifier built on a fine-tuned DistilBERT model plus rules that flag pseudoscience, with a Gradio interface.",
+      "tags": [
+        "DistilBERT",
+        "Hugging Face",
+        "NLP",
+        "Gradio"
+      ],
+      "links": {
+        "demo": null,
+        "repo": "https://github.com/renecano/FakeNewsDetectorAI"
+      },
+      "src": [
+        "fn.what"
+      ]
+    },
+    {
+      "slug": "neurofocus",
+      "title": "NeuroFocusAI",
+      "summary": "A webcam attention monitor built on MediaPipe: blink rate, head orientation and a session summary written by Gemini.",
+      "tags": [
+        "MediaPipe",
+        "OpenCV",
+        "Python",
+        "Gemini"
+      ],
+      "links": {
+        "demo": null,
+        "repo": "https://github.com/renecano/NeuroFocusAI"
+      },
+      "src": [
+        "nf.what"
+      ]
+    },
+    {
+      "slug": "anfitrion",
+      "title": "Anfitrión",
+      "summary": "Tools for a hotel website studio I run with a partner: a Supabase CRM, a site generator driven by JSON and bilingual landing pages.",
+      "tags": [
+        "Next.js",
+        "Supabase",
+        "Entrepreneurship"
+      ],
+      "links": {
+        "demo": null,
+        "repo": null
+      },
+      "src": [
+        "an.what"
+      ]
+    },
+    {
+      "slug": "ventas-inventario",
+      "title": "Sales & inventory",
+      "summary": "A point-of-sale app for small businesses with PostgreSQL, role-based login and PDF receipts.",
+      "tags": [
+        "Streamlit",
+        "PostgreSQL",
+        "Python"
+      ],
+      "links": {
+        "demo": null,
+        "repo": "https://github.com/renecano/ventas-inventario-streamlit"
+      },
+      "src": [
+        "vs.what"
+      ]
+    },
+    {
+      "slug": "iot-plant-monitoring",
+      "title": "IoT plant monitoring",
+      "summary": "An ESP8266 temperature and humidity sensor that publishes over MQTT, stores readings in SQLite and charts them on a Flask dashboard.",
+      "tags": [
+        "ESP8266",
+        "MQTT",
+        "Flask",
+        "SQLite"
+      ],
+      "links": {
+        "demo": null,
+        "repo": "https://github.com/renecano/IoT-Plant-Monitoring-System-ESP8266-MQTT-Flask-SQLite"
+      },
+      "src": [
+        "iot.what"
+      ]
+    }
+  ]
+}

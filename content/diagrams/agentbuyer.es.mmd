@@ -1,0 +1,17 @@
+flowchart LR
+  H["Persona"] -->|"OTP por correo → JWT"| AUTH["Autenticación<br/>OTP · JWT · roles · dueño"]:::mine
+  H -->|"firma Ed25519"| M["Mandato firmado"]:::team
+  AG["Agente comprador<br/>(LLM)"]:::team --> API["API FastAPI"]:::team
+  M --> API
+  AUTH --> API
+  API --> V["Verificador fail-closed<br/>firma · restricciones · presupuesto · revocación"]:::mine
+  V -->|"aprobado"| T["Token virtual acotado"]:::team --> MER["Comercio"]
+  V -->|"duda"| ESC["Escalamiento a la persona"]:::team
+  V --> LOG[("Bitácora encadenada<br/>SHA-256")]:::team
+  classDef mine fill:#d9f2e6,stroke:#1f7a52,stroke-width:2px,color:#0b3d27
+  classDef team fill:#eef0f3,stroke:#8a94a3,color:#2b3340
+  subgraph legend["Leyenda"]
+    direction TB
+    L1["Mi hardening"]:::mine
+    L2["Protocolo del equipo"]:::team
+  end

@@ -1,0 +1,122 @@
+import { expect, test } from "@playwright/test";
+import profileEs from "../content/profile.es.json" with { type: "json" };
+import { allPages, featuredSlugs, projectPath, ui } from "./helpers";
+
+test.describe("contenido", () => {
+  test("el correo no aparece en el HTML hasta que se pide", async ({ page, request }) => {
+    for (const path of allPages) {
+      const html = await (await request.get(path)).text();
+      expect(html, path).not.toContain(profileEs.contact.email);
+      expect(html, path).not.toContain("renecano.f%40");
+    }
+    await page.goto("/es");
+    await page.getByRole("button", { name: ui.es.contact.revealEmail }).click();
+    await expect(page.getByRole("link", { name: profileEs.contact.email })).toHaveAttribute("href", `mailto:${profileEs.contact.email}`);
+  });
+
+  test("el filtro por tecnología reduce los otros proyectos", async ({ page }) => {
+    await page.goto("/es");
+    const group = page.getByRole("group", { name: ui.es.projects.filterLabel });
+    const cards = page.locator("#other-projects-list > li:visible");
+    const before = await cards.count();
+    await group.getByRole("button", { name: "FastAPI", exact: true }).click();
+    await expect(group.getByRole("button", { name: "FastAPI", exact: true })).toHaveAttribute("aria-pressed", "true");
+    const after = await cards.count();
+    expect(after).toBeGreaterThan(0);
+    expect(after).toBeLessThan(before);
+  });
+
+  test("los casos tienen diagrama, resultados y límites", async ({ page }) => {
+    for (const slug of featuredSlugs) {
+      await page.goto(projectPath("es", slug));
+      await expect(page.locator(`figure img[src="/diagrams/${slug}.es.svg"]`)).toBeVisible();
+      await expect(page.getByRole("heading", { level: 2, name: "Resultados" })).toBeVisible();
+      await expect(page.getByRole("heading", { level: 2, name: "Límites conocidos" })).toBeVisible();
+    }
+  });
+
+  test("ninguna página muestra 'undefined' ni claves de traducción", async ({ page }) => {
+    for (const path of allPages) {
+      await page.goto(path);
+      const text = await page.locator("body").innerText();
+      expect(text, path).not.toMatch(/undefined|\bnull\b|\w+\.\w+Label\b|MISSING_MESSAGE/);
+    }
+  });
+
+  test("los CV se descargan como PDF", async ({ request }) => {
+    for (const locale of ["es", "en"] as const) {
+      const res = await request.get(`/cv/${ui[locale].cv.fileName}`);
+      expect(res.status()).toBe(200);
+      expect(res.headers()["content-type"]).toContain("application/pdf");
+    }
+  });
+});
+
+test.describe("SEO", () => {
+  test("hreflang, canonical y Open Graph por idioma", async ({ page }) => {
+    for (const path of allPages) {
+      await page.goto(path);
+      await expect(page.locator('link[rel="alternate"][hreflang="es"]')).toHaveCount(1);
+      await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveCount(1);
+      await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveCount(1);
+      await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+      const og = await page.locator('meta[property="og:image"]').first().getAttribute("content");
+      expect(og, path).toMatch(/opengraph-image/);
+      await expect(page.locator('meta[property="og:image:alt"]').first()).toHaveAttribute("content", /.{10,}/);
+    }
+  });
+
+  test("las imágenes OG existen y son PNG de 1200×630", async ({ page, request }) => {
+    for (const path of allPages) {
+      await page.goto(path);
+      const url = await page.locator('meta[property="og:image"]').first().getAttribute("content");
+      const res = await request.get(new URL(url!).pathname);
+      expect(res.status(), path).toBe(200);
+      expect(res.headers()["content-type"]).toContain("image/png");
+      const buf = await res.body();
+      expect(buf.readUInt32BE(16)).toBe(1200);
+      expect(buf.readUInt32BE(20)).toBe(630);
+    }
+  });
+
+  test("JSON-LD de tipo Person en el inicio", async ({ page }) => {
+    await page.goto("/es");
+    const data = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
+    expect(data["@type"]).toBe("Person");
+    expect(data.name).toBe(profileEs.hero.name);
+    expect(data.sameAs).toContain(profileEs.contact.github);
+    expect(JSON.stringify(data)).not.toContain(profileEs.contact.email);
+  });
+
+  test("sitemap con alternates y robots", async ({ request }) => {
+    const sitemap = await (await request.get("/sitemap.xml")).text();
+    for (const path of allPages) expect(sitemap).toContain(path);
+    expect(sitemap).toContain('hreflang="x-default"');
+    const robots = await (await request.get("/robots.txt")).text();
+    expect(robots).toMatch(/User-Agent: \*/i);
+  });
+
+  test("encabezados de seguridad", async ({ request }) => {
+    const res = await request.get("/es");
+    const h = res.headers();
+    expect(h["content-security-policy"]).toContain("frame-ancestors 'none'");
+    expect(h["x-content-type-options"]).toBe("nosniff");
+    expect(h["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+    expect(h["x-powered-by"]).toBeUndefined();
+  });
+});
+
+test.describe("movimiento reducido", () => {
+  test.use({ reducedMotion: "reduce" });
+  test("las animaciones de entrada se desactivan", async ({ page }) => {
+    await page.goto("/es");
+    const animations = await page.evaluate(() =>
+      [...document.querySelectorAll(".rise")].map((el) => {
+        const s = getComputedStyle(el);
+        return { name: s.animationName, duration: parseFloat(s.animationDuration) };
+      }),
+    );
+    expect(animations.length).toBeGreaterThan(0);
+    for (const a of animations) expect(a.name === "none" || a.duration <= 0.001).toBe(true);
+  });
+});

@@ -1,0 +1,19 @@
+flowchart LR
+  U["Hiring manager · Reclutador<br/>HRBP · Entrevistadores"] --> W["App Next.js"]
+  W --> O["Orquestador<br/>máquina de 6 etapas"]:::mine
+  W --> SLA["Motor de SLA<br/>días hábiles · semáforos · escalamiento"]:::mine
+  W --> IA["Capa de IA<br/>extracción · comparación · evaluador ciego"]:::team
+  O --> DB[("Supabase Postgres<br/>RLS · audit_log")]:::mine
+  SLA --> DB
+  IA --> DB
+  IA --> OAI["OpenAI"]
+  O --> MAIL["Correo<br/>Resend"]:::mine
+  O --> CAL["Google Calendar"]:::team
+  MCP["Servidor MCP"]:::team --> DB
+  classDef mine fill:#d9f2e6,stroke:#1f7a52,stroke-width:2px,color:#0b3d27
+  classDef team fill:#eef0f3,stroke:#8a94a3,color:#2b3340
+  subgraph legend["Leyenda"]
+    direction TB
+    L1["Lo construí yo"]:::mine
+    L2["Lo construyó el equipo"]:::team
+  end

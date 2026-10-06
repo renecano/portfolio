@@ -1,0 +1,810 @@
+{
+  "$comment": "Inventario de certificaciones. Fuente: PDFs originales en la carpeta local de René (nunca se suben al repo). Las imágenes web se generan con scripts/certs/build_images.py. 'match' identifica el PDF sin incluir datos personales del nombre de archivo.",
+  "checkedAt": "2026-10-06",
+  "categories": [
+    { "id": "ai-ml", "order": 1, "label": { "es": "IA y machine learning", "en": "AI & machine learning" } },
+    { "id": "cloud-data", "order": 2, "label": { "es": "Cloud y datos", "en": "Cloud & data" } },
+    { "id": "networking-security", "order": 3, "label": { "es": "Redes y seguridad", "en": "Networking & security" } },
+    { "id": "development", "order": 4, "label": { "es": "Desarrollo de software", "en": "Software development" } },
+    { "id": "enterprise-apps", "order": 5, "label": { "es": "Aplicaciones empresariales", "en": "Enterprise applications" } },
+    { "id": "productivity", "order": 6, "label": { "es": "Productividad e IA aplicada", "en": "Productivity & applied AI" } }
+  ],
+  "items": [
+    {
+      "id": "oci-2025-generative-ai-professional",
+      "match": "Generative AI Professional.pdf",
+      "name": "Oracle Cloud Infrastructure 2025 Certified Generative AI Professional",
+      "issuer": "Oracle University",
+      "tier": "certification",
+      "category": "ai-ml",
+      "relevance": 1,
+      "issued": "2025-10-01",
+      "expires": "2027-10-01",
+      "credentialId": null,
+      "verify": { "url": null, "status": "missing" },
+      "skills": {
+        "es": ["LLMs y arquitectura de transformers", "RAG", "OCI Generative AI", "Ingeniería de prompts"],
+        "en": ["LLMs and transformer architecture", "RAG", "OCI Generative AI", "Prompt engineering"]
+      },
+      "alt": {
+        "es": "Certificado de reconocimiento de Oracle University: René Emiliano Cano Fuentes, Oracle Cloud Infrastructure 2025 Certified Generative AI Professional, 1 de octubre de 2025, válido hasta el 1 de octubre de 2027.",
+        "en": "Oracle University certificate of recognition: René Emiliano Cano Fuentes, Oracle Cloud Infrastructure 2025 Certified Generative AI Professional, October 1, 2025, valid until October 1, 2027."
+      },
+      "redact": ["oracle-candidate-id"],
+      "show": true
+    },
+    {
+      "id": "oci-2025-data-science-professional",
+      "match": "Data Science Professional.pdf",
+      "name": "Oracle Cloud Infrastructure 2025 Certified Data Science Professional",
+      "issuer": "Oracle University",
+      "tier": "certification",
+      "category": "ai-ml",
+      "relevance": 2,
+      "issued": "2025-09-24",
+      "expires": "2027-09-24",
+      "credentialId": null,
+      "verify": { "url": null, "status": "missing" },
+      "skills": {
+        "es": ["Ciclo de vida de modelos de ML", "OCI Data Science", "Despliegue de modelos", "MLOps"],
+        "en": ["ML model lifecycle", "OCI Data Science", "Model deployment", "MLOps"]
+      },
+      "alt": {
+        "es": "Certificado de reconocimiento de Oracle University: René Emiliano Cano Fuentes, Oracle Cloud Infrastructure 2025 Certified Data Science Professional, 24 de septiembre de 2025, válido hasta el 24 de septiembre de 2027.",
+        "en": "Oracle University certificate of recognition: René Emiliano Cano Fuentes, Oracle Cloud Infrastructure 2025 Certified Data Science Professional, September 24, 2025, valid until September 24, 2027."
+      },
+      "redact": ["oracle-candidate-id"],
+      "show": true
+    },
+    {
+      "id": "oci-2025-ai-foundations-associate",
+      "match": "Foundations Associate.pdf",
+      "matchExact": true,
+      "name": "Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate",
+      "issuer": "Oracle University",
+      "tier": "certification",
+      "category": "ai-ml",
+      "relevance": 3,
+      "issued": "2025-09-08",
+      "expires": "2027-09-08",
+      "credentialId": null,
+      "verify": { "url": null, "status": "missing" },
+      "skills": {
+        "es": ["Fundamentos de IA y ML", "Deep learning", "IA generativa", "Servicios de IA en OCI"],
+        "en": ["AI and ML fundamentals", "Deep learning", "Generative AI", "OCI AI services"]
+      },
+      "alt": {
+        "es": "Certificado de reconocimiento de Oracle University: René Emiliano Cano Fuentes, Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate, 8 de septiembre de 2025, válido hasta el 8 de septiembre de 2027.",
+        "en": "Oracle University certificate of recognition: René Emiliano Cano Fuentes, Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate, September 8, 2025, valid until September 8, 2027."
+      },
+      "redact": ["oracle-candidate-id"],
+      "show": true
+    },
+    {
+      "id": "anthropic-claude-code-in-action",
+      "match": "claude code in action.pdf",
+      "name": "Claude Code in Action",
+      "issuer": "Anthropic",
+      "tier": "course",
+      "category": "ai-ml",
+      "relevance": 4,
+      "issued": null,
+      "expires": null,
+      "credentialId": null,
+      "verify": { "url": null, "status": "missing" },
+      "skills": {
+        "es": ["Desarrollo asistido por agentes de IA", "Claude Code", "Flujos de trabajo con LLMs"],
+        "en": ["AI agent-assisted development", "Claude Code", "LLM workflows"]
+      },
+      "alt": {
+        "es": "Certificado de finalización de Anthropic: Rene Cano completó el curso Claude Code in Action.",
+        "en": "Anthropic certificate of completion: Rene Cano completed the Claude Code in Action course."
+      },
+      "redact": [],
+      "show": true
+    },
+    {
+      "id": "oracle-fusion-ai-agent-studio-foundations",
+      "match": "Oracle Fusion AI Agent Studio Certified Foundations Associate.pdf",
+      "name": "Oracle Fusion AI Agent Studio Certified Foundations Associate - Rel 1",
+      "issuer": "Oracle University",
+      "tier": "certification",
+      "category": "ai-ml",
+      "relevance": 5,
+      "issued": "2025-09-10",
+      "expires": null,
+      "credentialId": null,
+      "verify": { "url": null, "status": "missing" },
+      "skills": {
+        "es": ["Agentes de IA", "Oracle Fusion AI Agent Studio", "Automatización de procesos con IA"],
+        "en": ["AI agents", "Oracle Fusion AI Agent Studio", "AI process automation"]
+      },
+      "alt": {
+        "es": "Certificado de reconocimiento de Oracle University: René Emiliano Cano Fuentes, Oracle Fusion AI Agent Studio Certified Foundations Associate, Rel 1, 10 de septiembre de 2025.",
+        "en": "Oracle University certificate of recognition: René Emiliano Cano Fuentes, Oracle Fusion AI Agent Studio Certified Foundations Associate, Rel 1, September 10, 2025."
+      },
+      "redact": ["oracle-candidate-id"],
+      "show": true
+    },
+    {
+      "id": "google-cloud-intro-generative-ai",
+      "match": "Introduction to Generative AI.pdf",
+      "name": "Introduction to Generative AI",
+      "issuer": "Google Cloud (Coursera)",
+      "tier": "course",
+      "category": "ai-ml",
+      "relevance": 6,
+      "issued": "2025-11-04",
+      "expires": null,
+      "credentialId": "N0GQB6BU8V1B",
+      "verify": { "url": "https://coursera.org/verify/N0GQB6BU8V1B", "status": "ok" },
+      "skills": {
+        "es": ["IA generativa", "Modelos fundacionales", "Herramientas de IA de Google Cloud"],
+        "en": ["Generative AI", "Foundation models", "Google Cloud AI tools"]
+      },
+      "alt": {
+        "es": "Certificado de Coursera: René Emiliano Cano Fuentes completó Introduction to Generative AI, curso autorizado por Google Cloud, 4 de noviembre de 2025.",
+        "en": "Coursera certificate: René Emiliano Cano Fuentes completed Introduction to Generative AI, a course authorized by Google Cloud, November 4, 2025."
+      },
+      "redact": [],
+      "show": true
+    },
+    {
+      "id": "udemy-python-data-science-ml-bootcamp",
+      "match": "Python for data science and machine learning.pdf",
+      "name": "Python for Data Science and Machine Learning Bootcamp",
+      "issuer": "Udemy (Jose Portilla, Pierian Training)",
+      "tier": "course",
+      "category": "ai-ml",
+      "relevance": 7,
+      "issued": "2025-07-14",
+      "expires": null,
+      "hours": 25,
+      "credentialId": "UC-29fb948b-3356-4141-8a5e-c56fb03acda7",
+      "verify": { "url": "https://ude.my/UC-29fb948b-3356-4141-8a5e-c56fb03acda7", "status": "blocked" },
+      "skills": {
+        "es": ["NumPy y pandas", "scikit-learn", "Visualización de datos", "Modelos supervisados y no supervisados"],
+        "en": ["NumPy and pandas", "scikit-learn", "Data visualization", "Supervised and unsupervised models"]
+      },
+      "alt": {
+        "es": "Certificado de finalización de Udemy: René Emiliano Cano Fuentes, Python for Data Science and Machine Learning Bootcamp, 14 de julio de 2025, 25 horas.",
+        "en": "Udemy certificate of completion: René Emiliano Cano Fuentes, Python for Data Science and Machine Learning Bootcamp, July 14, 2025, 25 hours."
+      },
+      "redact": [],
+      "show": true
+    },
+    {
+      "id": "oci-2025-foundations-associate",
+      "match": "Oracle Cloud Infrastructure 2025 Certified Foundations Associate.pdf",
+      "name": "Oracle Cloud Infrastructure 2025 Certified Foundations Associate",
+      "issuer": "Oracle University",
+      "tier": "certification",
+      "category": "cloud-data",
+      "relevance": 1,
+      "issued": "2025-09-13",
+      "expires": null,
+      "credentialId": null,
+      "verify": { "url": null, "status": "missing" },
+      "skills": {
+        "es": ["Fundamentos de OCI", "Cómputo, red y almacenamiento en la nube", "Identidad y seguridad en OCI"],
+        "en": ["OCI fundamentals", "Cloud compute, networking and storage", "OCI identity and security"]
+      },
+      "alt": {
+        "es": "Certificado de reconocimiento de Oracle University: René Emiliano Cano Fuentes, Oracle Cloud Infrastructure 2025 Certified Foundations Associate, 13 de septiembre de 2025.",
+        "en": "Oracle University certificate of recognition: René Emiliano Cano Fuentes, Oracle Cloud Infrastructure 2025 Certified Foundations Associate, September 13, 2025."
+      },
+      "redact": ["oracle-candidate-id"],
+      "show": true
+    },
+    {
+      "id": "oracle-autonomous-database-2025-professional",
+      "match": "Autonomous Database Cloud.pdf",
+      "name": "Oracle Autonomous Database Cloud 2025 Certified Professional",
+      "issuer": "Oracle University",
+      "tier": "certification",
+      "category": "cloud-data",
+      "relevance": 2,
+      "issued": "2025-09-25",
+      "expires": "2027-09-25",
+      "credentialId": null,
+      "verify": { "url": null, "status": "missing" },
+      "skills": {
+        "es": ["Oracle Autonomous Database", "Administración de bases de datos en la nube", "SQL"],
+        "en": ["Oracle Autonomous Database", "Cloud database administration", "SQL"]
+      },
+      "alt": {
+        "es": "Certificado de reconocimiento de Oracle University: René Emiliano Cano Fuentes, Oracle Autonomous Database Cloud 2025 Certified Professional, 25 de septiembre de 2025, válido hasta el 25 de septiembre de 2027.",
+        "en": "Oracle University certificate of recognition: René Emiliano Cano Fuentes, Oracle Autonomous Database Cloud 2025 Certified Professional, September 25, 2025, valid until September 25, 2027."
+      },
+      "redact": ["oracle-candidate-id"],
+      "show": true
+    },
+    {
+      "id": "oracle-data-platform-2025-foundations",
+      "match": "Oracle Data Platform.pdf",
+      "name": "Oracle Data Platform 2025 Certified Foundations Associate",
+      "issuer": "Oracle University",
+      "tier": "certification",
+      "category": "cloud-data",
+      "relevance": 3,
+      "issued": "2025-09-20",
+      "expires": "2027-09-20",
+      "credentialId": null,
+      "verify": { "url": null, "status": "missing" },
+      "skills": {
+        "es": ["Plataforma de datos de Oracle", "Data lakehouse", "Integración y analítica de datos"],
+        "en": ["Oracle data platform", "Data lakehouse", "Data integration and analytics"]
+      },
+      "alt": {
+        "es": "Certificado de reconocimiento de Oracle University: René Emiliano Cano Fuentes, Oracle Data Platform 2025 Certified Foundations Associate, 20 de septiembre de 2025, válido hasta el 20 de septiembre de 2027.",
+        "en": "Oracle University certificate of recognition: René Emiliano Cano Fuentes, Oracle Data Platform 2025 Certified Foundations Associate, September 20, 2025, valid until September 20, 2027."
+      },
+      "redact": ["oracle-candidate-id"],
+      "show": true
+    },
+    {
+      "id": "oci-sunbird-ed-specialty",
+      "match": "Oracle Cloud Infrastructure for Sunbird Ed Specialty.pdf",
+      "name": "Oracle Cloud Infrastructure for Sunbird Ed Specialty",
+      "issuer": "Oracle University",
+      "tier": "certification",
+      "category": "cloud-data",
+      "relevance": 4,
+      "issued": "2025-09-20",
+      "expires": "2027-09-20",
+      "credentialId": null,
+      "verify": { "url": null, "status": "missing" },
+      "skills": {
+        "es": ["Despliegue de plataformas educativas en OCI", "Sunbird Ed"],
+        "en": ["Deploying education platforms on OCI", "Sunbird Ed"]
+      },
+      "alt": {
+        "es": "Certificado de reconocimiento de Oracle: René Emiliano Cano Fuentes, Oracle Cloud Infrastructure for Sunbird Ed Specialty, 20 de septiembre de 2025, válido hasta el 20 de septiembre de 2027.",
+        "en": "Oracle certificate of recognition: René Emiliano Cano Fuentes, Oracle Cloud Infrastructure for Sunbird Ed Specialty, September 20, 2025, valid until September 20, 2027."
+      },
+      "redact": ["oracle-candidate-id"],
+      "show": true
+    },
+    {
+      "id": "ibm-what-is-data-science",
+      "match": "What is Data Science.pdf",
+      "name": "What is Data Science?",
+      "issuer": "IBM (Coursera)",
+      "tier": "course",
+      "category": "cloud-data",
+      "relevance": 5,
+      "issued": "2023-07-20",
+      "expires": null,
+      "credentialId": "9URM6NQ9G9GK",
+      "verify": { "url": "https://coursera.org/verify/9URM6NQ9G9GK", "status": "ok" },
+      "skills": {
+        "es": ["Fundamentos de ciencia de datos"],
+        "en": ["Data science fundamentals"]
+      },
+      "alt": {
+        "es": "Certificado de Coursera del curso What is Data Science?, autorizado por IBM, 20 de julio de 2023.",
+        "en": "Coursera certificate for the What is Data Science? course, authorized by IBM, July 20, 2023."
+      },
+      "redact": [],
+      "show": true
+    },
+    {
+      "id": "ibm-tools-for-data-science",
+      "match": "Tools for Data Science.pdf",
+      "name": "Tools for Data Science",
+      "issuer": "IBM (Coursera)",
+      "tier": "course",
+      "category": "cloud-data",
+      "relevance": 6,
+      "issued": "2023-08-20",
+      "expires": null,
+      "credentialId": "42NQDEU2SETT",
+      "verify": { "url": "https://coursera.org/verify/42NQDEU2SETT", "status": "ok" },
+      "skills": {
+        "es": ["Jupyter", "RStudio", "Herramientas de ciencia de datos"],
+        "en": ["Jupyter", "RStudio", "Data science tooling"]
+      },
+      "alt": {
+        "es": "Certificado de Coursera del curso Tools for Data Science, autorizado por IBM, 20 de agosto de 2023.",
+        "en": "Coursera certificate for the Tools for Data Science course, authorized by IBM, August 20, 2023."
+      },
+      "redact": [],
+      "show": true
+    },
+    {
+      "id": "santander-power-bi",
+      "match": "Power BI.pdf",
+      "name": "Power BI",
+      "issuer": "Santander Open Academy",
+      "tier": "course",
+      "category": "cloud-data",
+      "relevance": 7,
+      "issued": "2025-09-11",
+      "expires": null,
+      "hours": 8,
+      "credentialId": "OA-2025-0911001702345",
+      "verify": { "url": null, "status": "missing" },
+      "skills": { "es": ["Power BI", "Dashboards"], "en": ["Power BI", "Dashboards"] },
+      "alt": {
+        "es": "Certificado de finalización de Santander Open Academy: René Emiliano Cano Fuentes, curso Power BI, 11 de septiembre de 2025, 8 horas.",
+        "en": "Santander Open Academy certificate of completion: René Emiliano Cano Fuentes, Power BI course, September 11, 2025, 8 hours."
+      },
+      "redact": [],
+      "show": true
+    },
+    {
+      "id": "santander-excel",
+      "match": "excel.pdf",
+      "name": "Excel",
+      "issuer": "Santander Open Academy",
+      "tier": "course",
+      "category": "cloud-data",
+      "relevance": 8,
+      "issued": "2025-09-05",
+      "expires": null,
+      "hours": 8,
+      "credentialId": "OA-2025-0905001683289",
+      "verify": { "url": null, "status": "missing" },
+      "skills": { "es": ["Excel", "Análisis de datos en hojas de cálculo"], "en": ["Excel", "Spreadsheet data analysis"] },
+      "alt": {
+        "es": "Certificado de finalización de Santander Open Academy: René Emiliano Cano Fuentes, curso Excel, 5 de septiembre de 2025, 8 horas.",
+        "en": "Santander Open Academy certificate of completion: René Emiliano Cano Fuentes, Excel course, September 5, 2025, 8 hours."
+      },
+      "redact": [],
+      "show": true
+    },
+    {
+      "id": "cisco-ccna-introduction-to-networks",
+      "match": "CCNA-_Introduction_to_Networks",
+      "name": "CCNA: Introducción a las redes (Introduction to Networks)",
+      "issuer": "Cisco Networking Academy · Tecnológico de Monterrey, Campus Toluca",
+      "tier": "certification",
+      "category": "networking-security",
+      "relevance": 1,
+      "issued": "2026-06-18",
+      "expires": null,
+      "credentialId": "dd640075-e9a7-49d3-ad9c-e75d19beb886",
+      "verify": { "url": null, "status": "missing" },
+      "skills": {
+        "es": ["Modelo OSI y TCP/IP", "Direccionamiento IPv4 e IPv6", "Configuración básica de switches y routers", "Ethernet"],
+        "en": ["OSI and TCP/IP models", "IPv4 and IPv6 addressing", "Basic switch and router configuration", "Ethernet"]
+      },
+      "alt": {
+        "es": "Certificado de Cisco Networking Academy: Rene Cano completó CCNA: Introducción a las redes, ofrecido por el Tecnológico de Monterrey, Campus Toluca, 18 de junio de 2026.",
+        "en": "Cisco Networking Academy certificate: Rene Cano completed CCNA: Introduction to Networks, offered by Tecnológico de Monterrey, Toluca campus, June 18, 2026."
+      },
+      "redact": [],
+      "show": true
+    },
+    {
+      "id": "santander-ibm-fundamentos-ciberseguridad",
+      "match": "Fundamentos de ciberseguridad.pdf",
+      "name": "Fundamentos de ciberseguridad",
+      "issuer": "Santander Open Academy (contenido de IBM)",
+      "tier": "course",
+      "category": "networking-security",
+      "relevance": 2,
+      "issued": "2026-07-10",
+      "expires": null,
+      "hours": 1.5,
+      "credentialId": "OA-2026-0710002856900",
+      "verify": { "url": null, "status": "missing" },
+      "skills": { "es": ["Fundamentos de ciberseguridad"], "en": ["Cybersecurity fundamentals"] },
+      "alt": {
+        "es": "Certificado de finalización de Santander Open Academy, contenido de IBM: René Emiliano Cano Fuentes, Fundamentos de ciberseguridad, 10 de julio de 2026, 1.5 horas.",
+        "en": "Santander Open Academy certificate of completion, content by IBM: René Emiliano Cano Fuentes, Cybersecurity Fundamentals, July 10, 2026, 1.5 hours."
+      },
+      "redact": [],
+      "show": true
+    },
+    {
+      "id": "oracle-academy-java-programming",
+      "match": "Java Programming.pdf",
+      "name": "Java Programming",
+      "issuer": "Oracle Academy",
+      "tier": "course",
+      "category": "development",
+      "relevance": 1,
+      "issued": "2025-12-07",
+      "expires": null,
+      "credentialId": null,
+      "verify": { "url": null, "status": "missing" },
+      "skills": { "es": ["Java", "Programación orientada a objetos", "Colecciones y genéricos"], "en": ["Java", "Object-oriented programming", "Collections and generics"] },
+      "alt": {
+        "es": "Award of Completion de Oracle Academy: Rene Emiliano Cano Fuentes, Java Programming en inglés, 7 de diciembre de 2025.",
+        "en": "Oracle Academy Award of Completion: Rene Emiliano Cano Fuentes, Java Programming (English), December 7, 2025."
+      },
+      "redact": [],
+      "show": true
+    },
+    {
+      "id": "oracle-academy-java-fundamentals",
+      "match": "Java_Fundamentals",
+      "name": "Java Fundamentals",
+      "issuer": "Oracle Academy",
+      "tier": "course",
+      "category": "development",
+      "relevance": 2,
+      "issued": "2025-11-02",
+      "expires": null,
+      "credentialId": null,
+      "verify": { "url": null, "status": "missing" },
+      "skills": { "es": ["Java", "Fundamentos de programación"], "en": ["Java", "Programming fundamentals"] },
+      "alt": {
+        "es": "Award of Completion de Oracle Academy: Rene Emiliano Cano Fuentes, Java Fundamentals en inglés, 2 de noviembre de 2025.",
+        "en": "Oracle Academy Award of Completion: Rene Emiliano Cano Fuentes, Java Fundamentals (English), November 2, 2025."
+      },
+      "redact": [],
+      "show": true
+    },
+    {
+      "id": "oracle-academy-java-foundations",
+      "match": "Java_Foundations.pdf",
+      "name": "Java Foundations",
+      "issuer": "Oracle Academy",
+      "tier": "course",
+      "category": "development",
+      "relevance": 3,
+      "issued": "2025-09-21",
+      "expires": null,
+      "credentialId": null,
+      "verify": { "url": null, "status": "missing" },
+      "skills": { "es": ["Java", "Sintaxis y estructuras de control"], "en": ["Java", "Syntax and control flow"] },
+      "alt": {
+        "es": "Award of Completion de Oracle Academy: Rene Emiliano Cano Fuentes, Java Foundations en inglés, 21 de septiembre de 2025.",
+        "en": "Oracle Academy Award of Completion: Rene Emiliano Cano Fuentes, Java Foundations (English), September 21, 2025."
+      },
+      "redact": [],
+      "show": true
+    },
+    {
+      "id": "udemy-python-total",
+      "match": "Python Total.pdf",
+      "name": "Python TOTAL - Programador Avanzado en 16 días",
+      "issuer": "Udemy (Federico Garay, Escuela Directa)",
+      "tier": "course",
+      "category": "development",
+      "relevance": 4,
+      "issued": "2024-12-24",
+      "expires": null,
+      "hours": 30.5,
+      "credentialId": "UC-5bfc4c83-9457-4fab-8ec9-25929f893b6f",
+      "verify": { "url": "https://ude.my/UC-5bfc4c83-9457-4fab-8ec9-25929f893b6f", "status": "blocked" },
+      "skills": { "es": ["Python", "Programación orientada a objetos", "Automatización"], "en": ["Python", "Object-oriented programming", "Automation"] },
+      "alt": {
+        "es": "Certificado de finalización de Udemy: René Emiliano Cano Fuentes, Python TOTAL - Programador Avanzado en 16 días, 24 de diciembre de 2024, 30.5 horas.",
+        "en": "Udemy certificate of completion: René Emiliano Cano Fuentes, Python TOTAL - Programador Avanzado en 16 días, December 24, 2024, 30.5 hours."
+      },
+      "redact": [],
+      "show": true
+    },
+    {
+      "id": "santander-cursor-python",
+      "match": "Cursor con Python.pdf",
+      "name": "Cursor con Python: desarrollo inteligente con IA",
+      "issuer": "Santander Open Academy",
+      "tier": "course",
+      "category": "development",
+      "relevance": 5,
+      "issued": "2025-09-13",
+      "expires": null,
+      "hours": 8,
+      "credentialId": "OA-2025-0913001711943",
+      "verify": { "url": null, "status": "missing" },
+      "skills": { "es": ["Python", "Desarrollo asistido por IA", "Cursor"], "en": ["Python", "AI-assisted development", "Cursor"] },
+      "alt": {
+        "es": "Certificado de finalización de Santander Open Academy: René Emiliano Cano Fuentes, Cursor con Python: desarrollo inteligente con IA, 13 de septiembre de 2025, 8 horas.",
+        "en": "Santander Open Academy certificate of completion: René Emiliano Cano Fuentes, Cursor con Python (AI-assisted development), September 13, 2025, 8 hours."
+      },
+      "redact": [],
+      "show": true
+    },
+    {
+      "id": "oracle-fusion-hcm-process-essentials",
+      "match": "HCM.pdf",
+      "name": "Oracle Fusion Cloud Applications HCM Process Essentials Certified - Rel 1",
+      "issuer": "Oracle University",
+      "tier": "certification",
+      "category": "enterprise-apps",
+      "relevance": 1,
+      "issued": "2025-09-12",
+      "expires": null,
+      "credentialId": null,
+      "verify": { "url": null, "status": "missing" },
+      "skills": { "es": ["Oracle Fusion HCM", "Procesos de recursos humanos"], "en": ["Oracle Fusion HCM", "Human resources processes"] },
+      "alt": {
+        "es": "Certificado de reconocimiento de Oracle: René Emiliano Cano Fuentes, Oracle Fusion Cloud Applications HCM Process Essentials Certified, Rel 1, 12 de septiembre de 2025.",
+        "en": "Oracle certificate of recognition: René Emiliano Cano Fuentes, Oracle Fusion Cloud Applications HCM Process Essentials Certified, Rel 1, September 12, 2025."
+      },
+      "redact": ["oracle-candidate-id"],
+      "show": true
+    },
+    {
+      "id": "oracle-fusion-erp-process-essentials",
+      "match": "ERP Process Essentials",
+      "name": "Oracle Fusion Cloud Applications ERP Process Essentials Certified - Rel 1",
+      "issuer": "Oracle University",
+      "tier": "certification",
+      "category": "enterprise-apps",
+      "relevance": 2,
+      "issued": "2025-09-16",
+      "expires": null,
+      "credentialId": null,
+      "verify": { "url": null, "status": "missing" },
+      "skills": { "es": ["Oracle Fusion ERP", "Procesos financieros"], "en": ["Oracle Fusion ERP", "Financial processes"] },
+      "alt": {
+        "es": "Certificado de reconocimiento de Oracle: René Emiliano Cano Fuentes, Oracle Fusion Cloud Applications ERP Process Essentials Certified, Rel 1, 16 de septiembre de 2025.",
+        "en": "Oracle certificate of recognition: René Emiliano Cano Fuentes, Oracle Fusion Cloud Applications ERP Process Essentials Certified, Rel 1, September 16, 2025."
+      },
+      "redact": ["oracle-candidate-id"],
+      "show": true
+    },
+    {
+      "id": "oracle-fusion-scm-process-essentials",
+      "match": "SCM Process Essentials",
+      "name": "Oracle Fusion Cloud Applications SCM Process Essentials Certified - Rel 1",
+      "issuer": "Oracle University",
+      "tier": "certification",
+      "category": "enterprise-apps",
+      "relevance": 3,
+      "issued": "2025-09-16",
+      "expires": null,
+      "credentialId": null,
+      "verify": { "url": null, "status": "missing" },
+      "skills": { "es": ["Oracle Fusion SCM", "Cadena de suministro"], "en": ["Oracle Fusion SCM", "Supply chain"] },
+      "alt": {
+        "es": "Certificado de reconocimiento de Oracle: René Emiliano Cano Fuentes, Oracle Fusion Cloud Applications SCM Process Essentials Certified, Rel 1, 16 de septiembre de 2025.",
+        "en": "Oracle certificate of recognition: René Emiliano Cano Fuentes, Oracle Fusion Cloud Applications SCM Process Essentials Certified, Rel 1, September 16, 2025."
+      },
+      "redact": ["oracle-candidate-id"],
+      "show": true
+    },
+    {
+      "id": "oracle-fusion-cx-process-essentials",
+      "match": "CX Process Essentials",
+      "name": "Oracle Fusion Cloud Applications CX Process Essentials Certified - Rel 1",
+      "issuer": "Oracle University",
+      "tier": "certification",
+      "category": "enterprise-apps",
+      "relevance": 4,
+      "issued": "2025-09-13",
+      "expires": null,
+      "credentialId": null,
+      "verify": { "url": null, "status": "missing" },
+      "skills": { "es": ["Oracle Fusion CX", "Ventas y servicio al cliente"], "en": ["Oracle Fusion CX", "Sales and customer service"] },
+      "alt": {
+        "es": "Certificado de reconocimiento de Oracle: René Emiliano Cano Fuentes, Oracle Fusion Cloud Applications CX Process Essentials Certified, Rel 1, 13 de septiembre de 2025.",
+        "en": "Oracle certificate of recognition: René Emiliano Cano Fuentes, Oracle Fusion Cloud Applications CX Process Essentials Certified, Rel 1, September 13, 2025."
+      },
+      "redact": ["oracle-candidate-id"],
+      "show": true
+    },
+    {
+      "id": "rutgers-supply-chain-excellence",
+      "match": "Supply Chain Excellence.pdf",
+      "name": "Supply Chain Excellence",
+      "issuer": "Rutgers, the State University of New Jersey (Coursera)",
+      "tier": "course",
+      "category": "enterprise-apps",
+      "relevance": 5,
+      "issued": "2025-03-02",
+      "expires": null,
+      "credentialId": "R0NHYX516NNU",
+      "verify": { "url": "https://coursera.org/verify/R0NHYX516NNU", "status": "ok" },
+      "skills": { "es": ["Gestión de la cadena de suministro"], "en": ["Supply chain management"] },
+      "alt": {
+        "es": "Certificado de Coursera: René Emiliano Cano Fuentes completó Supply Chain Excellence, curso autorizado por Rutgers, 2 de marzo de 2025.",
+        "en": "Coursera certificate: René Emiliano Cano Fuentes completed Supply Chain Excellence, a course authorized by Rutgers, March 2, 2025."
+      },
+      "redact": [],
+      "show": true
+    },
+    {
+      "id": "santander-chatgpt-fundamentals",
+      "match": "ChatGPT Fundamental.pdf",
+      "name": "ChatGPT Fundamentals",
+      "issuer": "Santander Open Academy",
+      "tier": "course",
+      "category": "productivity",
+      "relevance": 1,
+      "issued": "2025-07-14",
+      "expires": null,
+      "hours": 8,
+      "credentialId": "OA-2025-0714001376821",
+      "verify": { "url": null, "status": "missing" },
+      "skills": { "es": ["Uso de ChatGPT", "Ingeniería de prompts"], "en": ["Using ChatGPT", "Prompt engineering"] },
+      "alt": {
+        "es": "Certificado de finalización de Santander Open Academy: Rene Emiliano Cano Fuentes, ChatGPT Fundamentals, 14 de julio de 2025, 8 horas.",
+        "en": "Santander Open Academy certificate of completion: Rene Emiliano Cano Fuentes, ChatGPT Fundamentals, July 14, 2025, 8 hours."
+      },
+      "redact": [],
+      "show": true
+    },
+    {
+      "id": "santander-microsoft-prompting-responsable",
+      "match": "Prompting Responsable",
+      "name": "Prompting responsable: maximiza la IA en tu negocio",
+      "issuer": "Santander Open Academy (contenido de Microsoft y Founderz)",
+      "tier": "course",
+      "category": "productivity",
+      "relevance": 2,
+      "issued": "2025-09-08",
+      "expires": null,
+      "hours": 8,
+      "credentialId": "OA-2025-0908001690178",
+      "verify": { "url": null, "status": "missing" },
+      "skills": { "es": ["IA responsable", "Ingeniería de prompts"], "en": ["Responsible AI", "Prompt engineering"] },
+      "alt": {
+        "es": "Certificado de finalización de Santander Open Academy, contenido de Microsoft y Founderz: René Emiliano Cano Fuentes, Prompting responsable, 8 de septiembre de 2025, 8 horas.",
+        "en": "Santander Open Academy certificate of completion, content by Microsoft and Founderz: René Emiliano Cano Fuentes, Responsible prompting, September 8, 2025, 8 hours."
+      },
+      "redact": [],
+      "show": true
+    },
+    {
+      "id": "santander-copilot-microsoft-365",
+      "match": "domina la IA en Microsoft 365.pdf",
+      "name": "Copilot: domina la IA en Microsoft 365",
+      "issuer": "Santander Open Academy",
+      "tier": "course",
+      "category": "productivity",
+      "relevance": 3,
+      "issued": "2026-04-19",
+      "expires": null,
+      "hours": 8,
+      "credentialId": "OA-2026-0419002501994",
+      "verify": { "url": null, "status": "missing" },
+      "skills": { "es": ["Microsoft 365 Copilot"], "en": ["Microsoft 365 Copilot"] },
+      "alt": {
+        "es": "Certificado de finalización de Santander Open Academy: René Emiliano Cano Fuentes, Copilot: domina la IA en Microsoft 365, 19 de abril de 2026, 8 horas.",
+        "en": "Santander Open Academy certificate of completion: René Emiliano Cano Fuentes, Copilot: mastering AI in Microsoft 365, April 19, 2026, 8 hours."
+      },
+      "redact": [],
+      "show": true
+    },
+    {
+      "id": "santander-google-ia-productividad",
+      "match": "Google Inteligencia Artificial y Productividad.pdf",
+      "name": "Google: Inteligencia Artificial y productividad",
+      "issuer": "Santander Open Academy (contenido de Google)",
+      "tier": "course",
+      "category": "productivity",
+      "relevance": 4,
+      "issued": "2025-09-08",
+      "expires": null,
+      "hours": 2,
+      "credentialId": "OA-2025-0908001690177",
+      "verify": { "url": null, "status": "missing" },
+      "skills": { "es": ["Herramientas de IA de Google"], "en": ["Google AI tools"] },
+      "alt": {
+        "es": "Certificado de finalización de Santander Open Academy, contenido de Google: René Emiliano Cano Fuentes, Google: Inteligencia Artificial y productividad, 8 de septiembre de 2025, 2 horas.",
+        "en": "Santander Open Academy certificate of completion, content by Google: René Emiliano Cano Fuentes, Google: AI and productivity, September 8, 2025, 2 hours."
+      },
+      "redact": [],
+      "show": true
+    },
+    {
+      "id": "santander-business-english-1",
+      "match": "bussines english.pdf",
+      "name": "Business English, Part 1",
+      "issuer": "Santander Open Academy",
+      "tier": "course",
+      "category": "productivity",
+      "relevance": 5,
+      "issued": "2025-09-07",
+      "expires": null,
+      "hours": 8,
+      "credentialId": "OA-2025-0907001687516",
+      "verify": { "url": null, "status": "missing" },
+      "skills": { "es": ["Inglés de negocios"], "en": ["Business English"] },
+      "alt": {
+        "es": "Certificado de finalización de Santander Open Academy: Rene Emiliano Cano Fuentes, Business English, Part 1, 7 de septiembre de 2025, 8 horas.",
+        "en": "Santander Open Academy certificate of completion: Rene Emiliano Cano Fuentes, Business English, Part 1, September 7, 2025, 8 hours."
+      },
+      "redact": [],
+      "show": true
+    },
+    {
+      "id": "expo-ingenierias-2025-pd03-3rd-place",
+      "match": "PD_3.pdf",
+      "name": "3er lugar, Desarrollo de prototipo digital, Expo Ingenierías agosto-diciembre 2025",
+      "issuer": "Escuela de Ingeniería y Ciencias, Tecnológico de Monterrey, Campus Toluca",
+      "tier": "recognition",
+      "category": null,
+      "relevance": 2,
+      "issued": "2025-12-12",
+      "expires": null,
+      "credentialId": null,
+      "verify": { "url": null, "status": "missing" },
+      "skills": { "es": ["Grafos de precedencia", "Programación paralela"], "en": ["Precedence graphs", "Parallel programming"] },
+      "alt": {
+        "es": "Reconocimiento de la Escuela de Ingeniería y Ciencias del Tec de Monterrey, Campus Toluca: René Cano Fuentes obtuvo el 3er lugar en la categoría Desarrollo de prototipo digital con el proyecto PD03, Aplicación de grafos de precedencia para el análisis de programación paralela, Expo Ingenierías, 12 de diciembre de 2025.",
+        "en": "Recognition from the Tec de Monterrey School of Engineering and Sciences, Toluca campus: René Cano Fuentes won 3rd place in the Digital Prototype Development category with project PD03, Precedence graphs for parallel programming analysis, Expo Ingenierías, December 12, 2025."
+      },
+      "redact": [],
+      "show": true
+    },
+    {
+      "id": "expo-ingenierias-2025-pd03-participation",
+      "match": "participante_PD03.pdf",
+      "name": "Participación, proyecto PD03, Expo Ingenierías agosto-diciembre 2025",
+      "issuer": "Escuela de Ingeniería y Ciencias, Tecnológico de Monterrey, Campus Toluca",
+      "tier": "recognition",
+      "category": null,
+      "relevance": 99,
+      "issued": "2025-12-12",
+      "expires": null,
+      "credentialId": null,
+      "verify": { "url": null, "status": "missing" },
+      "skills": { "es": [], "en": [] },
+      "alt": {
+        "es": "Reconocimiento de participación en el proyecto PD03 de la Expo Ingenierías, agosto-diciembre 2025.",
+        "en": "Participation recognition for project PD03 at Expo Ingenierías, August-December 2025."
+      },
+      "redact": [],
+      "show": false,
+      "hiddenReason": "Duplica el reconocimiento de 3er lugar del mismo proyecto."
+    },
+    {
+      "id": "expo-ingenierias-2026-pd02-participation",
+      "match": "participante_PD02.pdf",
+      "name": "Participación destacada, proyecto PD02 UrbanMind X, Expo Ingenierías febrero-junio 2026",
+      "issuer": "Escuela de Ingeniería y Ciencias, Tecnológico de Monterrey, Campus Toluca",
+      "tier": "recognition",
+      "category": null,
+      "relevance": 98,
+      "issued": "2026-06-18",
+      "expires": null,
+      "credentialId": null,
+      "verify": { "url": null, "status": "missing" },
+      "skills": { "es": [], "en": [] },
+      "alt": {
+        "es": "Reconocimiento de la Escuela de Ingeniería y Ciencias del Tec de Monterrey, Campus Toluca, a Rene Emiliano Cano Fuentes por su destacada participación en el proyecto PD02, UrbanMind X, Expo Ingenierías febrero-junio 2026.",
+        "en": "Recognition from the Tec de Monterrey School of Engineering and Sciences, Toluca campus, to Rene Emiliano Cano Fuentes for outstanding participation in project PD02, UrbanMind X, Expo Ingenierías February-June 2026."
+      },
+      "redact": [],
+      "show": false,
+      "hiddenReason": "Pendiente: René confirmó el 1er lugar; se mostrará la constancia de 1er lugar cuando la comparta."
+    },
+    {
+      "id": "nextwave-hackathon-2026-participation",
+      "match": "NextWave-2026-Certificate",
+      "name": "NextWave Hackathon 2026, certificado de participación",
+      "issuer": "Yuno × Nauta",
+      "tier": "recognition",
+      "category": null,
+      "relevance": 4,
+      "issued": "2026-08-30",
+      "expires": null,
+      "credentialId": null,
+      "verify": { "url": null, "status": "missing" },
+      "skills": { "es": ["Agentes de IA"], "en": ["AI agents"] },
+      "alt": {
+        "es": "Certificado de participación del NextWave Hackathon 2026: Rene Emiliano Cano Fuentes participó en 24 horas continuas construyendo agentes de IA, equipo Crew Built Team 1, Ciudad de México, 29 y 30 de agosto de 2026, presentado por Yuno y Nauta.",
+        "en": "NextWave Hackathon 2026 certificate of participation: Rene Emiliano Cano Fuentes took part in 24 continuous hours of building AI agents, Crew Built Team 1, Mexico City, August 29-30, 2026, presented by Yuno and Nauta."
+      },
+      "redact": [],
+      "show": true
+    },
+    {
+      "id": "the-warriors-recognition-2025",
+      "match": "THE WARRIOS",
+      "name": "Reconocimiento del grupo estudiantil The Warriors",
+      "issuer": "Grupo estudiantil The Warriors, Tecnológico de Monterrey, Campus Toluca",
+      "tier": "recognition",
+      "category": null,
+      "relevance": 5,
+      "issued": "2025-04-03",
+      "expires": null,
+      "credentialId": null,
+      "verify": { "url": null, "status": "missing" },
+      "skills": { "es": ["Programación", "Robótica"], "en": ["Programming", "Robotics"] },
+      "alt": {
+        "es": "Reconocimiento del grupo estudiantil The Warriors del Tec de Monterrey a René Emiliano Cano Fuentes por su destacada participación, innovación tecnológica y habilidades en programación y robótica, Toluca, 3 de abril de 2025.",
+        "en": "Recognition from the Tec de Monterrey student group The Warriors to René Emiliano Cano Fuentes for outstanding participation, technological innovation and programming and robotics skills, Toluca, April 3, 2025."
+      },
+      "redact": [],
+      "show": true
+    }
+  ]
+}

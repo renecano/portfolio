@@ -1,0 +1,326 @@
+{
+  "locale": "es",
+  "featured": [
+    {
+      "slug": "urbanmindx",
+      "title": "UrbanMind X",
+      "subtitle": "Control de semáforos con aprendizaje por refuerzo",
+      "badge": "1er lugar · Expo Ingenierías 2026",
+      "period": "May – jun 2026",
+      "role": "Autor principal (con una compañera en la red de SUMO)",
+      "summary": "Dos agentes PPO, un semáforo y un vehículo, entrenados en SUMO sobre el cruce de Carranza y Pino Suárez en Toluca, con dashboard en vivo.",
+      "fact": {
+        "label": "Evaluación",
+        "value": "6 escenarios contra tiempo fijo"
+      },
+      "tags": [
+        "PPO",
+        "Stable-Baselines3",
+        "Gymnasium",
+        "SUMO",
+        "Three.js"
+      ],
+      "media": [],
+      "links": {
+        "demo": "https://urbanmindx.netlify.app",
+        "repo": "https://github.com/renecano/UrbanMindX"
+      },
+      "src": [
+        "ach.urbanmindx-1st",
+        "umx.agents",
+        "umx.intersection",
+        "umx.demo",
+        "umx.authorship",
+        "umx.dates",
+        "umx.stack",
+        "umx.eval"
+      ]
+    },
+    {
+      "slug": "livhire",
+      "title": "LivHire",
+      "subtitle": "Copiloto de atracción de talento · LiverHack 2026",
+      "badge": "Reto de El Puerto de Liverpool",
+      "period": "Sep 2026",
+      "role": "Backend del dominio de proceso · equipo de 4",
+      "summary": "Plataforma interna de reclutamiento de la requisición a la oferta: máquina de estados de 6 etapas, SLA en días hábiles y decisiones humanas con justificación obligatoria.",
+      "fact": {
+        "label": "Mi parte",
+        "value": "Dominio de proceso · ~28%"
+      },
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "Supabase",
+        "RLS",
+        "OpenAI"
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/livhire/login.webp",
+          "width": 1440,
+          "height": 900,
+          "alt": "Pantalla de inicio de sesión de LivHire: a la izquierda el mensaje «El copiloto de tu proceso de talento» con tres beneficios (decide en minutos, cero ghosting, humano decide) y a la derecha el formulario de acceso con cuenta corporativa."
+        }
+      ],
+      "links": {
+        "demo": "https://liverhack.vercel.app",
+        "repo": "https://github.com/renecano/liverhack"
+      },
+      "src": [
+        "ach.liverhack",
+        "lh.flow",
+        "lh.governance",
+        "lh.mine",
+        "lh.share",
+        "lh.stack",
+        "lh.demo"
+      ]
+    },
+    {
+      "slug": "agentbuyer",
+      "title": "AgentBuyer",
+      "subtitle": "Compras seguras para agentes de IA · NextWave Hackathon 2026",
+      "badge": "Hackatón + hardening de seguridad",
+      "period": "Ago – sep 2026",
+      "role": "Co-desarrollador en el hackatón; hardening posterior en solitario",
+      "summary": "Protocolo para que un agente compre en nombre de una persona con mandatos firmados. Después del hackatón agregué autenticación, cerré un bypass de firma y llevé la suite de 68 a 231 tests.",
+      "fact": {
+        "label": "Tests",
+        "value": "68 → 231, CI en verde"
+      },
+      "tags": [
+        "FastAPI",
+        "Ed25519",
+        "JWT",
+        "React",
+        "GitHub Actions"
+      ],
+      "media": [],
+      "links": {
+        "demo": null,
+        "repo": "https://github.com/renecano/AgentBuyer",
+        "original": "https://github.com/anapaolaoviedo/AgentBuyer"
+      },
+      "src": [
+        "ab.context",
+        "ab.protocol",
+        "ab.team-share",
+        "ab.snapshot",
+        "ab.sigfix",
+        "ab.tests",
+        "ab.stack",
+        "ab.ci"
+      ]
+    },
+    {
+      "slug": "cesvi-rat",
+      "title": "CESVI RAT",
+      "subtitle": "Base de datos para reconstrucción de accidentes · CESVI México",
+      "badge": "Proyecto para CESVI México",
+      "period": "Feb – abr 2026",
+      "role": "Coordinador de base de datos · equipo de 6",
+      "summary": "Esquema relacional de 54 tablas para el módulo de peritaje de CESVI México, con migraciones, modelos Eloquent y diccionario de datos.",
+      "fact": {
+        "label": "Modelo de datos",
+        "value": "54 tablas · 7 grupos"
+      },
+      "tags": [
+        "MySQL",
+        "Lumen",
+        "Eloquent",
+        "Modelado relacional"
+      ],
+      "media": [],
+      "links": {
+        "demo": null,
+        "repo": "https://github.com/IsoleucineDev/CESVI-PROYECTO"
+      },
+      "src": [
+        "exp.cesvi-role",
+        "exp.cesvi-dates",
+        "cs.context",
+        "cs.schema",
+        "cs.team",
+        "cs.stack",
+        "cs.public"
+      ]
+    }
+  ],
+  "secondary": [
+    {
+      "slug": "helada",
+      "title": "Helada",
+      "highlight": true,
+      "badge": "4º lugar · hub México · World Bank Small AI for Development",
+      "summary": "Avisos de helada por parcela como notas de voz de WhatsApp para productores de maíz del Valle de Toluca, con el modelo corriendo en el teléfono sin señal.",
+      "myRole": "Lo construimos en equipo (SysCallOx4, 4 personas). Yo me enfoqué en el problem statement, el guion del video y las pruebas en teléfono con productores.",
+      "tags": [
+        "Hackatón",
+        "IA pequeña",
+        "Agricultura"
+      ],
+      "links": {
+        "demo": "https://helada.app",
+        "repo": "https://github.com/frogzdany/helada-app"
+      },
+      "src": [
+        "ach.helada-4th",
+        "hl.context",
+        "hl.what",
+        "hl.role",
+        "hl.team",
+        "hl.demo"
+      ]
+    },
+    {
+      "slug": "packflow",
+      "title": "PackFlow",
+      "summary": "Carga 3D de camiones con aprendizaje por refuerzo: entorno en vóxeles con gravedad, peso, fragilidad y orden de entrega, MaskablePPO con CNN 3D y visualización con react-three-fiber.",
+      "tags": [
+        "MaskablePPO",
+        "Gymnasium",
+        "FastAPI",
+        "react-three-fiber"
+      ],
+      "links": {
+        "demo": null,
+        "repo": "https://github.com/renecano/packflow"
+      },
+      "status": "Entrenamiento y comparación contra greedy pendientes",
+      "src": [
+        "pf.env",
+        "pf.train",
+        "pf.api",
+        "pf.tests"
+      ]
+    },
+    {
+      "slug": "fork-join-visualizer",
+      "title": "Visualizador Fork/Join de DAGs",
+      "badge": "3er lugar · Expo Ingenierías 2025",
+      "summary": "Herramienta JavaFX que dibuja grafos de precedencia por niveles, genera pseudocódigo FORK/JOIN y anima su ejecución.",
+      "tags": [
+        "Java",
+        "JavaFX",
+        "Grafos",
+        "Concurrencia"
+      ],
+      "links": {
+        "demo": null,
+        "repo": "https://github.com/renecano/grafos-fork-join-visualizer"
+      },
+      "src": [
+        "ach.forkjoin-3rd",
+        "fj.what"
+      ]
+    },
+    {
+      "slug": "home-inventory",
+      "title": "Home Inventory System",
+      "summary": "Inventario del hogar que estima cuántos días le quedan a cada producto según el consumo de los últimos 14 días.",
+      "tags": [
+        "FastAPI",
+        "Next.js",
+        "PostgreSQL",
+        "Docker"
+      ],
+      "links": {
+        "demo": null,
+        "repo": "https://github.com/renecano/home-inventory-system"
+      },
+      "src": [
+        "hi.what"
+      ]
+    },
+    {
+      "slug": "fakenews-detector",
+      "title": "FakeNewsDetector AI",
+      "summary": "Clasificador de noticias con un modelo DistilBERT ajustado y reglas para detectar pseudociencia, con interfaz Gradio.",
+      "tags": [
+        "DistilBERT",
+        "Hugging Face",
+        "NLP",
+        "Gradio"
+      ],
+      "links": {
+        "demo": null,
+        "repo": "https://github.com/renecano/FakeNewsDetectorAI"
+      },
+      "src": [
+        "fn.what"
+      ]
+    },
+    {
+      "slug": "neurofocus",
+      "title": "NeuroFocusAI",
+      "summary": "Monitor de atención por webcam con MediaPipe: parpadeo, orientación de la cabeza y un resumen de la sesión generado con Gemini.",
+      "tags": [
+        "MediaPipe",
+        "OpenCV",
+        "Python",
+        "Gemini"
+      ],
+      "links": {
+        "demo": null,
+        "repo": "https://github.com/renecano/NeuroFocusAI"
+      },
+      "src": [
+        "nf.what"
+      ]
+    },
+    {
+      "slug": "anfitrion",
+      "title": "Anfitrión",
+      "summary": "Herramientas para un estudio de sitios web para hoteles que llevo con un socio: CRM con Supabase, generador de sitios desde JSON y landings bilingües.",
+      "tags": [
+        "Next.js",
+        "Supabase",
+        "Emprendimiento"
+      ],
+      "links": {
+        "demo": null,
+        "repo": null
+      },
+      "src": [
+        "an.what"
+      ]
+    },
+    {
+      "slug": "ventas-inventario",
+      "title": "Ventas e inventario",
+      "summary": "App de punto de venta para negocios pequeños con PostgreSQL, login con roles y tickets en PDF.",
+      "tags": [
+        "Streamlit",
+        "PostgreSQL",
+        "Python"
+      ],
+      "links": {
+        "demo": null,
+        "repo": "https://github.com/renecano/ventas-inventario-streamlit"
+      },
+      "src": [
+        "vs.what"
+      ]
+    },
+    {
+      "slug": "iot-plant-monitoring",
+      "title": "Monitoreo IoT de plantas",
+      "summary": "Sensor de temperatura y humedad con ESP8266 que publica por MQTT, guarda en SQLite y grafica en un dashboard Flask.",
+      "tags": [
+        "ESP8266",
+        "MQTT",
+        "Flask",
+        "SQLite"
+      ],
+      "links": {
+        "demo": null,
+        "repo": "https://github.com/renecano/IoT-Plant-Monitoring-System-ESP8266-MQTT-Flask-SQLite"
+      },
+      "src": [
+        "iot.what"
+      ]
+    }
+  ]
+}

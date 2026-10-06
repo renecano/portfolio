@@ -1,0 +1,127 @@
+{
+  "meta": {
+    "siteName": "René Cano",
+    "skipToContent": "Saltar al contenido",
+    "ogAlt": "René Cano, estudiante de Ingeniería en Tecnologías Computacionales: aprendizaje por refuerzo, IA aplicada y full-stack.",
+    "projectTitle": "{title} · René Cano",
+    "notFoundTitle": "Página no encontrada",
+    "notFoundBody": "Esta dirección no existe o cambió de lugar.",
+    "notFoundCta": "Volver al inicio"
+  },
+  "nav": {
+    "label": "Principal",
+    "brand": "rene.cano",
+    "brandSuffix": "portafolio",
+    "home": "Inicio",
+    "projects": "Proyectos",
+    "certifications": "Certificaciones",
+    "experience": "Experiencia",
+    "contact": "Contacto",
+    "language": "Idioma",
+    "switchTo": "English",
+    "switchToLabel": "Ver este sitio en inglés",
+    "theme": "Tema",
+    "themeSystem": "Sistema",
+    "themeLight": "Claro",
+    "themeDark": "Oscuro",
+    "menuOpen": "Abrir menú",
+    "menuClose": "Cerrar menú"
+  },
+  "hero": {
+    "ctaCv": "Descargar CV",
+    "ctaCvLabel": "Descargar CV en PDF (español)",
+    "ctaContact": "Contacto",
+    "ctaChat": "Habla con René",
+    "comingSoon": "Próximamente",
+    "highlightsLabel": "Logros destacados"
+  },
+  "projects": {
+    "featuredTitle": "Proyectos destacados",
+    "featuredNote": "Cada caso incluye diagrama, resultados y límites conocidos.",
+    "otherTitle": "Otros proyectos",
+    "filterLabel": "Filtrar por tecnología",
+    "filterAll": "Todas",
+    "filterEmpty": "Ningún proyecto usa esa tecnología.",
+    "readCase": "Ver el caso completo",
+    "readCaseLabel": "Ver el caso completo de {title}",
+    "demo": "Demo",
+    "repo": "Código",
+    "original": "Repositorio original del equipo",
+    "privateRepo": "Repositorio privado",
+    "myRole": "Mi rol",
+    "period": "Periodo",
+    "stack": "Stack",
+    "diagramCaption": "Diagrama de arquitectura",
+    "openDiagram": "Abrir el diagrama en tamaño completo",
+    "screenshot": "Captura",
+    "back": "Todos los proyectos",
+    "next": "Siguiente proyecto",
+    "previous": "Proyecto anterior",
+    "status": "Estado",
+    "filterCount": "{count, plural, one {# proyecto} other {# proyectos}}",
+    "mediaLabel": "Imagen del proyecto {title}",
+    "filterMore": "+{count} tecnologías",
+    "filterLess": "Ver menos"
+  },
+  "chat": {
+    "title": "Habla con René",
+    "status": "Próximamente",
+    "body": "Una versión IA de mí, con voz sintética, que responde solo con lo que está en este sitio. Estará disponible pronto.",
+    "disabled": "Disponible pronto"
+  },
+  "certifications": {
+    "title": "Certificaciones",
+    "certificationsHeading": "Certificaciones",
+    "coursesHeading": "Cursos",
+    "showCourses": "Ver los cursos",
+    "issued": "Emitida",
+    "expires": "Vence",
+    "noExpiry": "Sin vencimiento indicado",
+    "verify": "Verificar",
+    "verifyLabel": "Verificar {name} en el sitio del emisor",
+    "noVerify": "Sin link de verificación",
+    "viewFull": "Ver el certificado completo",
+    "viewFullLabel": "Ver el certificado completo de {name}",
+    "hours": "{hours} h"
+  },
+  "achievements": {
+    "title": "Logros y competencias",
+    "awardsHeading": "Logros",
+    "skillsHeading": "Competencias",
+    "evidence": "Ver constancia"
+  },
+  "experience": {
+    "title": "Experiencia y educación",
+    "experienceHeading": "Experiencia",
+    "educationHeading": "Educación",
+    "seeProject": "Ver el proyecto"
+  },
+  "contact": {
+    "title": "¿Hablamos?",
+    "body": "Escríbeme por correo o búscame en LinkedIn y GitHub.",
+    "email": "Correo",
+    "revealEmail": "Mostrar correo",
+    "copyEmail": "Copiar correo",
+    "copied": "Correo copiado",
+    "linkedin": "LinkedIn",
+    "github": "GitHub"
+  },
+  "footer": {
+    "rights": "René Cano",
+    "built": "Hecho con Next.js. Código abierto.",
+    "sources": "Cada dato de este sitio tiene su fuente."
+  },
+  "cv": {
+    "fileName": "rene-cano-cv-es.pdf",
+    "title": "René Cano · CV",
+    "profile": "Perfil",
+    "education": "Educación",
+    "experience": "Experiencia",
+    "projects": "Proyectos destacados",
+    "achievements": "Logros",
+    "skills": "Competencias",
+    "certifications": "Certificaciones",
+    "contact": "Contacto",
+    "generated": "Generado a partir del contenido de"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "meta": {
+    "siteName": "René Cano",
+    "skipToContent": "Skip to content",
+    "ogAlt": "René Cano, Computer Technologies Engineering student: reinforcement learning, applied AI and full-stack.",
+    "projectTitle": "{title} · René Cano",
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "This address doesn't exist or has moved.",
+    "notFoundCta": "Back to home"
+  },
+  "nav": {
+    "label": "Main",
+    "brand": "rene.cano",
+    "brandSuffix": "portfolio",
+    "home": "Home",
+    "projects": "Projects",
+    "certifications": "Certifications",
+    "experience": "Experience",
+    "contact": "Contact",
+    "language": "Language",
+    "switchTo": "Español",
+    "switchToLabel": "View this site in Spanish",
+    "theme": "Theme",
+    "themeSystem": "System",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu"
+  },
+  "hero": {
+    "ctaCv": "Download CV",
+    "ctaCvLabel": "Download CV as PDF (English)",
+    "ctaContact": "Contact",
+    "ctaChat": "Talk to René",
+    "comingSoon": "Coming soon",
+    "highlightsLabel": "Highlights"
+  },
+  "projects": {
+    "featuredTitle": "Featured projects",
+    "featuredNote": "Each case includes a diagram, results and known limits.",
+    "otherTitle": "Other projects",
+    "filterLabel": "Filter by technology",
+    "filterAll": "All",
+    "filterEmpty": "No project uses that technology.",
+    "readCase": "Read the full case",
+    "readCaseLabel": "Read the full case for {title}",
+    "demo": "Demo",
+    "repo": "Code",
+    "original": "Original team repository",
+    "privateRepo": "Private repository",
+    "myRole": "My role",
+    "period": "Period",
+    "stack": "Stack",
+    "diagramCaption": "Architecture diagram",
+    "openDiagram": "Open the diagram at full size",
+    "screenshot": "Screenshot",
+    "back": "All projects",
+    "next": "Next project",
+    "previous": "Previous project",
+    "status": "Status",
+    "filterCount": "{count, plural, one {# project} other {# projects}}",
+    "mediaLabel": "Image for project {title}",
+    "filterMore": "+{count} technologies",
+    "filterLess": "Show fewer"
+  },
+  "chat": {
+    "title": "Talk to René",
+    "status": "Coming soon",
+    "body": "An AI version of me, with a synthetic voice, that answers only from what's on this site. Available soon.",
+    "disabled": "Available soon"
+  },
+  "certifications": {
+    "title": "Certifications",
+    "certificationsHeading": "Certifications",
+    "coursesHeading": "Courses",
+    "showCourses": "Show courses",
+    "issued": "Issued",
+    "expires": "Expires",
+    "noExpiry": "No expiry stated",
+    "verify": "Verify",
+    "verifyLabel": "Verify {name} on the issuer's site",
+    "noVerify": "No verification link",
+    "viewFull": "View the full certificate",
+    "viewFullLabel": "View the full certificate for {name}",
+    "hours": "{hours} h"
+  },
+  "achievements": {
+    "title": "Achievements & skills",
+    "awardsHeading": "Achievements",
+    "skillsHeading": "Skills",
+    "evidence": "View certificate"
+  },
+  "experience": {
+    "title": "Experience & education",
+    "experienceHeading": "Experience",
+    "educationHeading": "Education",
+    "seeProject": "See the project"
+  },
+  "contact": {
+    "title": "Let's talk",
+    "body": "Email me or find me on LinkedIn and GitHub.",
+    "email": "Email",
+    "revealEmail": "Show email",
+    "copyEmail": "Copy email",
+    "copied": "Email copied",
+    "linkedin": "LinkedIn",
+    "github": "GitHub"
+  },
+  "footer": {
+    "rights": "René Cano",
+    "built": "Built with Next.js. Open source.",
+    "sources": "Every fact on this site has a source."
+  },
+  "cv": {
+    "fileName": "rene-cano-cv-en.pdf",
+    "title": "René Cano · CV",
+    "profile": "Profile",
+    "education": "Education",
+    "experience": "Experience",
+    "projects": "Featured projects",
+    "achievements": "Achievements",
+    "skills": "Skills",
+    "certifications": "Certifications",
+    "contact": "Contact",
+    "generated": "Generated from the content of"
+  }
+}

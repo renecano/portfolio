@@ -1,0 +1,16 @@
+flowchart LR
+  subgraph data["Intersection data"]
+    Q["Quivera traffic counts<br/>(UAEM, 2022)"]
+    N["Carranza × Pino Suárez network"]
+  end
+  Q --> S["SUMO"]
+  N --> S
+  S <-->|TraCI| A["Simulation wrapper<br/>trafico_api.py"]
+  A --> E1["Gymnasium env<br/>traffic light"]
+  A --> E2["Gymnasium env<br/>vehicle"]
+  E1 --> P1["PPO agent<br/>traffic light"]
+  E2 --> P2["PPO agent<br/>vehicle"]
+  P1 --> EV["Evaluator<br/>6 scenarios × 5 episodes"]
+  P2 --> EV
+  B["Fixed-time light<br/>(baseline)"] --> EV
+  EV --> D["Three.js dashboard<br/>Netlify"]

@@ -1,0 +1,20 @@
+flowchart TB
+  FE["Frontend React<br/>(equipo)"]:::team --> API["API Lumen + Eloquent"]:::team
+  API --> TR
+  subgraph modelo["Modelo de datos del módulo RAT (mi parte)"]
+    TR["Transaccionales (15)<br/>del incidente al reporte"]:::mine
+    CAT["Catálogos (27)"]:::mine
+    MC["Tablas técnicas McHenry (3)"]:::mine
+    PER["Perfil del perito (1)"]:::mine
+    IA["Módulo de IA (1)"]:::mine
+    PL["Plantillas (4)"]:::mine
+    INF["Infraestructura (3)"]:::mine
+  end
+  TR --> CAT
+  TR --> MC
+  TR --> PER
+  IA --> TR
+  PL --> TR
+  INF --> BASE[("Usuarios de la plataforma base<br/>CESVI Dynamic Template")]:::team
+  classDef mine fill:#d9f2e6,stroke:#1f7a52,stroke-width:2px,color:#0b3d27
+  classDef team fill:#eef0f3,stroke:#8a94a3,color:#2b3340
