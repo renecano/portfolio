@@ -19,7 +19,7 @@ export function ThemeSwitcher({ name, labels }: { name: string; labels: ThemeSwi
   const mounted = useMounted();
 
   return (
-    <fieldset className="flex rounded-xl border border-line bg-surface p-0.5 shadow-soft">
+    <fieldset className="flex rounded-lg border border-line bg-surface p-0.5">
       <legend className="sr-only">{labels.legend}</legend>
       {OPTIONS.map((o) => {
         const checked = mounted && theme === o.value;
@@ -28,8 +28,8 @@ export function ThemeSwitcher({ name, labels }: { name: string; labels: ThemeSwi
           <label
             key={o.value}
             title={label}
-            className={`relative flex size-10 cursor-pointer items-center justify-center rounded-[10px] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent ${
-              checked ? "bg-brand text-white" : "text-muted hover:text-ink"
+            className={`relative flex size-10 cursor-pointer items-center justify-center rounded-md has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent ${
+              checked ? "bg-subtle text-ink" : "text-muted hover:text-ink"
             }`}
           >
             <input type="radio" name={name} value={o.value} checked={checked} onChange={() => setTheme(o.value)} className="sr-only" />

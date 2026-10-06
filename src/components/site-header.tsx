@@ -24,21 +24,17 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
   const theme = { legend: t("theme"), system: t("themeSystem"), light: t("themeLight"), dark: t("themeDark") };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-[var(--header)] backdrop-blur-md">
-      <div className="relative mx-auto flex max-w-[1240px] items-center justify-between gap-4 px-5 py-3 sm:px-8">
-        <a href={home} className="inline-flex min-h-11 items-center gap-2.5 font-display text-[17px] font-bold no-underline">
-          <span aria-hidden="true" className="bg-brand inline-flex size-9 items-center justify-center rounded-xl font-mono text-sm text-white shadow-glow">
+    <header className="sticky top-0 z-50 border-b border-line bg-[var(--header)] backdrop-blur">
+      <div className="relative mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-5 py-2.5 sm:px-8">
+        <a href={home} className="inline-flex min-h-11 items-center gap-2.5 text-[15px] font-semibold tracking-tight no-underline">
+          <span aria-hidden="true" className="inline-flex size-8 items-center justify-center rounded-lg bg-accent font-mono text-[13px] font-medium text-on-accent">
             {t("monogram")}
           </span>
-          <span>
-            {t("brand")}
-            <span className="text-accent">/</span>
-            <span className="font-medium text-muted">{t("brandSuffix")}</span>
-          </span>
+          {t("siteName")}
         </a>
-        <nav aria-label={t("label")} className="hidden items-center gap-1 text-[15px] font-semibold lg:flex">
+        <nav aria-label={t("label")} className="hidden items-center gap-1 text-sm text-muted lg:flex">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="rounded-xl px-3.5 py-2 no-underline hover:bg-surface-2 hover:text-accent">
+            <a key={l.href} href={l.href} className="rounded-lg px-3 py-2 no-underline hover:bg-subtle hover:text-ink">
               {l.label}
             </a>
           ))}

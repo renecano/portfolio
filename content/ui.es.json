@@ -26,7 +26,8 @@
     "themeDark": "Oscuro",
     "menuOpen": "Abrir menú",
     "menuClose": "Cerrar menú",
-    "monogram": "rc"
+    "monogram": "rc",
+    "siteName": "René Cano"
   },
   "hero": {
     "ctaCv": "Descargar CV",

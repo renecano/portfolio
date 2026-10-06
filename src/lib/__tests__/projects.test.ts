@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { areaCounts, COVER_TONES, coverTone, filterByArea } from "../projects";
+import { AREA_DOT, AREA_ORDER, areaCounts, filterByArea } from "../projects";
 import type { Area } from "../types";
 
 const ps: { areas: Area[] }[] = [{ areas: ["ia-ml", "hackathon"] }, { areas: ["full-stack"] }, { areas: ["ia-ml"] }];
@@ -19,8 +19,7 @@ describe("filtro por área", () => {
     expect(filterByArea(ps, "data")).toHaveLength(0);
   });
 
-  it("asigna portadas cíclicas por ranking", () => {
-    expect(coverTone(1)).toBe(COVER_TONES[0]);
-    expect(coverTone(COVER_TONES.length + 1)).toBe(COVER_TONES[0]);
+  it("cada área tiene su indicador de color", () => {
+    for (const a of AREA_ORDER) expect(AREA_DOT[a]).toMatch(/^bg-area-/);
   });
 });

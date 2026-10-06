@@ -5,7 +5,6 @@ import { CaseMarkdown } from "@/components/case-markdown";
 import { ProjectMedia } from "@/components/project-media";
 import { routing, type Locale } from "@/i18n/routing";
 import { getProjectSlugs, getNeighbors, getProjectPage, getProjects } from "@/lib/content";
-import { coverTone } from "@/lib/projects";
 import { getSiteUrl, languageAlternates, localizedPath } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -43,47 +42,47 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
   return (
     <main id="main" tabIndex={-1} className="outline-none">
       <article>
-        <header className={`relative overflow-hidden bg-gradient-to-br ${coverTone(card.rank)}`}>
-          <div className="relative mx-auto max-w-[1240px] px-5 pt-8 pb-14 sm:px-8 sm:pt-10">
-            <a href={`${home}#projects`} className="inline-flex min-h-11 items-center gap-1 rounded-xl bg-white/15 px-3 text-sm font-bold text-white no-underline backdrop-blur-sm hover:bg-white/25">
+        <header className="border-b border-line bg-surface">
+          <div className="mx-auto max-w-[1200px] px-5 pt-6 pb-10 sm:px-8">
+            <a href={`${home}#projects`} className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-muted no-underline hover:text-ink">
               <span aria-hidden="true">←</span>
               {t("back")}
             </a>
-            <div className="mt-8 grid gap-8 lg:grid-cols-[1.6fr_1fr] lg:items-end">
-              <div className="text-white">
-                <p className="flex flex-wrap items-center gap-2 text-sm font-bold">
-                  <span className="rounded-full bg-night/60 px-3 py-1 backdrop-blur-sm">{t("rank", { rank: card.rank })}</span>
-                  {page.badge ? <span className="rounded-full bg-white px-3 py-1 text-night">{page.badge}</span> : null}
+            <div className="mt-6 grid gap-8 lg:grid-cols-[1.6fr_1fr] lg:items-end">
+              <div>
+                <p className="flex flex-wrap items-center gap-2 text-[13px] text-muted">
+                  <span className="font-mono">{t("rank", { rank: card.rank })}</span>
+                  {page.badge ? <span className="rounded-full bg-accent-soft px-2.5 py-0.5 font-medium text-accent-text">{page.badge}</span> : null}
                 </p>
-                <h1 className="mt-4 font-display text-5xl leading-none font-extrabold tracking-[-0.035em] sm:text-7xl">{page.title}</h1>
-                <p className="mt-4 max-w-[46ch] text-xl font-semibold text-white">{page.subtitle}</p>
+                <h1 className="mt-3 text-4xl leading-tight font-semibold tracking-[-0.03em] sm:text-5xl">{page.title}</h1>
+                <p className="mt-3 max-w-[52ch] text-lg text-muted">{page.subtitle}</p>
               </div>
-              <div className="rounded-3xl border border-line bg-surface p-6 text-ink shadow-card">
+              <div className="rounded-2xl border border-line bg-bg p-5">
                 <dl className="m-0 text-[15px]">
                   <div className="flex justify-between gap-4 border-b border-line pb-3">
                     <dt className="shrink-0 text-muted">{t("myRole")}</dt>
-                    <dd className="m-0 text-right font-semibold">{page.role}</dd>
+                    <dd className="m-0 text-right font-medium">{page.role}</dd>
                   </div>
                   <div className="flex justify-between gap-4 py-3">
                     <dt className="shrink-0 text-muted">{t("period")}</dt>
                     <dd className="m-0 text-right font-mono text-sm">{page.period}</dd>
                   </div>
                 </dl>
-                <div className="mt-2 flex flex-wrap gap-2.5">
+                <div className="mt-1 flex flex-wrap gap-2">
                   {page.links.demo ? (
-                    <a href={page.links.demo} target="_blank" rel="noopener noreferrer" className="bg-brand inline-flex min-h-11 items-center rounded-xl px-4 font-bold text-white no-underline shadow-glow">
+                    <a href={page.links.demo} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-lg bg-accent px-4 font-semibold text-on-accent no-underline hover:bg-accent-hover">
                       {t("demo")} <span aria-hidden="true">&nbsp;↗</span>
                     </a>
                   ) : null}
                   {page.links.repo ? (
-                    <a href={page.links.repo} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-surface-2 px-4 font-bold no-underline hover:border-accent">
+                    <a href={page.links.repo} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-lg border border-line bg-surface px-4 font-semibold no-underline hover:border-ink/40">
                       {t("repo")} <span aria-hidden="true">&nbsp;↗</span>
                     </a>
                   ) : (
                     <span className="inline-flex min-h-11 items-center text-sm text-muted">{t("privateRepo")}</span>
                   )}
                   {page.links.original ? (
-                    <a href={page.links.original} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-xl border border-line px-4 font-bold no-underline hover:border-accent">
+                    <a href={page.links.original} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-lg border border-line bg-surface px-4 font-semibold no-underline hover:border-ink/40">
                       {t("original")} <span aria-hidden="true">&nbsp;↗</span>
                     </a>
                   ) : null}
@@ -93,23 +92,23 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
           </div>
         </header>
 
-        <div className="mx-auto max-w-[1240px] px-5 pb-16 sm:px-8">
+        <div className="mx-auto max-w-[1200px] px-5 pb-16 sm:px-8">
           {card.media.length ? (
-            <figure className="-mt-6 overflow-hidden rounded-3xl border border-line bg-paper shadow-card">
-              <ProjectMedia media={card.media} diagram={page.diagram} sizes="(min-width: 1240px) 1176px, 100vw" preload />
+            <figure className="mt-8 overflow-hidden rounded-2xl border border-line bg-paper shadow-card">
+              <ProjectMedia media={card.media} diagram={page.diagram} sizes="(min-width: 1200px) 1136px, 100vw" preload />
             </figure>
           ) : null}
 
           <div className="mt-4 grid gap-10 lg:grid-cols-[1fr_17rem]">
             <CaseMarkdown body={page.body} diagramAlt={page.diagram.alt} openDiagramLabel={t("openDiagram")} />
             <aside aria-labelledby="stack-title" className="lg:pt-14">
-              <div className="rounded-3xl border border-line bg-surface p-5 shadow-soft lg:sticky lg:top-24">
-                <h2 id="stack-title" className="font-display text-lg font-bold">
+              <div className="rounded-2xl border border-line bg-surface p-5 shadow-card lg:sticky lg:top-24">
+                <h2 id="stack-title" className="text-lg font-semibold">
                   {t("stack")}
                 </h2>
                 <ul className="mt-3 flex flex-wrap gap-1.5">
                   {page.stack.map((s) => (
-                    <li key={s} className="rounded-full bg-chip px-2.5 py-1 text-xs font-bold text-chip-ink">
+                    <li key={s} className="rounded-md bg-subtle px-2 py-1 text-xs font-medium text-ink">
                       {s}
                     </li>
                   ))}
@@ -122,10 +121,10 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
             {previous ? (
               <a
                 href={localizedPath(locale, { pathname: "/projects/[slug]", params: { slug: previous.slug } })}
-                className="lift flex flex-col rounded-2xl border border-line bg-surface p-5 no-underline shadow-soft hover:border-accent"
+                className="card flex flex-col rounded-2xl border border-line bg-surface p-5 no-underline shadow-card hover:border-ink/40"
               >
                 <span className="font-mono text-xs text-muted">← {t("previous")}</span>
-                <span className="mt-1 font-display text-lg font-bold">{previous.title}</span>
+                <span className="mt-1 text-lg font-semibold">{previous.title}</span>
               </a>
             ) : (
               <span />
@@ -133,10 +132,10 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
             {next ? (
               <a
                 href={localizedPath(locale, { pathname: "/projects/[slug]", params: { slug: next.slug } })}
-                className="lift flex flex-col rounded-2xl border border-line bg-surface p-5 text-right no-underline shadow-soft hover:border-accent"
+                className="card flex flex-col rounded-2xl border border-line bg-surface p-5 text-right no-underline shadow-card hover:border-ink/40"
               >
                 <span className="font-mono text-xs text-muted">{t("next")} →</span>
-                <span className="mt-1 font-display text-lg font-bold">{next.title}</span>
+                <span className="mt-1 text-lg font-semibold">{next.title}</span>
               </a>
             ) : null}
           </nav>

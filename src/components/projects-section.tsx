@@ -1,8 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { getProjects } from "@/lib/content";
-import { areaCounts } from "@/lib/projects";
-import { ProjectCard } from "./project-card";
+import { AREA_DOT, areaCounts } from "@/lib/projects";
+import { ProjectCard, ProjectRow } from "./project-card";
 import { ProjectFilter } from "./project-filter";
 
 export async function ProjectsSection({ locale }: { locale: Locale }) {
@@ -11,19 +11,18 @@ export async function ProjectsSection({ locale }: { locale: Locale }) {
   const large = projects.filter((p) => p.size === "large");
   const compact = projects.filter((p) => p.size === "compact");
   const areas = areaCounts(projects).map((a) => a.area);
-  const areaLabels = Object.fromEntries(areas.map((a) => [a, t(`areas.${a}`)]));
 
   return (
-    <section aria-labelledby="projects" className="mx-auto max-w-[1240px] px-5 py-14 sm:px-8">
-      <div className="flex flex-wrap items-end justify-between gap-6">
+    <section aria-labelledby="projects" className="mx-auto max-w-[1200px] px-5 py-12 sm:px-8">
+      <div className="flex flex-wrap items-end justify-between gap-5 border-b border-line pb-5">
         <div>
-          <p className="font-mono text-[13px] text-accent">{t("countNote", { count: projects.length })}</p>
-          <h2 id="projects" className="mt-1.5 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
+          <h2 id="projects" className="text-3xl font-semibold tracking-tight">
             {t("title")}
           </h2>
+          <p className="mt-1.5 text-[15px] text-muted">{t("countNote", { count: projects.length })}</p>
         </div>
         <ProjectFilter
-          areas={areas}
+          areas={areas.map((a) => ({ id: a, label: t(`areas.${a}`), dot: AREA_DOT[a] }))}
           itemAreas={projects.map((p) => p.areas)}
           containerId="projects-grid"
           labels={{
@@ -31,21 +30,20 @@ export async function ProjectsSection({ locale }: { locale: Locale }) {
             all: t("filterAll"),
             empty: t("filterEmpty"),
             count: Array.from({ length: projects.length + 1 }, (_, n) => t("filterCount", { count: n })),
-            areas: areaLabels,
           }}
         />
       </div>
-      <div id="projects-grid" className="mt-8 flex flex-col gap-5">
+      <div id="projects-grid" className="mt-6 flex flex-col gap-5">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {large.map((p, i) => (
             <ProjectCard key={p.slug} project={p} locale={locale} preload={i === 0} />
           ))}
         </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="overflow-hidden rounded-2xl border border-line bg-surface shadow-card">
           {compact.map((p) => (
-            <ProjectCard key={p.slug} project={p} locale={locale} />
+            <ProjectRow key={p.slug} project={p} locale={locale} />
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

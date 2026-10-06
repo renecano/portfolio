@@ -11,14 +11,11 @@ export function filterByArea<T extends Pick<Project, "areas">>(projects: T[], ar
   return area ? projects.filter((p) => p.areas.includes(area)) : projects;
 }
 
-/** Paleta de portadas por posición en el ranking (cíclica). Solo estilo, sin texto. */
-export const COVER_TONES = [
-  "from-[#2a1f7a] via-[#6d4aff] to-[#22d3ee]",
-  "from-[#7a1240] via-[#db2777] to-[#f9a8d4]",
-  "from-[#0c3a5e] via-[#0284c7] to-[#7dd3fc]",
-  "from-[#064e3b] via-[#059669] to-[#6ee7b7]",
-  "from-[#7c2d12] via-[#ea580c] to-[#fdba74]",
-  "from-[#312e81] via-[#4f46e5] to-[#a5b4fc]",
-] as const;
-
-export const coverTone = (rank: number) => COVER_TONES[(rank - 1) % COVER_TONES.length];
+/** Clase del punto de color de cada área (solo indicador visual, sin texto encima). */
+export const AREA_DOT: Record<Area, string> = {
+  "ia-ml": "bg-area-ia-ml",
+  "full-stack": "bg-area-full-stack",
+  data: "bg-area-data",
+  hackathon: "bg-area-hackathon",
+  systems: "bg-area-systems",
+};

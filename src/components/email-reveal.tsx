@@ -14,7 +14,7 @@ export function EmailReveal({ encoded, labels }: { encoded: string; labels: Emai
       <button
         type="button"
         onClick={() => setEmail(decodeEmail(encoded))}
-        className="bg-brand inline-flex min-h-13 items-center rounded-2xl px-6 font-bold text-white shadow-glow"
+        className="inline-flex min-h-11 items-center rounded-lg bg-accent px-4.5 font-semibold text-on-accent hover:bg-accent-hover"
       >
         {labels.reveal}
       </button>
@@ -23,7 +23,7 @@ export function EmailReveal({ encoded, labels }: { encoded: string; labels: Emai
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <a href={`mailto:${email}`} className="bg-brand inline-flex min-h-13 items-center rounded-2xl px-6 font-bold text-white no-underline shadow-glow">
+      <a href={`mailto:${email}`} className="inline-flex min-h-11 items-center rounded-lg bg-accent px-4.5 font-semibold text-on-accent no-underline hover:bg-accent-hover">
         {email}
       </a>
       <button
@@ -32,7 +32,7 @@ export function EmailReveal({ encoded, labels }: { encoded: string; labels: Emai
           await navigator.clipboard?.writeText(email);
           setCopied(true);
         }}
-        className="inline-flex min-h-13 items-center rounded-2xl border border-line bg-surface px-4 text-sm font-bold shadow-soft hover:border-accent"
+        className="inline-flex min-h-11 items-center rounded-2xl border border-line bg-surface px-4 text-sm font-semibold shadow-card hover:border-ink/40"
       >
         {labels.copy}
       </button>

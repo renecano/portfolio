@@ -8,17 +8,16 @@ export type ProjectFilterLabels = {
   empty: string;
   /** count[n] = texto para n proyectos visibles (plurales resueltos en el servidor). */
   count: string[];
-  areas: Record<string, string>;
 };
 
-/** Filtra por área las tarjetas (renderizadas en el servidor) que tienen data-areas. */
+/** Filtra por área las tarjetas y filas (renderizadas en el servidor) que tienen data-areas. */
 export function ProjectFilter({
   areas,
   itemAreas,
   containerId,
   labels,
 }: {
-  areas: string[];
+  areas: { id: string; label: string; dot: string }[];
   itemAreas: string[][];
   containerId: string;
   labels: ProjectFilterLabels;
@@ -33,27 +32,31 @@ export function ProjectFilter({
     });
   }, [area, containerId]);
 
+  const options = [{ id: null, label: labels.all, dot: null }, ...areas];
+
   return (
-    <div className="flex flex-col items-start gap-3 lg:items-end">
-      <div role="group" aria-label={labels.group} aria-controls={containerId} className="flex flex-wrap gap-2">
-        {[null, ...areas].map((value) => {
-          const active = value === area;
+    <div className="flex flex-col items-start gap-2 lg:items-end">
+      <div role="group" aria-label={labels.group} aria-controls={containerId} className="flex flex-wrap gap-1 rounded-xl bg-subtle p-1">
+        {options.map((o) => {
+          const active = o.id === area;
           return (
             <button
-              key={value ?? "all"}
+              key={o.id ?? "all"}
               type="button"
               aria-pressed={active}
-              onClick={() => setArea(value)}
-              className={`min-h-11 rounded-full px-4 text-sm font-bold transition-colors ${
-                active ? "bg-brand text-white shadow-glow" : "border border-line bg-surface text-ink shadow-soft hover:border-accent"
+              onClick={() => setArea(o.id)}
+              className={`inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3.5 text-[13px] ${
+                active ? "bg-surface font-semibold text-ink shadow-card" : "font-medium text-muted hover:text-ink"
               }`}
             >
-              {value ? labels.areas[value] : labels.all}
+              {o.dot ? <span aria-hidden="true" className={`size-1.5 rounded-full ${o.dot}`} /> : null}
+              {o.label}
             </button>
           );
         })}
       </div>
-      <p role="status" className="font-mono text-[13px] text-muted">
+      {/* Sin filtro el total ya está bajo el título: el estado solo se ve al filtrar. */}
+      <p role="status" className={area ? "text-[13px] text-muted" : "sr-only"}>
         {visible ? labels.count[visible] : labels.empty}
       </p>
     </div>

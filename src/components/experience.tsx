@@ -10,16 +10,16 @@ export async function Experience({ locale }: { locale: Locale }) {
   const featured = new Set(getProjectSlugs());
 
   return (
-    <section aria-labelledby="experience" className="defer-render mx-auto max-w-[1240px] px-5 py-14 sm:px-8">
+    <section aria-labelledby="experience" className="defer-render mx-auto max-w-[1200px] px-5 py-14 sm:px-8">
       <SectionHeading id="experience" title={t("title")} />
       <div className="mt-8 grid gap-6 lg:grid-cols-[3fr_2fr]">
-        <div className="rounded-3xl border border-line bg-surface p-6 shadow-card sm:p-8">
-          <h3 className="flex items-center gap-2 font-display text-lg font-bold"><span aria-hidden="true" className="bg-brand size-2.5 rounded-full" />{t("experienceHeading")}</h3>
+        <div className="rounded-2xl border border-line bg-surface p-6 shadow-card sm:p-8">
+          <h3 className="flex items-center gap-2 text-lg font-semibold"><span aria-hidden="true" className="size-2 rounded-full bg-accent" />{t("experienceHeading")}</h3>
           <ol className="mt-4">
             {profile.experience.map((e) => (
               <li key={e.title + e.org} className="border-b border-line py-5 last:border-0">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                  <h4 className="font-display text-lg font-bold">{e.title}</h4>
+                  <h4 className="text-lg font-semibold">{e.title}</h4>
                   <p className="font-mono text-sm text-muted">{e.period}</p>
                 </div>
                 <p className="text-muted">{e.org}</p>
@@ -35,7 +35,7 @@ export async function Experience({ locale }: { locale: Locale }) {
                 </ul>
                 {e.projectSlug && featured.has(e.projectSlug) ? (
                   <a href={localizedPath(locale, { pathname: "/projects/[slug]", params: { slug: e.projectSlug } })}
-                    className="mt-2 inline-flex min-h-11 items-center text-sm font-bold text-accent"
+                    className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-accent-text"
                   >
                     {t("seeProject")} <span aria-hidden="true">→</span>
                   </a>
@@ -44,12 +44,12 @@ export async function Experience({ locale }: { locale: Locale }) {
             ))}
           </ol>
         </div>
-        <div className="rounded-3xl border border-line bg-surface p-6 shadow-card sm:p-8">
-          <h3 className="flex items-center gap-2 font-display text-lg font-bold"><span aria-hidden="true" className="bg-brand size-2.5 rounded-full" />{t("educationHeading")}</h3>
+        <div className="rounded-2xl border border-line bg-surface p-6 shadow-card sm:p-8">
+          <h3 className="flex items-center gap-2 text-lg font-semibold"><span aria-hidden="true" className="size-2 rounded-full bg-accent" />{t("educationHeading")}</h3>
           <ul className="mt-4">
             {profile.education.map((ed) => (
               <li key={ed.degree} className="border-b border-line py-5 last:border-0">
-                <h4 className="font-display text-lg font-bold">{ed.degree}</h4>
+                <h4 className="text-lg font-semibold">{ed.degree}</h4>
                 <p className="text-muted">
                   {ed.institution} · {ed.campus}
                 </p>

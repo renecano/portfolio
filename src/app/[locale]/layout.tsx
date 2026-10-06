@@ -9,7 +9,7 @@ import { SiteHeader } from "@/components/site-header";
 import { routing, type Locale } from "@/i18n/routing";
 import { getProfile } from "@/lib/content";
 import { getSiteUrl, isIndexable, languageAlternates } from "@/lib/site";
-import { jetbrainsMono, manrope, sora } from "../fonts";
+import { geist, geistMono } from "../fonts";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -20,8 +20,8 @@ export const dynamicParams = false;
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f5ff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0e1f" },
+    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1220" },
   ],
   colorScheme: "light dark",
 };
@@ -57,7 +57,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const t = await getTranslations({ locale, namespace: "meta" });
 
   return (
-    <html lang={locale} suppressHydrationWarning className={`${sora.variable} ${manrope.variable} ${jetbrainsMono.variable}`}>
+    <html lang={locale} suppressHydrationWarning className={`${geist.variable} ${geistMono.variable}`}>
       <body className="min-h-dvh bg-bg font-sans text-[17px] leading-relaxed text-ink antialiased">
         <a href="#main" className="skip-link">
           {t("skipToContent")}

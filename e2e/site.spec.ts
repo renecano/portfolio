@@ -20,8 +20,8 @@ test.describe("contenido", () => {
     await page.goto("/es");
     const cards = page.locator("#projects-grid [data-areas]:visible");
     await expect(cards).toHaveCount(projectSlugs.length);
-    const titles = await page.locator("#projects-grid [data-areas] h3").allInnerTexts();
-    expect(titles.map((t) => t.trim())).toEqual(projectsEs.projects.map((p) => p.title));
+    const labels = await page.locator("#projects-grid [data-areas] a[aria-label]").evaluateAll((els) => els.map((e) => e.getAttribute("aria-label")));
+    expect(labels).toEqual(projectsEs.projects.map((p) => ui.es.projects.readCaseLabel.replace("{title}", p.title)));
     const group = page.getByRole("group", { name: ui.es.projects.filterLabel });
     await group.getByRole("button", { name: ui.es.projects.areas["ia-ml"], exact: true }).click();
     await expect(group.getByRole("button", { name: ui.es.projects.areas["ia-ml"], exact: true })).toHaveAttribute("aria-pressed", "true");

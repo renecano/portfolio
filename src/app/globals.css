@@ -3,86 +3,79 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Dirección "Nocturno eléctrico" (oscuro por defecto) con bloques de color del bento.
- * El modo claro es la alternativa. Contrastes verificados con axe en los tests e2e.
+ * Dirección "Ejecutivo": fondo frío y limpio, tipografía Geist, un solo acento azul marino.
+ * El color se reserva para acciones y pequeños indicadores por área.
+ * Contrastes verificados con axe en los tests e2e (ambos temas).
  */
 :root {
-  --bg: #f6f5ff;
-  --bg-soft: #efedfb;
+  --bg: #f8fafc;
   --surface: #ffffff;
-  --surface-2: #f3f1fd;
-  --ink: #14112b;
-  --muted: #4d4a6b;
-  --line: #e2def4;
-  --accent: #5b3fe0;
-  --accent-ink: #ffffff;
-  --chip: #eeeaff;
-  --chip-ink: #4a2fd0;
+  --subtle: #f1f5f9;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-text: #1e40af;
+  --accent-soft: #eaf0ff;
+  --on-accent: #ffffff;
   --paper: #ffffff;
-  --halo-1: rgba(124, 92, 255, 0.22);
-  --halo-2: rgba(6, 182, 212, 0.18);
-  --header: rgba(246, 245, 255, 0.86);
-  --shadow-card: 0 1px 2px rgba(20, 17, 43, 0.05), 0 18px 44px -18px rgba(40, 30, 110, 0.28);
-  --shadow-soft: 0 8px 24px -12px rgba(40, 30, 110, 0.22);
-  --shadow-glow: 0 12px 36px -10px rgba(91, 63, 224, 0.45);
+  --header: rgba(248, 250, 252, 0.88);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-hover: 0 1px 2px rgba(15, 23, 42, 0.06), 0 12px 32px -12px rgba(15, 23, 42, 0.18);
   color-scheme: light;
 }
 
 .dark {
-  --bg: #0a0e1f;
-  --bg-soft: #0e1328;
-  --surface: #121834;
-  --surface-2: #182044;
-  --ink: #eef1ff;
-  --muted: #a9b2d6;
-  --line: #262e52;
-  --accent: #b3a7ff;
-  --accent-ink: #ffffff;
-  --chip: #241f4d;
-  --chip-ink: #c9c0ff;
+  --bg: #0b1220;
+  --surface: #111a2e;
+  --subtle: #16213a;
+  --ink: #e7ecf5;
+  --muted: #9aa6bc;
+  --line: #22304b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-text: #93b4ff;
+  --accent-soft: #172554;
+  --on-accent: #ffffff;
   /* Los diagramas son claros: se montan sobre papel claro también en modo oscuro. */
-  --paper: #eef0fb;
-  --halo-1: rgba(124, 92, 255, 0.32);
-  --halo-2: rgba(6, 182, 212, 0.22);
-  --header: rgba(10, 14, 31, 0.82);
-  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 22px 50px -20px rgba(0, 0, 0, 0.75);
-  --shadow-soft: 0 10px 30px -14px rgba(0, 0, 0, 0.65);
-  --shadow-glow: 0 12px 40px -8px rgba(124, 92, 255, 0.55);
+  --paper: #eef2f8;
+  --header: rgba(11, 18, 32, 0.88);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-hover: 0 1px 2px rgba(0, 0, 0, 0.3), 0 14px 32px -12px rgba(0, 0, 0, 0.6);
   color-scheme: dark;
 }
 
 @theme inline {
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-sora), var(--font-manrope), ui-sans-serif, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", monospace;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
   --color-bg: var(--bg);
-  --color-bg-soft: var(--bg-soft);
   --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
+  --color-subtle: var(--subtle);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-  --color-chip: var(--chip);
-  --color-chip-ink: var(--chip-ink);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
   --color-paper: var(--paper);
   --shadow-card: var(--shadow-card);
-  --shadow-soft: var(--shadow-soft);
-  --shadow-glow: var(--shadow-glow);
+  --shadow-hover: var(--shadow-hover);
 }
 
 @theme {
-  /* Bloques del bento: texto oscuro sobre color (contraste ≥ 5:1 en ambos temas). */
-  --color-coral: #ff6b4a;
-  --color-sun: #ffc93c;
-  --color-mint: #5ee6b5;
-  --color-violet: #b9a8ff;
-  --color-night: #1a1430;
+  /* Indicadores por área: solo puntos pequeños, nunca texto sobre ellos. */
+  --color-area-ia-ml: #6366f1;
+  --color-area-full-stack: #0ea5e9;
+  --color-area-data: #10b981;
+  --color-area-hackathon: #f59e0b;
+  --color-area-systems: #94a3b8;
 }
 
 html {
-  scroll-padding-top: 6.5rem;
+  scroll-padding-top: 5rem;
 }
 
 body {
@@ -98,29 +91,8 @@ body {
 }
 
 ::selection {
-  background: #6d4aff;
-  color: #ffffff;
-}
-
-/* Degradado de marca. Los extremos están oscurecidos para que el texto blanco pase AA. */
-.bg-brand {
-  background-image: linear-gradient(135deg, #6d4aff 0%, #2563eb 55%, #0e7490 100%);
-}
-.text-brand {
-  background-image: linear-gradient(120deg, #8b6cff 0%, #3b82f6 50%, #06b6d4 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-:root:not(.dark) .text-brand {
-  background-image: linear-gradient(120deg, #5b3fe0 0%, #1d4ed8 55%, #0e7490 100%);
-}
-
-/* Halos del hero: gradientes radiales (sin filtros costosos). */
-.halos {
-  background-image:
-    radial-gradient(48rem 32rem at 88% -10%, var(--halo-1), transparent 60%),
-    radial-gradient(36rem 28rem at -8% 70%, var(--halo-2), transparent 60%);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .skip-link {
@@ -129,38 +101,38 @@ body {
   top: -4rem;
   z-index: 60;
   padding: 0.75rem 1rem;
-  border-radius: 12px;
-  background: #6d4aff;
-  color: #ffffff;
-  font-weight: 700;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
 }
 .skip-link:focus {
   top: 1rem;
 }
 
-/* Tarjetas que se elevan; sin movimiento con prefers-reduced-motion. */
-.lift {
+/* Tarjetas: la sombra crece al pasar el mouse (sin desplazamiento). */
+.card {
   transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    border-color 0.25s ease;
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
 }
+.card:hover {
+  box-shadow: var(--shadow-hover);
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .lift:hover {
-    transform: translateY(-6px);
-  }
   .rise {
-    animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
-  .rise-1 { animation-delay: 0.08s; }
-  .rise-2 { animation-delay: 0.16s; }
-  .rise-3 { animation-delay: 0.24s; }
+  .rise-1 { animation-delay: 0.06s; }
+  .rise-2 { animation-delay: 0.12s; }
+  .rise-3 { animation-delay: 0.18s; }
 }
 
 /* Solo desplaza (sin opacidad 0) para no retrasar el LCP. */
 @keyframes rise {
   from {
-    transform: translateY(12px);
+    transform: translateY(8px);
   }
   to {
     transform: none;
@@ -189,24 +161,16 @@ body {
   font-size: 1.0625rem;
 }
 .prose-case h2 {
-  margin-top: 3.25rem;
-  font-family: var(--font-display);
-  font-size: 1.75rem;
-  font-weight: 700;
+  margin-top: 3rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.5rem;
+  font-weight: 600;
   letter-spacing: -0.02em;
-}
-.prose-case h2::after {
-  content: "";
-  display: block;
-  margin-top: 0.6rem;
-  width: 3.5rem;
-  height: 4px;
-  border-radius: 4px;
-  background-image: linear-gradient(90deg, #6d4aff, #06b6d4);
 }
 .prose-case p,
 .prose-case ul {
-  margin-top: 1.1rem;
+  margin-top: 1rem;
   max-width: 70ch;
   line-height: 1.75;
 }
@@ -216,35 +180,34 @@ body {
 }
 .prose-case li {
   position: relative;
-  padding-left: 1.6rem;
-  margin-top: 0.65rem;
+  padding-left: 1.4rem;
+  margin-top: 0.55rem;
 }
 .prose-case li::before {
   content: "";
   position: absolute;
-  left: 0.25rem;
-  top: 0.7em;
-  width: 0.5rem;
-  height: 0.5rem;
+  left: 0.2rem;
+  top: 0.72em;
+  width: 0.4rem;
+  height: 0.4rem;
   border-radius: 999px;
-  background-image: linear-gradient(135deg, #8b6cff, #06b6d4);
+  background: var(--accent);
 }
 .prose-case a {
-  color: var(--accent);
-  font-weight: 600;
+  color: var(--accent-text);
+  font-weight: 500;
   text-decoration: underline;
-  text-underline-offset: 4px;
+  text-underline-offset: 3px;
 }
 .prose-case code {
   font-family: var(--font-mono);
   font-size: 0.88em;
-  padding: 0.12em 0.4em;
-  border-radius: 6px;
-  background: var(--chip);
-  color: var(--chip-ink);
+  padding: 0.1em 0.35em;
+  border-radius: 5px;
+  background: var(--subtle);
 }
 .prose-case strong {
-  font-weight: 700;
+  font-weight: 600;
 }
 .prose-case table {
   width: 100%;
@@ -254,18 +217,15 @@ body {
 .prose-case th,
 .prose-case td {
   text-align: left;
-  padding: 0.75rem 1rem;
+  padding: 0.7rem 1rem;
   border-bottom: 1px solid var(--line);
   white-space: nowrap;
 }
 .prose-case th {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--muted);
-  background: var(--surface-2);
+  background: var(--subtle);
 }
 .prose-case td:not(:first-child) {
   font-family: var(--font-mono);
