@@ -162,7 +162,7 @@ Sin scroll horizontal a 360, 768, 1280 y 1920 px en todas las páginas (test e2e
 
 | Suite | Pruebas | Qué cubre |
 |---|---|---|
-| Contenido (`node:test`) | 55 | Paridad ES/EN, números respaldados, privacidad, imágenes, documentación y base de conocimiento al día, página del chat, detector de secretos, texto en componentes |
+| Contenido (`node:test`) | 56 | Paridad ES/EN, números respaldados, privacidad, imágenes, documentación y base de conocimiento al día, página del chat, detector de secretos, texto en componentes |
 | Unitarias (Vitest) | 85 | Sitio (certificaciones, filtros, correo, rutas, idioma) y chat: configuración y prohibición del mock en producción, precios, tope de gasto con reservas concurrentes, límites por IP y sesión, firma del historial, SSE, prompt, y las 4 rutas con proveedores mock |
 | E2E (Playwright + axe) | 187 | Accesibilidad, idioma, tema, teclado, responsive, SEO, OG, CV, encabezados de seguridad; chat sin llaves (503 y «Próximamente») y con `AI_MOCK` (streaming, historial, voz, negativas, límites, otro origen, axe) |
 
