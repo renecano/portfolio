@@ -1,0 +1,7 @@
+flowchart LR
+  T["Matriz de adyacencia<br/>archivo de texto"] --> G["Grafo dirigido"]
+  G --> L["Layout por niveles<br/>camino más largo"]
+  G --> FJ["Generador de pseudocódigo<br/>FORK · JOIN · GOTO · contadores"]
+  L --> V["Vista JavaFX"]
+  FJ --> V
+  V --> A["Animación de la ejecución<br/>nodos y líneas resaltados por rama"]

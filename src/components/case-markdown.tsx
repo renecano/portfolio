@@ -40,7 +40,7 @@ export function CaseMarkdown({
       if (typeof src !== "string" || !src.startsWith("/diagrams/")) return null;
       const { width, height } = svgSize(src);
       return (
-        <figure className="mt-6 border border-line bg-paper p-4 sm:p-6">
+        <figure className="mt-6 overflow-hidden rounded-3xl border border-line bg-paper p-4 shadow-card sm:p-6">
           <a href={src} target="_blank" rel="noopener" aria-label={openDiagramLabel} className="block">
             <Image src={src} alt={diagramAlt} width={width} height={height} unoptimized className="mx-auto h-auto max-w-full" />
           </a>

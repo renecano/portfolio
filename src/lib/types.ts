@@ -4,11 +4,16 @@ export type Media = { type: "image"; src: string; width: number; height: number;
 
 export type Links = { demo: string | null; repo: string | null; original?: string | null };
 
-export type FeaturedProject = {
+export type Area = "ia-ml" | "full-stack" | "data" | "hackathon" | "systems";
+
+export type Project = {
   slug: string;
+  rank: number;
+  size: "large" | "compact";
+  areas: Area[];
   title: string;
   subtitle: string;
-  badge: string;
+  badge: string | null;
   period: string;
   role: string;
   summary: string;
@@ -16,23 +21,12 @@ export type FeaturedProject = {
   tags: string[];
   media: Media[];
   links: Links;
-  src: string[];
-};
-
-export type SecondaryProject = {
-  slug: string;
-  title: string;
-  summary: string;
-  tags: string[];
-  links: Links;
-  badge?: string;
-  highlight?: boolean;
-  myRole?: string;
+  teamNote?: string;
   status?: string;
   src: string[];
 };
 
-export type ProjectsFile = { locale: string; featured: FeaturedProject[]; secondary: SecondaryProject[] };
+export type ProjectsFile = { locale: string; projects: Project[] };
 
 export type Achievement = { title: string; detail: string; date: string; evidence: string | null; src: string[] };
 export type ExperienceItem = {
@@ -56,7 +50,8 @@ export type Education = {
 export type Profile = {
   locale: string;
   meta: { title: string; description: string };
-  hero: { name: string; role: string; tagline: string };
+  hero: { name: string; role: string; tagline: string; headline: string };
+  highlights: { big: string; title: string; meta: string; tone: "coral" | "sun" | "mint" | "violet" }[];
   about: { paragraphs: { text: string }[] };
   education: Education[];
   experience: ExperienceItem[];

@@ -1,0 +1,7 @@
+flowchart LR
+  T["Adjacency matrix<br/>text file"] --> G["Directed graph"]
+  G --> L["Level layout<br/>longest path"]
+  G --> FJ["Pseudocode generator<br/>FORK · JOIN · GOTO · counters"]
+  L --> V["JavaFX view"]
+  FJ --> V
+  V --> A["Execution animation<br/>nodes and lines highlighted per branch"]

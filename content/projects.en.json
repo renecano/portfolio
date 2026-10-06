@@ -1,8 +1,13 @@
 {
   "locale": "en",
-  "featured": [
+  "projects": [
     {
       "slug": "urbanmindx",
+      "rank": 1,
+      "size": "large",
+      "areas": [
+        "ia-ml"
+      ],
       "title": "UrbanMind X",
       "subtitle": "Traffic light control with reinforcement learning",
       "badge": "1st place · Expo Ingenierías 2026",
@@ -38,6 +43,13 @@
     },
     {
       "slug": "livhire",
+      "rank": 2,
+      "size": "large",
+      "areas": [
+        "full-stack",
+        "ia-ml",
+        "hackathon"
+      ],
       "title": "LivHire",
       "subtitle": "Talent acquisition copilot · LiverHack 2026",
       "badge": "El Puerto de Liverpool challenge",
@@ -79,7 +91,52 @@
       ]
     },
     {
+      "slug": "helada",
+      "rank": 3,
+      "size": "large",
+      "areas": [
+        "ia-ml",
+        "hackathon"
+      ],
+      "title": "Helada",
+      "subtitle": "Parcel-level frost warnings with small AI · Hack-Nation 2026",
+      "badge": "4th place · Mexico hub · World Bank Small AI for Development",
+      "period": "Oct 2026",
+      "role": "Problem statement, video script and phone testing · team of 4",
+      "summary": "Parcel-level frost warnings sent as WhatsApp voice notes to maize farmers in the Toluca valley, with the model running on the phone without signal.",
+      "fact": {
+        "label": "Team backtest",
+        "value": "Frost nights caught: 24.3% → 57.9%"
+      },
+      "tags": [
+        "Hackathon",
+        "Small AI",
+        "Agriculture"
+      ],
+      "media": [],
+      "links": {
+        "demo": "https://helada.app",
+        "repo": "https://github.com/frogzdany/helada-app"
+      },
+      "src": [
+        "ach.helada-4th",
+        "hl.context",
+        "hl.what",
+        "hl.role",
+        "hl.team",
+        "hl.demo",
+        "hl.results"
+      ],
+      "teamNote": "We built it as a team (SysCallOx4, 4 people). I focused on the problem statement, the video script and phone testing with farmers."
+    },
+    {
       "slug": "agentbuyer",
+      "rank": 4,
+      "size": "large",
+      "areas": [
+        "full-stack",
+        "hackathon"
+      ],
       "title": "AgentBuyer",
       "subtitle": "Safe purchasing for AI agents · NextWave Hackathon 2026",
       "badge": "Hackathon + security hardening",
@@ -116,6 +173,11 @@
     },
     {
       "slug": "cesvi-rat",
+      "rank": 5,
+      "size": "large",
+      "areas": [
+        "data"
+      ],
       "title": "CESVI RAT",
       "subtitle": "Accident reconstruction database · CESVI México",
       "badge": "Built for CESVI México",
@@ -146,180 +208,285 @@
         "cs.stack",
         "cs.public"
       ]
-    }
-  ],
-  "secondary": [
-    {
-      "slug": "helada",
-      "title": "Helada",
-      "highlight": true,
-      "badge": "4th place · Mexico hub · World Bank Small AI for Development",
-      "summary": "Parcel-level frost warnings sent as WhatsApp voice notes to maize farmers in the Toluca valley, with the model running on the phone without signal.",
-      "myRole": "We built it as a team (SysCallOx4, 4 people). I focused on the problem statement, the video script and phone testing with farmers.",
-      "tags": [
-        "Hackathon",
-        "Small AI",
-        "Agriculture"
-      ],
-      "links": {
-        "demo": "https://helada.app",
-        "repo": "https://github.com/frogzdany/helada-app"
-      },
-      "src": [
-        "ach.helada-4th",
-        "hl.context",
-        "hl.what",
-        "hl.role",
-        "hl.team",
-        "hl.demo"
-      ]
     },
     {
       "slug": "packflow",
+      "rank": 6,
+      "size": "large",
+      "areas": [
+        "ia-ml",
+        "full-stack"
+      ],
       "title": "PackFlow",
+      "subtitle": "3D truck loading with reinforcement learning",
+      "badge": null,
+      "period": "Jun – Jul 2026",
+      "role": "Sole author",
       "summary": "3D truck loading with reinforcement learning: a voxel environment with gravity, weight, fragility and delivery order, MaskablePPO with a 3D CNN and a react-three-fiber view.",
+      "fact": {
+        "label": "Curriculum",
+        "value": "5 phases · 4 to 20 packages"
+      },
       "tags": [
         "MaskablePPO",
         "Gymnasium",
         "FastAPI",
         "react-three-fiber"
       ],
+      "media": [],
       "links": {
         "demo": null,
         "repo": "https://github.com/renecano/packflow"
       },
-      "status": "Training and greedy baseline comparison pending",
       "src": [
         "pf.env",
         "pf.train",
         "pf.api",
-        "pf.tests"
-      ]
-    },
-    {
-      "slug": "fork-join-visualizer",
-      "title": "Fork/Join DAG Visualizer",
-      "badge": "3rd place · Expo Ingenierías 2025",
-      "summary": "A JavaFX tool that lays out precedence graphs by level, generates FORK/JOIN pseudocode and animates its execution.",
-      "tags": [
-        "Java",
-        "JavaFX",
-        "Graphs",
-        "Concurrency"
+        "pf.tests",
+        "pf.design",
+        "pf.dates"
       ],
-      "links": {
-        "demo": null,
-        "repo": "https://github.com/renecano/grafos-fork-join-visualizer"
-      },
-      "src": [
-        "ach.forkjoin-3rd",
-        "fj.what"
-      ]
+      "status": "Training and greedy baseline comparison pending"
     },
     {
       "slug": "home-inventory",
+      "rank": 7,
+      "size": "compact",
+      "areas": [
+        "full-stack",
+        "data"
+      ],
       "title": "Home Inventory System",
+      "subtitle": "Household inventory with usage forecasting",
+      "badge": null,
+      "period": "Dec 2025",
+      "role": "Sole author",
       "summary": "A household inventory that estimates how many days each product has left based on the last 14 days of use.",
+      "fact": {
+        "label": "Forecast",
+        "value": "Days left from 14 days of use"
+      },
       "tags": [
         "FastAPI",
         "Next.js",
         "PostgreSQL",
         "Docker"
       ],
+      "media": [],
       "links": {
         "demo": null,
         "repo": "https://github.com/renecano/home-inventory-system"
       },
       "src": [
-        "hi.what"
+        "hi.what",
+        "hi.dates",
+        "hi.predict"
+      ]
+    },
+    {
+      "slug": "fork-join-visualizer",
+      "rank": 8,
+      "size": "compact",
+      "areas": [
+        "systems"
+      ],
+      "title": "Fork/Join DAG Visualizer",
+      "subtitle": "Precedence graphs and parallel programming",
+      "badge": "3rd place · Expo Ingenierías 2025",
+      "period": "Aug – Dec 2025",
+      "role": "Repository author",
+      "summary": "A JavaFX tool that lays out precedence graphs by level, generates FORK/JOIN pseudocode and animates its execution.",
+      "fact": {
+        "label": "Output",
+        "value": "Animated FORK/JOIN pseudocode"
+      },
+      "tags": [
+        "Java",
+        "JavaFX",
+        "Graphs",
+        "Concurrency"
+      ],
+      "media": [],
+      "links": {
+        "demo": null,
+        "repo": "https://github.com/renecano/grafos-fork-join-visualizer"
+      },
+      "src": [
+        "ach.forkjoin-3rd",
+        "fj.what",
+        "fj.pseudocode",
+        "fj.dates"
       ]
     },
     {
       "slug": "fakenews-detector",
+      "rank": 9,
+      "size": "compact",
+      "areas": [
+        "ia-ml"
+      ],
       "title": "FakeNewsDetector AI",
+      "subtitle": "News classifier with DistilBERT and heuristics",
+      "badge": null,
+      "period": "Mar 2026",
+      "role": "Sole author",
       "summary": "A news classifier built on a fine-tuned DistilBERT model plus rules that flag pseudoscience, with a Gradio interface.",
+      "fact": {
+        "label": "Model",
+        "value": "DistilBERT + pseudoscience rules"
+      },
       "tags": [
         "DistilBERT",
         "Hugging Face",
         "NLP",
         "Gradio"
       ],
+      "media": [],
       "links": {
         "demo": null,
         "repo": "https://github.com/renecano/FakeNewsDetectorAI"
       },
       "src": [
-        "fn.what"
+        "fn.what",
+        "fn.app",
+        "fn.dates"
+      ]
+    },
+    {
+      "slug": "anfitrion",
+      "rank": 10,
+      "size": "compact",
+      "areas": [
+        "full-stack"
+      ],
+      "title": "Anfitrión",
+      "subtitle": "Tools for a hotel website studio",
+      "badge": null,
+      "period": "Aug 2026",
+      "role": "Studio partner · CRM and site generator",
+      "summary": "Tools for a hotel website studio I run with a partner: a Supabase CRM, a site generator driven by JSON and bilingual landing pages.",
+      "fact": {
+        "label": "Pieces",
+        "value": "CRM · site generator · landing pages"
+      },
+      "tags": [
+        "Next.js",
+        "Supabase",
+        "Entrepreneurship"
+      ],
+      "media": [],
+      "links": {
+        "demo": null,
+        "repo": null
+      },
+      "src": [
+        "an.what",
+        "an.crm",
+        "an.kit",
+        "an.landings",
+        "an.dates"
       ]
     },
     {
       "slug": "neurofocus",
+      "rank": 11,
+      "size": "compact",
+      "areas": [
+        "ia-ml"
+      ],
       "title": "NeuroFocusAI",
+      "subtitle": "Webcam attention monitor",
+      "badge": null,
+      "period": "Mar 2026",
+      "role": "Sole author",
       "summary": "A webcam attention monitor built on MediaPipe: blink rate, head orientation and a session summary written by Gemini.",
+      "fact": {
+        "label": "Signals",
+        "value": "478 face landmarks · EAR · yaw and pitch"
+      },
       "tags": [
         "MediaPipe",
         "OpenCV",
         "Python",
         "Gemini"
       ],
+      "media": [],
       "links": {
         "demo": null,
         "repo": "https://github.com/renecano/NeuroFocusAI"
       },
       "src": [
-        "nf.what"
-      ]
-    },
-    {
-      "slug": "anfitrion",
-      "title": "Anfitrión",
-      "summary": "Tools for a hotel website studio I run with a partner: a Supabase CRM, a site generator driven by JSON and bilingual landing pages.",
-      "tags": [
-        "Next.js",
-        "Supabase",
-        "Entrepreneurship"
-      ],
-      "links": {
-        "demo": null,
-        "repo": null
-      },
-      "src": [
-        "an.what"
+        "nf.what",
+        "nf.rules",
+        "nf.dates"
       ]
     },
     {
       "slug": "ventas-inventario",
+      "rank": 12,
+      "size": "compact",
+      "areas": [
+        "full-stack",
+        "data"
+      ],
       "title": "Sales & inventory",
+      "subtitle": "Streamlit point of sale and inventory",
+      "badge": null,
+      "period": "Nov 2025",
+      "role": "Sole author",
       "summary": "A point-of-sale app for small businesses with PostgreSQL, role-based login and PDF receipts.",
+      "fact": {
+        "label": "Scope",
+        "value": "7 modules · 2 roles"
+      },
       "tags": [
         "Streamlit",
         "PostgreSQL",
         "Python"
       ],
+      "media": [],
       "links": {
         "demo": null,
         "repo": "https://github.com/renecano/ventas-inventario-streamlit"
       },
       "src": [
-        "vs.what"
+        "vs.what",
+        "vs.modules",
+        "vs.dates"
       ]
     },
     {
       "slug": "iot-plant-monitoring",
+      "rank": 13,
+      "size": "compact",
+      "areas": [
+        "systems"
+      ],
       "title": "IoT plant monitoring",
+      "subtitle": "Temperature and humidity with ESP8266 and MQTT",
+      "badge": null,
+      "period": "Dec 2025",
+      "role": "Repository author",
       "summary": "An ESP8266 temperature and humidity sensor that publishes over MQTT, stores readings in SQLite and charts them on a Flask dashboard.",
+      "fact": {
+        "label": "Pipeline",
+        "value": "ESP8266 → MQTT → SQLite → Flask"
+      },
       "tags": [
         "ESP8266",
         "MQTT",
         "Flask",
         "SQLite"
       ],
+      "media": [],
       "links": {
         "demo": null,
         "repo": "https://github.com/renecano/IoT-Plant-Monitoring-System-ESP8266-MQTT-Flask-SQLite"
       },
       "src": [
-        "iot.what"
+        "iot.what",
+        "iot.flow",
+        "iot.dates"
       ]
     }
   ]

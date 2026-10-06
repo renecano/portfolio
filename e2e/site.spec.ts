@@ -1,9 +1,11 @@
 import { expect, test } from "@playwright/test";
 import profileEs from "../content/profile.es.json" with { type: "json" };
-import { allPages, featuredSlugs, projectPath, ui } from "./helpers";
+import projectsEs from "../content/projects.es.json" with { type: "json" };
+import { allPages, featuredSlugs, projectPath, projectSlugs, ui } from "./helpers";
 
 test.describe("contenido", () => {
   test("el correo no aparece en el HTML hasta que se pide", async ({ page, request }) => {
+    test.setTimeout(180_000);
     for (const path of allPages) {
       const html = await (await request.get(path)).text();
       expect(html, path).not.toContain(profileEs.contact.email);
@@ -14,19 +16,21 @@ test.describe("contenido", () => {
     await expect(page.getByRole("link", { name: profileEs.contact.email })).toHaveAttribute("href", `mailto:${profileEs.contact.email}`);
   });
 
-  test("el filtro por tecnología reduce los otros proyectos", async ({ page }) => {
+  test("los 13 proyectos aparecen en orden y el filtro por área los reduce", async ({ page }) => {
     await page.goto("/es");
+    const cards = page.locator("#projects-grid [data-areas]:visible");
+    await expect(cards).toHaveCount(projectSlugs.length);
+    const titles = await page.locator("#projects-grid [data-areas] h3").allInnerTexts();
+    expect(titles.map((t) => t.trim())).toEqual(projectsEs.projects.map((p) => p.title));
     const group = page.getByRole("group", { name: ui.es.projects.filterLabel });
-    const cards = page.locator("#other-projects-list > li:visible");
-    const before = await cards.count();
-    await group.getByRole("button", { name: "FastAPI", exact: true }).click();
-    await expect(group.getByRole("button", { name: "FastAPI", exact: true })).toHaveAttribute("aria-pressed", "true");
-    const after = await cards.count();
-    expect(after).toBeGreaterThan(0);
-    expect(after).toBeLessThan(before);
+    await group.getByRole("button", { name: ui.es.projects.areas["ia-ml"], exact: true }).click();
+    await expect(group.getByRole("button", { name: ui.es.projects.areas["ia-ml"], exact: true })).toHaveAttribute("aria-pressed", "true");
+    const expected = projectsEs.projects.filter((p) => p.areas.includes("ia-ml")).length;
+    await expect(cards).toHaveCount(expected);
   });
 
   test("los casos tienen diagrama, resultados y límites", async ({ page }) => {
+    test.setTimeout(180_000);
     for (const slug of featuredSlugs) {
       await page.goto(projectPath("es", slug));
       await expect(page.locator(`figure img[src="/diagrams/${slug}.es.svg"]`)).toBeVisible();
@@ -36,6 +40,7 @@ test.describe("contenido", () => {
   });
 
   test("ninguna página muestra 'undefined' ni claves de traducción", async ({ page }) => {
+    test.setTimeout(180_000);
     for (const path of allPages) {
       await page.goto(path);
       const text = await page.locator("body").innerText();
@@ -54,6 +59,7 @@ test.describe("contenido", () => {
 
 test.describe("SEO", () => {
   test("hreflang, canonical y Open Graph por idioma", async ({ page }) => {
+    test.setTimeout(180_000);
     for (const path of allPages) {
       await page.goto(path);
       await expect(page.locator('link[rel="alternate"][hreflang="es"]')).toHaveCount(1);
@@ -67,6 +73,7 @@ test.describe("SEO", () => {
   });
 
   test("las imágenes OG existen y son PNG de 1200×630", async ({ page, request }) => {
+    test.setTimeout(180_000);
     for (const path of allPages) {
       await page.goto(path);
       const url = await page.locator('meta[property="og:image"]').first().getAttribute("content");

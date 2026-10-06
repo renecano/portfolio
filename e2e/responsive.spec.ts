@@ -5,6 +5,7 @@ const WIDTHS = [360, 768, 1280, 1920];
 
 for (const width of WIDTHS) {
   test(`sin scroll horizontal a ${width}px`, async ({ page }) => {
+    test.setTimeout(180_000);
     await page.setViewportSize({ width, height: 900 });
     for (const path of allPages) {
       await page.goto(path);

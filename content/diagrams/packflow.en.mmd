@@ -1,0 +1,10 @@
+flowchart LR
+  subgraph env["Gymnasium environment"]
+    Q["Package queue<br/>weight · fragility · delivery order"] --> E["Voxel truck<br/>12 × 6 × 8"]
+    E --> MASK["Action mask<br/>no collisions · support ≥ 80% · weight"]
+  end
+  MASK --> PPO["MaskablePPO agent<br/>3D CNN + MLP"]
+  CUR["Curriculum<br/>5 phases · 4 to 20 packages"] --> PPO
+  PPO -.->|"checkpoint pending"| API["FastAPI service<br/>full solution · WebSocket"]
+  G["Greedy baseline<br/>first valid placement"] --> API
+  API --> UI["React console<br/>react-three-fiber"]

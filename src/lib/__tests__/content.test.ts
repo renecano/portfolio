@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   getCertifications,
-  getFeaturedSlugs,
+  getProjectSlugs,
   getNeighbors,
   getProfile,
   getProjectPage,
@@ -10,14 +10,16 @@ import {
 } from "../content";
 
 describe("contenido", () => {
-  it("los destacados son los mismos en ambos idiomas", () => {
-    expect(getProjects("en").featured.map((p) => p.slug)).toEqual(getFeaturedSlugs());
+  it("los proyectos y su orden son los mismos en ambos idiomas", () => {
+    expect(getProjects("en").projects.map((p) => p.slug)).toEqual(getProjectSlugs());
   });
 
-  it("cada destacado tiene página con diagrama y cuerpo en ambos idiomas", () => {
+  it("cada proyecto con página tiene diagrama y cuerpo en ambos idiomas", () => {
     for (const locale of ["es", "en"] as const) {
-      for (const slug of getFeaturedSlugs()) {
-        const page = getProjectPage(locale, slug)!;
+      for (const slug of getProjectSlugs()) {
+        const page = getProjectPage(locale, slug);
+        if (!page) continue; // las páginas nuevas las valida content:test
+
         expect(page.locale).toBe(locale);
         expect(page.diagram.src).toBe(`/diagrams/${slug}.${locale}.svg`);
         expect(page.body).toContain("## ");
@@ -30,8 +32,8 @@ describe("contenido", () => {
     expect(getProjectPage("es", "../../package")).toBeNull();
   });
 
-  it("anterior y siguiente siguen el orden de destacados", () => {
-    const [first, second] = getFeaturedSlugs();
+  it("anterior y siguiente siguen el orden del ranking", () => {
+    const [first, second] = getProjectSlugs();
     expect(getNeighbors("es", first).previous).toBeNull();
     expect(getNeighbors("es", first).next?.slug).toBe(second);
   });

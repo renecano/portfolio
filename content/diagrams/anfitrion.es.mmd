@@ -1,0 +1,21 @@
+flowchart LR
+  subgraph crm["CRM interno"]
+    C["App Next.js"]:::mine --> SB[("Supabase<br/>tratos · RLS")]:::mine
+    C --> K["Kanban de 5 etapas<br/>tabla · gráficas"]:::mine
+  end
+  subgraph kit["Generador de sitios"]
+    GP["Google Places<br/>ubicación · rating · reseñas"] --> FP["Script de datos"]:::mine
+    FP --> J["JSON por hotel"]:::mine
+    J --> B["Generador<br/>plantilla única"]:::mine
+    B --> S["Sitio estático"]:::mine
+  end
+  L["Landings de demostración<br/>Next.js · ES/EN · WhatsApp"]:::team
+  S --> N["Netlify"]
+  L --> N
+  classDef mine fill:#d9f2e6,stroke:#1f7a52,stroke-width:2px,color:#0b3d27
+  classDef team fill:#eef0f3,stroke:#8a94a3,color:#2b3340
+  subgraph legend["Leyenda"]
+    direction TB
+    L1["Lo construí yo"]:::mine
+    L2["Entre mi socio y yo"]:::team
+  end

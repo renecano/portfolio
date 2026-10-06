@@ -2,53 +2,87 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Tokens de la dirección A (Hoja técnica). Contrastes verificados con axe en los tests e2e. */
+/*
+ * Dirección "Nocturno eléctrico" (oscuro por defecto) con bloques de color del bento.
+ * El modo claro es la alternativa. Contrastes verificados con axe en los tests e2e.
+ */
 :root {
-  --bg: #f4f6f5;
+  --bg: #f6f5ff;
+  --bg-soft: #efedfb;
   --surface: #ffffff;
-  --ink: #111417;
-  --muted: #4a5560;
-  --line: #d5dbdf;
-  --line-strong: #111417;
-  --accent: #0b6e4c;
+  --surface-2: #f3f1fd;
+  --ink: #14112b;
+  --muted: #4d4a6b;
+  --line: #e2def4;
+  --accent: #5b3fe0;
   --accent-ink: #ffffff;
-  --chip: #e6ece9;
+  --chip: #eeeaff;
+  --chip-ink: #4a2fd0;
   --paper: #ffffff;
+  --halo-1: rgba(124, 92, 255, 0.22);
+  --halo-2: rgba(6, 182, 212, 0.18);
+  --header: rgba(246, 245, 255, 0.86);
+  --shadow-card: 0 1px 2px rgba(20, 17, 43, 0.05), 0 18px 44px -18px rgba(40, 30, 110, 0.28);
+  --shadow-soft: 0 8px 24px -12px rgba(40, 30, 110, 0.22);
+  --shadow-glow: 0 12px 36px -10px rgba(91, 63, 224, 0.45);
   color-scheme: light;
 }
 
 .dark {
-  --bg: #0d1112;
-  --surface: #151b1d;
-  --ink: #e8edea;
-  --muted: #a3b0ab;
-  --line: #2a3336;
-  --line-strong: #e8edea;
-  --accent: #3dd39b;
-  --accent-ink: #06291c;
-  --chip: #1e2729;
-  /* Los diagramas son claros: en modo oscuro se montan sobre papel claro. */
-  --paper: #eef1ef;
+  --bg: #0a0e1f;
+  --bg-soft: #0e1328;
+  --surface: #121834;
+  --surface-2: #182044;
+  --ink: #eef1ff;
+  --muted: #a9b2d6;
+  --line: #262e52;
+  --accent: #b3a7ff;
+  --accent-ink: #ffffff;
+  --chip: #241f4d;
+  --chip-ink: #c9c0ff;
+  /* Los diagramas son claros: se montan sobre papel claro también en modo oscuro. */
+  --paper: #eef0fb;
+  --halo-1: rgba(124, 92, 255, 0.32);
+  --halo-2: rgba(6, 182, 212, 0.22);
+  --header: rgba(10, 14, 31, 0.82);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 22px 50px -20px rgba(0, 0, 0, 0.75);
+  --shadow-soft: 0 10px 30px -14px rgba(0, 0, 0, 0.65);
+  --shadow-glow: 0 12px 40px -8px rgba(124, 92, 255, 0.55);
   color-scheme: dark;
 }
 
 @theme inline {
-  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), var(--font-manrope), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", monospace;
   --color-bg: var(--bg);
+  --color-bg-soft: var(--bg-soft);
   --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
-  --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-chip: var(--chip);
+  --color-chip-ink: var(--chip-ink);
   --color-paper: var(--paper);
+  --shadow-card: var(--shadow-card);
+  --shadow-soft: var(--shadow-soft);
+  --shadow-glow: var(--shadow-glow);
+}
+
+@theme {
+  /* Bloques del bento: texto oscuro sobre color (contraste ≥ 5:1 en ambos temas). */
+  --color-coral: #ff6b4a;
+  --color-sun: #ffc93c;
+  --color-mint: #5ee6b5;
+  --color-violet: #b9a8ff;
+  --color-night: #1a1430;
 }
 
 html {
-  scroll-padding-top: 1.5rem;
+  scroll-padding-top: 6.5rem;
 }
 
 body {
@@ -64,27 +98,57 @@ body {
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: #6d4aff;
+  color: #ffffff;
+}
+
+/* Degradado de marca. Los extremos están oscurecidos para que el texto blanco pase AA. */
+.bg-brand {
+  background-image: linear-gradient(135deg, #6d4aff 0%, #2563eb 55%, #0e7490 100%);
+}
+.text-brand {
+  background-image: linear-gradient(120deg, #8b6cff 0%, #3b82f6 50%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+:root:not(.dark) .text-brand {
+  background-image: linear-gradient(120deg, #5b3fe0 0%, #1d4ed8 55%, #0e7490 100%);
+}
+
+/* Halos del hero: gradientes radiales (sin filtros costosos). */
+.halos {
+  background-image:
+    radial-gradient(48rem 32rem at 88% -10%, var(--halo-1), transparent 60%),
+    radial-gradient(36rem 28rem at -8% 70%, var(--halo-2), transparent 60%);
 }
 
 .skip-link {
   position: absolute;
   left: 1rem;
   top: -4rem;
-  z-index: 50;
+  z-index: 60;
   padding: 0.75rem 1rem;
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-weight: 600;
+  border-radius: 12px;
+  background: #6d4aff;
+  color: #ffffff;
+  font-weight: 700;
 }
 .skip-link:focus {
   top: 1rem;
 }
 
-/* Entrada sutil; desaparece con prefers-reduced-motion. Solo desplaza (sin opacidad 0):
-   así el texto del hero cuenta para el LCP desde el primer pintado. */
+/* Tarjetas que se elevan; sin movimiento con prefers-reduced-motion. */
+.lift {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
 @media (prefers-reduced-motion: no-preference) {
+  .lift:hover {
+    transform: translateY(-6px);
+  }
   .rise {
     animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
@@ -93,6 +157,7 @@ body {
   .rise-3 { animation-delay: 0.24s; }
 }
 
+/* Solo desplaza (sin opacidad 0) para no retrasar el LCP. */
 @keyframes rise {
   from {
     transform: translateY(12px);
@@ -120,18 +185,30 @@ body {
 }
 
 /* Cuerpo de los casos de estudio (Markdown). */
+.prose-case {
+  font-size: 1.0625rem;
+}
 .prose-case h2 {
-  margin-top: 3.5rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--line-strong);
-  font-size: 1.625rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  margin-top: 3.25rem;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.prose-case h2::after {
+  content: "";
+  display: block;
+  margin-top: 0.6rem;
+  width: 3.5rem;
+  height: 4px;
+  border-radius: 4px;
+  background-image: linear-gradient(90deg, #6d4aff, #06b6d4);
 }
 .prose-case p,
 .prose-case ul {
-  margin-top: 1.25rem;
-  max-width: 68ch;
+  margin-top: 1.1rem;
+  max-width: 70ch;
+  line-height: 1.75;
 }
 .prose-case ul {
   list-style: none;
@@ -139,31 +216,35 @@ body {
 }
 .prose-case li {
   position: relative;
-  padding-left: 1.5rem;
-  margin-top: 0.6rem;
+  padding-left: 1.6rem;
+  margin-top: 0.65rem;
 }
 .prose-case li::before {
   content: "";
   position: absolute;
-  left: 0.2rem;
-  top: 0.75em;
-  width: 0.55rem;
-  height: 1px;
-  background: var(--accent);
+  left: 0.25rem;
+  top: 0.7em;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background-image: linear-gradient(135deg, #8b6cff, #06b6d4);
 }
 .prose-case a {
   color: var(--accent);
+  font-weight: 600;
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-underline-offset: 4px;
 }
 .prose-case code {
   font-family: var(--font-mono);
-  font-size: 0.9em;
-  padding: 0.1em 0.35em;
+  font-size: 0.88em;
+  padding: 0.12em 0.4em;
+  border-radius: 6px;
   background: var(--chip);
+  color: var(--chip-ink);
 }
 .prose-case strong {
-  font-weight: 600;
+  font-weight: 700;
 }
 .prose-case table {
   width: 100%;
@@ -173,7 +254,7 @@ body {
 .prose-case th,
 .prose-case td {
   text-align: left;
-  padding: 0.7rem 1rem 0.7rem 0;
+  padding: 0.75rem 1rem;
   border-bottom: 1px solid var(--line);
   white-space: nowrap;
 }
@@ -184,7 +265,7 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--muted);
-  border-bottom-color: var(--line-strong);
+  background: var(--surface-2);
 }
 .prose-case td:not(:first-child) {
   font-family: var(--font-mono);

@@ -25,7 +25,8 @@
     "themeLight": "Light",
     "themeDark": "Dark",
     "menuOpen": "Open menu",
-    "menuClose": "Close menu"
+    "menuClose": "Close menu",
+    "monogram": "rc"
   },
   "hero": {
     "ctaCv": "Download CV",
@@ -61,7 +62,17 @@
     "filterCount": "{count, plural, one {# project} other {# projects}}",
     "mediaLabel": "Image for project {title}",
     "filterMore": "+{count} technologies",
-    "filterLess": "Show fewer"
+    "filterLess": "Show fewer",
+    "areas": {
+      "ia-ml": "AI / ML",
+      "full-stack": "Full-stack",
+      "data": "Data",
+      "hackathon": "Hackathons",
+      "systems": "Systems & IoT"
+    },
+    "title": "Projects",
+    "countNote": "{count} projects · ordered by relevance",
+    "rank": "No. {rank}"
   },
   "chat": {
     "title": "Talk to René",

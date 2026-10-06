@@ -1,0 +1,12 @@
+flowchart LR
+  subgraph train["Entrenamiento"]
+    D["Dataset ISOT<br/>Fake.csv · True.csv"] --> PR["Preparación<br/>5,000 artículos por clase"]
+    PR --> TR["Fine-tune DistilBERT<br/>2 clases: REAL · FAKE"]
+  end
+  subgraph app["App"]
+    IN["Texto de la noticia"] --> PP["Preprocesamiento<br/>limpieza · señales · pseudociencia"]
+    PP --> F["Fusión<br/>modelo + reglas"]
+    FB["Respaldo<br/>modelos públicos · solo reglas"] -.-> F
+    F --> UI["Gradio<br/>Confiable · Dudosa · Falsa"]
+  end
+  TR --> F

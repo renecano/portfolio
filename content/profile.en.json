@@ -3,31 +3,58 @@
   "meta": {
     "title": "René Cano · Computer Technologies Engineering",
     "description": "Portfolio of René Cano, Computer Technologies Engineering student at Tec de Monterrey: reinforcement learning, applied AI and full-stack development, with demos, code and results.",
-    "src": ["profile.degree", "profile.interests"]
+    "src": [
+      "profile.degree",
+      "profile.interests"
+    ]
   },
   "hero": {
     "name": "René Cano",
     "role": "Computer Technologies Engineering student · Tec de Monterrey, Toluca campus",
     "tagline": "I build reinforcement learning, applied AI and full-stack systems you can actually check: a demo, the code and the results.",
-    "src": ["profile.name", "profile.degree", "profile.campus", "profile.interests"]
+    "src": [
+      "profile.name",
+      "profile.degree",
+      "profile.campus",
+      "profile.interests"
+    ],
+    "headline": "Reinforcement learning, applied AI and full-stack."
   },
   "about": {
     "paragraphs": [
       {
         "text": "I study Computer Technologies Engineering at Tec de Monterrey, Toluca campus. I like turning theory into systems that work: reinforcement learning agents, full-stack apps with AI inside, and well-designed databases.",
-        "src": ["profile.degree", "profile.campus", "profile.interests"]
+        "src": [
+          "profile.degree",
+          "profile.campus",
+          "profile.interests"
+        ]
       },
       {
         "text": "My main project is UrbanMind X, a PPO-based traffic light controller for a Toluca intersection simulated in SUMO, which won 1st place at Expo Ingenierías 2026. Before that, a graph-based parallel programming visualizer took 3rd place at the December 2025 edition.",
-        "src": ["ach.urbanmindx-1st", "ach.forkjoin-3rd", "umx.intersection"]
+        "src": [
+          "ach.urbanmindx-1st",
+          "ach.forkjoin-3rd",
+          "umx.intersection"
+        ]
       },
       {
         "text": "I work well in teams and on real briefs: I coordinated the database for CESVI RAT, built for CESVI México; I built the process domain of LivHire at LiverHack 2026 for El Puerto de Liverpool; I hardened AgentBuyer's security after the NextWave Hackathon 2026; and I took part in the World Bank Small AI for Development challenge, where my team placed 4th in the Mexico hub.",
-        "src": ["exp.cesvi-role", "lh.mine", "ach.liverhack", "ab.snapshot", "ach.nextwave", "ach.helada-4th"]
+        "src": [
+          "exp.cesvi-role",
+          "lh.mine",
+          "ach.liverhack",
+          "ab.snapshot",
+          "ach.nextwave",
+          "ach.helada-4th"
+        ]
       },
       {
         "text": "I hold 12 Oracle University certifications, 3 of them at Professional level (generative AI, data science and Autonomous Database), plus Cisco's CCNA: Introduction to Networks course.",
-        "src": ["ach.oracle-count", "ach.ccna"]
+        "src": [
+          "ach.oracle-count",
+          "ach.ccna"
+        ]
       }
     ]
   },
@@ -39,7 +66,10 @@
       "start": null,
       "end": null,
       "status": "In progress",
-      "src": ["profile.degree", "profile.campus"]
+      "src": [
+        "profile.degree",
+        "profile.campus"
+      ]
     }
   ],
   "experience": [
@@ -49,10 +79,25 @@
       "period": "Feb – Apr 2026",
       "projectSlug": "cesvi-rat",
       "bullets": [
-        { "text": "Designed the 54-table schema across 7 functional groups and documented it in a data dictionary.", "src": ["cs.schema", "cs.dictionary"] },
-        { "text": "Wrote the 6 migrations and the Eloquent models; 50 of my 54 models made it unchanged into the team's backend.", "src": ["cs.migrations", "cs.models"] }
+        {
+          "text": "Designed the 54-table schema across 7 functional groups and documented it in a data dictionary.",
+          "src": [
+            "cs.schema",
+            "cs.dictionary"
+          ]
+        },
+        {
+          "text": "Wrote the 6 migrations and the Eloquent models; 50 of my 54 models made it unchanged into the team's backend.",
+          "src": [
+            "cs.migrations",
+            "cs.models"
+          ]
+        }
       ],
-      "src": ["exp.cesvi-role", "exp.cesvi-dates"]
+      "src": [
+        "exp.cesvi-role",
+        "exp.cesvi-dates"
+      ]
     },
     {
       "title": "Backend developer, process domain",
@@ -60,10 +105,23 @@
       "period": "Sep 2026",
       "projectSlug": "livhire",
       "bullets": [
-        { "text": "Built the Supabase schema with RLS, the 6-stage state machine and the business-day SLA engine.", "src": ["lh.mine", "lh.rls"] },
-        { "text": "Team of 4; my part was ~28% of the project's lines.", "src": ["lh.share"] }
+        {
+          "text": "Built the Supabase schema with RLS, the 6-stage state machine and the business-day SLA engine.",
+          "src": [
+            "lh.mine",
+            "lh.rls"
+          ]
+        },
+        {
+          "text": "Team of 4; my part was ~28% of the project's lines.",
+          "src": [
+            "lh.share"
+          ]
+        }
       ],
-      "src": ["ach.liverhack"]
+      "src": [
+        "ach.liverhack"
+      ]
     },
     {
       "title": "Co-developer and security hardening",
@@ -71,10 +129,26 @@
       "period": "Aug – Sep 2026",
       "projectSlug": "agentbuyer",
       "bullets": [
-        { "text": "During the hackathon: the mandate and verification API, Mission Control and the mandate creation screen.", "src": ["ab.team-share"] },
-        { "text": "Afterwards: OTP and JWT authentication with roles, a fail-closed signature verifier, and 68 to 231 tests with green CI.", "src": ["ab.auth", "ab.sigfix", "ab.tests", "ab.ci"] }
+        {
+          "text": "During the hackathon: the mandate and verification API, Mission Control and the mandate creation screen.",
+          "src": [
+            "ab.team-share"
+          ]
+        },
+        {
+          "text": "Afterwards: OTP and JWT authentication with roles, a fail-closed signature verifier, and 68 to 231 tests with green CI.",
+          "src": [
+            "ab.auth",
+            "ab.sigfix",
+            "ab.tests",
+            "ab.ci"
+          ]
+        }
       ],
-      "src": ["ach.nextwave", "ab.snapshot"]
+      "src": [
+        "ach.nextwave",
+        "ab.snapshot"
+      ]
     },
     {
       "title": "Problem statement, storytelling and field testing",
@@ -82,27 +156,167 @@
       "period": "Oct 2026",
       "projectSlug": null,
       "bullets": [
-        { "text": "Wrote the problem statement and the video script, and tested the app on phones with farmers.", "src": ["hl.role"] },
-        { "text": "4th place in the Mexico hub.", "src": ["ach.helada-4th"] }
+        {
+          "text": "Wrote the problem statement and the video script, and tested the app on phones with farmers.",
+          "src": [
+            "hl.role"
+          ]
+        },
+        {
+          "text": "4th place in the Mexico hub.",
+          "src": [
+            "ach.helada-4th"
+          ]
+        }
       ],
-      "src": ["hl.context"]
+      "src": [
+        "hl.context"
+      ]
     }
   ],
   "achievements": [
-    { "title": "1st place, Expo Ingenierías 2026", "detail": "UrbanMind X, Tec de Monterrey Toluca campus (February–June 2026).", "date": "2026-06", "evidence": null, "src": ["ach.urbanmindx-1st"] },
-    { "title": "4th place, Mexico hub, World Bank Small AI for Development", "detail": "Helada, with team SysCallOx4 (Hack-Nation, October 3–4, 2026).", "date": "2026-10", "evidence": null, "src": ["ach.helada-4th", "hl.context"] },
-    { "title": "3rd place, Digital Prototype Development, Expo Ingenierías", "detail": "Precedence-graph visualizer for parallel programming (August–December 2025).", "date": "2025-12", "evidence": "expo-ingenierias-2025-pd03-3rd-place", "src": ["ach.forkjoin-3rd"] },
-    { "title": "NextWave Hackathon 2026", "detail": "24 hours building AI agents, Mexico City (August 29–30, 2026).", "date": "2026-08", "evidence": "nextwave-hackathon-2026-participation", "src": ["ach.nextwave"] },
-    { "title": "LiverHack 2026", "detail": "El Puerto de Liverpool's talent acquisition challenge.", "date": "2026-09", "evidence": null, "src": ["ach.liverhack"] },
-    { "title": "The Warriors recognition", "detail": "For technological innovation and programming and robotics skills (April 3, 2025).", "date": "2025-04", "evidence": "the-warriors-recognition-2025", "src": ["ach.warriors"] }
+    {
+      "title": "1st place, Expo Ingenierías 2026",
+      "detail": "UrbanMind X, Tec de Monterrey Toluca campus (February–June 2026).",
+      "date": "2026-06",
+      "evidence": null,
+      "src": [
+        "ach.urbanmindx-1st"
+      ]
+    },
+    {
+      "title": "4th place, Mexico hub, World Bank Small AI for Development",
+      "detail": "Helada, with team SysCallOx4 (Hack-Nation, October 3–4, 2026).",
+      "date": "2026-10",
+      "evidence": null,
+      "src": [
+        "ach.helada-4th",
+        "hl.context"
+      ]
+    },
+    {
+      "title": "3rd place, Digital Prototype Development, Expo Ingenierías",
+      "detail": "Precedence-graph visualizer for parallel programming (August–December 2025).",
+      "date": "2025-12",
+      "evidence": "expo-ingenierias-2025-pd03-3rd-place",
+      "src": [
+        "ach.forkjoin-3rd"
+      ]
+    },
+    {
+      "title": "NextWave Hackathon 2026",
+      "detail": "24 hours building AI agents, Mexico City (August 29–30, 2026).",
+      "date": "2026-08",
+      "evidence": "nextwave-hackathon-2026-participation",
+      "src": [
+        "ach.nextwave"
+      ]
+    },
+    {
+      "title": "LiverHack 2026",
+      "detail": "El Puerto de Liverpool's talent acquisition challenge.",
+      "date": "2026-09",
+      "evidence": null,
+      "src": [
+        "ach.liverhack"
+      ]
+    },
+    {
+      "title": "The Warriors recognition",
+      "detail": "For technological innovation and programming and robotics skills (April 3, 2025).",
+      "date": "2025-04",
+      "evidence": "the-warriors-recognition-2025",
+      "src": [
+        "ach.warriors"
+      ]
+    }
   ],
   "skills": [
-    { "group": "Languages", "items": ["Python", "TypeScript", "JavaScript", "Java", "PHP", "SQL", "C++ (ESP8266)"], "src": ["sk.languages"] },
-    { "group": "AI & machine learning", "items": ["Stable-Baselines3", "Gymnasium", "SUMO / TraCI", "PyTorch", "Hugging Face Transformers", "MediaPipe", "OpenCV", "LLM APIs (OpenAI, Gemini)"], "src": ["sk.ml"] },
-    { "group": "Web & backend", "items": ["Next.js", "React", "FastAPI", "Flask", "Streamlit", "Lumen / Laravel", "Tailwind CSS"], "src": ["sk.web"] },
-    { "group": "Data", "items": ["PostgreSQL", "MySQL", "SQLite", "Supabase (RLS)", "Relational modeling"], "src": ["sk.data"] },
-    { "group": "Infrastructure & quality", "items": ["Git & GitHub", "GitHub Actions", "Docker", "Vercel", "Netlify", "pytest"], "src": ["sk.infra", "ab.ci"] },
-    { "group": "Security", "items": ["OTP & JWT", "Ed25519 signatures", "Role- and owner-based access control"], "src": ["sk.security"] }
+    {
+      "group": "Languages",
+      "items": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Java",
+        "PHP",
+        "SQL",
+        "C++ (ESP8266)"
+      ],
+      "src": [
+        "sk.languages"
+      ]
+    },
+    {
+      "group": "AI & machine learning",
+      "items": [
+        "Stable-Baselines3",
+        "Gymnasium",
+        "SUMO / TraCI",
+        "PyTorch",
+        "Hugging Face Transformers",
+        "MediaPipe",
+        "OpenCV",
+        "LLM APIs (OpenAI, Gemini)"
+      ],
+      "src": [
+        "sk.ml"
+      ]
+    },
+    {
+      "group": "Web & backend",
+      "items": [
+        "Next.js",
+        "React",
+        "FastAPI",
+        "Flask",
+        "Streamlit",
+        "Lumen / Laravel",
+        "Tailwind CSS"
+      ],
+      "src": [
+        "sk.web"
+      ]
+    },
+    {
+      "group": "Data",
+      "items": [
+        "PostgreSQL",
+        "MySQL",
+        "SQLite",
+        "Supabase (RLS)",
+        "Relational modeling"
+      ],
+      "src": [
+        "sk.data"
+      ]
+    },
+    {
+      "group": "Infrastructure & quality",
+      "items": [
+        "Git & GitHub",
+        "GitHub Actions",
+        "Docker",
+        "Vercel",
+        "Netlify",
+        "pytest"
+      ],
+      "src": [
+        "sk.infra",
+        "ab.ci"
+      ]
+    },
+    {
+      "group": "Security",
+      "items": [
+        "OTP & JWT",
+        "Ed25519 signatures",
+        "Role- and owner-based access control"
+      ],
+      "src": [
+        "sk.security"
+      ]
+    }
   ],
   "certificationsIntro": {
     "text": "Certifications and courses with their issuer and date. Those with a verification link include it.",
@@ -112,6 +326,46 @@
     "email": "renecano.f@gmail.com",
     "linkedin": "https://www.linkedin.com/in/rene-emiliano-cano-fuentes",
     "github": "https://github.com/renecano",
-    "src": ["profile.contact"]
-  }
+    "src": [
+      "profile.contact"
+    ]
+  },
+  "highlights": [
+    {
+      "big": "1st",
+      "title": "Expo Ingenierías 2026",
+      "meta": "UrbanMind X · Tec Toluca campus",
+      "tone": "coral",
+      "src": [
+        "ach.urbanmindx-1st"
+      ]
+    },
+    {
+      "big": "4th",
+      "title": "Mexico hub · World Bank",
+      "meta": "Helada · Hack-Nation 2026",
+      "tone": "sun",
+      "src": [
+        "ach.helada-4th"
+      ]
+    },
+    {
+      "big": "3rd",
+      "title": "Expo Ingenierías 2025",
+      "meta": "Digital prototype · graphs",
+      "tone": "mint",
+      "src": [
+        "ach.forkjoin-3rd"
+      ]
+    },
+    {
+      "big": "12",
+      "title": "Oracle certifications",
+      "meta": "3 at Professional level",
+      "tone": "violet",
+      "src": [
+        "ach.oracle-count"
+      ]
+    }
+  ]
 }

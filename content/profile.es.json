@@ -3,31 +3,58 @@
   "meta": {
     "title": "René Cano · Ingeniería en Tecnologías Computacionales",
     "description": "Portafolio de René Cano, estudiante de ITC en el Tec de Monterrey: aprendizaje por refuerzo, IA aplicada y desarrollo full-stack, con demos, código y resultados.",
-    "src": ["profile.degree", "profile.interests"]
+    "src": [
+      "profile.degree",
+      "profile.interests"
+    ]
   },
   "hero": {
     "name": "René Cano",
     "role": "Estudiante de Ingeniería en Tecnologías Computacionales · Tec de Monterrey, Campus Toluca",
     "tagline": "Construyo sistemas de aprendizaje por refuerzo, IA aplicada y software full-stack que se pueden probar: demo, código y resultados.",
-    "src": ["profile.name", "profile.degree", "profile.campus", "profile.interests"]
+    "src": [
+      "profile.name",
+      "profile.degree",
+      "profile.campus",
+      "profile.interests"
+    ],
+    "headline": "Aprendizaje por refuerzo, IA aplicada y full-stack."
   },
   "about": {
     "paragraphs": [
       {
         "text": "Estudio Ingeniería en Tecnologías Computacionales en el Tec de Monterrey, Campus Toluca. Me interesa llevar la teoría a sistemas que funcionen: agentes de aprendizaje por refuerzo, aplicaciones full-stack con IA y bases de datos bien diseñadas.",
-        "src": ["profile.degree", "profile.campus", "profile.interests"]
+        "src": [
+          "profile.degree",
+          "profile.campus",
+          "profile.interests"
+        ]
       },
       {
         "text": "Mi proyecto principal es UrbanMind X, un control de semáforos con PPO sobre una intersección de Toluca simulada en SUMO, que ganó el 1er lugar en la Expo Ingenierías 2026. Antes, un visualizador de programación paralela con grafos obtuvo el 3er lugar en la edición de diciembre de 2025.",
-        "src": ["ach.urbanmindx-1st", "ach.forkjoin-3rd", "umx.intersection"]
+        "src": [
+          "ach.urbanmindx-1st",
+          "ach.forkjoin-3rd",
+          "umx.intersection"
+        ]
       },
       {
         "text": "Trabajo bien en equipo y con retos reales: coordiné la base de datos de CESVI RAT para CESVI México, construí el dominio de proceso de LivHire en LiverHack 2026 para El Puerto de Liverpool, endurecí la seguridad de AgentBuyer después del NextWave Hackathon 2026 y participé en el reto Small AI for Development del Banco Mundial, donde mi equipo quedó en 4º lugar del hub de México.",
-        "src": ["exp.cesvi-role", "lh.mine", "ach.liverhack", "ab.snapshot", "ach.nextwave", "ach.helada-4th"]
+        "src": [
+          "exp.cesvi-role",
+          "lh.mine",
+          "ach.liverhack",
+          "ab.snapshot",
+          "ach.nextwave",
+          "ach.helada-4th"
+        ]
       },
       {
         "text": "Tengo 12 certificaciones de Oracle University, 3 de nivel Professional (IA generativa, ciencia de datos y Autonomous Database), y el curso CCNA: Introducción a las redes de Cisco.",
-        "src": ["ach.oracle-count", "ach.ccna"]
+        "src": [
+          "ach.oracle-count",
+          "ach.ccna"
+        ]
       }
     ]
   },
@@ -39,7 +66,10 @@
       "start": null,
       "end": null,
       "status": "En curso",
-      "src": ["profile.degree", "profile.campus"]
+      "src": [
+        "profile.degree",
+        "profile.campus"
+      ]
     }
   ],
   "experience": [
@@ -49,10 +79,25 @@
       "period": "Feb – abr 2026",
       "projectSlug": "cesvi-rat",
       "bullets": [
-        { "text": "Diseñé el esquema de 54 tablas en 7 grupos funcionales y lo documenté en un diccionario de datos.", "src": ["cs.schema", "cs.dictionary"] },
-        { "text": "Escribí las 6 migraciones y los modelos Eloquent; 50 de mis 54 modelos llegaron sin cambios al backend del equipo.", "src": ["cs.migrations", "cs.models"] }
+        {
+          "text": "Diseñé el esquema de 54 tablas en 7 grupos funcionales y lo documenté en un diccionario de datos.",
+          "src": [
+            "cs.schema",
+            "cs.dictionary"
+          ]
+        },
+        {
+          "text": "Escribí las 6 migraciones y los modelos Eloquent; 50 de mis 54 modelos llegaron sin cambios al backend del equipo.",
+          "src": [
+            "cs.migrations",
+            "cs.models"
+          ]
+        }
       ],
-      "src": ["exp.cesvi-role", "exp.cesvi-dates"]
+      "src": [
+        "exp.cesvi-role",
+        "exp.cesvi-dates"
+      ]
     },
     {
       "title": "Desarrollador backend, dominio de proceso",
@@ -60,10 +105,23 @@
       "period": "Sep 2026",
       "projectSlug": "livhire",
       "bullets": [
-        { "text": "Construí el esquema en Supabase con RLS, la máquina de estados de 6 etapas y el motor de SLA en días hábiles.", "src": ["lh.mine", "lh.rls"] },
-        { "text": "Equipo de 4; mi parte fue ~28% de las líneas del proyecto.", "src": ["lh.share"] }
+        {
+          "text": "Construí el esquema en Supabase con RLS, la máquina de estados de 6 etapas y el motor de SLA en días hábiles.",
+          "src": [
+            "lh.mine",
+            "lh.rls"
+          ]
+        },
+        {
+          "text": "Equipo de 4; mi parte fue ~28% de las líneas del proyecto.",
+          "src": [
+            "lh.share"
+          ]
+        }
       ],
-      "src": ["ach.liverhack"]
+      "src": [
+        "ach.liverhack"
+      ]
     },
     {
       "title": "Co-desarrollador y hardening de seguridad",
@@ -71,10 +129,26 @@
       "period": "Ago – sep 2026",
       "projectSlug": "agentbuyer",
       "bullets": [
-        { "text": "En el hackatón: API de mandatos y verificación, Mission Control y la pantalla de creación de mandatos.", "src": ["ab.team-share"] },
-        { "text": "Después: autenticación OTP y JWT con roles, verificador de firmas fail-closed y de 68 a 231 tests con CI en verde.", "src": ["ab.auth", "ab.sigfix", "ab.tests", "ab.ci"] }
+        {
+          "text": "En el hackatón: API de mandatos y verificación, Mission Control y la pantalla de creación de mandatos.",
+          "src": [
+            "ab.team-share"
+          ]
+        },
+        {
+          "text": "Después: autenticación OTP y JWT con roles, verificador de firmas fail-closed y de 68 a 231 tests con CI en verde.",
+          "src": [
+            "ab.auth",
+            "ab.sigfix",
+            "ab.tests",
+            "ab.ci"
+          ]
+        }
       ],
-      "src": ["ach.nextwave", "ab.snapshot"]
+      "src": [
+        "ach.nextwave",
+        "ab.snapshot"
+      ]
     },
     {
       "title": "Problem statement, narrativa y pruebas de campo",
@@ -82,27 +156,167 @@
       "period": "Oct 2026",
       "projectSlug": null,
       "bullets": [
-        { "text": "Redacté el problem statement y el guion del video, y probé la app en teléfono con productores.", "src": ["hl.role"] },
-        { "text": "4º lugar en el hub de México.", "src": ["ach.helada-4th"] }
+        {
+          "text": "Redacté el problem statement y el guion del video, y probé la app en teléfono con productores.",
+          "src": [
+            "hl.role"
+          ]
+        },
+        {
+          "text": "4º lugar en el hub de México.",
+          "src": [
+            "ach.helada-4th"
+          ]
+        }
       ],
-      "src": ["hl.context"]
+      "src": [
+        "hl.context"
+      ]
     }
   ],
   "achievements": [
-    { "title": "1er lugar, Expo Ingenierías 2026", "detail": "UrbanMind X, Tec de Monterrey Campus Toluca (febrero–junio 2026).", "date": "2026-06", "evidence": null, "src": ["ach.urbanmindx-1st"] },
-    { "title": "4º lugar, hub de México, World Bank Small AI for Development", "detail": "Helada, con el equipo SysCallOx4 (Hack-Nation, 3–4 de octubre de 2026).", "date": "2026-10", "evidence": null, "src": ["ach.helada-4th", "hl.context"] },
-    { "title": "3er lugar, Desarrollo de prototipo digital, Expo Ingenierías", "detail": "Visualizador de grafos de precedencia para programación paralela (agosto–diciembre 2025).", "date": "2025-12", "evidence": "expo-ingenierias-2025-pd03-3rd-place", "src": ["ach.forkjoin-3rd"] },
-    { "title": "NextWave Hackathon 2026", "detail": "24 horas construyendo agentes de IA, Ciudad de México (29–30 de agosto de 2026).", "date": "2026-08", "evidence": "nextwave-hackathon-2026-participation", "src": ["ach.nextwave"] },
-    { "title": "LiverHack 2026", "detail": "Reto de atracción de talento de El Puerto de Liverpool.", "date": "2026-09", "evidence": null, "src": ["ach.liverhack"] },
-    { "title": "Reconocimiento The Warriors", "detail": "Por innovación tecnológica y habilidades en programación y robótica (3 de abril de 2025).", "date": "2025-04", "evidence": "the-warriors-recognition-2025", "src": ["ach.warriors"] }
+    {
+      "title": "1er lugar, Expo Ingenierías 2026",
+      "detail": "UrbanMind X, Tec de Monterrey Campus Toluca (febrero–junio 2026).",
+      "date": "2026-06",
+      "evidence": null,
+      "src": [
+        "ach.urbanmindx-1st"
+      ]
+    },
+    {
+      "title": "4º lugar, hub de México, World Bank Small AI for Development",
+      "detail": "Helada, con el equipo SysCallOx4 (Hack-Nation, 3–4 de octubre de 2026).",
+      "date": "2026-10",
+      "evidence": null,
+      "src": [
+        "ach.helada-4th",
+        "hl.context"
+      ]
+    },
+    {
+      "title": "3er lugar, Desarrollo de prototipo digital, Expo Ingenierías",
+      "detail": "Visualizador de grafos de precedencia para programación paralela (agosto–diciembre 2025).",
+      "date": "2025-12",
+      "evidence": "expo-ingenierias-2025-pd03-3rd-place",
+      "src": [
+        "ach.forkjoin-3rd"
+      ]
+    },
+    {
+      "title": "NextWave Hackathon 2026",
+      "detail": "24 horas construyendo agentes de IA, Ciudad de México (29–30 de agosto de 2026).",
+      "date": "2026-08",
+      "evidence": "nextwave-hackathon-2026-participation",
+      "src": [
+        "ach.nextwave"
+      ]
+    },
+    {
+      "title": "LiverHack 2026",
+      "detail": "Reto de atracción de talento de El Puerto de Liverpool.",
+      "date": "2026-09",
+      "evidence": null,
+      "src": [
+        "ach.liverhack"
+      ]
+    },
+    {
+      "title": "Reconocimiento The Warriors",
+      "detail": "Por innovación tecnológica y habilidades en programación y robótica (3 de abril de 2025).",
+      "date": "2025-04",
+      "evidence": "the-warriors-recognition-2025",
+      "src": [
+        "ach.warriors"
+      ]
+    }
   ],
   "skills": [
-    { "group": "Lenguajes", "items": ["Python", "TypeScript", "JavaScript", "Java", "PHP", "SQL", "C++ (ESP8266)"], "src": ["sk.languages"] },
-    { "group": "IA y machine learning", "items": ["Stable-Baselines3", "Gymnasium", "SUMO / TraCI", "PyTorch", "Hugging Face Transformers", "MediaPipe", "OpenCV", "APIs de LLM (OpenAI, Gemini)"], "src": ["sk.ml"] },
-    { "group": "Web y backend", "items": ["Next.js", "React", "FastAPI", "Flask", "Streamlit", "Lumen / Laravel", "Tailwind CSS"], "src": ["sk.web"] },
-    { "group": "Datos", "items": ["PostgreSQL", "MySQL", "SQLite", "Supabase (RLS)", "Modelado relacional"], "src": ["sk.data"] },
-    { "group": "Infraestructura y calidad", "items": ["Git y GitHub", "GitHub Actions", "Docker", "Vercel", "Netlify", "pytest"], "src": ["sk.infra", "ab.ci"] },
-    { "group": "Seguridad", "items": ["OTP y JWT", "Firmas Ed25519", "Control de acceso por roles y por dueño"], "src": ["sk.security"] }
+    {
+      "group": "Lenguajes",
+      "items": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Java",
+        "PHP",
+        "SQL",
+        "C++ (ESP8266)"
+      ],
+      "src": [
+        "sk.languages"
+      ]
+    },
+    {
+      "group": "IA y machine learning",
+      "items": [
+        "Stable-Baselines3",
+        "Gymnasium",
+        "SUMO / TraCI",
+        "PyTorch",
+        "Hugging Face Transformers",
+        "MediaPipe",
+        "OpenCV",
+        "APIs de LLM (OpenAI, Gemini)"
+      ],
+      "src": [
+        "sk.ml"
+      ]
+    },
+    {
+      "group": "Web y backend",
+      "items": [
+        "Next.js",
+        "React",
+        "FastAPI",
+        "Flask",
+        "Streamlit",
+        "Lumen / Laravel",
+        "Tailwind CSS"
+      ],
+      "src": [
+        "sk.web"
+      ]
+    },
+    {
+      "group": "Datos",
+      "items": [
+        "PostgreSQL",
+        "MySQL",
+        "SQLite",
+        "Supabase (RLS)",
+        "Modelado relacional"
+      ],
+      "src": [
+        "sk.data"
+      ]
+    },
+    {
+      "group": "Infraestructura y calidad",
+      "items": [
+        "Git y GitHub",
+        "GitHub Actions",
+        "Docker",
+        "Vercel",
+        "Netlify",
+        "pytest"
+      ],
+      "src": [
+        "sk.infra",
+        "ab.ci"
+      ]
+    },
+    {
+      "group": "Seguridad",
+      "items": [
+        "OTP y JWT",
+        "Firmas Ed25519",
+        "Control de acceso por roles y por dueño"
+      ],
+      "src": [
+        "sk.security"
+      ]
+    }
   ],
   "certificationsIntro": {
     "text": "Certificaciones y cursos con su emisor y fecha. Las que tienen link de verificación lo incluyen.",
@@ -112,6 +326,46 @@
     "email": "renecano.f@gmail.com",
     "linkedin": "https://www.linkedin.com/in/rene-emiliano-cano-fuentes",
     "github": "https://github.com/renecano",
-    "src": ["profile.contact"]
-  }
+    "src": [
+      "profile.contact"
+    ]
+  },
+  "highlights": [
+    {
+      "big": "1º",
+      "title": "Expo Ingenierías 2026",
+      "meta": "UrbanMind X · Tec Campus Toluca",
+      "tone": "coral",
+      "src": [
+        "ach.urbanmindx-1st"
+      ]
+    },
+    {
+      "big": "4º",
+      "title": "Hub México · World Bank",
+      "meta": "Helada · Hack-Nation 2026",
+      "tone": "sun",
+      "src": [
+        "ach.helada-4th"
+      ]
+    },
+    {
+      "big": "3º",
+      "title": "Expo Ingenierías 2025",
+      "meta": "Prototipo digital · grafos",
+      "tone": "mint",
+      "src": [
+        "ach.forkjoin-3rd"
+      ]
+    },
+    {
+      "big": "12",
+      "title": "Certificaciones Oracle",
+      "meta": "3 de nivel Professional",
+      "tone": "violet",
+      "src": [
+        "ach.oracle-count"
+      ]
+    }
+  ]
 }

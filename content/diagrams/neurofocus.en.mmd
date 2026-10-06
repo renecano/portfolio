@@ -1,0 +1,9 @@
+flowchart LR
+  CAM["Webcam<br/>OpenCV"] --> FL["MediaPipe Face Landmarker<br/>478 face landmarks"]
+  FL --> EYE["Eyes<br/>EAR · blinks per minute"]
+  FL --> HEAD["Head<br/>yaw · pitch"]
+  EYE --> SC["Rule-based classifier<br/>score out of 100 · 4 states"]
+  HEAD --> SC
+  SC --> CV["OpenCV window"]
+  SC --> WS["Web dashboard<br/>WebSocket"]
+  SC --> SUM["Session summary<br/>Gemini or template"]

@@ -1,0 +1,22 @@
+flowchart LR
+  subgraph aviso["Antes de la helada: el aviso"]
+    F["Pronóstico regional<br/>Open-Meteo · ECMWF"]:::team --> M["Modelo LightGBM<br/>372 KB"]:::team
+    S["Estaciones del SMN<br/>y terreno"]:::team --> M
+    M --> R{"Regla fija<br/>probabilidad ≥ 30%"}
+    R -- "alerta" --> W["Nota de voz en español<br/>WhatsApp o SMS"]:::team
+    R -- "faltan datos" --> U["«No estoy seguro,<br/>pregunte a su técnico»"]:::team
+    M -.-> PH["App en el teléfono<br/>el mismo modelo sin señal"]:::team
+  end
+  subgraph perdida["Después de una pérdida: la evidencia"]
+    P(["Productor"]) -- "nota de voz y fotos" --> A["Voz a texto<br/>y reglas en español"]:::team
+    A --> K["Paquete de evidencia<br/>PDF"]:::team
+    K --> O(["Panel del técnico<br/>bitácora encadenada"]):::team
+  end
+  W --> P
+  classDef mine fill:#d9f2e6,stroke:#1f7a52,stroke-width:2px,color:#0b3d27
+  classDef team fill:#eef0f3,stroke:#8a94a3,color:#2b3340
+  subgraph legend["Leyenda"]
+    direction TB
+    L1["Sistema que construyó el equipo"]:::team
+    L2["Mi parte: problem statement, guion del video,<br/>hoja de grabación y pruebas en teléfono"]:::mine
+  end

@@ -1,0 +1,7 @@
+flowchart LR
+  S["Sensor DHT11"] --> E["ESP8266<br/>JSON cada 3 s"]
+  E -->|"MQTT · un tópico por planta"| B["Broker MQTT<br/>red local"]
+  B --> R["Receptor Python<br/>paho-mqtt"]
+  R --> DB[("SQLite<br/>tabla de lecturas")]
+  DB --> F["Servidor Flask<br/>últimas 30 lecturas por planta"]
+  F --> D["Dashboard Chart.js<br/>se actualiza cada 2 s"]

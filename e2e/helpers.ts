@@ -3,7 +3,9 @@ import en from "../content/ui.en.json" with { type: "json" };
 import projectsEs from "../content/projects.es.json" with { type: "json" };
 
 export const ui = { es, en };
-export const featuredSlugs = projectsEs.featured.map((p) => p.slug);
+export const projectSlugs = projectsEs.projects.map((p) => p.slug);
+/** Alias histórico: hoy todos los proyectos tienen página. */
+export const featuredSlugs = projectSlugs;
 export const locales = ["es", "en"] as const;
 export const projectPath = (locale: "es" | "en", slug: string) => `/${locale}/${locale === "es" ? "proyectos" : "projects"}/${slug}`;
 

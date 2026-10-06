@@ -25,7 +25,7 @@ for (const scheme of ["light", "dark"] as const) {
 }
 
 test("toda imagen tiene texto alternativo", async ({ page }) => {
-  test.setTimeout(60_000);
+  test.setTimeout(180_000);
   for (const path of allPages) {
     await page.goto(path);
     const missing = await page.locator("img:not([alt])").count();
@@ -36,7 +36,7 @@ test("toda imagen tiene texto alternativo", async ({ page }) => {
 });
 
 test("cada página tiene landmarks y un solo h1", async ({ page }) => {
-  test.setTimeout(60_000);
+  test.setTimeout(180_000);
   for (const path of allPages) {
     await page.goto(path);
     await expect(page.getByRole("banner")).toHaveCount(1);

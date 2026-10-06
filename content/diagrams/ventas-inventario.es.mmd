@@ -1,0 +1,6 @@
+flowchart LR
+  U["Administrador · Cajero"] --> L["Login<br/>bcrypt · cookie firmada · 2 roles"]
+  L --> APP["App Streamlit<br/>7 módulos según el rol"]
+  APP --> DB[("PostgreSQL<br/>productos · ventas · compras · gastos")]
+  APP --> PDF["Ticket PDF<br/>ReportLab"]
+  APP --> EXP["Reportes CSV<br/>respaldo ZIP"]

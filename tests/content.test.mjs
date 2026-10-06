@@ -65,8 +65,8 @@ describe("paridad español / inglés", () => {
     });
   }
 
-  test("cada proyecto destacado tiene página en ambos idiomas con los mismos claims, links y stack", () => {
-    for (const f of C.projects.es.featured) {
+  test("cada proyecto tiene página en ambos idiomas con los mismos claims, links y stack", () => {
+    for (const f of C.projects.es.projects) {
       for (const l of LOCALES) assert.ok(C.pages[l][f.slug], `falta content/projects/${l}/${f.slug}.mdx`);
       const [es, en] = LOCALES.map((l) => C.pages[l][f.slug].data);
       assert.deepEqual(en.claims, es.claims, `${f.slug}: claims distintos`);
@@ -76,8 +76,23 @@ describe("paridad español / inglés", () => {
   });
 
   test("no hay páginas MDX huérfanas", () => {
-    const featured = new Set(C.projects.es.featured.map((f) => f.slug));
-    for (const l of LOCALES) for (const slug of Object.keys(C.pages[l])) assert.ok(featured.has(slug), `${l}/${slug}.mdx no está en projects.${l}.json`);
+    const slugs = new Set(C.projects.es.projects.map((f) => f.slug));
+    for (const l of LOCALES) for (const slug of Object.keys(C.pages[l])) assert.ok(slugs.has(slug), `${l}/${slug}.mdx no está en projects.${l}.json`);
+  });
+
+  test("la lista de proyectos está completa y ordenada por ranking", () => {
+    const areas = new Set(Object.keys(C.ui.es.projects.areas));
+    for (const l of LOCALES) {
+      const list = C.projects[l].projects;
+      assert.deepEqual(list.map((p) => p.rank), list.map((_, i) => i + 1), `projects.${l}.json: ranking no consecutivo`);
+      for (const p of list) {
+        for (const k of ["title", "subtitle", "period", "role", "summary"]) assert.ok(p[k]?.trim(), `${l}/${p.slug}: falta ${k}`);
+        assert.ok(p.fact?.label?.trim() && p.fact?.value?.trim(), `${l}/${p.slug}: falta el dato clave`);
+        assert.ok(p.areas.length && p.areas.every((a) => areas.has(a)), `${l}/${p.slug}: áreas inválidas`);
+        assert.ok(["large", "compact"].includes(p.size), `${l}/${p.slug}: size inválido`);
+        assert.ok(p.tags.length >= 2, `${l}/${p.slug}: al menos 2 tecnologías`);
+      }
+    }
   });
 
   test("las páginas tienen las secciones requeridas en el mismo orden", () => {

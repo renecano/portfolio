@@ -9,7 +9,7 @@ import { SiteHeader } from "@/components/site-header";
 import { routing, type Locale } from "@/i18n/routing";
 import { getProfile } from "@/lib/content";
 import { getSiteUrl, isIndexable, languageAlternates } from "@/lib/site";
-import { plexMono, plexSans } from "../fonts";
+import { jetbrainsMono, manrope, sora } from "../fonts";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -20,8 +20,8 @@ export const dynamicParams = false;
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f6f5" },
-    { media: "(prefers-color-scheme: dark)", color: "#0d1112" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f5ff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0e1f" },
   ],
   colorScheme: "light dark",
 };
@@ -57,7 +57,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const t = await getTranslations({ locale, namespace: "meta" });
 
   return (
-    <html lang={locale} suppressHydrationWarning className={`${plexSans.variable} ${plexMono.variable}`}>
+    <html lang={locale} suppressHydrationWarning className={`${sora.variable} ${manrope.variable} ${jetbrainsMono.variable}`}>
       <body className="min-h-dvh bg-bg font-sans text-[17px] leading-relaxed text-ink antialiased">
         <a href="#main" className="skip-link">
           {t("skipToContent")}

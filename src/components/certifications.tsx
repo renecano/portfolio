@@ -8,14 +8,14 @@ import { SectionHeading } from "./section-heading";
 async function CertCard({ c, locale }: { c: CertView; locale: Locale }) {
   const t = await getTranslations({ locale, namespace: "certifications" });
   return (
-    <li className="flex min-w-0 flex-col border border-line bg-surface">
+    <li className="lift flex min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-soft hover:border-accent">
       {c.thumb && c.full ? (
-        <a href={c.full.src} target="_blank" rel="noopener" aria-label={t("viewFullLabel", { name: c.name })} className="block border-b border-line bg-paper">
+        <a href={c.full.src} target="_blank" rel="noopener" aria-label={t("viewFullLabel", { name: c.name })} className="block border-b border-line bg-paper p-2">
           <Image src={c.thumb.src} alt={c.alt} width={c.thumb.width} height={c.thumb.height} sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 100vw" className="h-auto w-full" />
         </a>
       ) : null}
       <div className="flex flex-1 flex-col gap-1 p-4">
-        <h4 className="leading-snug font-medium">{c.name}</h4>
+        <h4 className="font-display leading-snug font-semibold">{c.name}</h4>
         <p className="text-sm text-muted">{c.issuer}</p>
         <p className="font-mono text-[13px] text-muted">
           {t("issued")} {formatDate(c.issued, locale)}
@@ -28,7 +28,7 @@ async function CertCard({ c, locale }: { c: CertView; locale: Locale }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={t("verifyLabel", { name: c.name })}
-              className="inline-flex min-h-11 items-center border border-ink px-3.5 text-sm font-medium no-underline hover:bg-ink hover:text-bg"
+              className="inline-flex min-h-11 items-center rounded-xl border border-line bg-surface-2 px-4 text-sm font-bold no-underline hover:border-accent hover:text-accent"
             >
               {t("verify")} <span aria-hidden="true">&nbsp;↗</span>
             </a>
@@ -44,9 +44,9 @@ async function CertCard({ c, locale }: { c: CertView; locale: Locale }) {
 async function CourseRow({ c, locale }: { c: CertView; locale: Locale }) {
   const t = await getTranslations({ locale, namespace: "certifications" });
   return (
-    <li className="flex items-center gap-4 border-b border-line py-3">
+    <li className="flex items-center gap-4 border-b border-line py-3 last:border-0">
       {c.thumb && c.full ? (
-        <a href={c.full.src} target="_blank" rel="noopener" aria-label={t("viewFullLabel", { name: c.name })} className="block w-20 shrink-0 bg-paper">
+        <a href={c.full.src} target="_blank" rel="noopener" aria-label={t("viewFullLabel", { name: c.name })} className="block w-20 shrink-0 overflow-hidden rounded-lg bg-paper shadow-soft">
           <Image src={c.thumb.src} alt={c.alt} width={c.thumb.width} height={c.thumb.height} sizes="80px" className="h-auto w-full" />
         </a>
       ) : null}
@@ -71,12 +71,12 @@ export async function Certifications({ locale }: { locale: Locale }) {
   const groups = getCertifications(locale);
 
   return (
-    <section aria-labelledby="certifications" className="defer-render mx-auto max-w-[1200px] px-5 py-12 sm:px-8">
+    <section aria-labelledby="certifications" className="defer-render mx-auto max-w-[1240px] px-5 py-14 sm:px-8">
       <SectionHeading id="certifications" title={t("title")} />
       <div className="mt-6 flex flex-col gap-12">
         {groups.map((g) => (
           <section key={g.id} aria-labelledby={`cert-${g.id}`}>
-            <h3 id={`cert-${g.id}`} className="font-mono text-sm tracking-[0.06em] text-muted uppercase">
+            <h3 id={`cert-${g.id}`} className="flex items-center gap-2 font-display text-lg font-bold"><span aria-hidden="true" className="bg-brand size-2.5 rounded-full" />
               {g.label}
             </h3>
             {g.certifications.length ? (
@@ -87,8 +87,8 @@ export async function Certifications({ locale }: { locale: Locale }) {
               </ul>
             ) : null}
             {g.courses.length ? (
-              <details className="mt-4 border-t border-line" open={!g.certifications.length}>
-                <summary className="flex min-h-11 cursor-pointer items-center font-medium">
+              <details className="mt-4 rounded-2xl border border-line bg-surface px-5 shadow-soft" open={!g.certifications.length}>
+                <summary className="flex min-h-12 cursor-pointer items-center font-bold">
                   {t("coursesHeading")} ({g.courses.length})
                 </summary>
                 <ul>

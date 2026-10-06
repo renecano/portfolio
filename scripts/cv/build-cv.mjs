@@ -68,7 +68,7 @@ function Cv({ locale }) {
       ),
 
       h(Text, { style: s.h2, minPresenceAhead: 60 }, ui.projects),
-      ...projects.featured.map((p) =>
+      ...projects.projects.filter((p) => p.size === "large").map((p) =>
         h(
           View,
           { style: s.item, key: p.slug, wrap: false },

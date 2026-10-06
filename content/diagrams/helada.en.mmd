@@ -1,0 +1,22 @@
+flowchart LR
+  subgraph warn["Before the frost: the warning"]
+    F["Regional forecast<br/>Open-Meteo · ECMWF"]:::team --> M["LightGBM model<br/>372 KB"]:::team
+    S["SMN weather stations<br/>and terrain"]:::team --> M
+    M --> R{"Fixed rule<br/>chance of frost ≥ 30%"}
+    R -- "alert" --> W["Spanish voice note<br/>WhatsApp or SMS"]:::team
+    R -- "data missing" --> U["«No estoy seguro,<br/>pregunte a su técnico»"]:::team
+    M -.-> PH["Phone app<br/>same model, no signal"]:::team
+  end
+  subgraph loss["After a loss: the evidence"]
+    P(["Farmer"]) -- "voice note and photos" --> A["Speech to text<br/>and Spanish rules"]:::team
+    A --> K["Evidence packet<br/>PDF"]:::team
+    K --> O(["Officer dashboard<br/>hash-chained audit log"]):::team
+  end
+  W --> P
+  classDef mine fill:#d9f2e6,stroke:#1f7a52,stroke-width:2px,color:#0b3d27
+  classDef team fill:#eef0f3,stroke:#8a94a3,color:#2b3340
+  subgraph legend["Legend"]
+    direction TB
+    L1["System built by the team"]:::team
+    L2["My part: problem statement, video script,<br/>recording run sheet and phone testing"]:::mine
+  end

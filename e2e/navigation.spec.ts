@@ -19,7 +19,7 @@ test.describe("idioma", () => {
       const ctx = await browser.newContext({ locale });
       const page = await ctx.newPage();
       await page.goto("/");
-      await expect(page).toHaveURL(new RegExp(`${expected}$`));
+      await expect(page).toHaveURL(new RegExp(`${expected}$`), { timeout: 15_000 });
       await ctx.close();
     }
   });

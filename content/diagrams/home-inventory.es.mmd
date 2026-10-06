@@ -1,0 +1,7 @@
+flowchart LR
+  U["Usuario<br/>nombre y PIN"] --> FE
+  subgraph dc["Docker Compose"]
+    FE["App Next.js"] --> API["API FastAPI<br/>productos · movimientos<br/>lista de compras · usuarios"]
+    API --> DB[("PostgreSQL 16<br/>4 migraciones de Alembic")]
+  end
+  FE --> P["Predicción en el navegador<br/>consumo de 14 días → días restantes"]

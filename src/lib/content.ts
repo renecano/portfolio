@@ -1,5 +1,5 @@
 import "server-only";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse as parseYaml } from "yaml";
 import certificationsJson from "@content/certifications.json";
@@ -17,7 +17,8 @@ const projects: Record<Locale, ProjectsFile> = { es: projectsEs as ProjectsFile,
 
 export const getProfile = (locale: Locale) => profiles[locale];
 export const getProjects = (locale: Locale) => projects[locale];
-export const getFeaturedSlugs = () => projects.es.featured.map((p) => p.slug);
+export const getProjectSlugs = () => projects.es.projects.map((p) => p.slug);
+export const getProject = (locale: Locale, slug: string) => projects[locale].projects.find((p) => p.slug === slug) ?? null;
 
 export function getCertifications(locale: Locale) {
   const items = (certificationsJson.items as Certification[]).filter((c) => c.show);
@@ -36,8 +37,10 @@ export function splitFrontmatter(raw: string): { data: Record<string, unknown>; 
 }
 
 export function getProjectPage(locale: Locale, slug: string): ProjectPage | null {
-  if (!getFeaturedSlugs().includes(slug)) return null;
-  const raw = readFileSync(join(process.cwd(), "content", "projects", locale, `${slug}.mdx`), "utf8");
+  if (!getProjectSlugs().includes(slug)) return null;
+  const file = join(process.cwd(), "content", "projects", locale, `${slug}.mdx`);
+  if (!existsSync(file)) return null;
+  const raw = readFileSync(file, "utf8");
   const { data, body } = splitFrontmatter(raw);
   const d = data as Omit<ProjectPage, "body" | "diagram"> & { diagram: { src: string; alt: string } };
   return {
@@ -55,9 +58,9 @@ export function getProjectPage(locale: Locale, slug: string): ProjectPage | null
   };
 }
 
-/** Vecinos en el orden de destacados, para la navegación anterior/siguiente. */
+/** Vecinos en el orden del ranking, para la navegación anterior/siguiente. */
 export function getNeighbors(locale: Locale, slug: string) {
-  const list = projects[locale].featured;
+  const list = projects[locale].projects;
   const i = list.findIndex((p) => p.slug === slug);
   return {
     previous: i > 0 ? list[i - 1] : null,

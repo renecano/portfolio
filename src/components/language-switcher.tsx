@@ -20,7 +20,7 @@ export function LanguageSwitcher({ labels }: { labels: LanguageSwitcherLabels })
       onClick={() => {
         document.cookie = `${LOCALE_COOKIE.name}=${labels.target}; max-age=${LOCALE_COOKIE.maxAge}; path=/; samesite=lax`;
       }}
-      className="inline-flex min-h-11 items-center border border-line px-3 font-mono text-[13px] no-underline hover:border-ink"
+      className="inline-flex min-h-11 items-center rounded-xl border border-line bg-surface px-3.5 font-mono text-[13px] no-underline shadow-soft hover:border-accent"
     >
       {labels.text}
     </a>

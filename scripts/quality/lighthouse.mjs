@@ -15,7 +15,7 @@ const THRESHOLD = 95;
 const PORT = 3300;
 const CATEGORIES = ["performance", "accessibility", "best-practices", "seo"];
 // Todas las páginas del sitio, en ambos idiomas, a partir del contenido.
-const featured = JSON.parse(readFileSync(join(root, "content", "projects.es.json"), "utf8")).featured.map((p) => p.slug);
+const featured = JSON.parse(readFileSync(join(root, "content", "projects.es.json"), "utf8")).projects.map((p) => p.slug);
 const ALL_PAGES = ["/es", "/en", ...featured.flatMap((s) => [`/es/proyectos/${s}`, `/en/projects/${s}`])];
 // LH_PAGES="/es,/en" permite medir un subconjunto.
 const PAGES = process.env.LH_PAGES ? process.env.LH_PAGES.split(",") : ALL_PAGES;
