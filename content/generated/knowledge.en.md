@@ -138,7 +138,6 @@ My teammates built the AI layer (CV extraction, comparison with citations, a bli
 
 #### Architecture
 
-
 #### Results
 
 We placed 3rd at LiverHack 2026. It's a hackathon prototype deployed on Vercel that you can try live. It has no usage metrics and no measured evaluation of the AI layer.

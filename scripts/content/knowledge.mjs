@@ -84,6 +84,7 @@ const join = (parts) => parts.filter((p) => p !== null && p !== undefined).join(
 /** Quita imágenes y comentarios del cuerpo MDX y sube un nivel los encabezados. */
 function caseBody(body) {
   return body
+    .replace(/\r\n?/g, "\n")
     .replace(/<!--[\s\S]*?-->/g, "")
     .replace(/^!\[[^\]]*\]\([^)]*\)\s*$/gm, "")
     .replace(/^## /gm, "#### ")

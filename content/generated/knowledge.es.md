@@ -138,7 +138,6 @@ Mis compañeros construyeron la capa de IA (extracción de CVs, comparación con
 
 #### Arquitectura
 
-
 #### Resultados
 
 Quedamos en 3er lugar en LiverHack 2026. Es un prototipo de hackatón desplegado en Vercel y se puede probar en vivo. No tiene métricas de uso ni una evaluación medida de la capa de IA.
@@ -189,7 +188,6 @@ Lo que hace el sistema que construyó el equipo:
 - El backend usa FastAPI, SQLite y una bitácora encadenada, y se despliega en AWS con CDK en dos etapas, dev y prod, desde un solo pipeline.
 
 #### Arquitectura
-
 
 #### Resultados
 
