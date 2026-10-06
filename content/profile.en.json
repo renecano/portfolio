@@ -117,6 +117,12 @@
           "src": [
             "lh.share"
           ]
+        },
+        {
+          "text": "3rd place at the hackathon.",
+          "src": [
+            "ach.liverhack-3rd"
+          ]
         }
       ],
       "src": [
@@ -176,15 +182,6 @@
   ],
   "achievements": [
     {
-      "title": "1st place, Expo Ingenierías 2026",
-      "detail": "UrbanMind X, Tec de Monterrey Toluca campus (February–June 2026).",
-      "date": "2026-06",
-      "evidence": null,
-      "src": [
-        "ach.urbanmindx-1st"
-      ]
-    },
-    {
       "title": "4th place, Mexico hub, World Bank Small AI for Development",
       "detail": "Helada, with team SysCallOx4 (Hack-Nation, October 3–4, 2026).",
       "date": "2026-10",
@@ -195,12 +192,13 @@
       ]
     },
     {
-      "title": "3rd place, Digital Prototype Development, Expo Ingenierías",
-      "detail": "Precedence-graph visualizer for parallel programming (August–December 2025).",
-      "date": "2025-12",
-      "evidence": "expo-ingenierias-2025-pd03-3rd-place",
+      "title": "3rd place, LiverHack 2026",
+      "detail": "LivHire, El Puerto de Liverpool's talent acquisition challenge (September 2026).",
+      "date": "2026-09",
+      "evidence": null,
       "src": [
-        "ach.forkjoin-3rd"
+        "ach.liverhack-3rd",
+        "ach.liverhack"
       ]
     },
     {
@@ -213,12 +211,21 @@
       ]
     },
     {
-      "title": "LiverHack 2026",
-      "detail": "El Puerto de Liverpool's talent acquisition challenge.",
-      "date": "2026-09",
+      "title": "1st place, Expo Ingenierías 2026",
+      "detail": "UrbanMind X, Tec de Monterrey Toluca campus (February–June 2026).",
+      "date": "2026-06",
       "evidence": null,
       "src": [
-        "ach.liverhack"
+        "ach.urbanmindx-1st"
+      ]
+    },
+    {
+      "title": "3rd place, Digital Prototype Development, Expo Ingenierías",
+      "detail": "Precedence-graph visualizer for parallel programming (August–December 2025).",
+      "date": "2025-12",
+      "evidence": "expo-ingenierias-2025-pd03-3rd-place",
+      "src": [
+        "ach.forkjoin-3rd"
       ]
     },
     {

@@ -52,7 +52,7 @@
       ],
       "title": "LivHire",
       "subtitle": "Talent acquisition copilot · LiverHack 2026",
-      "badge": "El Puerto de Liverpool challenge",
+      "badge": "3rd place · LiverHack 2026",
       "period": "Sep 2026",
       "role": "Process-domain backend · team of 4",
       "summary": "Internal recruiting platform from requisition to offer: a 6-stage state machine, business-day SLAs and human decisions with a mandatory justification.",
@@ -87,7 +87,8 @@
         "lh.mine",
         "lh.share",
         "lh.stack",
-        "lh.demo"
+        "lh.demo",
+        "ach.liverhack-3rd"
       ]
     },
     {
