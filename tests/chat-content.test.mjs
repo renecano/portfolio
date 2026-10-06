@@ -20,6 +20,12 @@ describe("base de conocimiento del chat", () => {
     }
   });
 
+  test("da el mismo resultado con saltos de línea CRLF (Windows) que con LF (CI)", () => {
+    const crlf = structuredClone(C);
+    for (const l of LOCALES) for (const p of Object.values(crlf.pages[l])) p.body = p.body.replace(/\n/g, "\r\n");
+    assert.deepEqual(buildKnowledge(crlf), kb);
+  });
+
   test("incluye todos los proyectos en orden de ranking, con su caso completo", () => {
     for (const l of LOCALES) {
       const projects = [...C.projects[l].projects].sort((a, b) => a.rank - b.rank);
