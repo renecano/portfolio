@@ -10,7 +10,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "content:test": "node --test \"tests/**/*.test.mjs\"",
     "content:diagrams": "node scripts/content/render-diagrams.mjs",
     "content:sources": "node scripts/content/build-docs.mjs",
