@@ -1,0 +1,33 @@
+name: Regenerar package-lock (Linux)
+
+# Se lanza a mano cuando el lockfile se generó en otro sistema operativo y le faltan
+# dependencias opcionales de Linux (npm ci falla con "Missing … from lock file").
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Completar el lockfile en Linux
+        run: npm install --package-lock-only --no-audit --no-fund
+      - name: Verificar que npm ci funciona
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Subir el lockfile si cambió
+        run: |
+          if git diff --quiet package-lock.json; then
+            echo "El lockfile ya estaba completo."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          git commit -m "Completar package-lock.json con dependencias opcionales de Linux"
+          git push

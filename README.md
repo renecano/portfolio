@@ -68,6 +68,7 @@ public/                  Certificados WebP, diagramas SVG, capturas, CV
   - Las tarjetas de "otros proyectos" se renderizan en el servidor; el filtro solo alterna `hidden`.
   - Las secciones bajo el pliegue usan `content-visibility: auto`.
   - La animación de entrada solo desplaza, sin pasar por opacidad 0, para no retrasar el LCP.
+  - Las imágenes se sirven en WebP, no en AVIF: en móviles lentos decodificar AVIF sube el tiempo de bloqueo. La captura principal de cada caso se carga con prioridad alta.
 - **Movimiento:** con `prefers-reduced-motion` no hay animaciones. Un test e2e lo verifica.
 
 ## Calidad medida
@@ -75,6 +76,7 @@ public/                  Certificados WebP, diagramas SVG, capturas, CV
 ### Lighthouse
 
 <!-- LIGHTHOUSE:START -->
+Pendiente: la tabla final se publica después del rediseño visual. El job `lighthouse` del CI mide en cada push y deja el reporte como artefacto.
 <!-- LIGHTHOUSE:END -->
 
 ### Accesibilidad (WCAG 2.2 AA)

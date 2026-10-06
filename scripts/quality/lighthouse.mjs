@@ -16,7 +16,9 @@ const PORT = 3300;
 const CATEGORIES = ["performance", "accessibility", "best-practices", "seo"];
 // Todas las páginas del sitio, en ambos idiomas, a partir del contenido.
 const featured = JSON.parse(readFileSync(join(root, "content", "projects.es.json"), "utf8")).featured.map((p) => p.slug);
-const PAGES = ["/es", "/en", ...featured.flatMap((s) => [`/es/proyectos/${s}`, `/en/projects/${s}`])];
+const ALL_PAGES = ["/es", "/en", ...featured.flatMap((s) => [`/es/proyectos/${s}`, `/en/projects/${s}`])];
+// LH_PAGES="/es,/en" permite medir un subconjunto.
+const PAGES = process.env.LH_PAGES ? process.env.LH_PAGES.split(",") : ALL_PAGES;
 const RUNS = Number(process.env.LH_RUNS ?? 3); // mediana de varias corridas para reducir ruido
 
 let server;
@@ -46,11 +48,19 @@ try {
     for (const path of PAGES) {
       const runs = [];
       for (let i = 0; i < RUNS; i++) {
-        const { lhr } = await lighthouse(
-          `${base}${path}`,
-          { port: chrome.port, output: "json", logLevel: "error", onlyCategories: CATEGORIES },
-          formFactor === "desktop" ? desktopConfig : undefined,
-        );
+        // Una corrida con error (score null, p. ej. NO_FCP) se repite: nunca se cuenta como 0.
+        let lhr;
+        for (let attempt = 1; attempt <= 3; attempt++) {
+          ({ lhr } = await lighthouse(
+            `${base}${path}`,
+            { port: chrome.port, output: "json", logLevel: "error", onlyCategories: CATEGORIES },
+            formFactor === "desktop" ? desktopConfig : undefined,
+          ));
+          if (CATEGORIES.every((c) => typeof lhr.categories[c].score === "number")) break;
+          console.warn(`  reintento ${attempt} en ${formFactor} ${path}: ${lhr.runtimeError?.code ?? "score nulo"}`);
+          lhr = null;
+        }
+        if (!lhr) throw new Error(`Lighthouse no pudo medir ${formFactor} ${path} tras 3 intentos`);
         runs.push(lhr);
       }
       const scores = Object.fromEntries(CATEGORIES.map((c) => [c, median(runs.map((r) => Math.round(r.categories[c].score * 100)))]));

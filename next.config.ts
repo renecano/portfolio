@@ -38,7 +38,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   images: {
-    formats: ["image/avif", "image/webp"],
+    // Solo WebP: AVIF pesa menos pero su decodificación en móviles lentos sube el TBT.
+    formats: ["image/webp"],
     qualities: [75, 90],
   },
   // El contenido MDX se lee con fs en build; se incluye por si alguna ruta se renderiza en el servidor.
