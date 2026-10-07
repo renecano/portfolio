@@ -165,21 +165,21 @@ Medido el 2026-10-07 en CI (Ubuntu, GitHub Actions) sobre un build de producció
 
 | Página | Rend. móvil ES | Rend. móvil EN | Rend. escritorio ES | Rend. escritorio EN | Accesibilidad | Buenas prácticas | SEO |
 |---|---|---|---|---|---|---|---|
-| Inicio | 92 | 93 | 100 | 100 | 100 | 100 | 100 |
-| urbanmindx | 93 | 95 | 100 | 100 | 100 | 100 | 100 |
-| livhire | 96 | 96 | 100 | 100 | 100 | 100 | 100 |
-| helada | 96 | 96 | 100 | 100 | 100 | 100 | 100 |
-| agentbuyer | 95 | 95 | 100 | 100 | 100 | 100 | 100 |
-| cesvi-rat | 91 | 94 | 100 | 100 | 100 | 100 | 100 |
-| packflow | 92 | 95 | 100 | 100 | 100 | 100 | 100 |
-| home-inventory | 93 | 95 | 100 | 100 | 100 | 100 | 100 |
-| fork-join-visualizer | 93 | 95 | 100 | 100 | 100 | 100 | 100 |
-| fakenews-detector | 94 | 96 | 100 | 100 | 100 | 100 | 100 |
-| anfitrion | 96 | 96 | 100 | 100 | 100 | 100 | 100 |
-| neurofocus | 95 | 96 | 100 | 100 | 100 | 100 | 100 |
-| ventas-inventario | 93 | 97 | 100 | 100 | 100 | 100 | 100 |
-| iot-plant-monitoring | 95 | 97 | 100 | 100 | 100 | 100 | 100 |
-| Cómo funciona el chat | 93 | 92 | 100 | 100 | 100 | 100 | 100 |
+| Inicio | 96 | 95 | 100 | 100 | 100 | 100 | 100 |
+| urbanmindx | 97 | 98 | 100 | 100 | 100 | 100 | 100 |
+| livhire | 99 | 99 | 100 | 100 | 100 | 100 | 100 |
+| helada | 96 | 98 | 100 | 100 | 100 | 100 | 100 |
+| agentbuyer | 99 | 99 | 100 | 100 | 100 | 100 | 100 |
+| cesvi-rat | 99 | 97 | 100 | 100 | 100 | 100 | 100 |
+| packflow | 99 | 97 | 100 | 100 | 100 | 100 | 100 |
+| home-inventory | 99 | 99 | 100 | 100 | 100 | 100 | 100 |
+| fork-join-visualizer | 97 | 99 | 100 | 100 | 100 | 100 | 100 |
+| fakenews-detector | 97 | 99 | 100 | 100 | 100 | 100 | 100 |
+| anfitrion | 97 | 99 | 100 | 100 | 100 | 100 | 100 |
+| neurofocus | 99 | 99 | 100 | 100 | 100 | 100 | 100 |
+| ventas-inventario | 99 | 99 | 100 | 100 | 100 | 100 | 100 |
+| iot-plant-monitoring | 99 | 99 | 100 | 100 | 100 | 100 | 100 |
+| Cómo funciona el chat | 97 | 97 | 100 | 100 | 100 | 100 | 100 |
 
 Accesibilidad, buenas prácticas y SEO muestran el mínimo de los 4 casos (2 idiomas × 2 dispositivos).
 <!-- LIGHTHOUSE:END -->
@@ -191,36 +191,36 @@ Mediana en móvil (red y CPU simuladas, el peor caso que mide Lighthouse). FCP: 
 
 | Página | FCP ES / EN | LCP ES / EN | TBT ES / EN | CLS |
 |---|---|---|---|---|
-| Inicio | 1.11 s / 1.12 s | 2.80 s / 2.75 s | 196 ms / 191 ms | 0.000 |
-| urbanmindx | 0.98 s / 0.95 s | 2.14 s / 2.12 s | 268 ms / 211 ms | 0.000 |
-| livhire | 0.96 s / 0.94 s | 2.12 s / 2.15 s | 180 ms / 198 ms | 0.000 |
-| helada | 0.94 s / 0.95 s | 2.18 s / 2.17 s | 175 ms / 208 ms | 0.000 |
-| agentbuyer | 0.97 s / 0.96 s | 2.12 s / 2.14 s | 222 ms / 230 ms | 0.000 |
-| cesvi-rat | 0.93 s / 0.94 s | 2.71 s / 2.13 s | 268 ms / 241 ms | 0.000 |
-| packflow | 0.94 s / 0.95 s | 2.09 s / 2.09 s | 338 ms / 232 ms | 0.000 |
-| home-inventory | 0.98 s / 0.93 s | 2.08 s / 2.13 s | 283 ms / 203 ms | 0.000 |
-| fork-join-visualizer | 0.95 s / 0.99 s | 2.18 s / 2.11 s | 258 ms / 226 ms | 0.000 |
-| fakenews-detector | 0.96 s / 0.94 s | 1.69 s / 2.10 s | 266 ms / 215 ms | 0.000 |
-| anfitrion | 1.00 s / 0.94 s | 2.05 s / 2.12 s | 203 ms / 189 ms | 0.000 |
-| neurofocus | 0.93 s / 0.93 s | 2.11 s / 2.06 s | 240 ms / 193 ms | 0.000 |
-| ventas-inventario | 0.94 s / 0.98 s | 2.23 s / 2.13 s | 271 ms / 171 ms | 0.000 |
-| iot-plant-monitoring | 0.93 s / 0.93 s | 2.11 s / 2.01 s | 234 ms / 177 ms | 0.000 |
-| Cómo funciona el chat | 0.95 s / 0.95 s | 2.58 s / 2.60 s | 238 ms / 254 ms | 0.000 |
+| Inicio | 1.12 s / 1.09 s | 2.73 s / 2.86 s | 29 ms / 31 ms | 0.000 |
+| urbanmindx | 1.10 s / 1.09 s | 2.51 s / 2.25 s | 27 ms / 25 ms | 0.000 |
+| livhire | 1.09 s / 1.09 s | 2.05 s / 2.18 s | 20 ms / 21 ms | 0.000 |
+| helada | 1.09 s / 1.09 s | 2.76 s / 2.37 s | 20 ms / 22 ms | 0.000 |
+| agentbuyer | 1.10 s / 1.08 s | 2.06 s / 2.03 s | 30 ms / 22 ms | 0.000 |
+| cesvi-rat | 1.09 s / 1.08 s | 1.91 s / 2.45 s | 20 ms / 26 ms | 0.000 |
+| packflow | 1.10 s / 1.08 s | 1.93 s / 2.45 s | 24 ms / 22 ms | 0.000 |
+| home-inventory | 1.08 s / 1.09 s | 1.92 s / 1.91 s | 28 ms / 25 ms | 0.000 |
+| fork-join-visualizer | 1.08 s / 1.09 s | 2.47 s / 1.98 s | 25 ms / 26 ms | 0.000 |
+| fakenews-detector | 1.08 s / 1.08 s | 2.48 s / 1.94 s | 37 ms / 22 ms | 0.000 |
+| anfitrion | 1.08 s / 1.09 s | 2.45 s / 1.94 s | 33 ms / 24 ms | 0.000 |
+| neurofocus | 1.08 s / 1.08 s | 1.92 s / 2.06 s | 26 ms / 29 ms | 0.000 |
+| ventas-inventario | 1.08 s / 1.08 s | 2.05 s / 1.95 s | 34 ms / 35 ms | 0.000 |
+| iot-plant-monitoring | 1.09 s / 1.08 s | 1.92 s / 1.95 s | 20 ms / 26 ms | 0.000 |
+| Cómo funciona el chat | 1.08 s / 1.09 s | 2.47 s / 2.47 s | 96 ms / 59 ms | 0.000 |
 
-En escritorio, el LCP queda entre 0.51 y 0.65 s.
+En escritorio, el LCP queda entre 0.52 y 0.70 s.
 <!-- LOADTIMES:END -->
 
 ### Tamaño del bundle
 
 <!-- BUNDLE:START -->
-Medido el 2026-10-07 sobre el build de producción (`npm run quality:bundle-size`). Es lo que descarga el navegador en la primera visita; el CSS va dentro del HTML.
+Medido el 2026-10-07 sobre el build de producción (`npm run quality:bundle-size`). Es lo que descarga el navegador en la primera visita.
 
-| Página | HTML (brotli) | JavaScript (brotli) | JavaScript sin comprimir | Total (brotli) |
-|---|---|---|---|---|
-| Inicio | 30.2 KB | 157.6 KB | 587.1 KB | 187.9 KB |
-| Caso de proyecto | 15.6 KB | 155.6 KB | 580.5 KB | 171.2 KB |
-| Cómo funciona el chat | 14.0 KB | 155.6 KB | 580.5 KB | 169.7 KB |
-| Panel del chat (diferido) | — | 3.8 KB | 11.1 KB | se carga al acercarse al chat |
+| Página | HTML (brotli) | CSS (brotli) | JavaScript (brotli) | JavaScript sin comprimir | Total (brotli) |
+|---|---|---|---|---|---|
+| Inicio | 23.4 KB | 7.3 KB | 157.6 KB | 587.1 KB | 188.3 KB |
+| Caso de proyecto | 8.3 KB | 7.3 KB | 155.6 KB | 580.5 KB | 171.2 KB |
+| Cómo funciona el chat | 6.5 KB | 7.3 KB | 155.6 KB | 580.5 KB | 169.4 KB |
+| Panel del chat (diferido) | — | — | 3.8 KB | 11.1 KB | se carga al acercarse al chat |
 <!-- BUNDLE:END -->
 
 ### Accesibilidad (WCAG 2.2 AA)
@@ -246,7 +246,7 @@ En cada push y PR, sin llaves reales (el chat se prueba con `AI_MOCK`):
 2. gitleaks sobre todo el historial, más el escáner propio de secretos.
 3. Build con llaves «canario» falsas y revisión de que ninguna llegue al cliente; luego las e2e.
 4. Links externos (también cada lunes, aunque el código no cambie).
-5. Lighthouse en las 30 páginas: falla si alguna categoría baja de 95. **Hoy falla en móvil** (ver «Límites conocidos»).
+5. Lighthouse en las 30 páginas: falla si alguna categoría baja de 95.
 
 ## Costo estimado del chat
 
@@ -310,22 +310,21 @@ Con el tope diario por defecto (3 USD para la voz y 6 USD en total), un día alc
   - el costo por conversación;
   - la tasa de aciertos de la caché;
   - la calidad de las respuestas, incluidos intentos de inyección de instrucciones.
-- **Rendimiento móvil por debajo del umbral:** en CI va de 91 a 97 y 12 de las 30 páginas quedan debajo de 95, así que el job de Lighthouse falla (escritorio da 100 y las demás categorías, 100). El LCP simulado incluye la descarga y ejecución del JavaScript del framework (~156 KB brotli), y el TBT va de 170 a 340 ms. Ver «Siguiente paso».
+- **Margen de rendimiento móvil:** en CI queda entre 95 y 99 (promedio 98). El JavaScript de React/Next (~156 KB brotli) es casi todo el JS de la primera carga y cuenta en el LCP simulado; como las corridas varían ±2–3 puntos, una página en 95 podría bajar a 94 en una corrida ruidosa y hacer fallar el CI.
 - **CSP con `'unsafe-inline'` en scripts:** el sitio es estático y no hay nonce por petición; Next y next-themes inyectan scripts inline.
 - **Precios del tope de gasto fijos en el código:** si un proveedor cambia sus precios, hay que actualizarlos. Si un stream se corta antes de terminar, se cobra el peor caso reservado.
 - **Sin Upstash:** los límites y el gasto se cuentan en memoria por instancia. En producción eso apaga la voz.
 - **Web Speech API (dictado de respaldo):** depende del navegador. Firefox no la tiene y en Chrome el audio se procesa en servidores del fabricante.
 - **Contenido:**
   - Los resultados de UrbanMind X vienen de una sola corrida y hay un error de índice de fase pendiente; la página lo dice.
-  - AgentBuyer y CESVI RAT no tienen demo en vivo y muestran su diagrama.
-  - Faltan datos que confirmaré: links de verificación, fechas, semestre.
+  - AgentBuyer no tiene demo en vivo (muestra capturas) y CESVI RAT muestra su diagrama.
+  - Faltan datos que confirmaré: links de verificación de certificados y algunas fechas.
 
 **Siguiente paso (Fase 6):**
-1. Subir el rendimiento móvil a ≥ 95 en todas las páginas (opciones en revisión con René).
-2. Conectar las llaves y la voz.
-3. Medir costo y calidad reales y actualizar la sección de costo.
-4. Configurar el dominio.
-5. Publicar en producción.
+1. Conectar las llaves y la voz.
+2. Medir costo y calidad reales y actualizar la sección de costo.
+3. Configurar el dominio.
+4. Publicar en producción.
 
 ## Licencia y atribuciones
 
