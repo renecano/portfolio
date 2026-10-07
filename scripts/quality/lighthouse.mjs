@@ -17,10 +17,12 @@ const PORT = 3300;
 const CATEGORIES = ["performance", "accessibility", "best-practices", "seo"];
 // Todas las páginas del sitio, en ambos idiomas, a partir del contenido.
 const featured = JSON.parse(readFileSync(join(root, "content", "projects.es.json"), "utf8")).projects.map((p) => p.slug);
-const ALL_PAGES = ["/es", "/en", ...featured.flatMap((s) => [`/es/proyectos/${s}`, `/en/projects/${s}`])];
+const ALL_PAGES = ["/es", "/en", ...featured.flatMap((s) => [`/es/proyectos/${s}`, `/en/projects/${s}`]), "/es/como-funciona-el-chat", "/en/how-the-chat-works"];
 // LH_PAGES="/es,/en" permite medir un subconjunto.
 const PAGES = process.env.LH_PAGES ? process.env.LH_PAGES.split(",") : ALL_PAGES;
-const RUNS = Number(process.env.LH_RUNS ?? 3); // mediana de varias corridas para reducir ruido
+// Mediana de varias corridas para reducir ruido. Móvil varía ±2–3 puntos entre corridas;
+// escritorio da 100 con margen amplio, así que basta una corrida.
+const RUNS = { mobile: Number(process.env.LH_RUNS ?? 5), desktop: Number(process.env.LH_RUNS_DESKTOP ?? 1) };
 
 let server;
 let base = process.env.LH_BASE_URL?.replace(/\/$/, "");
@@ -42,7 +44,7 @@ if (!base) {
   console.log("Compilando build de medición…");
   const build = spawnSync("npx", ["next", "build"], { cwd: root, env, stdio: "inherit", shell: true });
   if (build.status !== 0) process.exit(build.status ?? 1);
-  server = spawn("npx", ["next", "start", "-p", String(PORT)], { cwd: root, env, shell: true });
+  server = spawn("npx", ["next", "start", "-p", String(PORT)], { cwd: root, env, shell: true, detached: process.platform !== "win32" });
   for (let i = 0; i < 60; i++) {
     try {
       if ((await fetch(`${base}/es`)).ok) break;
@@ -59,7 +61,7 @@ try {
   for (const formFactor of ["mobile", "desktop"]) {
     for (const path of PAGES) {
       const runs = [];
-      for (let i = 0; i < RUNS; i++) {
+      for (let i = 0; i < RUNS[formFactor]; i++) {
         // Una corrida con error (score null, p. ej. NO_FCP) se repite: nunca se cuenta como 0.
         let lhr;
         for (let attempt = 1; attempt <= 3; attempt++) {
@@ -80,6 +82,8 @@ try {
         lcp: median(runs.map((r) => r.audits["largest-contentful-paint"].numericValue)),
         cls: median(runs.map((r) => r.audits["cumulative-layout-shift"].numericValue)),
         tbt: median(runs.map((r) => r.audits["total-blocking-time"].numericValue)),
+        fcp: median(runs.map((r) => r.audits["first-contentful-paint"].numericValue)),
+        si: median(runs.map((r) => r.audits["speed-index"].numericValue)),
       };
       const failing = runs.at(-1);
       const issues = CATEGORIES.flatMap((c) =>
@@ -94,8 +98,15 @@ try {
   }
 } finally {
   await chrome.kill();
-  if (server) server.kill();
-  if (server && process.platform === "win32") spawnSync("cmd", ["/c", `for /f "tokens=5" %a in ('netstat -ano ^| findstr :${PORT} ^| findstr LISTENING') do taskkill /F /PID %a`], { shell: true });
+  // `npx next start` corre dentro de un shell: hay que cerrar todo el árbol de procesos.
+  if (server && process.platform === "win32") spawnSync("taskkill", ["/F", "/T", "/PID", String(server.pid)]);
+  else if (server) {
+    try {
+      process.kill(-server.pid, "SIGTERM");
+    } catch {
+      server.kill();
+    }
+  }
 }
 
 const outDir = join(root, "docs", "lighthouse");
@@ -110,7 +121,7 @@ const rows = results.map(
 writeFileSync(
   join(outDir, "results.md"),
   [
-    `Medido el ${measuredAt.slice(0, 10)} con Lighthouse ${JSON.parse(readFileSync(join(root, "node_modules", "lighthouse", "package.json"), "utf8")).version} sobre un build de producción local (${base}), mediana de ${RUNS} corridas por página. Móvil: Moto G Power emulado con CPU 4× más lenta y red 4G lenta simulada.`,
+    `Medido el ${measuredAt.slice(0, 10)} con Lighthouse ${JSON.parse(readFileSync(join(root, "node_modules", "lighthouse", "package.json"), "utf8")).version} sobre un build de producción local (${base}), mediana de ${RUNS.mobile} corridas por página en móvil y ${RUNS.desktop} en escritorio. Móvil: Moto G Power emulado con CPU 4× más lenta y red 4G lenta simulada.`,
     "",
     "| Dispositivo | Página | Rendimiento | Accesibilidad | Buenas prácticas | SEO | LCP | CLS | TBT |",
     "|---|---|---|---|---|---|---|---|---|",
@@ -119,11 +130,8 @@ writeFileSync(
   ].join("\n"),
 );
 
-// Copia la tabla al README entre los marcadores, para que la documentación muestre la última medición.
-const readmePath = join(root, "README.md");
-const readme = readFileSync(readmePath, "utf8");
-const table = readFileSync(join(outDir, "results.md"), "utf8").trim();
-writeFileSync(readmePath, readme.replace(/<!-- LIGHTHOUSE:START -->[\s\S]*<!-- LIGHTHOUSE:END -->/, `<!-- LIGHTHOUSE:START -->\n${table}\n<!-- LIGHTHOUSE:END -->`));
+// El README se actualiza con scripts/quality/report.mjs a partir de results.json (de CI o local),
+// y solo cuando la medición cubre todas las páginas.
 
 const below = results.filter((r) => CATEGORIES.some((c) => r.scores[c] < THRESHOLD));
 if (below.length) {

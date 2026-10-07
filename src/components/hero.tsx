@@ -9,7 +9,7 @@ export async function Hero({ locale }: { locale: Locale }) {
   const profile = getProfile(locale);
 
   return (
-    <section aria-labelledby="hero-title" className="mx-auto max-w-[1200px] px-5 pt-14 pb-10 sm:px-8 sm:pt-20">
+    <section aria-labelledby="hero-title" className="mx-auto max-w-[1200px] overflow-x-clip px-5 pt-14 pb-10 sm:px-8 sm:pt-20">
       <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16">
         <div className="min-w-0 lg:pt-6">
           <p className="rise inline-flex items-center gap-2 text-[13px] font-medium text-muted">

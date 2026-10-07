@@ -23,7 +23,10 @@
     "test:e2e": "playwright test",
     "content:knowledge": "node scripts/content/build-knowledge.mjs",
     "quality:secrets": "node scripts/quality/check-secrets.mjs",
-    "profile:photo": "node scripts/profile/build-photo.mjs"
+    "profile:photo": "node scripts/profile/build-photo.mjs",
+    "quality:bundle": "node scripts/quality/check-bundle.mjs",
+    "quality:bundle-size": "node scripts/quality/bundle-report.mjs",
+    "quality:report": "node scripts/quality/report.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.13.0",

@@ -1,7 +1,7 @@
 // Proveedores de prueba. Solo existen con AI_MOCK=true y nunca en producción (lo impide
 // assertMockAllowed en el build y al arrancar). Sus respuestas se anuncian como prueba:
 // nunca se hacen pasar por René.
-import type { LLMProvider, LLMStreamEvent, LLMMessage, STTProvider, TTSProvider, Transcript, SpeechAudio } from "./types";
+import { ProviderError, type LLMProvider, type LLMStreamEvent, type LLMMessage, type STTProvider, type TTSProvider, type Transcript, type SpeechAudio } from "./types";
 
 export const MOCK_REPLY = {
   es: "[Modo de prueba AI_MOCK] Esta respuesta no la generó ningún modelo ni la escribió René. Recibí tu mensaje: «{message}».",
@@ -12,6 +12,10 @@ export const MOCK_REPLY = {
 export const MOCK_REFUSAL_TRIGGER = "__mock_refusal__";
 /** Si el mensaje incluye esta marca, el mock responde con un texto largo (para probar el recorte). */
 export const MOCK_LONG_TRIGGER = "__mock_long__";
+/** Si el mensaje incluye esta marca, el mock falla como si la API estuviera caída. */
+export const MOCK_DOWN_TRIGGER = "__mock_down__";
+/** Si el mensaje incluye esta marca, el mock termina sin texto. */
+export const MOCK_EMPTY_TRIGGER = "__mock_empty__";
 
 const sleep = (ms: number, signal: AbortSignal) =>
   new Promise<void>((resolve, reject) => {
@@ -28,6 +32,11 @@ export class MockLLM implements LLMProvider {
   async *streamChat({ messages, locale, signal }: { system: string; messages: LLMMessage[]; maxOutputTokens: number; locale: "es" | "en"; signal: AbortSignal }): AsyncIterable<LLMStreamEvent> {
     const last = messages.at(-1)?.content ?? "";
     const usage = [{ model: "mock", inputTokens: 0, outputTokens: 0, cacheWriteTokens: 0, cacheReadTokens: 0 }];
+    if (last.includes(MOCK_DOWN_TRIGGER)) throw new ProviderError("mock: API caída", "mock", 503, true);
+    if (last.includes(MOCK_EMPTY_TRIGGER)) {
+      yield { type: "end", reason: "complete", usage };
+      return;
+    }
     if (last.includes(MOCK_REFUSAL_TRIGGER)) {
       yield { type: "text", text: "[AI_MOCK] " };
       yield { type: "end", reason: "refusal", usage };

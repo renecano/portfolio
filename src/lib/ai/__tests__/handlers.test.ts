@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { DailyBudget } from "../budget";
 import { readAiConfig, type Env } from "../config";
 import { handleChat, handleSpeech, handleStatus, handleTranscribe, truncateReply } from "../handlers";
-import { MOCK_LONG_TRIGGER, MOCK_REFUSAL_TRIGGER, MockLLM, MockSTT, MockTTS } from "../providers/mock";
+import { MOCK_DOWN_TRIGGER, MOCK_EMPTY_TRIGGER, MOCK_LONG_TRIGGER, MOCK_REFUSAL_TRIGGER, MockLLM, MockSTT, MockTTS } from "../providers/mock";
 import { ProviderError, type LLMProvider, type LLMStreamEvent } from "../providers/types";
 import { MemoryRateLimiter } from "../rate-limit";
 import type { ChatDeps } from "../services";
@@ -166,6 +166,19 @@ describe("POST /api/chat", () => {
     expect(events.some((e) => e.event === "done")).toBe(false);
   });
 
+  it("una respuesta vacía del modelo llega como error EMPTY_RESPONSE", async () => {
+    const events = await readEvents(await handleChat(chatRequest({ locale: "es", message: MOCK_EMPTY_TRIGGER }), deps()));
+    expect(events).toEqual([{ event: "error", data: { code: "EMPTY_RESPONSE" } }]);
+  });
+
+  it("con la API caída (mock) responde 502 UPSTREAM_ERROR sin abrir el stream", async () => {
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const res = await handleChat(chatRequest({ locale: "en", message: MOCK_DOWN_TRIGGER }), deps());
+    expect(res.status).toBe(502);
+    expect((await res.json()).error.code).toBe("UPSTREAM_ERROR");
+    errorSpy.mockRestore();
+  });
+
   it("si el proveedor falla antes de responder: 502 y la reserva de gasto se libera", async () => {
     const failing: LLMProvider = {
       id: "anthropic",
@@ -279,9 +292,14 @@ describe("POST /api/chat/transcribe", () => {
     expect(await res.json()).toEqual({ text: "[AI_MOCK] Test transcript", language: "en" });
   });
 
-  it("exige sesión, audio válido y tamaño máximo", async () => {
+  it("si el visitante dicta antes de escribir, crea la sesión en lugar de rechazarlo", async () => {
+    const res = await upload(deps(), { cookie: "" });
+    expect(res.status).toBe(200);
+    expect(res.headers.get("set-cookie")).toMatch(/^chat_sid=[0-9a-f-]{36}; Path=\/api\/chat/);
+  });
+
+  it("exige audio válido y tamaño máximo", async () => {
     const d = deps({ AI_MOCK: "true", CHAT_MAX_AUDIO_BYTES: "50000" });
-    expect((await upload(d, { cookie: "" })).status).toBe(403);
     expect((await upload(d, { blob: new Blob([""], { type: "audio/webm" }) })).status).toBe(400);
     expect((await upload(d, { blob: new Blob(["x"], { type: "text/html" }) })).status).toBe(400);
     expect((await upload(d, { blob: new Blob([new Uint8Array(60_000)], { type: "audio/webm" }) })).status).toBe(413);

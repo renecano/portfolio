@@ -1,0 +1,158 @@
+import { expect, test, type Page } from "@playwright/test";
+import certifications from "../content/certifications.json" with { type: "json" };
+import projectsEn from "../content/projects.en.json" with { type: "json" };
+import projectsEs from "../content/projects.es.json" with { type: "json" };
+import { allPages, locales, projectPath, ui } from "./helpers";
+
+const projects = { es: projectsEs.projects, en: projectsEn.projects };
+
+/** Baja por la página para que carguen las imágenes diferidas y devuelve las que no cargaron. */
+async function brokenImages(page: Page) {
+  await page.evaluate(async () => {
+    // Las imágenes diferidas (loading="lazy") se piden ya: se comprueba que existan y carguen.
+    document.querySelectorAll<HTMLImageElement>("img[loading=lazy]").forEach((img) => (img.loading = "eager"));
+    for (let y = 0; y < document.body.scrollHeight; y += 600) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 40));
+    }
+  });
+  await page.waitForLoadState("networkidle");
+  // Con carga paralela algunas imágenes diferidas tardan: se espera a que terminen (o fallen).
+  await page
+    .waitForFunction(() => Array.from(document.images).every((img) => img.closest("[inert]") || img.complete), null, { timeout: 20_000 })
+    .catch(() => undefined);
+  return page.evaluate(() =>
+    Array.from(document.images)
+      .filter((img) => !img.closest("[inert]") && (!img.complete || img.naturalWidth === 0))
+      .map((img) => img.currentSrc || img.src),
+  );
+}
+
+test.describe("navegación completa", () => {
+  for (const l of locales) {
+    test(`${l}: el menú lleva a cada sección del inicio`, async ({ page, isMobile }) => {
+      await page.goto(`/${l}`);
+      const sections = [
+        [ui[l].nav.projects, "projects"],
+        [ui[l].nav.certifications, "certifications"],
+        [ui[l].nav.experience, "experience"],
+        [ui[l].nav.contact, "contact"],
+      ] as const;
+      for (const [name, id] of sections) {
+        // Con teclado (Enter): no depende de que headless pinte cuadros a tiempo bajo carga.
+        if (isMobile) await page.getByRole("button", { name: ui[l].nav.menuOpen }).press("Enter");
+        await page.getByRole("navigation").getByRole("link", { name, exact: true }).first().press("Enter");
+        await expect(page).toHaveURL(new RegExp(`#${id}$`));
+        // Posición calculada directamente (toBeInViewport depende de cuadros que headless a veces retrasa).
+        await expect
+          .poll(() => page.evaluate((target) => {
+            const r = document.getElementById(target)!.getBoundingClientRect();
+            return r.top >= -1 && r.top < window.innerHeight;
+          }, id))
+          .toBe(true);
+      }
+    });
+
+    test(`${l}: se recorren los 13 casos con «siguiente» y se vuelve a la lista`, async ({ page }) => {
+      test.setTimeout(120_000);
+      const list = projects[l];
+      await page.goto(projectPath(l, list[0].slug));
+      for (let i = 1; i < list.length; i++) {
+        await page.getByRole("link", { name: new RegExp(ui[l].projects.next) }).press("Enter");
+        await expect(page).toHaveURL(new RegExp(`${projectPath(l, list[i].slug)}$`));
+        await expect(page.locator("h1")).toHaveText(list[i].title);
+      }
+      await page.getByRole("link", { name: ui[l].projects.back }).press("Enter");
+      await expect(page).toHaveURL(new RegExp(`/${l}#projects$`));
+    });
+  }
+});
+
+test.describe("páginas de proyecto", () => {
+  for (const l of locales) {
+    for (const p of projects[l]) {
+      test(`${l}/${p.slug}: imágenes y diagrama cargan; los links son válidos`, async ({ page, request }) => {
+        test.setTimeout(90_000);
+        await page.goto(projectPath(l, p.slug));
+        await expect(page.locator("h1")).toHaveText(p.title);
+        const diagram = page.locator(`img[src*="/diagrams/${p.slug}.${l}.svg"]`);
+        await expect(diagram).toHaveCount(1);
+        expect(await brokenImages(page)).toEqual([]);
+        const hrefs = await page.locator("main a[href]").evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
+        for (const href of hrefs) {
+          if (href.startsWith("#") || href.startsWith("mailto:")) continue;
+          if (href.startsWith("/")) {
+            expect((await request.get(href)).status(), href).toBe(200);
+          } else {
+            // Los externos se comprueban en red en el job "links" (npm run content:links); aquí, que sean https.
+            expect(href, "link externo sin https").toMatch(/^https:\/\//);
+          }
+        }
+      });
+    }
+  }
+});
+
+test.describe("certificaciones", () => {
+  // Los reconocimientos se muestran en «Logros», no en esta sección.
+  const visible = certifications.items.filter((c) => c.show && c.tier !== "recognition");
+  const withVerify = visible.filter((c) => c.verify.url);
+
+  for (const l of locales) {
+    test(`${l}: las miniaturas cargan y cada certificación tiene «Verificar» o el aviso de que no hay link`, async ({ page }) => {
+      test.setTimeout(90_000);
+      await page.goto(`/${l}`);
+      const section = page.locator("section[aria-labelledby=certifications]");
+      await section.scrollIntoViewIfNeeded();
+      await section.evaluate((s) => s.querySelectorAll("details").forEach((d) => (d.open = true)));
+      expect(await brokenImages(page)).toEqual([]);
+      await expect(section.locator("img")).toHaveCount(visible.length);
+      for (const c of withVerify) {
+        await expect(section.getByRole("link", { name: ui[l].certifications.verifyLabel.replace("{name}", c.name) })).toHaveAttribute("href", c.verify.url!);
+      }
+      // Las certificaciones sin link lo dicen; en los cursos simplemente no hay botón.
+      await expect(section.getByText(ui[l].certifications.noVerify)).toHaveCount(visible.filter((c) => c.tier === "certification" && !c.verify.url).length);
+      // La imagen completa de cada certificado se puede abrir.
+      const full = await section.locator("a[href^='/certs/']").evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute("href")!))]);
+      expect(full.length).toBe(visible.length);
+    });
+  }
+});
+
+test.describe("CV", () => {
+  for (const l of locales) {
+    test(`${l}: el botón «${ui[l].hero.ctaCv}» descarga el PDF del idioma`, async ({ page }) => {
+      await page.goto(`/${l}`);
+      const download = page.waitForEvent("download");
+      await page.getByRole("link", { name: ui[l].hero.ctaCvLabel }).click();
+      const file = await download;
+      expect(file.suggestedFilename()).toBe(ui[l].cv.fileName);
+      const path = await file.path();
+      const { readFileSync } = await import("node:fs");
+      expect(readFileSync(path!).subarray(0, 5).toString()).toBe("%PDF-");
+    });
+  }
+});
+
+test("ningún link interno del sitio está roto (incluidas las anclas)", async ({ page, request }) => {
+  test.setTimeout(180_000);
+  const targets = new Map<string, string>();
+  for (const path of allPages) {
+    await page.goto(path);
+    const hrefs = await page.locator("a[href]").evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
+    for (const href of hrefs) {
+      if (href.startsWith("/") || href.startsWith("#")) targets.set(href.startsWith("#") ? `${path}${href}` : href, path);
+    }
+  }
+  const pageCache = new Map<string, string>();
+  for (const [href, from] of targets) {
+    const [path, hash] = href.split("#");
+    const res = await request.get(path);
+    expect(res.status(), `${href} (desde ${from})`).toBe(200);
+    if (hash && res.headers()["content-type"]?.includes("text/html")) {
+      if (!pageCache.has(path)) pageCache.set(path, await res.text());
+      expect(pageCache.get(path), `ancla #${hash} en ${path} (desde ${from})`).toContain(`id="${hash}"`);
+    }
+  }
+  expect(targets.size).toBeGreaterThan(40);
+});

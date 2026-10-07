@@ -1,0 +1,65 @@
+{
+  "measuredAt": "2026-10-07T18:22:26.625Z",
+  "pages": [
+    {
+      "label": "Inicio",
+      "html": {
+        "raw": 344011,
+        "gzip": 52741,
+        "brotli": 31008
+      },
+      "js": {
+        "raw": 601154,
+        "gzip": 186228,
+        "brotli": 161393
+      },
+      "total": {
+        "raw": 945165,
+        "gzip": 238969,
+        "brotli": 192401
+      }
+    },
+    {
+      "label": "Caso de proyecto",
+      "html": {
+        "raw": 119666,
+        "gzip": 27929,
+        "brotli": 15980
+      },
+      "js": {
+        "raw": 594398,
+        "gzip": 183944,
+        "brotli": 159343
+      },
+      "total": {
+        "raw": 714064,
+        "gzip": 211873,
+        "brotli": 175323
+      }
+    },
+    {
+      "label": "Cómo funciona el chat",
+      "html": {
+        "raw": 108970,
+        "gzip": 25665,
+        "brotli": 14292
+      },
+      "js": {
+        "raw": 594398,
+        "gzip": 183944,
+        "brotli": 159343
+      },
+      "total": {
+        "raw": 703368,
+        "gzip": 209609,
+        "brotli": 173635
+      }
+    }
+  ],
+  "lazy": {
+    "label": "Panel del chat (diferido)",
+    "raw": 11406,
+    "gzip": 4312,
+    "brotli": 3861
+  }
+}

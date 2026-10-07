@@ -7,7 +7,7 @@ import { ChatIsland } from "./chat-island";
 import type { ChatLabels } from "./chat-panel";
 
 const VOICE_REASONS: VoiceUnavailableReason[] = ["not_configured", "budget", "no_shared_store", "error"];
-const ERROR_CODES = ["AI_NOT_CONFIGURED", "BAD_REQUEST", "FORBIDDEN", "RATE_LIMITED", "SESSION_LIMIT", "DAILY_LIMIT", "REFUSED", "UPSTREAM_ERROR", "NETWORK"] as const;
+const ERROR_CODES = ["AI_NOT_CONFIGURED", "BAD_REQUEST", "FORBIDDEN", "RATE_LIMITED", "SESSION_LIMIT", "DAILY_LIMIT", "REFUSED", "UPSTREAM_ERROR", "EMPTY_RESPONSE", "NETWORK"] as const;
 
 /** Sección "Habla con René": encabezado y aviso de transparencia del servidor, panel interactivo del cliente. */
 export async function ChatSection({ locale }: { locale: Locale }) {

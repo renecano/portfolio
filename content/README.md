@@ -10,7 +10,8 @@ Todo el texto del sitio vive aquí, separado de los componentes. La Fase 3 (siti
 | `diagrams/<slug>.{es,en}.mmd` | Fuente Mermaid de los diagramas; se renderizan a `public/diagrams/*.svg` |
 | `certifications.json` | Inventario de certificaciones, cursos y reconocimientos (bilingüe) |
 | `sources.json` | Respaldo de cada dato publicado |
-| `generated/` | Archivos generados por scripts (`cert-images.json`, `link-report.json`) |
+| `pages/how-the-chat-works.{es,en}.md` | Página «Cómo funciona el chat»; los límites van como `{marcadores}` que se llenan con la configuración |
+| `generated/` | Archivos generados por scripts: `cert-images.json`, `knowledge.{es,en}.md` y `knowledge.json` (base de conocimiento del chat), `link-report.json` |
 
 ## Reglas
 
@@ -23,6 +24,7 @@ Todo el texto del sitio vive aquí, separado de los componentes. La Fase 3 (siti
 ```bash
 npm run content:test       # valida todo (paridad, respaldos, números, privacidad, imágenes)
 npm run content:sources    # regenera CONTENT_SOURCES.md y CERTIFICACIONES.md
+npm run content:knowledge  # regenera la base de conocimiento del chat (también corre en el build)
 npm run content:diagrams   # renderiza los .mmd a SVG con el Chrome/Edge local
 npm run content:links      # comprueba en red cada link publicado
 python scripts/certs/build_images.py "<carpeta de PDFs>"   # regenera las imágenes WebP de certificados

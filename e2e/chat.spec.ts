@@ -142,6 +142,35 @@ test.describe("chat con proveedores de prueba (AI_MOCK)", () => {
     await expect(chat(page).getByRole("textbox", { name: ui.en.chat.inputLabel })).toBeEnabled({ timeout: 15_000 });
   });
 
+  for (const l of locales) {
+    test(`${l}: fallos con mensaje claro — límite alcanzado, API caída y respuesta vacía`, async ({ page }) => {
+      const section = await openChat(page, `/${l}`);
+      const input = section.getByRole("textbox", { name: ui[l].chat.inputLabel });
+      const send = section.getByRole("button", { name: ui[l].chat.send });
+      const log = section.getByRole("log");
+
+      // API caída: el proveedor mock falla y el servidor responde 502.
+      await input.fill("__mock_down__");
+      await send.click();
+      await expect(log).toContainText(ui[l].chat.errors.UPSTREAM_ERROR, { timeout: 15_000 });
+
+      // Respuesta vacía: el modelo termina sin texto.
+      await input.fill("__mock_empty__");
+      await send.click();
+      await expect(log).toContainText(ui[l].chat.errors.EMPTY_RESPONSE, { timeout: 15_000 });
+
+      // Límite por IP: el servidor de pruebas tiene un límite alto, así que se simula su respuesta 429.
+      await page.route("**/api/chat", (route) =>
+        route.fulfill({ status: 429, contentType: "application/json", headers: { "retry-after": "42" }, body: JSON.stringify({ error: { code: "RATE_LIMITED", retryAfterSeconds: 42 } }) }),
+      );
+      await input.fill(l === "es" ? "hola" : "hi");
+      await send.click();
+      await expect(log).toContainText(ui[l].chat.errors.RATE_LIMITED.replace("{seconds}", "42"));
+      // Después de cada fallo se puede seguir escribiendo.
+      await expect(input).toBeEnabled();
+    });
+  }
+
   test("rechaza peticiones de otro origen", async ({ request }) => {
     const res = await request.post("/api/chat", { data: { locale: "es", message: "hola" }, headers: { origin: "https://evil.example" } });
     expect(res.status()).toBe(403);

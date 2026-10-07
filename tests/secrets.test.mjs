@@ -32,3 +32,23 @@ describe("detector de secretos", () => {
     assert.match(ignore, /^!\.env\.example$/m);
   });
 });
+
+describe("escáner del bundle del cliente", async () => {
+  const { scanClientText, SECRET_ENV } = await import("../scripts/quality/check-bundle.mjs");
+
+  test("detecta el nombre de una variable secreta y su valor filtrados al cliente", () => {
+    const env = { ANTHROPIC_API_KEY: "canary-value-1234567890" };
+    assert.deepEqual(scanClientText('const k="canary-value-1234567890"', env), ["valor de ANTHROPIC_API_KEY"]);
+    assert.ok(scanClientText("process.env.ELEVENLABS_API_KEY", {}).includes("nombre de variable ELEVENLABS_API_KEY"));
+    assert.ok(scanClientText("x=sk-ant-api03-" + "y".repeat(30), {}).includes("llave de Anthropic"));
+  });
+
+  test("no marca código limpio ni valores demasiado cortos para ser una llave", () => {
+    assert.deepEqual(scanClientText('fetch("/api/chat",{method:"POST"})', { ANTHROPIC_API_KEY: "short" }), []);
+  });
+
+  test("cubre todas las variables secretas documentadas en .env.example", () => {
+    const example = readFileSync(join(ROOT, ".env.example"), "utf8");
+    for (const name of SECRET_ENV) assert.match(example, new RegExp(`^${name}=`, "m"), `${name} no está en .env.example`);
+  });
+});

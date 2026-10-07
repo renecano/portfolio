@@ -185,7 +185,8 @@ export async function handleChat(req: Request, deps: ChatDeps): Promise<Response
 
       const finalText = truncated || ended?.reason === "max_tokens" ? truncateReply(text.trim(), max) : text.trim();
       if (!finalText) {
-        send({ event: "error", data: { code: "UPSTREAM_ERROR" } });
+        // El modelo terminó sin texto (el uso ya se cobró arriba): se avisa con un código propio.
+        send({ event: "error", data: { code: "EMPTY_RESPONSE" } });
         controller.close();
         return;
       }
@@ -269,41 +270,43 @@ export async function handleTranscribe(req: Request, deps: ChatDeps): Promise<Re
   const { config, stt } = deps;
   if (!stt || !config.signingSecret) return notConfigured("transcription");
   if (!isSameOrigin(req)) return errorResponse(403, "FORBIDDEN");
-  if (!readSessionId(req.headers.get("cookie"))) return errorResponse(403, "FORBIDDEN");
+  // Dictar puede ser lo primero que hace el visitante: si aún no tiene sesión, se crea aquí.
+  const session = getOrCreateSession(req.headers.get("cookie"));
+  const setCookie: HeadersInit = session.isNew ? { "set-cookie": sessionCookie(session.id, isSecure(req)) } : {};
 
   const limited = await deps.voiceLimiter.check(ipKey(clientIp(req.headers), config.signingSecret));
-  if (!limited.ok) return errorResponse(429, "RATE_LIMITED", { retryAfterSeconds: limited.retryAfterSeconds });
+  if (!limited.ok) return errorResponse(429, "RATE_LIMITED", { retryAfterSeconds: limited.retryAfterSeconds }, setCookie);
 
   const blocker = await voiceBlocker(deps, "stt");
-  if (blocker) return errorResponse(503, "VOICE_UNAVAILABLE", { reason: blocker });
+  if (blocker) return errorResponse(503, "VOICE_UNAVAILABLE", { reason: blocker }, setCookie);
 
   const maxBytes = config.limits.maxAudioBytes;
-  if (Number(req.headers.get("content-length") ?? "0") > maxBytes + 16_384) return errorResponse(413, "PAYLOAD_TOO_LARGE");
+  if (Number(req.headers.get("content-length") ?? "0") > maxBytes + 16_384) return errorResponse(413, "PAYLOAD_TOO_LARGE", {}, setCookie);
   let form: FormData;
   try {
     form = await req.formData();
   } catch {
-    return errorResponse(400, "BAD_REQUEST", { reason: "form" });
+    return errorResponse(400, "BAD_REQUEST", { reason: "form" }, setCookie);
   }
   const audio = form.get("audio");
   const locale = form.get("locale") === "en" ? "en" : "es";
-  if (!(audio instanceof Blob) || audio.size === 0) return errorResponse(400, "BAD_REQUEST", { reason: "audio" });
-  if (audio.size > maxBytes) return errorResponse(413, "PAYLOAD_TOO_LARGE");
-  if (audio.type && !/^(audio|video)\//.test(audio.type)) return errorResponse(400, "BAD_REQUEST", { reason: "audio_type" });
+  if (!(audio instanceof Blob) || audio.size === 0) return errorResponse(400, "BAD_REQUEST", { reason: "audio" }, setCookie);
+  if (audio.size > maxBytes) return errorResponse(413, "PAYLOAD_TOO_LARGE", {}, setCookie);
+  if (audio.type && !/^(audio|video)\//.test(audio.type)) return errorResponse(400, "BAD_REQUEST", { reason: "audio_type" }, setCookie);
 
   const sttConfig = config.stt;
   const rate = sttConfig?.provider === "elevenlabs" ? sttConfig.usdPerHour : 0;
   const reservation = await deps.budget.reserve(sttCostUsd(config.limits.maxRecordingSeconds, rate), "voice");
-  if (!reservation) return errorResponse(503, "VOICE_UNAVAILABLE", { reason: "budget" });
+  if (!reservation) return errorResponse(503, "VOICE_UNAVAILABLE", { reason: "budget" }, setCookie);
 
   try {
     const result = await stt.transcribe({ audio, locale, signal: req.signal });
     await reservation.settle(sttCostUsd(result.durationSeconds ?? config.limits.maxRecordingSeconds, rate));
     const text = [...sanitizeText(result.text)].slice(0, config.limits.maxInputChars).join("");
-    return Response.json({ text, language: result.language }, { headers: NO_STORE });
+    return Response.json({ text, language: result.language }, { headers: { ...NO_STORE, ...setCookie } });
   } catch (err) {
     await reservation.release();
     console.error("[chat] Falló la transcripción:", err instanceof Error ? err.message : err);
-    return errorResponse(502, "UPSTREAM_ERROR");
+    return errorResponse(502, "UPSTREAM_ERROR", {}, setCookie);
   }
 }

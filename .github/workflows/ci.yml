@@ -1,10 +1,14 @@
 name: CI
 
+# Corre en cada push y en cada PR. Nunca usa llaves reales: el chat se prueba con AI_MOCK y el
+# build de las e2e lleva llaves "canario" falsas solo para comprobar que no llegan al cliente.
 on:
   push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    # Lunes 14:00 UTC: los links externos pueden romperse aunque el código no cambie.
+    - cron: "0 14 * * 1"
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -12,6 +16,16 @@ concurrency:
 
 permissions:
   contents: read
+
+env:
+  # Valores falsos con forma de llave. Si alguno aparece en el bundle, check-bundle falla.
+  # Se arma en dos partes para que este archivo no contenga una llave con forma real (gitleaks).
+  CANARY_ANTHROPIC_API_KEY: ${{ format('{0}{1}', 'sk-ant-', 'canary-ci-0000000000000000000000000000') }}
+  CANARY_ELEVENLABS_API_KEY: sk_canaryci000000000000000000000000000000000000
+  CANARY_ELEVENLABS_VOICE_ID: canary-voice-id-ci-0000
+  CANARY_UPSTASH_URL: https://canary-ci.upstash.invalid
+  CANARY_UPSTASH_TOKEN: AcanaryCiUpstashToken000000000000000000000000000000000000
+  CANARY_SIGNING_SECRET: canary-ci-signing-secret-000000
 
 jobs:
   checks:
@@ -30,8 +44,19 @@ jobs:
       - run: npm run content:test
       - run: npm test
 
+  gitleaks:
+    name: Escaneo de secretos (gitleaks, historial completo)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
   e2e:
-    name: Build + e2e (Playwright + axe)
+    name: Build + bundle sin llaves + e2e (Playwright + axe)
     runs-on: ubuntu-latest
     needs: checks
     steps:
@@ -42,7 +67,25 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npm run build
+      - name: Build con llaves canario
+        run: npm run build
+        env:
+          ANTHROPIC_API_KEY: ${{ env.CANARY_ANTHROPIC_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ env.CANARY_ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ env.CANARY_ELEVENLABS_VOICE_ID }}
+          UPSTASH_REDIS_REST_URL: ${{ env.CANARY_UPSTASH_URL }}
+          UPSTASH_REDIS_REST_TOKEN: ${{ env.CANARY_UPSTASH_TOKEN }}
+          CHAT_SIGNING_SECRET: ${{ env.CANARY_SIGNING_SECRET }}
+      - name: Ninguna llave en el bundle del cliente
+        run: npm run quality:bundle
+        env:
+          ANTHROPIC_API_KEY: ${{ env.CANARY_ANTHROPIC_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ env.CANARY_ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ env.CANARY_ELEVENLABS_VOICE_ID }}
+          UPSTASH_REDIS_REST_URL: ${{ env.CANARY_UPSTASH_URL }}
+          UPSTASH_REDIS_REST_TOKEN: ${{ env.CANARY_UPSTASH_TOKEN }}
+          CHAT_SIGNING_SECRET: ${{ env.CANARY_SIGNING_SECRET }}
+      # Los servidores de las e2e arrancan sin llaves (y uno con AI_MOCK): ver playwright.config.ts.
       - run: npm run test:e2e
       - uses: actions/upload-artifact@v4
         if: failure()
@@ -50,6 +93,24 @@ jobs:
           name: playwright-report
           path: playwright-report
           retention-days: 7
+
+  links:
+    name: Links externos (repos, demos, certificaciones)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run content:links
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: link-report
+          path: content/generated/link-report.json
+          retention-days: 30
 
   lighthouse:
     name: Lighthouse ≥ 95 (móvil y escritorio, ES/EN)
@@ -65,7 +126,8 @@ jobs:
       - uses: browser-actions/setup-chrome@v1
       - run: npm run quality:lighthouse
         env:
-          LH_RUNS: 3
+          LH_RUNS: 5
+          LH_RUNS_DESKTOP: 1
       - uses: actions/upload-artifact@v4
         if: always()
         with:

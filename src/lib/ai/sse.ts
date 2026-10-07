@@ -24,7 +24,8 @@ export type ChatErrorCode =
   | "SESSION_LIMIT"
   | "DAILY_LIMIT"
   | "REFUSED"
-  | "UPSTREAM_ERROR";
+  | "UPSTREAM_ERROR"
+  | "EMPTY_RESPONSE";
 
 export type ChatEvent =
   | { event: "delta"; data: { text: string } }

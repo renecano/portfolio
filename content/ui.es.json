@@ -79,7 +79,7 @@
     "title": "Habla con René",
     "intro": "Pregúntale a una versión IA de mí sobre mis proyectos, estudios y experiencia. Responde solo con lo que está publicado en este sitio.",
     "disclosure": "Versión IA · voz sintética",
-    "disclosureBody": "No es René en persona: es un modelo de IA que habla en primera persona con su información pública y, si activas la voz, con una voz sintética. Puede equivocarse.",
+    "disclosureBody": "No es René en persona: es un modelo de IA que habla en primera persona con su información pública y, si activas la voz, con una voz sintética creada a partir de la voz de René, con su consentimiento. Puede equivocarse.",
     "howItWorks": "Cómo funciona",
     "comingSoon": "Próximamente",
     "comingSoonBody": "El chat está listo, pero todavía no está conectado a los servicios de IA. Mientras tanto, revisa los proyectos o escríbeme desde Contacto.",
@@ -133,6 +133,7 @@
       "DAILY_LIMIT": "El chat alcanzó su límite de uso de hoy. Vuelve mañana o escríbeme desde Contacto.",
       "REFUSED": "Prefiero no responder eso. Pregúntame sobre mis proyectos, estudios o experiencia.",
       "UPSTREAM_ERROR": "El servicio de IA no respondió. Intenta de nuevo en un momento.",
+      "EMPTY_RESPONSE": "No recibí ninguna respuesta. Intenta de nuevo o reformula tu pregunta.",
       "NETWORK": "Se perdió la conexión. Intenta de nuevo."
     },
     "mockNotice": "Modo de prueba (AI_MOCK): las respuestas son simuladas y no las generó ningún modelo.",

@@ -40,6 +40,11 @@ const nextConfig: NextConfig = {
   // Permite builds paralelos (p. ej. la medición de Lighthouse en .next-lighthouse).
   distDir: process.env.NEXT_DIST_DIR || ".next",
   poweredByHeader: false,
+  experimental: {
+    // CSS en un <style> del HTML en lugar de un <link>: quita una ida y vuelta del camino
+    // crítico. Tailwind genera poco CSS y casi todas las visitas son primeras visitas.
+    inlineCss: true,
+  },
   reactStrictMode: true,
   images: {
     // Solo WebP: AVIF pesa menos pero su decodificación en móviles lentos sube el TBT.
