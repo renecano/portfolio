@@ -13,7 +13,8 @@ for (const scheme of ["light", "dark"] as const) {
         test.setTimeout(90_000);
         await page.goto(path);
         // Se audita el estado final: axe mediría mal el contraste a mitad de la animación de entrada.
-        await page.waitForFunction(() => document.getAnimations().every((a) => a.playState === "finished"));
+        // Las animaciones ligadas al scroll (reflejo, sombra del encabezado) nunca "terminan": no se esperan.
+        await page.waitForFunction(() => document.getAnimations().every((a) => a.timeline !== document.timeline || a.playState === "finished"));
         // Abre los <details> para auditar también los cursos colapsados.
         await page.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true)));
         const results = await new AxeBuilder({ page }).withTags(WCAG).analyze();

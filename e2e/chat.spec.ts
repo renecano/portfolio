@@ -185,7 +185,7 @@ test.describe("chat con proveedores de prueba (AI_MOCK)", () => {
       await section.getByRole("button", { name: ui.es.chat.send }).click();
       await expect(section.getByRole("log")).toContainText("AI_MOCK", { timeout: 15_000 });
       await expect(section.getByRole("button", { name: ui.es.chat.send })).toBeVisible();
-      await page.waitForFunction(() => document.getAnimations().every((a) => a.playState === "finished"));
+      await page.waitForFunction(() => document.getAnimations().every((a) => a.timeline !== document.timeline || a.playState === "finished"));
       const results = await new AxeBuilder({ page }).include("section[aria-labelledby=chat]").withTags(WCAG).analyze();
       expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(" | ")}`)).toEqual([]);
     });

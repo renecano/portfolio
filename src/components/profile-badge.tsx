@@ -27,7 +27,8 @@ function CardHeader({ brand, kind }: { brand: string; kind: string }) {
   );
 }
 
-const FACE = "relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_1px_2px_rgba(15,23,42,0.06),0_24px_48px_-20px_rgba(15,23,42,0.35)]";
+const FACE =
+  "relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_1px_2px_rgba(15,23,42,0.06),0_24px_48px_-20px_rgba(15,23,42,0.35),0_36px_70px_-30px_rgba(29,78,216,0.4)]";
 
 /** Credencial animada del hero: foto, datos y, al girarla, el contacto. */
 export async function ProfileBadge({ locale }: { locale: Locale }) {
@@ -84,6 +85,7 @@ export async function ProfileBadge({ locale }: { locale: Locale }) {
         </span>
       </div>
       <div aria-hidden="true" className="badge-sheen pointer-events-none absolute inset-0" />
+      <div aria-hidden="true" className="badge-glare pointer-events-none absolute inset-y-0 -right-1/2 -left-1/2" />
     </div>
   );
 
@@ -117,11 +119,14 @@ export async function ProfileBadge({ locale }: { locale: Locale }) {
         </div>
       </div>
       <div aria-hidden="true" className="badge-sheen pointer-events-none absolute inset-0" />
+      <div aria-hidden="true" className="badge-glare pointer-events-none absolute inset-y-0 -right-1/2 -left-1/2" />
     </div>
   );
 
   return (
     <div className="relative mx-auto -mt-4 w-full max-w-[300px] pt-16 lg:mx-0 lg:-mt-20 lg:ml-auto">
+      {/* Resplandor del acento detrás de la credencial. */}
+      <div aria-hidden="true" className="badge-aura pointer-events-none absolute -inset-x-16 top-10 -bottom-6 -z-10" />
       <div className="badge-swing relative">
         {/* Cordón y gancho: cuelgan desde arriba y se mueven con la tarjeta. */}
         <div aria-hidden="true" className="absolute -top-16 left-1/2 flex h-[4.75rem] -translate-x-1/2 flex-col items-center">

@@ -21,8 +21,11 @@
   --on-accent: #ffffff;
   --paper: #ffffff;
   --header: rgba(248, 250, 252, 0.88);
-  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow-hover: 0 1px 2px rgba(15, 23, 42, 0.06), 0 12px 32px -12px rgba(15, 23, 42, 0.18);
+  /* Sombras en capas con un filo de luz arriba; al pasar el mouse, un halo del azul de la marca. */
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(15, 23, 42, 0.06), 0 10px 28px -16px rgba(15, 23, 42, 0.16);
+  --shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(15, 23, 42, 0.06), 0 22px 44px -18px rgba(29, 78, 216, 0.32), 0 0 0 1px rgba(29, 78, 216, 0.12);
+  --glow-accent: 0 10px 24px -10px rgba(29, 78, 216, 0.6);
+  --glare: rgba(255, 255, 255, 0.55);
   color-scheme: light;
 }
 
@@ -41,8 +44,10 @@
   /* Los diagramas son claros: se montan sobre papel claro también en modo oscuro. */
   --paper: #eef2f8;
   --header: rgba(11, 18, 32, 0.88);
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-hover: 0 1px 2px rgba(0, 0, 0, 0.3), 0 14px 32px -12px rgba(0, 0, 0, 0.6);
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 30px -16px rgba(0, 0, 0, 0.7);
+  --shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 1px 2px rgba(0, 0, 0, 0.35), 0 22px 48px -18px rgba(37, 99, 235, 0.45), 0 0 0 1px rgba(147, 180, 255, 0.16);
+  --glow-accent: 0 10px 28px -10px rgba(37, 99, 235, 0.75);
+  --glare: rgba(147, 180, 255, 0.22);
   color-scheme: dark;
 }
 
@@ -110,14 +115,88 @@ body {
   top: 1rem;
 }
 
-/* Tarjetas: la sombra crece al pasar el mouse (sin desplazamiento). */
+/* Tarjetas: la sombra crece al pasar el mouse (sin desplazamiento) y un brillo las cruza. */
 .card {
+  position: relative;
   transition:
-    box-shadow 0.2s ease,
-    border-color 0.2s ease;
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
 }
 .card:hover {
   box-shadow: var(--shadow-hover);
+}
+.card::before,
+.btn-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, var(--glare) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.card:hover::before,
+.btn-glow:hover::before,
+.btn-glow:focus-visible::before {
+  transform: translateX(120%);
+}
+
+/* Botones principales: halo del acento y el mismo brillo al pasar el mouse. */
+.btn-glow {
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), var(--glow-accent);
+  transition: box-shadow 0.25s ease;
+}
+.btn-glow:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 14px 32px -10px rgba(29, 78, 216, 0.7);
+}
+
+/* Paneles del hero: misma sombra en capas, un poco más profunda. */
+.hero-panel {
+  box-shadow: var(--shadow-card), 0 24px 48px -32px rgba(29, 78, 216, 0.25);
+}
+
+/* Encabezado: gana sombra al bajar (animación ligada al scroll, sin JavaScript). */
+@supports (animation-timeline: scroll()) {
+  .header-shadow {
+    animation: header-shadow linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 120px;
+  }
+}
+@keyframes header-shadow {
+  to {
+    box-shadow: 0 10px 30px -18px rgba(15, 23, 42, 0.35);
+  }
+}
+
+/* Credencial: resplandor detrás y un reflejo que la cruza cuando se mueve la pantalla. */
+.badge-aura {
+  background: radial-gradient(closest-side, rgba(29, 78, 216, 0.22), transparent);
+}
+.dark .badge-aura {
+  background: radial-gradient(closest-side, rgba(37, 99, 235, 0.3), transparent);
+}
+.badge-glare {
+  background: linear-gradient(105deg, transparent 38%, var(--glare) 50%, transparent 62%);
+  transform: translateX(-70%);
+}
+@supports (animation-timeline: scroll()) {
+  .badge-glare {
+    animation: badge-glare linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 90vh;
+  }
+}
+@keyframes badge-glare {
+  from {
+    transform: translateX(-70%);
+  }
+  to {
+    transform: translateX(70%);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -206,6 +285,14 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .badge-glare,
+  .header-shadow {
+    animation: none !important;
+  }
+  .card::before,
+  .btn-glow::before {
+    display: none;
+  }
   *,
   *::before,
   *::after {

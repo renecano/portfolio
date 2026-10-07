@@ -25,7 +25,7 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
   const theme = { legend: t("theme"), system: t("themeSystem"), light: t("themeLight"), dark: t("themeDark") };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-[var(--header)] backdrop-blur">
+    <header className="header-shadow sticky top-0 z-50 border-b border-line bg-[var(--header)] backdrop-blur">
       <div className="relative mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-5 py-2.5 sm:px-8">
         <a href={home} className="inline-flex min-h-11 items-center gap-2.5 text-[15px] font-semibold tracking-tight no-underline">
           <span aria-hidden="true" className="inline-flex size-8 items-center justify-center rounded-lg bg-accent text-on-accent">

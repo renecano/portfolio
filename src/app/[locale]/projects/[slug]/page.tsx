@@ -71,7 +71,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
                 </dl>
                 <div className="mt-1 flex flex-wrap gap-2">
                   {page.links.demo ? (
-                    <a href={page.links.demo} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-lg bg-accent px-4 font-semibold text-on-accent no-underline hover:bg-accent-hover">
+                    <a href={page.links.demo} target="_blank" rel="noopener noreferrer" className="btn-glow inline-flex min-h-11 items-center rounded-lg bg-accent px-4 font-semibold text-on-accent no-underline hover:bg-accent-hover">
                       {t("demo")} <span aria-hidden="true">&nbsp;↗</span>
                     </a>
                   ) : null}

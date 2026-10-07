@@ -33,7 +33,7 @@ export async function Hero({ locale }: { locale: Locale }) {
               href={`/cv/${cv("fileName")}`}
               download
               aria-label={t("ctaCvLabel")}
-              className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent px-4.5 text-[15px] font-semibold text-on-accent no-underline hover:bg-accent-hover"
+              className="btn-glow inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent px-4.5 text-[15px] font-semibold text-on-accent no-underline hover:bg-accent-hover"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" />
@@ -48,24 +48,23 @@ export async function Hero({ locale }: { locale: Locale }) {
               <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent-text">{t("chatBadge")}</span>
             </a>
           </div>
+          {/* Logros junto a la credencial: llenan la columna izquierda y en móvil aparecen antes que ella. */}
+          <dl aria-label={t("highlightsLabel")} className="rise rise-3 hero-panel mt-12 grid grid-cols-2 overflow-hidden rounded-2xl border border-line bg-surface">
+            {profile.highlights.map((h, i) => (
+              <div
+                key={h.title}
+                className={`min-w-0 border-line px-4 py-4 sm:px-5 sm:py-5 ${i % 2 === 0 ? "border-r" : ""} ${i < profile.highlights.length - 2 ? "border-b" : ""}`}
+              >
+                <dt className="text-[13px] text-muted">{h.title}</dt>
+                <dd className="m-0 mt-1.5 text-3xl font-semibold tracking-tight">{h.big}</dd>
+                <dd className="m-0 mt-0.5 text-[13px] text-muted">{h.meta}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
         <ProfileBadge locale={locale} />
       </div>
 
-      <dl aria-label={t("highlightsLabel")} className="mt-14 grid overflow-hidden rounded-2xl border border-line bg-surface shadow-card sm:grid-cols-2 lg:grid-cols-4">
-        {profile.highlights.map((h, i) => (
-          <div
-            key={h.title}
-            className={`border-line px-5 py-5 ${i < profile.highlights.length - 1 ? "border-b lg:border-b-0" : ""} ${i % 2 === 0 ? "sm:border-r" : ""} ${
-              i < profile.highlights.length - 1 ? "lg:border-r" : "lg:border-r-0"
-            } ${i >= profile.highlights.length - 2 ? "sm:border-b-0" : ""}`}
-          >
-            <dt className="text-[13px] text-muted">{h.title}</dt>
-            <dd className="m-0 mt-1.5 text-3xl font-semibold tracking-tight">{h.big}</dd>
-            <dd className="m-0 mt-0.5 text-[13px] text-muted">{h.meta}</dd>
-          </div>
-        ))}
-      </dl>
     </section>
   );
 }

@@ -80,13 +80,13 @@ test.describe("credencial del hero", () => {
       test.setTimeout(90_000);
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto("/es");
-      await page.waitForFunction(() => document.getAnimations().every((a) => a.playState === "finished"));
+      await page.waitForFunction(() => document.getAnimations().every((a) => a.timeline !== document.timeline || a.playState === "finished"));
       const run = async () => (await new AxeBuilder({ page }).include("section[aria-labelledby=hero-title]").withTags(WCAG).analyze()).violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(" | ")}`);
       expect(await run()).toEqual([]);
       await page.getByRole("button", { name: ui.es.badge.showBack }).press("Enter");
       // Centrada en pantalla, como la vería alguien: así el encabezado fijo no tapa ningún link.
       await page.locator(".badge-card").evaluate((el) => el.scrollIntoView({ block: "center" }));
-      await page.waitForFunction(() => document.getAnimations().every((a) => a.playState === "finished"));
+      await page.waitForFunction(() => document.getAnimations().every((a) => a.timeline !== document.timeline || a.playState === "finished"));
       expect(await run()).toEqual([]);
     });
   }
