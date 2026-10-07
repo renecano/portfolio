@@ -26,7 +26,8 @@
     "profile:photo": "node scripts/profile/build-photo.mjs",
     "quality:bundle": "node scripts/quality/check-bundle.mjs",
     "quality:bundle-size": "node scripts/quality/bundle-report.mjs",
-    "quality:report": "node scripts/quality/report.mjs"
+    "quality:report": "node scripts/quality/report.mjs",
+    "projects:media": "node scripts/projects/build-media.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.13.0",

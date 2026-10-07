@@ -32,7 +32,9 @@ const pages = PAGES.map(({ label, file }) => {
     .filter((src) => !/polyfill/.test(src))
     .map((src) => sizes(readFileSync(join(DIST, src.replace("/_next/", "")))))
     .reduce(add, zero);
-  return { label, html: sizes(html), js, total: add(sizes(html), js) };
+  const cssHrefs = [...new Set([...html.toString("utf8").matchAll(/<link[^>]+href="(\/_next\/static\/[^"]+\.css)"/g)].map((m) => m[1]))];
+  const css = cssHrefs.map((href) => sizes(readFileSync(join(DIST, href.replace("/_next/", ""))))).reduce(add, zero);
+  return { label, html: sizes(html), css, js, total: add(add(sizes(html), css), js) };
 });
 
 // Chunk del panel del chat: el único que contiene el parser SSE del cliente.

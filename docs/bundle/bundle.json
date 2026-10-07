@@ -1,58 +1,73 @@
 {
-  "measuredAt": "2026-10-07T19:13:03.768Z",
+  "measuredAt": "2026-10-07T20:40:44.828Z",
   "pages": [
     {
       "label": "Inicio",
       "html": {
-        "raw": 344127,
-        "gzip": 52790,
-        "brotli": 30966
+        "raw": 278055,
+        "gzip": 36871,
+        "brotli": 23980
+      },
+      "css": {
+        "raw": 37149,
+        "gzip": 8474,
+        "brotli": 7470
       },
       "js": {
-        "raw": 601154,
-        "gzip": 186228,
-        "brotli": 161393
+        "raw": 601157,
+        "gzip": 186229,
+        "brotli": 161397
       },
       "total": {
-        "raw": 945281,
-        "gzip": 239018,
-        "brotli": 192359
+        "raw": 916361,
+        "gzip": 231574,
+        "brotli": 192847
       }
     },
     {
       "label": "Caso de proyecto",
       "html": {
-        "raw": 119666,
-        "gzip": 27926,
-        "brotli": 15972
+        "raw": 48521,
+        "gzip": 10186,
+        "brotli": 8519
+      },
+      "css": {
+        "raw": 37149,
+        "gzip": 8474,
+        "brotli": 7470
       },
       "js": {
-        "raw": 594398,
-        "gzip": 183944,
-        "brotli": 159343
+        "raw": 594401,
+        "gzip": 183945,
+        "brotli": 159346
       },
       "total": {
-        "raw": 714064,
-        "gzip": 211870,
-        "brotli": 175315
+        "raw": 680071,
+        "gzip": 202605,
+        "brotli": 175335
       }
     },
     {
       "label": "Cómo funciona el chat",
       "html": {
-        "raw": 109291,
-        "gzip": 25810,
-        "brotli": 14386
+        "raw": 35454,
+        "gzip": 7665,
+        "brotli": 6624
+      },
+      "css": {
+        "raw": 37149,
+        "gzip": 8474,
+        "brotli": 7470
       },
       "js": {
-        "raw": 594398,
-        "gzip": 183944,
-        "brotli": 159343
+        "raw": 594401,
+        "gzip": 183945,
+        "brotli": 159346
       },
       "total": {
-        "raw": 703689,
-        "gzip": 209754,
-        "brotli": 173729
+        "raw": 667004,
+        "gzip": 200084,
+        "brotli": 173440
       }
     }
   ],

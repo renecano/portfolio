@@ -35,8 +35,8 @@ export async function ProjectsSection({ locale }: { locale: Locale }) {
       </div>
       <div id="projects-grid" className="mt-6 flex flex-col gap-5">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {large.map((p, i) => (
-            <ProjectCard key={p.slug} project={p} locale={locale} preload={i === 0} />
+          {large.map((p) => (
+            <ProjectCard key={p.slug} project={p} locale={locale} />
           ))}
         </div>
         <ul className="overflow-hidden rounded-2xl border border-line bg-surface shadow-card">

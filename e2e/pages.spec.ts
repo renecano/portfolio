@@ -156,3 +156,51 @@ test("ningún link interno del sitio está roto (incluidas las anclas)", async (
   }
   expect(targets.size).toBeGreaterThan(40);
 });
+
+test.describe("marca, datos del perfil y capturas", () => {
+  for (const l of locales) {
+    test(`${l}: el hero muestra egreso e inglés, y la credencial también`, async ({ page }) => {
+      await page.goto(`/${l}`);
+      const profile = (await import(`../content/profile.${l}.json`, { with: { type: "json" } })).default as { hero: { facts: { label: string; value: string }[] } };
+      const hero = page.locator("section[aria-labelledby=hero-title]");
+      for (const f of profile.hero.facts) {
+        await expect(hero.getByText(f.label, { exact: true }).first()).toBeVisible();
+        await expect(hero.getByText(f.value, { exact: true }).first()).toBeVisible();
+      }
+    });
+  }
+
+  test("favicon, ícono de iOS y archivos de marca existen", async ({ request, page }) => {
+    for (const [path, type] of [["/icon.svg", "image/svg+xml"], ["/apple-icon.png", "image/png"], ["/brand/rene-cano-symbol.svg", "image/svg+xml"], ["/brand/rene-cano-icon-512.png", "image/png"]] as const) {
+      const res = await request.get(path);
+      expect(res.status(), path).toBe(200);
+      expect(res.headers()["content-type"], path).toContain(type);
+    }
+    await page.goto("/es");
+    await expect(page.locator('link[rel="icon"][href*="icon.svg"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveCount(1);
+    // El símbolo del encabezado es SVG, no texto.
+    await expect(page.getByRole("banner").locator("a svg").first()).toBeVisible();
+  });
+
+  for (const l of locales) {
+    test(`${l}: los casos con varias capturas muestran la galería y abren cada imagen`, async ({ page, request }) => {
+      for (const p of projects[l].filter((x) => x.media.length > 1)) {
+        await page.goto(projectPath(l, p.slug));
+        const gallery = page.getByRole("list", { name: ui[l].projects.gallery });
+        await expect(gallery.getByRole("img")).toHaveCount(p.media.length - 1);
+        for (const m of p.media.slice(1)) {
+          await expect(gallery.getByRole("img", { name: m.alt })).toBeVisible();
+          expect((await request.get(m.src)).status()).toBe(200);
+        }
+      }
+    });
+  }
+
+  test("ningún curso sin fecha dice «sin vencimiento»", async ({ page }) => {
+    await page.goto("/es");
+    const section = page.locator("section[aria-labelledby=certifications]");
+    await section.evaluate((s) => s.querySelectorAll("details").forEach((d) => (d.open = true)));
+    await expect(section.getByText(ui.es.certifications.noExpiry)).toHaveCount(0);
+  });
+});

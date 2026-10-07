@@ -17,10 +17,13 @@ async function CertCard({ c, locale }: { c: CertView; locale: Locale }) {
       <div className="flex flex-1 flex-col gap-1 p-4">
         <h4 className="leading-snug font-semibold">{c.name}</h4>
         <p className="text-sm text-muted">{c.issuer}</p>
-        <p className="font-mono text-[13px] text-muted">
-          {t("issued")} {formatDate(c.issued, locale)}
-          {c.expires ? ` · ${t("expires")} ${formatDate(c.expires, locale)}` : ""}
-        </p>
+        {c.issued || c.expires ? (
+          <p className="font-mono text-[13px] text-muted">
+            {c.issued ? `${t("issued")} ${formatDate(c.issued, locale)}` : ""}
+            {c.issued && c.expires ? " · " : ""}
+            {c.expires ? `${t("expires")} ${formatDate(c.expires, locale)}` : ""}
+          </p>
+        ) : null}
         <div className="mt-auto pt-3">
           {c.verifyUrl ? (
             <a
@@ -53,7 +56,8 @@ async function CourseRow({ c, locale }: { c: CertView; locale: Locale }) {
       <div className="min-w-0 flex-1">
         <p className="leading-snug font-medium">{c.name}</p>
         <p className="text-sm text-muted">
-          {c.issuer} · {formatDate(c.issued, locale) ?? t("noExpiry")}
+          {c.issuer}
+          {c.issued ? ` · ${formatDate(c.issued, locale)}` : ""}
           {c.hours ? ` · ${t("hours", { hours: c.hours })}` : ""}
         </p>
       </div>

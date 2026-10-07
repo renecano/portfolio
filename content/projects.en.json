@@ -25,7 +25,15 @@
         "SUMO",
         "Three.js"
       ],
-      "media": [],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/urbanmindx/dashboard.webp",
+          "width": 1600,
+          "height": 760,
+          "alt": "UrbanMind X dashboard cover: the “UrbanMind·X” title over a 3D city of lit blocks, with the tagline “A city that learns to clear itself”."
+        }
+      ],
       "links": {
         "demo": "https://urbanmindx.netlify.app",
         "repo": "https://github.com/renecano/UrbanMindX"
@@ -114,7 +122,29 @@
         "Small AI",
         "Agriculture"
       ],
-      "media": [],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/helada/demo.webp",
+          "width": 1440,
+          "height": 900,
+          "alt": "Helada demo: a map of plots in the Toluca valley, the regional forecast next to the estimated plot temperature, and the farmer’s phone with the WhatsApp chat."
+        },
+        {
+          "type": "image",
+          "src": "/projects/helada/landing.webp",
+          "width": 1440,
+          "height": 900,
+          "alt": "Helada landing page: “Frost warnings for your parcel, by WhatsApp”, with an illustration of maize and mountains and an example warning."
+        },
+        {
+          "type": "image",
+          "src": "/projects/helada/phone.webp",
+          "width": 780,
+          "height": 1600,
+          "alt": "Helada mobile view for the farmer: a frost-risk alert for the night, with the estimated temperature on their plot and what they can do."
+        }
+      ],
       "links": {
         "demo": "https://helada.app",
         "repo": "https://github.com/frogzdany/helada-app"
@@ -155,7 +185,29 @@
         "React",
         "GitHub Actions"
       ],
-      "media": [],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/agentbuyer/authorize.webp",
+          "width": 1280,
+          "height": 722,
+          "alt": "AgentBuyer “Authorize Saturday” screen: the user verifies their identity step by step before granting the agent permission, next to a card showing the agent’s face."
+        },
+        {
+          "type": "image",
+          "src": "/projects/agentbuyer/limits.webp",
+          "width": 1280,
+          "height": 722,
+          "alt": "AgentBuyer “Set the limits” step: a form to set the mandate’s maximum amount, category, merchant, number of purchases, expiry and price condition."
+        },
+        {
+          "type": "image",
+          "src": "/projects/agentbuyer/mission-control.webp",
+          "width": 1280,
+          "height": 704,
+          "alt": "AgentBuyer Mission Control: the active mandate, the agent’s search and the verification panel, which holds the purchase for approval because the merchant isn’t authorized."
+        }
+      ],
       "links": {
         "demo": null,
         "repo": "https://github.com/renecano/AgentBuyer",

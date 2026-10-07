@@ -102,6 +102,7 @@ function profileSection(p, t) {
     line(t.role, p.hero.role),
     p.hero.headline ? `- ${p.hero.headline}` : null,
     `- ${p.hero.tagline}`,
+    ...(p.hero.facts ?? []).map((f) => `- ${f.label}: ${f.value}`),
     "",
     `### ${t.about}`,
     p.about.paragraphs.map((x) => x.text).join("\n\n"),

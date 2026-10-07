@@ -25,7 +25,15 @@
         "SUMO",
         "Three.js"
       ],
-      "media": [],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/urbanmindx/dashboard.webp",
+          "width": 1600,
+          "height": 760,
+          "alt": "Portada del dashboard de UrbanMind X: el título «UrbanMind·X» sobre una ciudad de bloques iluminados en 3D, con el lema «Una ciudad que aprende a despejarse sola»."
+        }
+      ],
       "links": {
         "demo": "https://urbanmindx.netlify.app",
         "repo": "https://github.com/renecano/UrbanMindX"
@@ -114,7 +122,29 @@
         "IA pequeña",
         "Agricultura"
       ],
-      "media": [],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/helada/demo.webp",
+          "width": 1440,
+          "height": 900,
+          "alt": "Demo de Helada: mapa de parcelas del valle de Toluca, el pronóstico regional frente a la temperatura estimada en la parcela, y el teléfono del productor con el chat de WhatsApp."
+        },
+        {
+          "type": "image",
+          "src": "/projects/helada/landing.webp",
+          "width": 1440,
+          "height": 900,
+          "alt": "Página de inicio de Helada: «Frost warnings for your parcel, by WhatsApp», con una ilustración de maíz y montañas y un ejemplo de alerta."
+        },
+        {
+          "type": "image",
+          "src": "/projects/helada/phone.webp",
+          "width": 780,
+          "height": 1600,
+          "alt": "Vista móvil de Helada para el productor: alerta de riesgo de helada para la noche, con la temperatura estimada en su parcela y qué puede hacer."
+        }
+      ],
       "links": {
         "demo": "https://helada.app",
         "repo": "https://github.com/frogzdany/helada-app"
@@ -155,7 +185,29 @@
         "React",
         "GitHub Actions"
       ],
-      "media": [],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/agentbuyer/authorize.webp",
+          "width": 1280,
+          "height": 722,
+          "alt": "Pantalla «Authorize Saturday» de AgentBuyer: el usuario verifica su identidad paso a paso antes de darle permiso al agente, junto a una tarjeta con la cara del agente."
+        },
+        {
+          "type": "image",
+          "src": "/projects/agentbuyer/limits.webp",
+          "width": 1280,
+          "height": 722,
+          "alt": "Paso «Set the limits» de AgentBuyer: formulario para fijar el monto máximo, la categoría, el comercio, el número de compras, la vigencia y la condición de precio del mandato."
+        },
+        {
+          "type": "image",
+          "src": "/projects/agentbuyer/mission-control.webp",
+          "width": 1280,
+          "height": 704,
+          "alt": "Mission Control de AgentBuyer: el mandato activo, la búsqueda del agente y el panel de verificación, que deja la compra pendiente de aprobación porque el comercio no está autorizado."
+        }
+      ],
       "links": {
         "demo": null,
         "repo": "https://github.com/renecano/AgentBuyer",

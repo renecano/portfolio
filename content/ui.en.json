@@ -26,7 +26,6 @@
     "themeDark": "Dark",
     "menuOpen": "Open menu",
     "menuClose": "Close menu",
-    "monogram": "rc",
     "siteName": "René Cano"
   },
   "hero": {
@@ -73,7 +72,8 @@
     },
     "title": "Projects",
     "countNote": "{count} projects · ordered by relevance",
-    "rank": "No. {rank}"
+    "rank": "No. {rank}",
+    "gallery": "More screenshots"
   },
   "chat": {
     "title": "Talk to René",

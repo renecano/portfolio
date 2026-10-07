@@ -45,7 +45,7 @@ Con el chat real, copia [`.env.example`](.env.example) a `.env.local` y llena la
 | `npm run content:links` | Comprueba en red cada link externo publicado (repos, demos, certificaciones) |
 | `npm run content:sources` · `npm run content:knowledge` | Regeneran `CONTENT_SOURCES.md`/`CERTIFICACIONES.md` y la base de conocimiento del chat |
 | `npm run content:diagrams` | Renderiza los diagramas Mermaid a SVG |
-| `npm run certs:build -- "<carpeta>"` · `npm run cv:build` · `npm run profile:photo` | Imágenes de certificados (redacta datos personales), CV en PDF y foto de la credencial (sin metadatos) |
+| `npm run certs:build -- "<carpeta>"` · `npm run cv:build` · `npm run profile:photo` · `npm run projects:media` | Imágenes de certificados (redacta datos personales), CV en PDF, foto de la credencial y capturas de proyectos (WebP sin metadatos; los originales viven en `private/`, fuera de git) |
 
 ## Arquitectura
 
@@ -62,7 +62,7 @@ flowchart LR
     B3[CV PDF · imágenes OG<br/>diagramas SVG]
   end
   subgraph Vercel
-    P[HTML + CSS inline + JS]
+    P[HTML + CSS + JS]
     API["/api/chat/*<br/>funciones serverless"]
   end
   C1 & C2 --> B1 & B2 & B3
@@ -129,7 +129,8 @@ src/
 e2e/                     Playwright: navegación, casos, certificaciones, CV, chat, credencial, a11y, SEO
 tests/                   node:test: contenido, base de conocimiento, secretos, foto
 scripts/                 Contenido, certificados, CV, foto, Lighthouse, bundle, links, secretos
-public/                  Certificados WebP, diagramas SVG, capturas, CV, foto de perfil
+public/                  Certificados WebP, diagramas SVG, capturas, CV, foto de perfil, marca (public/brand)
+docs/brand/              Guía de uso de la marca personal
 .github/workflows/       CI y regeneración del lockfile en Linux
 ```
 
@@ -141,12 +142,15 @@ public/                  Certificados WebP, diagramas SVG, capturas, CV, foto de
 - **Tema:** respeta `prefers-color-scheme`; el selector (sistema, claro, oscuro) se guarda en `localStorage`.
 - **Correo:** no aparece en el HTML ni en el payload de React; se arma en el navegador al pulsar «Mostrar correo». Así los bots que leen el HTML no lo encuentran. No hay formulario.
 - **Rendimiento en móvil:**
-  - CSS inline (`experimental.inlineCss`): quita la petición del CSS del camino crítico (Tailwind genera poco CSS y casi todas las visitas son primeras visitas). En local subió ~2 puntos el rendimiento móvil; en CI salió neutro.
+  - Sin CSS inline: se probó `experimental.inlineCss`, pero duplica el CSS dentro del payload RSC (el HTML de un caso pasaba de 54 a 127 KB) y en CI subió el bloqueo del hilo principal. Se descartó.
+  - Las imágenes que no se ven al cargar no compiten con la principal: las tarjetas no se precargan, la galería de capturas va al final del caso y la foto de la credencial usa `srcset` (320/640 px) con prioridad baja.
+  - La captura principal de cada caso se sirve con calidad 60, para que llegue rápido en redes móviles lentas.
   - Solo se precarga la fuente principal (Geist); Geist Mono, usada en etiquetas, no compite con el texto.
   - El panel del chat (3.8 KB brotli) se carga cuando la sección se acerca a la pantalla.
   - Las secciones bajo el pliegue usan `content-visibility: auto`.
   - Las animaciones solo desplazan (sin opacidad 0), para no retrasar el LCP.
   - Las imágenes van en WebP, no en AVIF: en móviles lentos, decodificar AVIF sube el tiempo de bloqueo.
+- **Marca personal:** una R trazada como el camino de un agente (del nodo de inicio a la meta), alusión al aprendizaje por refuerzo. Se usa en el encabezado, el favicon, el ícono de iOS, la credencial y las imágenes OG. Construcción, colores y reglas de uso en [`docs/brand/`](docs/brand/README.md).
 - **Credencial del hero:** HTML del servidor; el JavaScript solo maneja la inclinación con el mouse y el giro. La cara oculta queda `inert`. Con `prefers-reduced-motion` no hay balanceo, giro animado ni inclinación, y en pantallas táctiles tampoco hay inclinación. El QR a LinkedIn se genera en el servidor.
 - **Chat con proveedores intercambiables:** `LLMProvider`, `TTSProvider` y `STTProvider` tienen implementación real y mock. El mock solo se activa con `AI_MOCK=true` y nunca en producción: el build (`next.config.ts`) y el arranque del servidor (`src/instrumentation.ts`) fallan si está activo.
 - **Modelo:** Claude Opus 5.5 con razonamiento adaptativo en esfuerzo `low` (respuestas cortas y rápidas) y `fallbacks: "default"`, para que una negativa de los clasificadores se reintente en un modelo de respaldo. La base de conocimiento va en caché de prompts, así que no se paga completa en cada mensaje. Se puede cambiar con `ANTHROPIC_MODEL`.
@@ -232,7 +236,7 @@ Medido el 2026-10-07 sobre el build de producción (`npm run quality:bundle-size
 |---|---|---|
 | Contenido (`node:test`) | 61 | Paridad ES/EN, números respaldados, privacidad, imágenes, foto sin metadatos, documentos y base de conocimiento al día, página del chat, detectores de secretos y del bundle |
 | Unitarias e integración (Vitest) | 96 | Utilidades, contenido, i18n (toda clave usada existe en ambos idiomas); proveedores mock; `AI_MOCK` prohibido en producción; 503 sin llaves; solo texto sin ElevenLabs; límite por IP (Upstash, caído o lento, y memoria); mensajes por sesión; largo de entrada; tope diario que apaga la voz; respuesta vacía y API caída |
-| E2E (Playwright + axe) | 312 | En escritorio y móvil, /es y /en: navegación completa, idioma y tema recordados, los 13 casos con imágenes, diagramas y links, certificaciones, descarga del CV, links internos y anclas, credencial, chat sin llaves y con `AI_MOCK` (streaming, voz con micrófono simulado, audio, Web Speech de respaldo, fallos con mensaje claro), axe en todas las páginas, SEO y encabezados de seguridad |
+| E2E (Playwright + axe) | 324 | En escritorio y móvil, /es y /en: navegación completa, marca y favicon, egreso e inglés en el hero, galerías de capturas, idioma y tema recordados, los 13 casos con imágenes, diagramas y links, certificaciones, descarga del CV, links internos y anclas, credencial, chat sin llaves y con `AI_MOCK` (streaming, voz con micrófono simulado, audio, Web Speech de respaldo, fallos con mensaje claro), axe en todas las páginas, SEO y encabezados de seguridad |
 
 ### CI (GitHub Actions)
 

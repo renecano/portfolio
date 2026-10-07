@@ -4,6 +4,7 @@ import { localizedPath } from "@/lib/site";
 import { LanguageSwitcher } from "./language-switcher";
 import { MobileNav } from "./mobile-nav";
 import { ThemeSwitcher } from "./theme-switcher";
+import { BrandSymbolSmall } from "./brand-mark";
 
 export const SECTION_IDS = {
   projects: "projects",
@@ -27,8 +28,8 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
     <header className="sticky top-0 z-50 border-b border-line bg-[var(--header)] backdrop-blur">
       <div className="relative mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-5 py-2.5 sm:px-8">
         <a href={home} className="inline-flex min-h-11 items-center gap-2.5 text-[15px] font-semibold tracking-tight no-underline">
-          <span aria-hidden="true" className="inline-flex size-8 items-center justify-center rounded-lg bg-accent font-mono text-[13px] font-medium text-on-accent">
-            {t("monogram")}
+          <span aria-hidden="true" className="inline-flex size-8 items-center justify-center rounded-lg bg-accent text-on-accent">
+            <BrandSymbolSmall size={20} />
           </span>
           {t("siteName")}
         </a>

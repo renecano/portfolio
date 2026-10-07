@@ -20,156 +20,1168 @@
     "pages": "https://github.com/renecano/renecano.github.io"
   },
   "claims": {
-    "profile.name": { "claim": "Nombre completo: René Emiliano Cano Fuentes", "type": "certificate", "ref": "Certificados Oracle, Udemy, Coursera y Expo Ingenierías (carpeta local de certificados)", "values": [] },
-    "profile.degree": { "claim": "Estudiante de Ingeniería en Tecnologías Computacionales (ITC) en el Tecnológico de Monterrey", "type": "profile", "ref": "profile: README.md línea 3; pages: about.md; confirmado por René el 2026-10-06", "values": [] },
-    "profile.campus": { "claim": "Campus Toluca", "type": "certificate", "ref": "Certificados CCNA ITN (Tec Campus Toluca) y Expo Ingenierías PD02/PD03", "values": [] },
-    "profile.contact": { "claim": "Correo renecano.f@gmail.com, LinkedIn rene-emiliano-cano-fuentes, GitHub renecano", "type": "pages", "ref": "pages: index.md (sección Contact), _includes/footer.html", "values": [] },
-    "profile.interests": { "claim": "Áreas de interés: aprendizaje por refuerzo, IA aplicada, desarrollo full-stack, arquitectura de bases de datos", "type": "profile", "ref": "profile: README.md (Focus Areas); pages: about.md (Current Focus)", "values": [] },
-
-    "ach.urbanmindx-1st": { "claim": "1er lugar en la Expo Ingenierías (periodo febrero-junio 2026), Tec de Monterrey Campus Toluca, con UrbanMind X", "type": "confirmed", "ref": "Confirmado por René el 2026-10-06; urbanmindx: README.md:6; periodo según constancia PD02 (18 jun 2026). Constancia de 1er lugar pendiente de compartir.", "values": [1, 2026] },
-    "ach.forkjoin-3rd": { "claim": "3er lugar en la categoría Desarrollo de prototipo digital, Expo Ingenierías agosto-diciembre 2025, proyecto PD03", "type": "certificate", "ref": "Constancia 'René Cano Fuentes_PD_3.pdf', 12 dic 2025", "values": [3, 2025] },
-    "ach.helada-4th": { "claim": "4º lugar en el hub de México del reto World Bank 'Small AI for Development' (Hack-Nation, 3-4 oct 2026)", "type": "confirmed", "ref": "Confirmado por René el 2026-10-06; fechas: helada: README.md:28", "values": [4, 3, 2026] },
-    "ach.nextwave": { "claim": "Participante del NextWave Hackathon 2026 (Yuno × Nauta), 24 horas construyendo agentes de IA, Ciudad de México, 29-30 ago 2026", "type": "certificate", "ref": "Certificado 'NextWave-2026-Certificate-…pdf'", "values": [24, 29, 30, 2026] },
-    "ach.liverhack-3rd": { "claim": "3er lugar en LiverHack 2026, reto de atracción de talento de El Puerto de Liverpool, con LivHire", "type": "confirmed", "ref": "Confirmado por René el 2026-10-06 (sin constancia en la carpeta de certificados todavía)", "values": [3, 2026] },
-    "ach.liverhack": { "claim": "Participante de LiverHack 2026, reto de El Puerto de Liverpool (septiembre 2026)", "type": "repo", "ref": "liverhack: README.md:1-2, docs/00-reto.md; commits 2026-09-23 a 2026-09-27", "values": [2026] },
-    "ach.warriors": { "claim": "Reconocimiento del grupo estudiantil The Warriors por innovación y habilidades en programación y robótica (3 abr 2025)", "type": "certificate", "ref": "Certificado 'Participación Evento THE WARRIOS.pdf'", "values": [3, 2025] },
-    "ach.oracle-count": { "claim": "12 certificaciones de Oracle University de 2025, 3 de nivel Professional (Generative AI, Data Science, Autonomous Database)", "type": "certificate", "ref": "content/certifications.json (12 entradas issuer=Oracle University); PDFs originales", "values": [12, 3, 2025] },
-    "ach.ccna": { "claim": "CCNA: Introducción a las redes (Cisco Networking Academy), 18 jun 2026", "type": "certificate", "ref": "Certificado CCNA ITN", "values": [18, 2026] },
-
-    "exp.cesvi-role": { "claim": "Coordinador de base de datos en el proyecto CESVI RAT para CESVI México", "type": "pages", "ref": "pages: about.md (Highlights), _posts/2026-04-20-cesvi-rat.md; René confirmó ser colaborador el 2026-10-06", "values": [] },
-    "exp.cesvi-dates": { "claim": "Proyecto activo de febrero a abril de 2026", "type": "git-analysis", "ref": "cesvi: primer commit 2026-02-24, último 2026-04-24", "values": [2026] },
-
-    "umx.problem": { "claim": "Los semáforos de tiempo fijo no se adaptan: mantienen el mismo ciclo aunque una avenida esté saturada y la otra vacía", "type": "repo", "ref": "urbanmindx: README.md:12 (Overview)", "values": [] },
-    "umx.intersection": { "claim": "Modelado sobre el cruce de Venustiano Carranza y Blvd. Pino Suárez (Toluca) con aforos del estudio Quivera (UAEM, 2022)", "type": "repo", "ref": "urbanmindx: README.md:17; sumo/rutas/normal.rou.xml:1-30", "values": [2022] },
-    "umx.agents": { "claim": "Dos agentes PPO: semáforo (mantener/cambiar, 2 acciones) y vehículo (frenar/mantener/acelerar, 3 acciones); cada uno observa 6 valores", "type": "repo", "ref": "urbanmindx: entornos/entorno_semaforo.py, entornos/entorno_vehiculo.py", "values": [2, 3, 6] },
-    "umx.env-rules": { "claim": "Verde mínimo de 15 s y amarillo de 3 pasos en el entorno del semáforo", "type": "repo", "ref": "urbanmindx: entornos/entorno_semaforo.py", "values": [15, 3] },
-    "umx.reward": { "claim": "Recompensa que penaliza espera, cola y cambios prematuros y premia vehículos en movimiento", "type": "repo", "ref": "urbanmindx: entornos/recompensas.py", "values": [] },
-    "umx.pipeline": { "claim": "Pipeline de entrenamiento de 3 etapas con Stable-Baselines3 (semáforo, vehículo, ajuste conjunto)", "type": "repo", "ref": "urbanmindx: entrenamiento/pipeline.py", "values": [3] },
-    "umx.eval": { "claim": "Evaluación de 6 escenarios con 5 episodios cada uno contra un semáforo de tiempo fijo", "type": "repo", "ref": "urbanmindx: evaluacion/evaluador.py; simulacion/escenarios.py:25-31 (escenario tradicional)", "values": [6, 5] },
-    "umx.results": { "claim": "Espera promedio: tradicional 303.3 s; solo semáforo 192.6 s (36.5%); solo vehículos 161.9 s (46.6%); sistema completo 66.2 s (78.2%); hora pico 82.1 s (72.9%); tráfico desbalanceado 78.4 s (74.1%)", "type": "repo", "ref": "urbanmindx: README.md:24-32; dashboard/UrbanMindX_Dashboard.html:561-567. Los CSV de resultados no están versionados (.gitignore).", "values": [303.3, 303, 192.6, 36.5, 161.9, 46.6, 66.2, 66, 78.2, 82.1, 72.9, 78.4, 74.1] },
-    "umx.throughput": { "claim": "Flujo: 1,924 veh/h con el semáforo tradicional y 1,811 veh/h con el sistema completo", "type": "repo", "ref": "urbanmindx: dashboard/UrbanMindX_Dashboard.html:562,565", "values": [1924, 1811] },
-    "umx.demo": { "claim": "Dashboard en vivo en urbanmindx.netlify.app", "type": "live", "ref": "https://urbanmindx.netlify.app (HTTP 200, comprobado 2026-10-05)", "values": [] },
-    "umx.authorship": { "claim": "René: 28 commits (sin merges) y 4,911 líneas añadidas; una compañera (IsoleucineDev): 4 commits y 1,137 líneas, la red y las rutas de SUMO", "type": "git-analysis", "ref": "urbanmindx: git log --all --no-merges --numstat (2026-10-05)", "values": [28, 4911, 4, 1137] },
-    "umx.dates": { "claim": "Desarrollo entre mayo y junio de 2026", "type": "git-analysis", "ref": "urbanmindx: commits 2026-05-05 a 2026-06-20", "values": [2026] },
-    "umx.tests": { "claim": "35 funciones de test sobre una simulación simulada (mock); hoy esperan una observación de 9 valores y el entorno produce 6", "type": "repo", "ref": "urbanmindx: tests/; tests/test_entornos.py:44", "values": [35, 9, 6] },
-    "umx.limit-phase": { "claim": "El entorno usa el índice de fase 2 para el verde de Carranza, pero la red de SUMO tiene 8 fases y el verde E-O es la 4", "type": "repo", "ref": "urbanmindx: entornos/entorno_semaforo.py:17; sumo/red/interseccion.net.xml:122-131", "values": [2, 8, 4] },
-    "umx.limit-geometry": { "claim": "Geometría sintética: cruce de 4 brazos de 200 m y solo flujos rectos (los carriles sí son los reales)", "type": "repo", "ref": "urbanmindx: sumo/red/src/nodos.nod.xml; sumo/rutas/*.rou.xml", "values": [4, 200] },
-    "umx.limit-vehicle": { "claim": "El agente vehículo controla 1 vehículo a la vez", "type": "repo", "ref": "urbanmindx: entornos/entorno_vehiculo.py:106-108", "values": [1] },
-    "umx.limit-seed": { "claim": "SUMO corre con su semilla por defecto, así que los episodios de evaluación son deterministas", "type": "repo", "ref": "urbanmindx: sumo/simulacion.sumocfg (sin --random); simulacion/trafico_api.py", "values": [] },
-    "umx.limit-joint": { "claim": "Los agentes se entrenaron por separado; la etapa de ajuste conjunto no se invoca desde main.py", "type": "repo", "ref": "urbanmindx: main.py; entrenamiento/pipeline.py", "values": [] },
-    "umx.stack": { "claim": "Python, Gymnasium, Stable-Baselines3, PyTorch, SUMO/TraCI, Three.js, Netlify", "type": "repo", "ref": "urbanmindx: requirements.txt; dashboard/UrbanMindX_Dashboard.html", "values": [] },
-
-    "lh.context": { "claim": "LiverHack 2026: El Puerto de Liverpool pidió un ecosistema de atracción de talento; ~180 vacantes activas y time-to-fill promedio de 45 días", "type": "repo", "ref": "liverhack: docs/00-reto.md; README.md (The problem we solve)", "values": [2026, 180, 45] },
-    "lh.pain": { "claim": "De ~300 candidatos, la mayoría nunca recibe respuesta; la comparación vive en una hoja de cálculo", "type": "repo", "ref": "liverhack: README.md (The problem we solve)", "values": [300] },
-    "lh.flow": { "claim": "Flujo de 6 etapas (requisición a oferta) con SLA en días hábiles", "type": "repo", "ref": "liverhack: docs/00-reto.md (tabla de etapas)", "values": [6] },
-    "lh.governance": { "claim": "La IA nunca rechaza ni ofrece sola: toda decisión irreversible la toma una persona con justificación obligatoria; audit_log append-only", "type": "repo", "ref": "liverhack: README.md (Our differentiators)", "values": [] },
-    "lh.mine": { "claim": "René construyó el esquema Supabase con RLS, migraciones y seed; la máquina de estados de 6 etapas; el motor de SLA en días hábiles; auth y shell; pantallas de HM y HRBP; correo transaccional y scripts de verificación", "type": "git-analysis", "ref": "liverhack: supabase/migrations/*, web/src/lib/orquestador/*, web/src/lib/sla/*, web/src/lib/actions/proceso.ts, web/scripts/*; git log --author", "values": [6] },
-    "lh.rls": { "claim": "44 sentencias de políticas RLS en el esquema inicial y 4 migraciones", "type": "repo", "ref": "liverhack: supabase/migrations/ (init_schema.sql)", "values": [44, 4] },
-    "lh.share": { "claim": "René: 17 commits sin merges y 6,060 de 21,757 líneas añadidas (~28%, sin lockfiles), en un equipo de 4", "type": "git-analysis", "ref": "liverhack: git log --all --no-merges --numstat (2026-10-06)", "values": [17, 6060, 21757, 28, 4] },
-    "lh.others": { "claim": "Compañeros construyeron la capa de IA (extracción, comparación con citas, evaluador ciego, fairness report), el servidor MCP y la integración con Google Calendar", "type": "git-analysis", "ref": "liverhack: web/src/lib/ia/*, mcp-server/* (autores leodstar4 y Jacquelin Velázquez)", "values": [] },
-    "lh.tests": { "claim": "~50 casos node:test cubren la capa de IA (escritos por un compañero); el orquestador y el SLA no tienen tests unitarios; sin CI", "type": "repo", "ref": "liverhack: web/src/lib/ia/__tests__/ (7 archivos); sin .github/workflows", "values": [50, 7] },
-    "lh.stack": { "claim": "Next.js 16, React 19, TypeScript, Tailwind CSS 4, Supabase (Postgres, Auth, Realtime, Storage), OpenAI, Resend, Google Calendar OAuth, MCP", "type": "repo", "ref": "liverhack: README.md (Languages and stack)", "values": [16, 19, 4] },
-    "lh.demo": { "claim": "Demo en vivo en liverhack.vercel.app", "type": "live", "ref": "https://liverhack.vercel.app (307 → /login, 200; comprobado 2026-10-05)", "values": [] },
-
-    "ab.context": { "claim": "NextWave Hackathon 2026, Reto 01 'El comprador que no es humano'", "type": "repo", "ref": "agentbuyer: README.md:10; certificado NextWave", "values": [2026, 1] },
-    "ab.problem": { "claim": "Los sistemas de pago asumen que quien presiona 'Pagar' es una persona; con agentes autónomos esa suposición se rompe", "type": "repo", "ref": "agentbuyer: README.md (Executive Summary)", "values": [] },
-    "ab.protocol": { "claim": "Mandatos firmados con Ed25519, tokens virtuales acotados, motor de restricciones fail-closed, revocación en vivo, escalamiento a humano y bitácora encadenada con SHA-256", "type": "repo", "ref": "agentbuyer: README.md; mandate/, engine/, audit/", "values": [] },
-    "ab.team-share": { "claim": "En el repo del equipo René hizo 9 commits sin merges (~2,878 líneas, ~15%): API de mandatos y verificación, Mission Control y la pantalla de creación de mandatos", "type": "git-analysis", "ref": "agentbuyer-team: git log --no-merges --numstat; commits 16421e3, 29a902b, 4d947ee, 12a550a", "values": [9, 2878, 15] },
-    "ab.snapshot": { "claim": "renecano/AgentBuyer parte de un snapshot del repo del equipo; el trabajo de René es lo posterior, del 16 al 18 de septiembre de 2026", "type": "commit", "ref": "agentbuyer: ec59dff (árbol idéntico al HEAD del repo del equipo); commits 1eb7d1e…86e2f29", "values": [16, 18, 2026] },
-    "ab.tests": { "claim": "Tests pytest: 68 en el snapshot, 231 en main y 292 en la rama fase-3-firma-cliente", "type": "git-analysis", "ref": "agentbuyer: git grep 'def test_' en ec59dff, origin/main, origin/fase-3-firma-cliente", "values": [68, 231, 292] },
-    "ab.ci": { "claim": "GitHub Actions: 19 ejecuciones, 18 exitosas y 1 fallida corregida en el commit siguiente; la última de main en verde", "type": "repo", "ref": "agentbuyer: .github/workflows/tests.yml; gh run list (2026-10-06)", "values": [19, 18, 1] },
-    "ab.auth": { "claim": "Auth por correo con OTP (TTL, uso único, HMAC, rate limit), JWT HS256, arranque fail-closed sin JWT_SECRET de al menos 32 bytes, 3 roles y verificación de dueño por mandato", "type": "commit", "ref": "agentbuyer: d31ef78, 9c8cc93, b3fa14d, 6ea5033, 96ad7da, 57a0722", "values": [32, 3] },
-    "ab.sigfix": { "claim": "El verificador original aceptaba firmas sin llave pública, con menos de 64 caracteres o ante cualquier excepción; René lo volvió fail-closed con Ed25519 y tests", "type": "commit", "ref": "agentbuyer: d381b80; tests/test_sign.py, tests/test_integration_verify.py", "values": [64] },
-    "ab.frontend": { "claim": "OTP real en el frontend en lugar de biometría y tokenización simuladas (−1,016 líneas), manejo de sesión expirada", "type": "commit", "ref": "agentbuyer: 2d7054c, 93f322c, f5f812a", "values": [1016] },
-    "ab.branch": { "claim": "Rama fase-3-firma-cliente: llavero WebCrypto Ed25519 no extraíble, prueba de posesión, JSON canónico compartido JS/Python con vectores de prueba y 29 casos Vitest; no fusionada", "type": "repo", "ref": "agentbuyer: origin/fase-3-firma-cliente; frontend/src/lib/{canonical,keystore}.test.ts", "values": [29] },
-    "ab.stack": { "claim": "FastAPI, Python, React + Vite + TypeScript, cryptography (Ed25519), OpenAI para búsqueda de ofertas; estado en memoria", "type": "repo", "ref": "agentbuyer: requirements.txt, frontend/package.json, core/merchant_search.py", "values": [] },
-    "ab.limits": { "claim": "Sin despliegue; estado en memoria; las cifras de latencia del README no tienen medición; la rama de firma en cliente no está fusionada; frontend/.vite/deps está versionado", "type": "repo", "ref": "agentbuyer: README.md; sin código de medición; git ls-files frontend/.vite", "values": [] },
-    "ab.adversarial": { "claim": "Suite adversarial de 8 ataques guionizados, escrita por el equipo", "type": "repo", "ref": "agentbuyer: mandate/adversarial_tests.py", "values": [8] },
-
-    "cs.context": { "claim": "Módulo RAT (Reconstrucción y Análisis de Tránsito) de CESVI México para peritos; se integra con su plataforma base Dynamic Template", "type": "repo", "ref": "cesvi: BD/version1.4/cesvi_diccionario_datos_v14.docx (Introducción, tabla sys_users)", "values": [] },
-    "cs.problem": { "claim": "Los peritos trabajaban con mediciones en papel, cálculos en hojas de cálculo y sin un sistema unificado para consultar casos", "type": "pages", "ref": "pages: _posts/2026-04-20-cesvi-rat.md (The problem)", "values": [] },
-    "cs.schema": { "claim": "Esquema de 54 tablas en 7 grupos: 3 de infraestructura, 1 de IA, 1 de perfil del perito, 27 catálogos, 3 tablas técnicas McHenry, 15 transaccionales y 4 de plantillas", "type": "repo", "ref": "cesvi: BD/version1.4/cesvi_diccionario_datos_v14.docx (tabla de grupos); BD/version1.4/cesvi_db_v14.sql", "values": [54, 7, 3, 1, 27, 15, 4] },
-    "cs.sql": { "claim": "Script SQL v1.4 de 969 líneas para MySQL 8.0+ (InnoDB), con llaves foráneas y catálogos precargados", "type": "repo", "ref": "cesvi: BD/version1.4/cesvi_db_v14.sql (REFERENCES y bloques INSERT de catálogos)", "values": [969, 8.0, 8, 1.4] },
-    "cs.versions": { "claim": "El esquema evolucionó por versiones: v1 (51 tablas), v1.1 (49), v1.3 (51) y v1.4 (54)", "type": "repo", "ref": "cesvi: BD/ (versiones del SQL)", "values": [1, 51, 1.1, 49, 1.3, 1.4, 54] },
-    "cs.migrations": { "claim": "René escribió 6 migraciones con 54 Schema::create", "type": "repo", "ref": "cesvi: migraciones 2026_03_26_000001 a 000006", "values": [6, 54] },
-    "cs.models": { "claim": "50 de los 54 modelos Eloquent de René llegaron sin cambios al backend; 3 de sus 4 controladores también", "type": "git-analysis", "ref": "cesvi: commit f1ec6e6a2 (BD/Models/Rat) vs BackEnd/web/app/Models/Rat; BD/controlers vs BackEnd", "values": [50, 54, 3, 4] },
-    "cs.dictionary": { "claim": "Diccionario de datos v1.4 (55 tablas, incluida la tabla sys_users de la plataforma base) y documentación técnica v1.2 a v1.4", "type": "repo", "ref": "cesvi: BD/version1.4/cesvi_diccionario_datos_v14.docx; BD/*/cesvi_rat_documentacion_*.docx", "values": [55, 1.2, 1.4] },
-    "cs.mchenry": { "claim": "La tabla RAT_TABLA_RIGIDEZ_AB y un endpoint permiten consultar categorías McHenry y rigidez A/B; los coeficientes no están precargados y el backend no calcula la velocidad", "type": "repo", "ref": "cesvi: cesvi_db_v14.sql (sin INSERT para RAT_TABLA_RIGIDEZ_AB); PerfilYCatalogosController::rigidez; ExpedienteWizardController::storePaso7", "values": [] },
-    "cs.stack": { "claim": "MySQL 8 (InnoDB), Lumen 10 (micro-framework de Laravel), Eloquent, JWT; frontend del equipo en React 19 + Vite", "type": "repo", "ref": "cesvi: BackEnd/web/composer.json; FrontEnd/package.json; cesvi_db_v14.sql", "values": [8, 10, 19] },
-    "cs.team": { "claim": "Equipo de 6 personas; 132 commits, 28 de René (~21%)", "type": "git-analysis", "ref": "cesvi: git shortlog -sne --all (identidades agrupadas por persona)", "values": [6, 132, 28, 21] },
-    "cs.wizard": { "claim": "Captura del expediente paso a paso (wizard) en el backend", "type": "repo", "ref": "cesvi: BackEnd/web/app/Http/Controllers/ExpedienteWizardController.php", "values": [] },
-    "cs.public": { "claim": "René es colaborador del proyecto; el responsable hará público el repositorio", "type": "confirmed", "ref": "Confirmado por René el 2026-10-06", "values": [] },
-    "cs.limits": { "claim": "Sin tests propios (solo los de ejemplo), sin CI, sin despliegue; README raíz es una plantilla", "type": "repo", "ref": "cesvi: BackEnd/web/tests/ExampleTest.php; FrontEnd/src/App.test.jsx; README.md", "values": [] },
-
-    "hl.context": { "claim": "Reto World Bank 'Small AI for Development' (Hack-Nation, 3-4 oct 2026), sector Agricultura, equipo SysCallOx4", "type": "repo", "ref": "helada: README.md:28", "values": [3, 4, 2026] },
-    "hl.what": { "claim": "Avisos de helada por parcela como notas de voz de WhatsApp en español para productores de maíz de temporal del Valle de Toluca; el modelo corre en el teléfono sin señal; paquetes de evidencia de pérdida", "type": "repo", "ref": "helada: README.md (What Helada does)", "values": [] },
-    "hl.team": { "claim": "Equipo de 4: Daniel Fragoso, René Cano, Erick Jimenez y Alejandro Cruz", "type": "repo", "ref": "helada: README.md:321", "values": [4] },
-    "hl.role": { "claim": "René redactó el problem statement, el guion del video y la hoja de grabación, tradujo el README al inglés e hizo pruebas en teléfono y contacto con productores", "type": "git-analysis", "ref": "helada-team: team/problem-statement.md, team/video-script.md, team/recording-run-sheet.md (autor René); team/erick-scripts-pitch-and-team.md; team/consent-es.md", "values": [] },
-    "hl.demo": { "claim": "Demos en helada.app, m.helada.app/#demo y panel.helada.app", "type": "live", "ref": "helada: README.md:20; HTTP 200 comprobado 2026-10-05", "values": [] },
-    "hl.problem": { "claim": "El valle tiene más de 100 días de helada al año; en 2019 la helada afectó 3,511 ha de maíz de temporal en el distrito de Toluca; el pronóstico regional gratuito sale ~1.5 °C más cálido en las estaciones y detecta 1 de cada 4 noches de helada; PASACME da 10 días naturales para reportar una pérdida", "type": "repo", "ref": "helada: README.md:59-67 (fuentes en docs/problem-evidence.md)", "values": [100, 3511, 1.5, 1, 4, 10] },
-    "hl.system": { "claim": "Sistema del equipo: modelo LightGBM de 372 KB que corrige el pronóstico por parcela y corre en el servidor y en el teléfono (port a JavaScript, sin señal); regla fija de alerta (probabilidad de helada ≥ 30%); respuesta 'No estoy seguro, pregunte a su técnico' cuando faltan datos; voz a texto con faster-whisper small en CPU y reglas en español para el reporte de daño; backend FastAPI con SQLite, PDF de evidencia y bitácora encadenada; despliegue serverless en AWS con CDK en dos etapas (dev y prod) y un pipeline", "type": "repo", "ref": "helada: README.md:69-104 (qué hace y cómo funciona), 203-231 (Small AI y AWS)", "values": [372, 30] },
-    "hl.results": { "claim": "Backtest del equipo, temporada 2025-26 fuera del entrenamiento, cerca de estación: 39 estaciones, 5,855 noches-estación, 503 con helada; error del mínimo nocturno 2.65 → 1.40 °C; noches de helada detectadas con 5% de falsas alarmas 24.3% → 57.9%. Sin estación cercana (80 estaciones retenidas): error 2.83 → 2.32 °C y detección 32.1% → 32.4%, sin mejora real", "type": "repo", "ref": "helada: README.md:175-196 (Results); detalle en model/README.md", "values": [39, 5855, 503, 2.65, 1.4, 5, 24.3, 57.9, 80, 2.83, 2.32, 32.1, 32.4] },
-    "hl.tests": { "claim": "2,274 tests en verde según el README: 2,216 de la app, 33 del modelo y 25 de infraestructura", "type": "repo", "ref": "helada: README.md:16, 166-169", "values": [2274, 2216, 33, 25] },
-    "hl.limits": { "claim": "Límites que declara el equipo: la habilidad solo se sostiene cerca de estaciones del SMN; solo hay 2 temporadas de archivo de pronóstico; la voz se probó con 12 notas de voces sintéticas, no con productores; el envío por WhatsApp Business no se probó en una cuenta real; el panel no tiene inicio de sesión; la tabla de recomendaciones no está firmada por un agrónomo", "type": "repo", "ref": "helada: README.md:131-132, 264, 276-297", "values": [2, 12] },
-
-    "pf.env": { "claim": "Entorno Gymnasium de carga 3D en vóxeles con enmascaramiento de acciones, gravedad y soporte, límite de peso, fragilidad y orden de entrega", "type": "repo", "ref": "packflow: packflow/env/pack_env.py", "values": [3] },
-    "pf.train": { "claim": "MaskablePPO con extractor CNN 3D y currículo de 5 fases (de 4 a 20 paquetes)", "type": "repo", "ref": "packflow: train.py", "values": [3, 5, 4, 20] },
-    "pf.api": { "claim": "API FastAPI con WebSocket de streaming, solver greedy de respaldo y visualización 3D con react-three-fiber", "type": "repo", "ref": "packflow: packflow/api/, frontend/", "values": [3] },
-    "pf.tests": { "claim": "11 tests de entorno con pytest; sin resultados de entrenamiento versionados", "type": "repo", "ref": "packflow: tests/test_env.py", "values": [11] },
-    "pf.design": { "claim": "Camión de 12 × 6 × 8 vóxeles; cada acción es una posición con una de 6 rotaciones, más una acción de saltar el paquete; una colocación es válida si al menos el 80% de su base queda apoyada; recompensa = volumen colocado + orden de entrega − daño a frágiles − volumen que quedó fuera", "type": "repo", "ref": "packflow: packflow/env/pack_env.py:1-24, 66-110, 228-279, 426-447; train.py:33", "values": [12, 6, 8, 80] },
-    "pf.tight": { "claim": "Los paquetes generados suman entre ~110% y 130% de la capacidad del camión, para que el agente tenga que decidir qué dejar fuera", "type": "repo", "ref": "packflow: packflow/env/pack_env.py:124-134; commit a6ebbaa", "values": [110, 130] },
-    "pf.metrics": { "claim": "El entorno mide violaciones del orden de descarga (pares de paquetes bloqueados) y daño (fragilidad × peso apilado encima)", "type": "repo", "ref": "packflow: packflow/env/pack_env.py:281-345; commit 5a91272", "values": [] },
-    "pf.greedy": { "claim": "El baseline greedy toma la primera colocación válida de la máscara o salta el paquete; la API lo usa si no encuentra checkpoint PPO", "type": "repo", "ref": "packflow: packflow/api/solver.py:30-40; packflow/api/main.py:38-50", "values": [] },
-    "pf.dates": { "claim": "7 commits, todos de René, entre el 24 de junio y el 14 de julio de 2026", "type": "git-analysis", "ref": "packflow: git log --all --format='%ad %an' (2026-10-06)", "values": [7, 24, 14, 2026] },
-    "pf.limits": { "claim": "Sin checkpoint ni logs de entrenamiento en el repo (checkpoints/ y runs/ en .gitignore); el README raíz es una copia del README del frontend; hay __pycache__ versionado y una carpeta duplicada packflow/packflow/api; sin CI", "type": "repo", "ref": "packflow: .gitignore; README.md idéntico a frontend/README.md; git ls-files", "values": [] },
-
-    "fj.what": { "claim": "Visualizador JavaFX que carga DAGs, los dibuja por niveles (camino más largo), genera pseudocódigo FORK/JOIN y anima su ejecución", "type": "repo", "ref": "forkjoin: src/GrafoViewer.java:102-145, src/ForkJoinGenerator.java", "values": [] },
-    "fj.pseudocode": { "claim": "La salida es pseudocódigo con FORK, JOIN, GOTO y contadores por join (CONTn := número de ramas), no código Java ForkJoinPool; un nodo con más de 1 sucesor abre un fork y uno con más de 1 predecesor es un join", "type": "repo", "ref": "forkjoin: src/ForkJoinGenerator.java:61-100, 159, 225", "values": [1] },
-    "fj.code": { "claim": "1,080 líneas de Java en 4 clases; 4 grafos de ejemplo como matrices de adyacencia, de 3 a 11 nodos", "type": "repo", "ref": "forkjoin: wc -l src/*.java; graphs/Grafo-1..4.txt", "values": [1080, 4, 3, 11] },
-    "fj.dates": { "claim": "6 commits, todos de René, publicados en GitHub el 10 de diciembre de 2025", "type": "git-analysis", "ref": "forkjoin: git log --all --format='%ad %an' (2026-10-06)", "values": [6, 10, 2025] },
-    "fj.limits": { "claim": "No valida ciclos: con un ciclo el generador no termina o falla (ForkJoinGenerator.java:69-75); rutas absolutas de Windows en GrafoViewer.java:45 y Main.java:52; sin tests; el README promete validación de grafos y código Java Fork/Join que el código no tiene", "type": "repo", "ref": "forkjoin: src/ForkJoinGenerator.java:69-75; src/GrafoViewer.java:45; src/Main.java:52; README.md (Features)", "values": [] },
-
-    "hi.what": { "claim": "Inventario del hogar con FastAPI, SQLAlchemy y 4 migraciones Alembic, Next.js, Docker Compose con Postgres 16; estima días restantes con el consumo de los últimos 14 días", "type": "repo", "ref": "home-inventory: backend/, frontend/app/page.tsx (~línea 210), docker-compose.yml", "values": [4, 16, 14] },
-    "hi.features": { "claim": "Productos con existencia mínima, movimientos de consumo y reabastecimiento ligados a un usuario, lista de compras con casillas y acceso por usuario y PIN", "type": "repo", "ref": "home-inventory: backend/app/models.py; backend/app/routers/*.py; frontend/app/shopping-list/page.tsx", "values": [] },
-    "hi.predict": { "claim": "La predicción corre en el frontend: suma el consumo de los últimos 14 días, lo divide entre 14 y calcula existencia / consumo diario; ordena primero lo que está bajo el mínimo; trabaja sobre los últimos 500 movimientos", "type": "repo", "ref": "home-inventory: frontend/app/page.tsx:69-70, 210-250", "values": [14, 500] },
-    "hi.stack": { "claim": "FastAPI, SQLAlchemy, Alembic, Next.js 16, React 19, TypeScript, Tailwind CSS 4, PostgreSQL 16, Docker Compose", "type": "repo", "ref": "home-inventory: backend/requirements.txt; frontend/package.json; docker-compose.yml", "values": [16, 19, 4] },
-    "hi.dates": { "claim": "5 commits de René del 22 al 23 de diciembre de 2025", "type": "git-analysis", "ref": "home-inventory: git log --all --format='%ad %an' (2026-10-06)", "values": [5, 22, 23, 2025] },
-    "hi.limits": { "claim": "Las rutas de la API no exigen autenticación; el PIN se guarda como SHA-256 sin sal; la sesión es un objeto en localStorage; JWT_SECRET está en docker-compose pero no se usa; sin tests ni CI", "type": "repo", "ref": "home-inventory: backend/app/main.py; backend/app/routers/*.py; backend/app/models.py:63-65; frontend/app/login/page.tsx:65; docker-compose.yml", "values": [] },
-
-    "fn.what": { "claim": "Clasificador de noticias: fine-tune de DistilBERT sobre el dataset ISOT (Kaggle) más reglas heurísticas de pseudociencia, con interfaz Gradio", "type": "repo", "ref": "fakenews: training/train.py:50; data/prepare_dataset.py; app/main.py", "values": [] },
-    "fn.data": { "claim": "prepare_dataset.py toma 5,000 artículos por clase de Fake.csv y True.csv, une título y cuerpo y recorta a 1,800 caracteres; train.py ajusta un clasificador de 2 clases (REAL, FAKE)", "type": "repo", "ref": "fakenews: data/prepare_dataset.py:20-23, 35-59; training/train.py:50-58", "values": [5000, 1800, 2] },
-    "fn.app": { "claim": "La app muestra 3 etiquetas (Confiable, Dudosa, Falsa): Dudosa absorbe probabilidad cuando el modelo no separa bien las 2 clases; 2 o más patrones de pseudociencia fuerzan Falsa; sin modelo local usa modelos públicos de Hugging Face y, al final, solo heurísticas", "type": "repo", "ref": "fakenews: app/predictor.py:94-160; app/labels.py:24-45, 133-135", "values": [3, 2] },
-    "fn.dates": { "claim": "2 commits de René el 30 de marzo de 2026", "type": "git-analysis", "ref": "fakenews: git log --all --format='%ad %an' (2026-10-06)", "values": [2, 30, 2026] },
-    "fn.limits": { "claim": "El README dice RoBERTa pero train.py ajusta DistilBERT; el conjunto de evaluación es el mismo que elige el mejor modelo (load_best_model_at_end con early stopping); en ISOT las noticias reales llevan el encabezado '(Reuters)' y el código no lo quita; el modelo entrenado no está en el repo; uno de los modelos de respaldo es de sentimiento (SST-2); el README cita un notebook y un CSV que no están; dataset solo en inglés; sin tests", "type": "repo", "ref": "fakenews: training/train.py:50, 259, 273; data/prepare_dataset.py (sin limpieza de 'Reuters'); app/labels.py:135; README.md", "values": [] },
-
-    "nf.what": { "claim": "Monitor de atención con webcam: MediaPipe Face Landmarker (478 puntos), parpadeo por EAR, orientación de cabeza, estados por reglas y resumen de sesión con Gemini", "type": "repo", "ref": "neurofocus: src/detection/face_detector.py, src/analysis/*.py, src/analysis/summary_generator.py", "values": [478] },
-    "nf.rules": { "claim": "Score de atención de 100 puntos con penalizaciones por fatiga ocular, ojos cerrados, cabeza fuera de rango (yaw 25°, pitch 20°) y más de 25 parpadeos por minuto; 4 estados: atención alta (score ≥ 70), atención media (≥ 40), distracción y fatiga", "type": "repo", "ref": "neurofocus: src/analysis/state_classifier.py:18-90; src/config.py:31-46; src/analysis/head_pose.py", "values": [100, 25, 20, 4, 70, 40] },
-    "nf.ui": { "claim": "Dos vistas: ventana de OpenCV con panel lateral y un panel HTML que recibe los datos por WebSocket; resumen de sesión con Gemini por REST y un resumen de plantilla si falla la llamada o no hay API key", "type": "repo", "ref": "neurofocus: src/main.py:40-75; src/ui/web_server.py; src/analysis/summary_generator.py:48-70, 150", "values": [] },
-    "nf.dates": { "claim": "Commits de René del 15 de marzo de 2026; actualización del README el 22 de junio de 2026", "type": "git-analysis", "ref": "neurofocus: git log --all --format='%ad %an' (2026-10-06)", "values": [15, 22, 2026] },
-    "nf.limits": { "claim": "El README menciona 468 puntos, roll y un estado 'Stressed' que el código no tiene, y pide correr web_server.py aparte en el puerto 5000 cuando el servidor lo arranca main.py; la orientación se calcula con geometría 2D de los puntos, sin modelo 3D de la cabeza; sin tests; los umbrales no se validaron con usuarios", "type": "repo", "ref": "neurofocus: README.md; src/analysis/head_pose.py (solo yaw y pitch); src/analysis/state_classifier.py:18-23; src/main.py:66-73", "values": [468, 5000] },
-
-    "an.what": { "claim": "Herramientas de Anfitrión, estudio de sitios web para hoteles con un socio: CRM (Next.js, Supabase con RLS, Kanban), generador de sitios desde JSON con Google Places y landings ES/EN", "type": "repo", "ref": "anfitrion: anfitrion-crm/README.md, sitiosweb/build.js, LandingPagesAnfitrion", "values": [] },
-    "an.crm": { "claim": "CRM: tabla de tratos con 5 etapas (de prospecto a cerrado ganado o perdido) y 4 planes, RLS que solo permite leer y escribir a usuarios autenticados, cuentas creadas a mano sin registro público, Kanban con dnd-kit, gráficas con Recharts y despliegue preparado para Netlify", "type": "repo", "ref": "anfitrion: anfitrion-crm/supabase/schema.sql; anfitrion-crm/src/types/deal.ts; anfitrion-crm/README.md", "values": [5, 4] },
-    "an.kit": { "claim": "Generador: una plantilla HTML y un JSON por hotel; fetch-place.js trae ubicación, rating y reseñas de Google Places (la API da hasta 5 y toma las 3 mejores, sin editarlas); 5 prompts de IA para contenido, SEO, traducción y FAQ; build.js produce un sitio estático por hotel", "type": "repo", "ref": "anfitrion: sitiosweb/README.md; sitiosweb/build.js; sitiosweb/fetch-place.js; sitiosweb/prompts.md", "values": [5, 3] },
-    "an.landings": { "claim": "Landings en Next.js con exportación estática, cambio ES/EN y solicitud por WhatsApp sin backend, desplegadas en Netlify; en ese repo René hizo 6 de 21 commits (el demo genérico con placeholders y una landing) y el socio el resto", "type": "git-analysis", "ref": "anfitrion: LandingPagesAnfitrion git log --all --no-merges (2026-10-06); README.md; next.config.mjs", "values": [6, 21] },
-    "an.dates": { "claim": "Los tres repos son de agosto de 2026 (del 11 al 18 de agosto)", "type": "git-analysis", "ref": "anfitrion: git log de anfitrion-crm, sitiosweb y LandingPagesAnfitrion (2026-10-06)", "values": [11, 18, 2026] },
-    "an.limits": { "claim": "Repos privados; sin tests; la RLS da acceso completo a cualquier usuario autenticado, sin distinguir entre usuarios; sin métricas de negocio publicadas", "type": "repo", "ref": "anfitrion: anfitrion-crm/supabase/schema.sql (políticas 'to authenticated using (true)'); sin carpetas de tests", "values": [] },
-
-    "vs.what": { "claim": "App Streamlit de ventas e inventario con PostgreSQL, login bcrypt con 2 roles y tickets PDF", "type": "repo", "ref": "ventas: app.py", "values": [2] },
-    "vs.modules": { "claim": "7 páginas: panel principal, ventas, productos, compras, gastos, reportes y configuración; login con bcrypt y cookie de sesión firmada con expiración; roles administrador y cajero; modo kiosco que oculta las páginas sensibles a quien no es administrador; ventas con carrito e IVA configurable; ticket PDF con ReportLab; compras que actualizan existencias y costo (último o promedio ponderado); transacciones con commit o rollback automático; exportación CSV y respaldo ZIP de 7 tablas", "type": "repo", "ref": "ventas: app.py:386-440, 612-625, 670-690, 864-940, 1173, 1364-1376, 1410-1440, 1447-2327", "values": [7, 2] },
-    "vs.dates": { "claim": "10 commits de René del 2 al 23 de noviembre de 2025", "type": "git-analysis", "ref": "ventas: git log --all --format='%ad %an' (2026-10-06)", "values": [10, 2, 23, 2025] },
-    "vs.limits": { "claim": "Todo vive en un app.py de 2,363 líneas; el esquema de la base se creó a mano y no está en el repo (init_db no hace nada); sin tests; el README presenta el login como opcional o en progreso", "type": "repo", "ref": "ventas: wc -l app.py; app.py:699-709; README.md (Authentication)", "values": [2363] },
-
-    "iot.what": { "claim": "ESP8266 con sensor DHT11 que publica por MQTT; suscriptor en Python que guarda en SQLite; dashboard Flask con Chart.js", "type": "repo", "ref": "iot: firmware/esp_planta.ino, server/iot_receiver.py, server/app.py", "values": [8266, 11] },
-    "iot.flow": { "claim": "El firmware publica un JSON con temperatura y humedad cada 3 s en un tópico por planta; el receptor se suscribe a plantas/# y guarda cada lectura en la tabla lecturas; Flask expone /api/data con las últimas 30 lecturas de 3 plantas; el dashboard con Chart.js se actualiza cada 2 s y muestra tarjetas de estado por planta", "type": "repo", "ref": "iot: firmware/esp_planta.ino (loop, delay 3000); server/iot_receiver.py; server/app.py:11-45; server/templates/index.html:314, 398", "values": [3, 30, 2] },
-    "iot.dates": { "claim": "3 commits de René el 6 de diciembre de 2025", "type": "git-analysis", "ref": "iot: git log --all --format='%ad %an' (2026-10-06)", "values": [3, 6, 2025] },
-    "iot.limits": { "claim": "La IP del broker está fija en el firmware y en el receptor; los nombres de las 3 plantas están fijos en app.py; las credenciales de Wi-Fi se compilan en el firmware; MQTT (sin TLS) y Flask no tienen autenticación; la fecha de cada lectura es la hora de llegada al receptor; sin tests; el README documenta /data cuando la ruta es /api/data", "type": "repo", "ref": "iot: firmware/esp_planta.ino; server/iot_receiver.py:36-40, 65; server/app.py:37-43; README.md", "values": [3] },
-
-    "sk.languages": { "claim": "Python, TypeScript, JavaScript, Java, PHP, SQL, C++ (Arduino/ESP8266)", "type": "git-analysis", "ref": "Lenguajes de los repos: urbanmindx, liverhack, agentbuyer, forkjoin, cesvi, iot", "values": [8266] },
-    "sk.ml": { "claim": "Stable-Baselines3, Gymnasium, SUMO/TraCI, PyTorch, Hugging Face Transformers, MediaPipe, OpenCV, APIs de LLM (OpenAI, Gemini)", "type": "git-analysis", "ref": "urbanmindx, packflow, fakenews, neurofocus, liverhack (requirements/package.json)", "values": [] },
-    "sk.web": { "claim": "Next.js, React, FastAPI, Flask, Streamlit, Lumen/Laravel, Tailwind CSS", "type": "git-analysis", "ref": "liverhack, agentbuyer, home-inventory, cesvi, ventas, iot", "values": [] },
-    "sk.data": { "claim": "PostgreSQL, MySQL, SQLite, Supabase (RLS), modelado relacional", "type": "git-analysis", "ref": "cesvi, liverhack, home-inventory, ventas, iot", "values": [] },
-    "sk.infra": { "claim": "Git y GitHub, GitHub Actions, Docker, Vercel, Netlify", "type": "git-analysis", "ref": "agentbuyer (.github/workflows), home-inventory (Docker), liverhack (Vercel), urbanmindx (Netlify)", "values": [] },
-    "sk.security": { "claim": "Autenticación OTP y JWT, firmas Ed25519, control de acceso por roles y por dueño", "type": "git-analysis", "ref": "agentbuyer (commits d31ef78…d381b80)", "values": [25519] }
+    "profile.name": {
+      "claim": "Nombre completo: René Emiliano Cano Fuentes",
+      "type": "certificate",
+      "ref": "Certificados Oracle, Udemy, Coursera y Expo Ingenierías (carpeta local de certificados)",
+      "values": []
+    },
+    "profile.degree": {
+      "claim": "Estudiante de Ingeniería en Tecnologías Computacionales (ITC) en el Tecnológico de Monterrey",
+      "type": "profile",
+      "ref": "profile: README.md línea 3; pages: about.md; confirmado por René el 2026-10-06",
+      "values": []
+    },
+    "profile.campus": {
+      "claim": "Campus Toluca",
+      "type": "certificate",
+      "ref": "Certificados CCNA ITN (Tec Campus Toluca) y Expo Ingenierías PD02/PD03",
+      "values": []
+    },
+    "profile.graduation": {
+      "claim": "Egreso previsto de ITC en junio de 2028",
+      "type": "confirmed",
+      "ref": "Confirmado por René el 2026-10-07",
+      "values": [
+        2028
+      ]
+    },
+    "profile.english": {
+      "claim": "Nivel de inglés B2 (marco común europeo)",
+      "type": "confirmed",
+      "ref": "Confirmado por René el 2026-10-07",
+      "values": []
+    },
+    "profile.contact": {
+      "claim": "Correo renecano.f@gmail.com, LinkedIn rene-emiliano-cano-fuentes, GitHub renecano",
+      "type": "pages",
+      "ref": "pages: index.md (sección Contact), _includes/footer.html",
+      "values": []
+    },
+    "profile.interests": {
+      "claim": "Áreas de interés: aprendizaje por refuerzo, IA aplicada, desarrollo full-stack, arquitectura de bases de datos",
+      "type": "profile",
+      "ref": "profile: README.md (Focus Areas); pages: about.md (Current Focus)",
+      "values": []
+    },
+    "ach.urbanmindx-1st": {
+      "claim": "1er lugar en la Expo Ingenierías (periodo febrero-junio 2026), Tec de Monterrey Campus Toluca, con UrbanMind X",
+      "type": "confirmed",
+      "ref": "Confirmado por René el 2026-10-06; urbanmindx: README.md:6; periodo según constancia PD02 (18 jun 2026). Constancia de 1er lugar pendiente de compartir.",
+      "values": [
+        1,
+        2026
+      ]
+    },
+    "ach.forkjoin-3rd": {
+      "claim": "3er lugar en la categoría Desarrollo de prototipo digital, Expo Ingenierías agosto-diciembre 2025, proyecto PD03",
+      "type": "certificate",
+      "ref": "Constancia 'René Cano Fuentes_PD_3.pdf', 12 dic 2025",
+      "values": [
+        3,
+        2025
+      ]
+    },
+    "ach.helada-4th": {
+      "claim": "4º lugar en el hub de México del reto World Bank 'Small AI for Development' (Hack-Nation, 3-4 oct 2026)",
+      "type": "confirmed",
+      "ref": "Confirmado por René el 2026-10-06; fechas: helada: README.md:28",
+      "values": [
+        4,
+        3,
+        2026
+      ]
+    },
+    "ach.nextwave": {
+      "claim": "Participante del NextWave Hackathon 2026 (Yuno × Nauta), 24 horas construyendo agentes de IA, Ciudad de México, 29-30 ago 2026",
+      "type": "certificate",
+      "ref": "Certificado 'NextWave-2026-Certificate-…pdf'",
+      "values": [
+        24,
+        29,
+        30,
+        2026
+      ]
+    },
+    "ach.liverhack-3rd": {
+      "claim": "3er lugar en LiverHack 2026, reto de atracción de talento de El Puerto de Liverpool, con LivHire",
+      "type": "confirmed",
+      "ref": "Confirmado por René el 2026-10-06 (sin constancia en la carpeta de certificados todavía)",
+      "values": [
+        3,
+        2026
+      ]
+    },
+    "ach.liverhack": {
+      "claim": "Participante de LiverHack 2026, reto de El Puerto de Liverpool (septiembre 2026)",
+      "type": "repo",
+      "ref": "liverhack: README.md:1-2, docs/00-reto.md; commits 2026-09-23 a 2026-09-27",
+      "values": [
+        2026
+      ]
+    },
+    "ach.warriors": {
+      "claim": "Reconocimiento del grupo estudiantil The Warriors por innovación y habilidades en programación y robótica (3 abr 2025)",
+      "type": "certificate",
+      "ref": "Certificado 'Participación Evento THE WARRIOS.pdf'",
+      "values": [
+        3,
+        2025
+      ]
+    },
+    "ach.oracle-count": {
+      "claim": "12 certificaciones de Oracle University de 2025, 3 de nivel Professional (Generative AI, Data Science, Autonomous Database)",
+      "type": "certificate",
+      "ref": "content/certifications.json (12 entradas issuer=Oracle University); PDFs originales",
+      "values": [
+        12,
+        3,
+        2025
+      ]
+    },
+    "ach.ccna": {
+      "claim": "CCNA: Introducción a las redes (Cisco Networking Academy), 18 jun 2026",
+      "type": "certificate",
+      "ref": "Certificado CCNA ITN",
+      "values": [
+        18,
+        2026
+      ]
+    },
+    "exp.cesvi-role": {
+      "claim": "Coordinador de base de datos en el proyecto CESVI RAT para CESVI México",
+      "type": "pages",
+      "ref": "pages: about.md (Highlights), _posts/2026-04-20-cesvi-rat.md; René confirmó ser colaborador el 2026-10-06",
+      "values": []
+    },
+    "exp.cesvi-dates": {
+      "claim": "Proyecto activo de febrero a abril de 2026",
+      "type": "git-analysis",
+      "ref": "cesvi: primer commit 2026-02-24, último 2026-04-24",
+      "values": [
+        2026
+      ]
+    },
+    "umx.problem": {
+      "claim": "Los semáforos de tiempo fijo no se adaptan: mantienen el mismo ciclo aunque una avenida esté saturada y la otra vacía",
+      "type": "repo",
+      "ref": "urbanmindx: README.md:12 (Overview)",
+      "values": []
+    },
+    "umx.intersection": {
+      "claim": "Modelado sobre el cruce de Venustiano Carranza y Blvd. Pino Suárez (Toluca) con aforos del estudio Quivera (UAEM, 2022)",
+      "type": "repo",
+      "ref": "urbanmindx: README.md:17; sumo/rutas/normal.rou.xml:1-30",
+      "values": [
+        2022
+      ]
+    },
+    "umx.agents": {
+      "claim": "Dos agentes PPO: semáforo (mantener/cambiar, 2 acciones) y vehículo (frenar/mantener/acelerar, 3 acciones); cada uno observa 6 valores",
+      "type": "repo",
+      "ref": "urbanmindx: entornos/entorno_semaforo.py, entornos/entorno_vehiculo.py",
+      "values": [
+        2,
+        3,
+        6
+      ]
+    },
+    "umx.env-rules": {
+      "claim": "Verde mínimo de 15 s y amarillo de 3 pasos en el entorno del semáforo",
+      "type": "repo",
+      "ref": "urbanmindx: entornos/entorno_semaforo.py",
+      "values": [
+        15,
+        3
+      ]
+    },
+    "umx.reward": {
+      "claim": "Recompensa que penaliza espera, cola y cambios prematuros y premia vehículos en movimiento",
+      "type": "repo",
+      "ref": "urbanmindx: entornos/recompensas.py",
+      "values": []
+    },
+    "umx.pipeline": {
+      "claim": "Pipeline de entrenamiento de 3 etapas con Stable-Baselines3 (semáforo, vehículo, ajuste conjunto)",
+      "type": "repo",
+      "ref": "urbanmindx: entrenamiento/pipeline.py",
+      "values": [
+        3
+      ]
+    },
+    "umx.eval": {
+      "claim": "Evaluación de 6 escenarios con 5 episodios cada uno contra un semáforo de tiempo fijo",
+      "type": "repo",
+      "ref": "urbanmindx: evaluacion/evaluador.py; simulacion/escenarios.py:25-31 (escenario tradicional)",
+      "values": [
+        6,
+        5
+      ]
+    },
+    "umx.results": {
+      "claim": "Espera promedio: tradicional 303.3 s; solo semáforo 192.6 s (36.5%); solo vehículos 161.9 s (46.6%); sistema completo 66.2 s (78.2%); hora pico 82.1 s (72.9%); tráfico desbalanceado 78.4 s (74.1%)",
+      "type": "repo",
+      "ref": "urbanmindx: README.md:24-32; dashboard/UrbanMindX_Dashboard.html:561-567. Los CSV de resultados no están versionados (.gitignore).",
+      "values": [
+        303.3,
+        303,
+        192.6,
+        36.5,
+        161.9,
+        46.6,
+        66.2,
+        66,
+        78.2,
+        82.1,
+        72.9,
+        78.4,
+        74.1
+      ]
+    },
+    "umx.throughput": {
+      "claim": "Flujo: 1,924 veh/h con el semáforo tradicional y 1,811 veh/h con el sistema completo",
+      "type": "repo",
+      "ref": "urbanmindx: dashboard/UrbanMindX_Dashboard.html:562,565",
+      "values": [
+        1924,
+        1811
+      ]
+    },
+    "umx.demo": {
+      "claim": "Dashboard en vivo en urbanmindx.netlify.app",
+      "type": "live",
+      "ref": "https://urbanmindx.netlify.app (HTTP 200, comprobado 2026-10-05)",
+      "values": []
+    },
+    "umx.authorship": {
+      "claim": "René: 28 commits (sin merges) y 4,911 líneas añadidas; una compañera (IsoleucineDev): 4 commits y 1,137 líneas, la red y las rutas de SUMO",
+      "type": "git-analysis",
+      "ref": "urbanmindx: git log --all --no-merges --numstat (2026-10-05)",
+      "values": [
+        28,
+        4911,
+        4,
+        1137
+      ]
+    },
+    "umx.dates": {
+      "claim": "Desarrollo entre mayo y junio de 2026",
+      "type": "git-analysis",
+      "ref": "urbanmindx: commits 2026-05-05 a 2026-06-20",
+      "values": [
+        2026
+      ]
+    },
+    "umx.tests": {
+      "claim": "35 funciones de test sobre una simulación simulada (mock); hoy esperan una observación de 9 valores y el entorno produce 6",
+      "type": "repo",
+      "ref": "urbanmindx: tests/; tests/test_entornos.py:44",
+      "values": [
+        35,
+        9,
+        6
+      ]
+    },
+    "umx.limit-phase": {
+      "claim": "El entorno usa el índice de fase 2 para el verde de Carranza, pero la red de SUMO tiene 8 fases y el verde E-O es la 4",
+      "type": "repo",
+      "ref": "urbanmindx: entornos/entorno_semaforo.py:17; sumo/red/interseccion.net.xml:122-131",
+      "values": [
+        2,
+        8,
+        4
+      ]
+    },
+    "umx.limit-geometry": {
+      "claim": "Geometría sintética: cruce de 4 brazos de 200 m y solo flujos rectos (los carriles sí son los reales)",
+      "type": "repo",
+      "ref": "urbanmindx: sumo/red/src/nodos.nod.xml; sumo/rutas/*.rou.xml",
+      "values": [
+        4,
+        200
+      ]
+    },
+    "umx.limit-vehicle": {
+      "claim": "El agente vehículo controla 1 vehículo a la vez",
+      "type": "repo",
+      "ref": "urbanmindx: entornos/entorno_vehiculo.py:106-108",
+      "values": [
+        1
+      ]
+    },
+    "umx.limit-seed": {
+      "claim": "SUMO corre con su semilla por defecto, así que los episodios de evaluación son deterministas",
+      "type": "repo",
+      "ref": "urbanmindx: sumo/simulacion.sumocfg (sin --random); simulacion/trafico_api.py",
+      "values": []
+    },
+    "umx.limit-joint": {
+      "claim": "Los agentes se entrenaron por separado; la etapa de ajuste conjunto no se invoca desde main.py",
+      "type": "repo",
+      "ref": "urbanmindx: main.py; entrenamiento/pipeline.py",
+      "values": []
+    },
+    "umx.stack": {
+      "claim": "Python, Gymnasium, Stable-Baselines3, PyTorch, SUMO/TraCI, Three.js, Netlify",
+      "type": "repo",
+      "ref": "urbanmindx: requirements.txt; dashboard/UrbanMindX_Dashboard.html",
+      "values": []
+    },
+    "lh.context": {
+      "claim": "LiverHack 2026: El Puerto de Liverpool pidió un ecosistema de atracción de talento; ~180 vacantes activas y time-to-fill promedio de 45 días",
+      "type": "repo",
+      "ref": "liverhack: docs/00-reto.md; README.md (The problem we solve)",
+      "values": [
+        2026,
+        180,
+        45
+      ]
+    },
+    "lh.pain": {
+      "claim": "De ~300 candidatos, la mayoría nunca recibe respuesta; la comparación vive en una hoja de cálculo",
+      "type": "repo",
+      "ref": "liverhack: README.md (The problem we solve)",
+      "values": [
+        300
+      ]
+    },
+    "lh.flow": {
+      "claim": "Flujo de 6 etapas (requisición a oferta) con SLA en días hábiles",
+      "type": "repo",
+      "ref": "liverhack: docs/00-reto.md (tabla de etapas)",
+      "values": [
+        6
+      ]
+    },
+    "lh.governance": {
+      "claim": "La IA nunca rechaza ni ofrece sola: toda decisión irreversible la toma una persona con justificación obligatoria; audit_log append-only",
+      "type": "repo",
+      "ref": "liverhack: README.md (Our differentiators)",
+      "values": []
+    },
+    "lh.mine": {
+      "claim": "René construyó el esquema Supabase con RLS, migraciones y seed; la máquina de estados de 6 etapas; el motor de SLA en días hábiles; auth y shell; pantallas de HM y HRBP; correo transaccional y scripts de verificación",
+      "type": "git-analysis",
+      "ref": "liverhack: supabase/migrations/*, web/src/lib/orquestador/*, web/src/lib/sla/*, web/src/lib/actions/proceso.ts, web/scripts/*; git log --author",
+      "values": [
+        6
+      ]
+    },
+    "lh.rls": {
+      "claim": "44 sentencias de políticas RLS en el esquema inicial y 4 migraciones",
+      "type": "repo",
+      "ref": "liverhack: supabase/migrations/ (init_schema.sql)",
+      "values": [
+        44,
+        4
+      ]
+    },
+    "lh.share": {
+      "claim": "René: 17 commits sin merges y 6,060 de 21,757 líneas añadidas (~28%, sin lockfiles), en un equipo de 4",
+      "type": "git-analysis",
+      "ref": "liverhack: git log --all --no-merges --numstat (2026-10-06)",
+      "values": [
+        17,
+        6060,
+        21757,
+        28,
+        4
+      ]
+    },
+    "lh.others": {
+      "claim": "Compañeros construyeron la capa de IA (extracción, comparación con citas, evaluador ciego, fairness report), el servidor MCP y la integración con Google Calendar",
+      "type": "git-analysis",
+      "ref": "liverhack: web/src/lib/ia/*, mcp-server/* (autores leodstar4 y Jacquelin Velázquez)",
+      "values": []
+    },
+    "lh.tests": {
+      "claim": "~50 casos node:test cubren la capa de IA (escritos por un compañero); el orquestador y el SLA no tienen tests unitarios; sin CI",
+      "type": "repo",
+      "ref": "liverhack: web/src/lib/ia/__tests__/ (7 archivos); sin .github/workflows",
+      "values": [
+        50,
+        7
+      ]
+    },
+    "lh.stack": {
+      "claim": "Next.js 16, React 19, TypeScript, Tailwind CSS 4, Supabase (Postgres, Auth, Realtime, Storage), OpenAI, Resend, Google Calendar OAuth, MCP",
+      "type": "repo",
+      "ref": "liverhack: README.md (Languages and stack)",
+      "values": [
+        16,
+        19,
+        4
+      ]
+    },
+    "lh.demo": {
+      "claim": "Demo en vivo en liverhack.vercel.app",
+      "type": "live",
+      "ref": "https://liverhack.vercel.app (307 → /login, 200; comprobado 2026-10-05)",
+      "values": []
+    },
+    "ab.context": {
+      "claim": "NextWave Hackathon 2026, Reto 01 'El comprador que no es humano'",
+      "type": "repo",
+      "ref": "agentbuyer: README.md:10; certificado NextWave",
+      "values": [
+        2026,
+        1
+      ]
+    },
+    "ab.problem": {
+      "claim": "Los sistemas de pago asumen que quien presiona 'Pagar' es una persona; con agentes autónomos esa suposición se rompe",
+      "type": "repo",
+      "ref": "agentbuyer: README.md (Executive Summary)",
+      "values": []
+    },
+    "ab.protocol": {
+      "claim": "Mandatos firmados con Ed25519, tokens virtuales acotados, motor de restricciones fail-closed, revocación en vivo, escalamiento a humano y bitácora encadenada con SHA-256",
+      "type": "repo",
+      "ref": "agentbuyer: README.md; mandate/, engine/, audit/",
+      "values": []
+    },
+    "ab.team-share": {
+      "claim": "En el repo del equipo René hizo 9 commits sin merges (~2,878 líneas, ~15%): API de mandatos y verificación, Mission Control y la pantalla de creación de mandatos",
+      "type": "git-analysis",
+      "ref": "agentbuyer-team: git log --no-merges --numstat; commits 16421e3, 29a902b, 4d947ee, 12a550a",
+      "values": [
+        9,
+        2878,
+        15
+      ]
+    },
+    "ab.snapshot": {
+      "claim": "renecano/AgentBuyer parte de un snapshot del repo del equipo; el trabajo de René es lo posterior, del 16 al 18 de septiembre de 2026",
+      "type": "commit",
+      "ref": "agentbuyer: ec59dff (árbol idéntico al HEAD del repo del equipo); commits 1eb7d1e…86e2f29",
+      "values": [
+        16,
+        18,
+        2026
+      ]
+    },
+    "ab.tests": {
+      "claim": "Tests pytest: 68 en el snapshot, 231 en main y 292 en la rama fase-3-firma-cliente",
+      "type": "git-analysis",
+      "ref": "agentbuyer: git grep 'def test_' en ec59dff, origin/main, origin/fase-3-firma-cliente",
+      "values": [
+        68,
+        231,
+        292
+      ]
+    },
+    "ab.ci": {
+      "claim": "GitHub Actions: 19 ejecuciones, 18 exitosas y 1 fallida corregida en el commit siguiente; la última de main en verde",
+      "type": "repo",
+      "ref": "agentbuyer: .github/workflows/tests.yml; gh run list (2026-10-06)",
+      "values": [
+        19,
+        18,
+        1
+      ]
+    },
+    "ab.auth": {
+      "claim": "Auth por correo con OTP (TTL, uso único, HMAC, rate limit), JWT HS256, arranque fail-closed sin JWT_SECRET de al menos 32 bytes, 3 roles y verificación de dueño por mandato",
+      "type": "commit",
+      "ref": "agentbuyer: d31ef78, 9c8cc93, b3fa14d, 6ea5033, 96ad7da, 57a0722",
+      "values": [
+        32,
+        3
+      ]
+    },
+    "ab.sigfix": {
+      "claim": "El verificador original aceptaba firmas sin llave pública, con menos de 64 caracteres o ante cualquier excepción; René lo volvió fail-closed con Ed25519 y tests",
+      "type": "commit",
+      "ref": "agentbuyer: d381b80; tests/test_sign.py, tests/test_integration_verify.py",
+      "values": [
+        64
+      ]
+    },
+    "ab.frontend": {
+      "claim": "OTP real en el frontend en lugar de biometría y tokenización simuladas (−1,016 líneas), manejo de sesión expirada",
+      "type": "commit",
+      "ref": "agentbuyer: 2d7054c, 93f322c, f5f812a",
+      "values": [
+        1016
+      ]
+    },
+    "ab.branch": {
+      "claim": "Rama fase-3-firma-cliente: llavero WebCrypto Ed25519 no extraíble, prueba de posesión, JSON canónico compartido JS/Python con vectores de prueba y 29 casos Vitest; no fusionada",
+      "type": "repo",
+      "ref": "agentbuyer: origin/fase-3-firma-cliente; frontend/src/lib/{canonical,keystore}.test.ts",
+      "values": [
+        29
+      ]
+    },
+    "ab.stack": {
+      "claim": "FastAPI, Python, React + Vite + TypeScript, cryptography (Ed25519), OpenAI para búsqueda de ofertas; estado en memoria",
+      "type": "repo",
+      "ref": "agentbuyer: requirements.txt, frontend/package.json, core/merchant_search.py",
+      "values": []
+    },
+    "ab.limits": {
+      "claim": "Sin despliegue; estado en memoria; las cifras de latencia del README no tienen medición; la rama de firma en cliente no está fusionada; frontend/.vite/deps está versionado",
+      "type": "repo",
+      "ref": "agentbuyer: README.md; sin código de medición; git ls-files frontend/.vite",
+      "values": []
+    },
+    "ab.adversarial": {
+      "claim": "Suite adversarial de 8 ataques guionizados, escrita por el equipo",
+      "type": "repo",
+      "ref": "agentbuyer: mandate/adversarial_tests.py",
+      "values": [
+        8
+      ]
+    },
+    "cs.context": {
+      "claim": "Módulo RAT (Reconstrucción y Análisis de Tránsito) de CESVI México para peritos; se integra con su plataforma base Dynamic Template",
+      "type": "repo",
+      "ref": "cesvi: BD/version1.4/cesvi_diccionario_datos_v14.docx (Introducción, tabla sys_users)",
+      "values": []
+    },
+    "cs.problem": {
+      "claim": "Los peritos trabajaban con mediciones en papel, cálculos en hojas de cálculo y sin un sistema unificado para consultar casos",
+      "type": "pages",
+      "ref": "pages: _posts/2026-04-20-cesvi-rat.md (The problem)",
+      "values": []
+    },
+    "cs.schema": {
+      "claim": "Esquema de 54 tablas en 7 grupos: 3 de infraestructura, 1 de IA, 1 de perfil del perito, 27 catálogos, 3 tablas técnicas McHenry, 15 transaccionales y 4 de plantillas",
+      "type": "repo",
+      "ref": "cesvi: BD/version1.4/cesvi_diccionario_datos_v14.docx (tabla de grupos); BD/version1.4/cesvi_db_v14.sql",
+      "values": [
+        54,
+        7,
+        3,
+        1,
+        27,
+        15,
+        4
+      ]
+    },
+    "cs.sql": {
+      "claim": "Script SQL v1.4 de 969 líneas para MySQL 8.0+ (InnoDB), con llaves foráneas y catálogos precargados",
+      "type": "repo",
+      "ref": "cesvi: BD/version1.4/cesvi_db_v14.sql (REFERENCES y bloques INSERT de catálogos)",
+      "values": [
+        969,
+        8.0,
+        8,
+        1.4
+      ]
+    },
+    "cs.versions": {
+      "claim": "El esquema evolucionó por versiones: v1 (51 tablas), v1.1 (49), v1.3 (51) y v1.4 (54)",
+      "type": "repo",
+      "ref": "cesvi: BD/ (versiones del SQL)",
+      "values": [
+        1,
+        51,
+        1.1,
+        49,
+        1.3,
+        1.4,
+        54
+      ]
+    },
+    "cs.migrations": {
+      "claim": "René escribió 6 migraciones con 54 Schema::create",
+      "type": "repo",
+      "ref": "cesvi: migraciones 2026_03_26_000001 a 000006",
+      "values": [
+        6,
+        54
+      ]
+    },
+    "cs.models": {
+      "claim": "50 de los 54 modelos Eloquent de René llegaron sin cambios al backend; 3 de sus 4 controladores también",
+      "type": "git-analysis",
+      "ref": "cesvi: commit f1ec6e6a2 (BD/Models/Rat) vs BackEnd/web/app/Models/Rat; BD/controlers vs BackEnd",
+      "values": [
+        50,
+        54,
+        3,
+        4
+      ]
+    },
+    "cs.dictionary": {
+      "claim": "Diccionario de datos v1.4 (55 tablas, incluida la tabla sys_users de la plataforma base) y documentación técnica v1.2 a v1.4",
+      "type": "repo",
+      "ref": "cesvi: BD/version1.4/cesvi_diccionario_datos_v14.docx; BD/*/cesvi_rat_documentacion_*.docx",
+      "values": [
+        55,
+        1.2,
+        1.4
+      ]
+    },
+    "cs.mchenry": {
+      "claim": "La tabla RAT_TABLA_RIGIDEZ_AB y un endpoint permiten consultar categorías McHenry y rigidez A/B; los coeficientes no están precargados y el backend no calcula la velocidad",
+      "type": "repo",
+      "ref": "cesvi: cesvi_db_v14.sql (sin INSERT para RAT_TABLA_RIGIDEZ_AB); PerfilYCatalogosController::rigidez; ExpedienteWizardController::storePaso7",
+      "values": []
+    },
+    "cs.stack": {
+      "claim": "MySQL 8 (InnoDB), Lumen 10 (micro-framework de Laravel), Eloquent, JWT; frontend del equipo en React 19 + Vite",
+      "type": "repo",
+      "ref": "cesvi: BackEnd/web/composer.json; FrontEnd/package.json; cesvi_db_v14.sql",
+      "values": [
+        8,
+        10,
+        19
+      ]
+    },
+    "cs.team": {
+      "claim": "Equipo de 6 personas; 132 commits, 28 de René (~21%)",
+      "type": "git-analysis",
+      "ref": "cesvi: git shortlog -sne --all (identidades agrupadas por persona)",
+      "values": [
+        6,
+        132,
+        28,
+        21
+      ]
+    },
+    "cs.wizard": {
+      "claim": "Captura del expediente paso a paso (wizard) en el backend",
+      "type": "repo",
+      "ref": "cesvi: BackEnd/web/app/Http/Controllers/ExpedienteWizardController.php",
+      "values": []
+    },
+    "cs.public": {
+      "claim": "René es colaborador del proyecto; el responsable hará público el repositorio",
+      "type": "confirmed",
+      "ref": "Confirmado por René el 2026-10-06",
+      "values": []
+    },
+    "cs.limits": {
+      "claim": "Sin tests propios (solo los de ejemplo), sin CI, sin despliegue; README raíz es una plantilla",
+      "type": "repo",
+      "ref": "cesvi: BackEnd/web/tests/ExampleTest.php; FrontEnd/src/App.test.jsx; README.md",
+      "values": []
+    },
+    "hl.context": {
+      "claim": "Reto World Bank 'Small AI for Development' (Hack-Nation, 3-4 oct 2026), sector Agricultura, equipo SysCallOx4",
+      "type": "repo",
+      "ref": "helada: README.md:28",
+      "values": [
+        3,
+        4,
+        2026
+      ]
+    },
+    "hl.what": {
+      "claim": "Avisos de helada por parcela como notas de voz de WhatsApp en español para productores de maíz de temporal del Valle de Toluca; el modelo corre en el teléfono sin señal; paquetes de evidencia de pérdida",
+      "type": "repo",
+      "ref": "helada: README.md (What Helada does)",
+      "values": []
+    },
+    "hl.team": {
+      "claim": "Equipo de 4: Daniel Fragoso, René Cano, Erick Jimenez y Alejandro Cruz",
+      "type": "repo",
+      "ref": "helada: README.md:321",
+      "values": [
+        4
+      ]
+    },
+    "hl.role": {
+      "claim": "René redactó el problem statement, el guion del video y la hoja de grabación, tradujo el README al inglés e hizo pruebas en teléfono y contacto con productores",
+      "type": "git-analysis",
+      "ref": "helada-team: team/problem-statement.md, team/video-script.md, team/recording-run-sheet.md (autor René); team/erick-scripts-pitch-and-team.md; team/consent-es.md",
+      "values": []
+    },
+    "hl.demo": {
+      "claim": "Demos en helada.app, m.helada.app/#demo y panel.helada.app",
+      "type": "live",
+      "ref": "helada: README.md:20; HTTP 200 comprobado 2026-10-05",
+      "values": []
+    },
+    "hl.problem": {
+      "claim": "El valle tiene más de 100 días de helada al año; en 2019 la helada afectó 3,511 ha de maíz de temporal en el distrito de Toluca; el pronóstico regional gratuito sale ~1.5 °C más cálido en las estaciones y detecta 1 de cada 4 noches de helada; PASACME da 10 días naturales para reportar una pérdida",
+      "type": "repo",
+      "ref": "helada: README.md:59-67 (fuentes en docs/problem-evidence.md)",
+      "values": [
+        100,
+        3511,
+        1.5,
+        1,
+        4,
+        10
+      ]
+    },
+    "hl.system": {
+      "claim": "Sistema del equipo: modelo LightGBM de 372 KB que corrige el pronóstico por parcela y corre en el servidor y en el teléfono (port a JavaScript, sin señal); regla fija de alerta (probabilidad de helada ≥ 30%); respuesta 'No estoy seguro, pregunte a su técnico' cuando faltan datos; voz a texto con faster-whisper small en CPU y reglas en español para el reporte de daño; backend FastAPI con SQLite, PDF de evidencia y bitácora encadenada; despliegue serverless en AWS con CDK en dos etapas (dev y prod) y un pipeline",
+      "type": "repo",
+      "ref": "helada: README.md:69-104 (qué hace y cómo funciona), 203-231 (Small AI y AWS)",
+      "values": [
+        372,
+        30
+      ]
+    },
+    "hl.results": {
+      "claim": "Backtest del equipo, temporada 2025-26 fuera del entrenamiento, cerca de estación: 39 estaciones, 5,855 noches-estación, 503 con helada; error del mínimo nocturno 2.65 → 1.40 °C; noches de helada detectadas con 5% de falsas alarmas 24.3% → 57.9%. Sin estación cercana (80 estaciones retenidas): error 2.83 → 2.32 °C y detección 32.1% → 32.4%, sin mejora real",
+      "type": "repo",
+      "ref": "helada: README.md:175-196 (Results); detalle en model/README.md",
+      "values": [
+        39,
+        5855,
+        503,
+        2.65,
+        1.4,
+        5,
+        24.3,
+        57.9,
+        80,
+        2.83,
+        2.32,
+        32.1,
+        32.4
+      ]
+    },
+    "hl.tests": {
+      "claim": "2,274 tests en verde según el README: 2,216 de la app, 33 del modelo y 25 de infraestructura",
+      "type": "repo",
+      "ref": "helada: README.md:16, 166-169",
+      "values": [
+        2274,
+        2216,
+        33,
+        25
+      ]
+    },
+    "hl.limits": {
+      "claim": "Límites que declara el equipo: la habilidad solo se sostiene cerca de estaciones del SMN; solo hay 2 temporadas de archivo de pronóstico; la voz se probó con 12 notas de voces sintéticas, no con productores; el envío por WhatsApp Business no se probó en una cuenta real; el panel no tiene inicio de sesión; la tabla de recomendaciones no está firmada por un agrónomo",
+      "type": "repo",
+      "ref": "helada: README.md:131-132, 264, 276-297",
+      "values": [
+        2,
+        12
+      ]
+    },
+    "pf.env": {
+      "claim": "Entorno Gymnasium de carga 3D en vóxeles con enmascaramiento de acciones, gravedad y soporte, límite de peso, fragilidad y orden de entrega",
+      "type": "repo",
+      "ref": "packflow: packflow/env/pack_env.py",
+      "values": [
+        3
+      ]
+    },
+    "pf.train": {
+      "claim": "MaskablePPO con extractor CNN 3D y currículo de 5 fases (de 4 a 20 paquetes)",
+      "type": "repo",
+      "ref": "packflow: train.py",
+      "values": [
+        3,
+        5,
+        4,
+        20
+      ]
+    },
+    "pf.api": {
+      "claim": "API FastAPI con WebSocket de streaming, solver greedy de respaldo y visualización 3D con react-three-fiber",
+      "type": "repo",
+      "ref": "packflow: packflow/api/, frontend/",
+      "values": [
+        3
+      ]
+    },
+    "pf.tests": {
+      "claim": "11 tests de entorno con pytest; sin resultados de entrenamiento versionados",
+      "type": "repo",
+      "ref": "packflow: tests/test_env.py",
+      "values": [
+        11
+      ]
+    },
+    "pf.design": {
+      "claim": "Camión de 12 × 6 × 8 vóxeles; cada acción es una posición con una de 6 rotaciones, más una acción de saltar el paquete; una colocación es válida si al menos el 80% de su base queda apoyada; recompensa = volumen colocado + orden de entrega − daño a frágiles − volumen que quedó fuera",
+      "type": "repo",
+      "ref": "packflow: packflow/env/pack_env.py:1-24, 66-110, 228-279, 426-447; train.py:33",
+      "values": [
+        12,
+        6,
+        8,
+        80
+      ]
+    },
+    "pf.tight": {
+      "claim": "Los paquetes generados suman entre ~110% y 130% de la capacidad del camión, para que el agente tenga que decidir qué dejar fuera",
+      "type": "repo",
+      "ref": "packflow: packflow/env/pack_env.py:124-134; commit a6ebbaa",
+      "values": [
+        110,
+        130
+      ]
+    },
+    "pf.metrics": {
+      "claim": "El entorno mide violaciones del orden de descarga (pares de paquetes bloqueados) y daño (fragilidad × peso apilado encima)",
+      "type": "repo",
+      "ref": "packflow: packflow/env/pack_env.py:281-345; commit 5a91272",
+      "values": []
+    },
+    "pf.greedy": {
+      "claim": "El baseline greedy toma la primera colocación válida de la máscara o salta el paquete; la API lo usa si no encuentra checkpoint PPO",
+      "type": "repo",
+      "ref": "packflow: packflow/api/solver.py:30-40; packflow/api/main.py:38-50",
+      "values": []
+    },
+    "pf.dates": {
+      "claim": "7 commits, todos de René, entre el 24 de junio y el 14 de julio de 2026",
+      "type": "git-analysis",
+      "ref": "packflow: git log --all --format='%ad %an' (2026-10-06)",
+      "values": [
+        7,
+        24,
+        14,
+        2026
+      ]
+    },
+    "pf.limits": {
+      "claim": "Sin checkpoint ni logs de entrenamiento en el repo (checkpoints/ y runs/ en .gitignore); el README raíz es una copia del README del frontend; hay __pycache__ versionado y una carpeta duplicada packflow/packflow/api; sin CI",
+      "type": "repo",
+      "ref": "packflow: .gitignore; README.md idéntico a frontend/README.md; git ls-files",
+      "values": []
+    },
+    "fj.what": {
+      "claim": "Visualizador JavaFX que carga DAGs, los dibuja por niveles (camino más largo), genera pseudocódigo FORK/JOIN y anima su ejecución",
+      "type": "repo",
+      "ref": "forkjoin: src/GrafoViewer.java:102-145, src/ForkJoinGenerator.java",
+      "values": []
+    },
+    "fj.pseudocode": {
+      "claim": "La salida es pseudocódigo con FORK, JOIN, GOTO y contadores por join (CONTn := número de ramas), no código Java ForkJoinPool; un nodo con más de 1 sucesor abre un fork y uno con más de 1 predecesor es un join",
+      "type": "repo",
+      "ref": "forkjoin: src/ForkJoinGenerator.java:61-100, 159, 225",
+      "values": [
+        1
+      ]
+    },
+    "fj.code": {
+      "claim": "1,080 líneas de Java en 4 clases; 4 grafos de ejemplo como matrices de adyacencia, de 3 a 11 nodos",
+      "type": "repo",
+      "ref": "forkjoin: wc -l src/*.java; graphs/Grafo-1..4.txt",
+      "values": [
+        1080,
+        4,
+        3,
+        11
+      ]
+    },
+    "fj.dates": {
+      "claim": "6 commits, todos de René, publicados en GitHub el 10 de diciembre de 2025",
+      "type": "git-analysis",
+      "ref": "forkjoin: git log --all --format='%ad %an' (2026-10-06)",
+      "values": [
+        6,
+        10,
+        2025
+      ]
+    },
+    "fj.limits": {
+      "claim": "No valida ciclos: con un ciclo el generador no termina o falla (ForkJoinGenerator.java:69-75); rutas absolutas de Windows en GrafoViewer.java:45 y Main.java:52; sin tests; el README promete validación de grafos y código Java Fork/Join que el código no tiene",
+      "type": "repo",
+      "ref": "forkjoin: src/ForkJoinGenerator.java:69-75; src/GrafoViewer.java:45; src/Main.java:52; README.md (Features)",
+      "values": []
+    },
+    "hi.what": {
+      "claim": "Inventario del hogar con FastAPI, SQLAlchemy y 4 migraciones Alembic, Next.js, Docker Compose con Postgres 16; estima días restantes con el consumo de los últimos 14 días",
+      "type": "repo",
+      "ref": "home-inventory: backend/, frontend/app/page.tsx (~línea 210), docker-compose.yml",
+      "values": [
+        4,
+        16,
+        14
+      ]
+    },
+    "hi.features": {
+      "claim": "Productos con existencia mínima, movimientos de consumo y reabastecimiento ligados a un usuario, lista de compras con casillas y acceso por usuario y PIN",
+      "type": "repo",
+      "ref": "home-inventory: backend/app/models.py; backend/app/routers/*.py; frontend/app/shopping-list/page.tsx",
+      "values": []
+    },
+    "hi.predict": {
+      "claim": "La predicción corre en el frontend: suma el consumo de los últimos 14 días, lo divide entre 14 y calcula existencia / consumo diario; ordena primero lo que está bajo el mínimo; trabaja sobre los últimos 500 movimientos",
+      "type": "repo",
+      "ref": "home-inventory: frontend/app/page.tsx:69-70, 210-250",
+      "values": [
+        14,
+        500
+      ]
+    },
+    "hi.stack": {
+      "claim": "FastAPI, SQLAlchemy, Alembic, Next.js 16, React 19, TypeScript, Tailwind CSS 4, PostgreSQL 16, Docker Compose",
+      "type": "repo",
+      "ref": "home-inventory: backend/requirements.txt; frontend/package.json; docker-compose.yml",
+      "values": [
+        16,
+        19,
+        4
+      ]
+    },
+    "hi.dates": {
+      "claim": "5 commits de René del 22 al 23 de diciembre de 2025",
+      "type": "git-analysis",
+      "ref": "home-inventory: git log --all --format='%ad %an' (2026-10-06)",
+      "values": [
+        5,
+        22,
+        23,
+        2025
+      ]
+    },
+    "hi.limits": {
+      "claim": "Las rutas de la API no exigen autenticación; el PIN se guarda como SHA-256 sin sal; la sesión es un objeto en localStorage; JWT_SECRET está en docker-compose pero no se usa; sin tests ni CI",
+      "type": "repo",
+      "ref": "home-inventory: backend/app/main.py; backend/app/routers/*.py; backend/app/models.py:63-65; frontend/app/login/page.tsx:65; docker-compose.yml",
+      "values": []
+    },
+    "fn.what": {
+      "claim": "Clasificador de noticias: fine-tune de DistilBERT sobre el dataset ISOT (Kaggle) más reglas heurísticas de pseudociencia, con interfaz Gradio",
+      "type": "repo",
+      "ref": "fakenews: training/train.py:50; data/prepare_dataset.py; app/main.py",
+      "values": []
+    },
+    "fn.data": {
+      "claim": "prepare_dataset.py toma 5,000 artículos por clase de Fake.csv y True.csv, une título y cuerpo y recorta a 1,800 caracteres; train.py ajusta un clasificador de 2 clases (REAL, FAKE)",
+      "type": "repo",
+      "ref": "fakenews: data/prepare_dataset.py:20-23, 35-59; training/train.py:50-58",
+      "values": [
+        5000,
+        1800,
+        2
+      ]
+    },
+    "fn.app": {
+      "claim": "La app muestra 3 etiquetas (Confiable, Dudosa, Falsa): Dudosa absorbe probabilidad cuando el modelo no separa bien las 2 clases; 2 o más patrones de pseudociencia fuerzan Falsa; sin modelo local usa modelos públicos de Hugging Face y, al final, solo heurísticas",
+      "type": "repo",
+      "ref": "fakenews: app/predictor.py:94-160; app/labels.py:24-45, 133-135",
+      "values": [
+        3,
+        2
+      ]
+    },
+    "fn.dates": {
+      "claim": "2 commits de René el 30 de marzo de 2026",
+      "type": "git-analysis",
+      "ref": "fakenews: git log --all --format='%ad %an' (2026-10-06)",
+      "values": [
+        2,
+        30,
+        2026
+      ]
+    },
+    "fn.limits": {
+      "claim": "El README dice RoBERTa pero train.py ajusta DistilBERT; el conjunto de evaluación es el mismo que elige el mejor modelo (load_best_model_at_end con early stopping); en ISOT las noticias reales llevan el encabezado '(Reuters)' y el código no lo quita; el modelo entrenado no está en el repo; uno de los modelos de respaldo es de sentimiento (SST-2); el README cita un notebook y un CSV que no están; dataset solo en inglés; sin tests",
+      "type": "repo",
+      "ref": "fakenews: training/train.py:50, 259, 273; data/prepare_dataset.py (sin limpieza de 'Reuters'); app/labels.py:135; README.md",
+      "values": []
+    },
+    "nf.what": {
+      "claim": "Monitor de atención con webcam: MediaPipe Face Landmarker (478 puntos), parpadeo por EAR, orientación de cabeza, estados por reglas y resumen de sesión con Gemini",
+      "type": "repo",
+      "ref": "neurofocus: src/detection/face_detector.py, src/analysis/*.py, src/analysis/summary_generator.py",
+      "values": [
+        478
+      ]
+    },
+    "nf.rules": {
+      "claim": "Score de atención de 100 puntos con penalizaciones por fatiga ocular, ojos cerrados, cabeza fuera de rango (yaw 25°, pitch 20°) y más de 25 parpadeos por minuto; 4 estados: atención alta (score ≥ 70), atención media (≥ 40), distracción y fatiga",
+      "type": "repo",
+      "ref": "neurofocus: src/analysis/state_classifier.py:18-90; src/config.py:31-46; src/analysis/head_pose.py",
+      "values": [
+        100,
+        25,
+        20,
+        4,
+        70,
+        40
+      ]
+    },
+    "nf.ui": {
+      "claim": "Dos vistas: ventana de OpenCV con panel lateral y un panel HTML que recibe los datos por WebSocket; resumen de sesión con Gemini por REST y un resumen de plantilla si falla la llamada o no hay API key",
+      "type": "repo",
+      "ref": "neurofocus: src/main.py:40-75; src/ui/web_server.py; src/analysis/summary_generator.py:48-70, 150",
+      "values": []
+    },
+    "nf.dates": {
+      "claim": "Commits de René del 15 de marzo de 2026; actualización del README el 22 de junio de 2026",
+      "type": "git-analysis",
+      "ref": "neurofocus: git log --all --format='%ad %an' (2026-10-06)",
+      "values": [
+        15,
+        22,
+        2026
+      ]
+    },
+    "nf.limits": {
+      "claim": "El README menciona 468 puntos, roll y un estado 'Stressed' que el código no tiene, y pide correr web_server.py aparte en el puerto 5000 cuando el servidor lo arranca main.py; la orientación se calcula con geometría 2D de los puntos, sin modelo 3D de la cabeza; sin tests; los umbrales no se validaron con usuarios",
+      "type": "repo",
+      "ref": "neurofocus: README.md; src/analysis/head_pose.py (solo yaw y pitch); src/analysis/state_classifier.py:18-23; src/main.py:66-73",
+      "values": [
+        468,
+        5000
+      ]
+    },
+    "an.what": {
+      "claim": "Herramientas de Anfitrión, estudio de sitios web para hoteles con un socio: CRM (Next.js, Supabase con RLS, Kanban), generador de sitios desde JSON con Google Places y landings ES/EN",
+      "type": "repo",
+      "ref": "anfitrion: anfitrion-crm/README.md, sitiosweb/build.js, LandingPagesAnfitrion",
+      "values": []
+    },
+    "an.crm": {
+      "claim": "CRM: tabla de tratos con 5 etapas (de prospecto a cerrado ganado o perdido) y 4 planes, RLS que solo permite leer y escribir a usuarios autenticados, cuentas creadas a mano sin registro público, Kanban con dnd-kit, gráficas con Recharts y despliegue preparado para Netlify",
+      "type": "repo",
+      "ref": "anfitrion: anfitrion-crm/supabase/schema.sql; anfitrion-crm/src/types/deal.ts; anfitrion-crm/README.md",
+      "values": [
+        5,
+        4
+      ]
+    },
+    "an.kit": {
+      "claim": "Generador: una plantilla HTML y un JSON por hotel; fetch-place.js trae ubicación, rating y reseñas de Google Places (la API da hasta 5 y toma las 3 mejores, sin editarlas); 5 prompts de IA para contenido, SEO, traducción y FAQ; build.js produce un sitio estático por hotel",
+      "type": "repo",
+      "ref": "anfitrion: sitiosweb/README.md; sitiosweb/build.js; sitiosweb/fetch-place.js; sitiosweb/prompts.md",
+      "values": [
+        5,
+        3
+      ]
+    },
+    "an.landings": {
+      "claim": "Landings en Next.js con exportación estática, cambio ES/EN y solicitud por WhatsApp sin backend, desplegadas en Netlify; en ese repo René hizo 6 de 21 commits (el demo genérico con placeholders y una landing) y el socio el resto",
+      "type": "git-analysis",
+      "ref": "anfitrion: LandingPagesAnfitrion git log --all --no-merges (2026-10-06); README.md; next.config.mjs",
+      "values": [
+        6,
+        21
+      ]
+    },
+    "an.dates": {
+      "claim": "Los tres repos son de agosto de 2026 (del 11 al 18 de agosto)",
+      "type": "git-analysis",
+      "ref": "anfitrion: git log de anfitrion-crm, sitiosweb y LandingPagesAnfitrion (2026-10-06)",
+      "values": [
+        11,
+        18,
+        2026
+      ]
+    },
+    "an.limits": {
+      "claim": "Repos privados; sin tests; la RLS da acceso completo a cualquier usuario autenticado, sin distinguir entre usuarios; sin métricas de negocio publicadas",
+      "type": "repo",
+      "ref": "anfitrion: anfitrion-crm/supabase/schema.sql (políticas 'to authenticated using (true)'); sin carpetas de tests",
+      "values": []
+    },
+    "vs.what": {
+      "claim": "App Streamlit de ventas e inventario con PostgreSQL, login bcrypt con 2 roles y tickets PDF",
+      "type": "repo",
+      "ref": "ventas: app.py",
+      "values": [
+        2
+      ]
+    },
+    "vs.modules": {
+      "claim": "7 páginas: panel principal, ventas, productos, compras, gastos, reportes y configuración; login con bcrypt y cookie de sesión firmada con expiración; roles administrador y cajero; modo kiosco que oculta las páginas sensibles a quien no es administrador; ventas con carrito e IVA configurable; ticket PDF con ReportLab; compras que actualizan existencias y costo (último o promedio ponderado); transacciones con commit o rollback automático; exportación CSV y respaldo ZIP de 7 tablas",
+      "type": "repo",
+      "ref": "ventas: app.py:386-440, 612-625, 670-690, 864-940, 1173, 1364-1376, 1410-1440, 1447-2327",
+      "values": [
+        7,
+        2
+      ]
+    },
+    "vs.dates": {
+      "claim": "10 commits de René del 2 al 23 de noviembre de 2025",
+      "type": "git-analysis",
+      "ref": "ventas: git log --all --format='%ad %an' (2026-10-06)",
+      "values": [
+        10,
+        2,
+        23,
+        2025
+      ]
+    },
+    "vs.limits": {
+      "claim": "Todo vive en un app.py de 2,363 líneas; el esquema de la base se creó a mano y no está en el repo (init_db no hace nada); sin tests; el README presenta el login como opcional o en progreso",
+      "type": "repo",
+      "ref": "ventas: wc -l app.py; app.py:699-709; README.md (Authentication)",
+      "values": [
+        2363
+      ]
+    },
+    "iot.what": {
+      "claim": "ESP8266 con sensor DHT11 que publica por MQTT; suscriptor en Python que guarda en SQLite; dashboard Flask con Chart.js",
+      "type": "repo",
+      "ref": "iot: firmware/esp_planta.ino, server/iot_receiver.py, server/app.py",
+      "values": [
+        8266,
+        11
+      ]
+    },
+    "iot.flow": {
+      "claim": "El firmware publica un JSON con temperatura y humedad cada 3 s en un tópico por planta; el receptor se suscribe a plantas/# y guarda cada lectura en la tabla lecturas; Flask expone /api/data con las últimas 30 lecturas de 3 plantas; el dashboard con Chart.js se actualiza cada 2 s y muestra tarjetas de estado por planta",
+      "type": "repo",
+      "ref": "iot: firmware/esp_planta.ino (loop, delay 3000); server/iot_receiver.py; server/app.py:11-45; server/templates/index.html:314, 398",
+      "values": [
+        3,
+        30,
+        2
+      ]
+    },
+    "iot.dates": {
+      "claim": "3 commits de René el 6 de diciembre de 2025",
+      "type": "git-analysis",
+      "ref": "iot: git log --all --format='%ad %an' (2026-10-06)",
+      "values": [
+        3,
+        6,
+        2025
+      ]
+    },
+    "iot.limits": {
+      "claim": "La IP del broker está fija en el firmware y en el receptor; los nombres de las 3 plantas están fijos en app.py; las credenciales de Wi-Fi se compilan en el firmware; MQTT (sin TLS) y Flask no tienen autenticación; la fecha de cada lectura es la hora de llegada al receptor; sin tests; el README documenta /data cuando la ruta es /api/data",
+      "type": "repo",
+      "ref": "iot: firmware/esp_planta.ino; server/iot_receiver.py:36-40, 65; server/app.py:37-43; README.md",
+      "values": [
+        3
+      ]
+    },
+    "sk.languages": {
+      "claim": "Python, TypeScript, JavaScript, Java, PHP, SQL, C++ (Arduino/ESP8266)",
+      "type": "git-analysis",
+      "ref": "Lenguajes de los repos: urbanmindx, liverhack, agentbuyer, forkjoin, cesvi, iot",
+      "values": [
+        8266
+      ]
+    },
+    "sk.ml": {
+      "claim": "Stable-Baselines3, Gymnasium, SUMO/TraCI, PyTorch, Hugging Face Transformers, MediaPipe, OpenCV, APIs de LLM (OpenAI, Gemini)",
+      "type": "git-analysis",
+      "ref": "urbanmindx, packflow, fakenews, neurofocus, liverhack (requirements/package.json)",
+      "values": []
+    },
+    "sk.web": {
+      "claim": "Next.js, React, FastAPI, Flask, Streamlit, Lumen/Laravel, Tailwind CSS",
+      "type": "git-analysis",
+      "ref": "liverhack, agentbuyer, home-inventory, cesvi, ventas, iot",
+      "values": []
+    },
+    "sk.data": {
+      "claim": "PostgreSQL, MySQL, SQLite, Supabase (RLS), modelado relacional",
+      "type": "git-analysis",
+      "ref": "cesvi, liverhack, home-inventory, ventas, iot",
+      "values": []
+    },
+    "sk.infra": {
+      "claim": "Git y GitHub, GitHub Actions, Docker, Vercel, Netlify",
+      "type": "git-analysis",
+      "ref": "agentbuyer (.github/workflows), home-inventory (Docker), liverhack (Vercel), urbanmindx (Netlify)",
+      "values": []
+    },
+    "sk.security": {
+      "claim": "Autenticación OTP y JWT, firmas Ed25519, control de acceso por roles y por dueño",
+      "type": "git-analysis",
+      "ref": "agentbuyer (commits d31ef78…d381b80)",
+      "values": [
+        25519
+      ]
+    }
   }
 }

@@ -46,12 +46,12 @@ const timesTable = [
 
 const kb = (n) => `${(n / 1024).toFixed(1)} KB`;
 const bundleTable = [
-  `Medido el ${bundle.measuredAt.slice(0, 10)} sobre el build de producción (\`npm run quality:bundle-size\`). Es lo que descarga el navegador en la primera visita; el CSS va dentro del HTML.`,
+  `Medido el ${bundle.measuredAt.slice(0, 10)} sobre el build de producción (\`npm run quality:bundle-size\`). Es lo que descarga el navegador en la primera visita.`,
   "",
-  "| Página | HTML (brotli) | JavaScript (brotli) | JavaScript sin comprimir | Total (brotli) |",
-  "|---|---|---|---|---|",
-  ...bundle.pages.map((p) => `| ${p.label} | ${kb(p.html.brotli)} | ${kb(p.js.brotli)} | ${kb(p.js.raw)} | ${kb(p.total.brotli)} |`),
-  ...(bundle.lazy ? [`| ${bundle.lazy.label} | — | ${kb(bundle.lazy.brotli)} | ${kb(bundle.lazy.raw)} | se carga al acercarse al chat |`] : []),
+  "| Página | HTML (brotli) | CSS (brotli) | JavaScript (brotli) | JavaScript sin comprimir | Total (brotli) |",
+  "|---|---|---|---|---|---|",
+  ...bundle.pages.map((p) => `| ${p.label} | ${kb(p.html.brotli)} | ${kb(p.css?.brotli ?? 0)} | ${kb(p.js.brotli)} | ${kb(p.js.raw)} | ${kb(p.total.brotli)} |`),
+  ...(bundle.lazy ? [`| ${bundle.lazy.label} | — | — | ${kb(bundle.lazy.brotli)} | ${kb(bundle.lazy.raw)} | se carga al acercarse al chat |`] : []),
 ].join("\n");
 
 const replace = (text, tag, body) => {

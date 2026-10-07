@@ -1,10 +1,10 @@
-import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import QRCode from "qrcode";
 import type { Locale } from "@/i18n/routing";
 import { getProfile } from "@/lib/content";
 import { encodeEmail } from "@/lib/obfuscate";
 import { BadgeCard } from "./badge-card";
+import { BrandSymbolSmall } from "./brand-mark";
 import { EmailReveal } from "./email-reveal";
 
 /** QR en SVG generado en el servidor (sin JavaScript en el navegador). */
@@ -18,7 +18,10 @@ function CardHeader({ brand, kind }: { brand: string; kind: string }) {
     <div className="relative flex h-14 items-center justify-between bg-accent px-5 text-on-accent">
       {/* Ranura donde engancha el cordón. */}
       <span aria-hidden="true" className="absolute top-2.5 left-1/2 h-2 w-12 -translate-x-1/2 rounded-full bg-bg/90 shadow-[inset_0_1px_2px_rgba(0,0,0,0.35)]" />
-      <span className="pt-3 font-mono text-[13px] font-medium tracking-tight">{brand}</span>
+      <span className="inline-flex items-center gap-2 pt-3 font-mono text-[13px] font-medium tracking-tight">
+        <BrandSymbolSmall size={16} />
+        {brand}
+      </span>
       <span className="mt-3 rounded-full border border-white/60 px-2 py-0.5 text-[11px] font-semibold tracking-wide uppercase">{kind}</span>
     </div>
   );
@@ -41,22 +44,31 @@ export async function ProfileBadge({ locale }: { locale: Locale }) {
     <div className={FACE}>
       <CardHeader brand={brand} kind={t("kind")} />
       <div className="flex flex-col items-center px-6 pt-6 pb-5 text-center">
-        <Image
-          src="/profile/rene-cano-640.webp"
+        {/* eslint-disable-next-line @next/next/no-img-element -- WebP ya optimizados (320/640 px); srcset elige según la densidad de pantalla */}
+        <img
+          src="/profile/rene-cano-320.webp"
+          srcSet="/profile/rene-cano-320.webp 320w, /profile/rene-cano-640.webp 640w"
+          sizes="168px"
           alt={t("photoAlt")}
-          width={640}
-          height={640}
-          // Archivo ya optimizado (WebP de 20 KB, 640 px): cubre pantallas de alta densidad sin
-          // pasar por el optimizador. Sin preload: en móvil queda bajo el pliegue y no debe
-          // competir con el texto del hero.
-          unoptimized
-          loading="eager"
+          width={320}
+          height={320}
+          decoding="async"
+          // En móvil queda bajo el pliegue: no compite con el texto del hero.
+          fetchPriority="low"
           className="size-42 rounded-xl border border-line bg-white object-cover"
         />
         <p className="mt-5 text-2xl font-semibold tracking-tight">{p.hero.name}</p>
         <p className="mt-1 text-sm leading-snug text-muted">{edu.degree}</p>
         <p className="text-sm leading-snug text-muted">{edu.institution}</p>
         <p className="text-sm leading-snug text-muted">{edu.campus}</p>
+        <dl className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-[13px]">
+          {p.hero.facts.map((f) => (
+            <div key={f.label} className="flex gap-1.5">
+              <dt className="text-muted">{f.label}</dt>
+              <dd className="m-0 font-semibold">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
       <div className="mx-5 border-t border-dashed border-line" />
       <div className="flex flex-col gap-1 px-5 py-4">

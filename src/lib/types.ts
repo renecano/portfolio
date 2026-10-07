@@ -50,7 +50,7 @@ export type Education = {
 export type Profile = {
   locale: string;
   meta: { title: string; description: string };
-  hero: { name: string; role: string; tagline: string; headline: string };
+  hero: { name: string; role: string; tagline: string; headline: string; facts: { label: string; value: string }[] };
   highlights: { big: string; title: string; meta: string; tone: "coral" | "sun" | "mint" | "violet" }[];
   about: { paragraphs: { text: string }[] };
   education: Education[];

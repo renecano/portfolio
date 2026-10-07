@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CaseMarkdown } from "@/components/case-markdown";
@@ -100,7 +101,27 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
           ) : null}
 
           <div className="mt-4 grid gap-10 lg:grid-cols-[1fr_17rem]">
-            <CaseMarkdown body={page.body} diagramAlt={page.diagram.alt} openDiagramLabel={t("openDiagram")} />
+            <div className="min-w-0">
+              <CaseMarkdown body={page.body} diagramAlt={page.diagram.alt} openDiagramLabel={t("openDiagram")} />
+              {card.media.length > 1 ? (
+                <ul aria-label={t("gallery")} className="mt-10 grid gap-4 sm:grid-cols-2">
+                  {card.media.slice(1).map((m) => (
+                    <li key={m.src}>
+                      <a href={m.src} target="_blank" rel="noopener" className="block overflow-hidden rounded-2xl border border-line bg-paper shadow-card">
+                        <Image
+                          src={m.src}
+                          alt={m.alt}
+                          width={m.width}
+                          height={m.height}
+                          sizes="(min-width: 1200px) 560px, (min-width: 640px) 50vw, 100vw"
+                          className={`w-full ${m.height > m.width ? "h-72 object-contain sm:h-80" : "h-auto"}`}
+                        />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
             <aside aria-labelledby="stack-title" className="lg:pt-14">
               <div className="rounded-2xl border border-line bg-surface p-5 shadow-card lg:sticky lg:top-24">
                 <h2 id="stack-title" className="text-lg font-semibold">

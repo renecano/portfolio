@@ -1,0 +1,39 @@
+// Genera las capturas de los proyectos para la web desde los originales (fuera de git, en
+// private/media/): WebP de hasta 1600 px de ancho, sin metadatos (sharp no copia EXIF/XMP/ICC).
+// Las dimensiones que imprime van en content/projects.{es,en}.json.
+// Uso: node scripts/projects/build-media.mjs [carpeta de originales]
+import { mkdirSync } from "node:fs";
+import { join, resolve } from "node:path";
+import sharp from "sharp";
+
+const ROOT = resolve(import.meta.dirname, "..", "..");
+const SRC = resolve(process.argv[2] ?? join(ROOT, "private", "media"));
+const MAX_WIDTH = 1600;
+
+// original → destino; `crop` quita bordes que no son parte de la captura.
+export const MEDIA = [
+  // La captura original trae una franja negra de 116 px arriba (barra del navegador).
+  { src: "Urbanmindx.png", slug: "urbanmindx", name: "dashboard", crop: { top: 116 } },
+  { src: "AgentBuyer1.jpg", slug: "agentbuyer", name: "authorize" },
+  { src: "AgentBuyer2.jpg", slug: "agentbuyer", name: "limits" },
+  { src: "AgentBuyer3.jpg", slug: "agentbuyer", name: "mission-control" },
+  { src: "helada_landing.jpg", slug: "helada", name: "landing" },
+  { src: "Helada.jpg", slug: "helada", name: "demo" },
+  { src: "Helada_movil.jpg", slug: "helada", name: "phone" },
+];
+
+if (import.meta.main) {
+  for (const m of MEDIA) {
+    const input = sharp(join(SRC, m.src));
+    const meta = await input.metadata();
+    let img = sharp(join(SRC, m.src));
+    if (m.crop) img = img.extract({ left: 0, top: m.crop.top, width: meta.width, height: meta.height - m.crop.top });
+    const outDir = join(ROOT, "public", "projects", m.slug);
+    mkdirSync(outDir, { recursive: true });
+    const info = await img
+      .resize({ width: MAX_WIDTH, withoutEnlargement: true })
+      .webp({ quality: 80, effort: 6 })
+      .toFile(join(outDir, `${m.name}.webp`));
+    console.log(`ok  public/projects/${m.slug}/${m.name}.webp  ${info.width}×${info.height}  ${Math.round(info.size / 1024)} KB`);
+  }
+}

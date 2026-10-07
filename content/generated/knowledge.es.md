@@ -6,6 +6,8 @@ Este documento es todo lo que sabes sobre René. Se genera del contenido publica
 - Rol: Estudiante de Ingeniería en Tecnologías Computacionales · Tec de Monterrey, Campus Toluca
 - Aprendizaje por refuerzo, IA aplicada y full-stack.
 - Construyo sistemas de aprendizaje por refuerzo, IA aplicada y software full-stack que se pueden probar: demo, código y resultados.
+- Egreso: Junio de 2028
+- Inglés: B2
 
 ### Sobre mí
 Estudio Ingeniería en Tecnologías Computacionales en el Tec de Monterrey, Campus Toluca. Me interesa llevar la teoría a sistemas que funcionen: agentes de aprendizaje por refuerzo, aplicaciones full-stack con IA y bases de datos bien diseñadas.
@@ -17,7 +19,7 @@ Trabajo bien en equipo y con retos reales: coordiné la base de datos de CESVI R
 Tengo 12 certificaciones de Oracle University, 3 de nivel Professional (IA generativa, ciencia de datos y Autonomous Database), y el curso CCNA: Introducción a las redes de Cisco.
 
 ### Educación
-- Ingeniería en Tecnologías Computacionales (ITC) · Tecnológico de Monterrey, Campus Toluca. Estado: En curso.
+- Ingeniería en Tecnologías Computacionales (ITC) · Tecnológico de Monterrey, Campus Toluca. Estado: En curso · egreso previsto en junio de 2028.
 
 ### Experiencia
 - Coordinador de base de datos · CESVI RAT · proyecto para CESVI México (Feb – abr 2026)
@@ -49,6 +51,7 @@ Tengo 12 certificaciones de Oracle University, 3 de nivel Professional (IA gener
 - Datos: PostgreSQL, MySQL, SQLite, Supabase (RLS), Modelado relacional
 - Infraestructura y calidad: Git y GitHub, GitHub Actions, Docker, Vercel, Netlify, pytest
 - Seguridad: OTP y JWT, Firmas Ed25519, Control de acceso por roles y por dueño
+- Idiomas: Inglés (B2)
 
 ## Proyectos (ordenados por relevancia)
 ### 1. UrbanMind X

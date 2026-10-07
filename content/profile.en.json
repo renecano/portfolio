@@ -16,9 +16,21 @@
       "profile.name",
       "profile.degree",
       "profile.campus",
-      "profile.interests"
+      "profile.interests",
+      "profile.graduation",
+      "profile.english"
     ],
-    "headline": "Reinforcement learning, applied AI and full-stack."
+    "headline": "Reinforcement learning, applied AI and full-stack.",
+    "facts": [
+      {
+        "label": "Graduation",
+        "value": "June 2028"
+      },
+      {
+        "label": "English",
+        "value": "B2"
+      }
+    ]
   },
   "about": {
     "paragraphs": [
@@ -64,11 +76,12 @@
       "campus": "Toluca campus",
       "degree": "B.S. in Computer Technologies Engineering (ITC)",
       "start": null,
-      "end": null,
-      "status": "In progress",
+      "end": "2028-06",
+      "status": "In progress · expected graduation June 2028",
       "src": [
         "profile.degree",
-        "profile.campus"
+        "profile.campus",
+        "profile.graduation"
       ]
     }
   ],
@@ -240,7 +253,7 @@
   ],
   "skills": [
     {
-      "group": "Languages",
+      "group": "Programming languages",
       "items": [
         "Python",
         "TypeScript",
@@ -322,6 +335,15 @@
       ],
       "src": [
         "sk.security"
+      ]
+    },
+    {
+      "group": "Spoken languages",
+      "items": [
+        "English (B2)"
+      ],
+      "src": [
+        "profile.english"
       ]
     }
   ],

@@ -16,7 +16,7 @@ test.describe("credencial del hero", () => {
       await expect(card).toBeVisible();
       const photo = card.getByRole("img", { name: ui[l].badge.photoAlt });
       await expect(photo).toBeVisible();
-      await expect(photo).toHaveAttribute("src", /rene-cano-640\.webp|_next\/image/);
+      await expect(photo).toHaveAttribute("src", /\/profile\/rene-cano-(320|640)\.webp/);
       expect(await photo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
       await expect(card.getByText(profileEs.hero.name, { exact: true })).toBeVisible();
     });
@@ -84,6 +84,8 @@ test.describe("credencial del hero", () => {
       const run = async () => (await new AxeBuilder({ page }).include("section[aria-labelledby=hero-title]").withTags(WCAG).analyze()).violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(" | ")}`);
       expect(await run()).toEqual([]);
       await page.getByRole("button", { name: ui.es.badge.showBack }).press("Enter");
+      // Centrada en pantalla, como la vería alguien: así el encabezado fijo no tapa ningún link.
+      await page.locator(".badge-card").evaluate((el) => el.scrollIntoView({ block: "center" }));
       await page.waitForFunction(() => document.getAnimations().every((a) => a.playState === "finished"));
       expect(await run()).toEqual([]);
     });

@@ -20,6 +20,14 @@ export async function Hero({ locale }: { locale: Locale }) {
             {profile.hero.name}
           </h1>
           <p className="rise rise-2 mt-5 max-w-[58ch] text-lg leading-relaxed text-muted sm:text-xl">{profile.hero.tagline}</p>
+          <dl className="rise rise-2 mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
+            {profile.hero.facts.map((f) => (
+              <div key={f.label} className="flex items-baseline gap-2">
+                <dt className="text-muted">{f.label}</dt>
+                <dd className="m-0 font-semibold">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
           <div className="rise rise-3 mt-8 flex flex-wrap gap-3">
             <a
               href={`/cv/${cv("fileName")}`}

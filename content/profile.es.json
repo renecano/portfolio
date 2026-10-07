@@ -16,9 +16,21 @@
       "profile.name",
       "profile.degree",
       "profile.campus",
-      "profile.interests"
+      "profile.interests",
+      "profile.graduation",
+      "profile.english"
     ],
-    "headline": "Aprendizaje por refuerzo, IA aplicada y full-stack."
+    "headline": "Aprendizaje por refuerzo, IA aplicada y full-stack.",
+    "facts": [
+      {
+        "label": "Egreso",
+        "value": "Junio de 2028"
+      },
+      {
+        "label": "Inglés",
+        "value": "B2"
+      }
+    ]
   },
   "about": {
     "paragraphs": [
@@ -64,11 +76,12 @@
       "campus": "Campus Toluca",
       "degree": "Ingeniería en Tecnologías Computacionales (ITC)",
       "start": null,
-      "end": null,
-      "status": "En curso",
+      "end": "2028-06",
+      "status": "En curso · egreso previsto en junio de 2028",
       "src": [
         "profile.degree",
-        "profile.campus"
+        "profile.campus",
+        "profile.graduation"
       ]
     }
   ],
@@ -322,6 +335,15 @@
       ],
       "src": [
         "sk.security"
+      ]
+    },
+    {
+      "group": "Idiomas",
+      "items": [
+        "Inglés (B2)"
+      ],
+      "src": [
+        "profile.english"
       ]
     }
   ],

@@ -23,6 +23,8 @@ export function ProjectMedia({
         width={shot.width}
         height={shot.height}
         sizes={sizes}
+        // Imagen principal del caso: calidad 60 para que llegue rápido en redes móviles lentas.
+        quality={preload ? 60 : undefined}
         // Imagen LCP: descubrible en el HTML y con prioridad alta (recomendación de Next 16 sobre `preload`).
         {...(preload ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
         className="h-full w-full object-cover object-top"

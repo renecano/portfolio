@@ -6,6 +6,8 @@ This document is everything you know about René. It is generated from the conte
 - Role: Computer Technologies Engineering student · Tec de Monterrey, Toluca campus
 - Reinforcement learning, applied AI and full-stack.
 - I build reinforcement learning, applied AI and full-stack systems you can actually check: a demo, the code and the results.
+- Graduation: June 2028
+- English: B2
 
 ### About me
 I study Computer Technologies Engineering at Tec de Monterrey, Toluca campus. I like turning theory into systems that work: reinforcement learning agents, full-stack apps with AI inside, and well-designed databases.
@@ -17,7 +19,7 @@ I work well in teams and on real briefs: I coordinated the database for CESVI RA
 I hold 12 Oracle University certifications, 3 of them at Professional level (generative AI, data science and Autonomous Database), plus Cisco's CCNA: Introduction to Networks course.
 
 ### Education
-- B.S. in Computer Technologies Engineering (ITC) · Tecnológico de Monterrey, Toluca campus. Status: In progress.
+- B.S. in Computer Technologies Engineering (ITC) · Tecnológico de Monterrey, Toluca campus. Status: In progress · expected graduation June 2028.
 
 ### Experience
 - Database coordinator · CESVI RAT · built for CESVI México (Feb – Apr 2026)
@@ -43,12 +45,13 @@ I hold 12 Oracle University certifications, 3 of them at Professional level (gen
 - The Warriors recognition. For technological innovation and programming and robotics skills (April 3, 2025).
 
 ### Skills
-- Languages: Python, TypeScript, JavaScript, Java, PHP, SQL, C++ (ESP8266)
+- Programming languages: Python, TypeScript, JavaScript, Java, PHP, SQL, C++ (ESP8266)
 - AI & machine learning: Stable-Baselines3, Gymnasium, SUMO / TraCI, PyTorch, Hugging Face Transformers, MediaPipe, OpenCV, LLM APIs (OpenAI, Gemini)
 - Web & backend: Next.js, React, FastAPI, Flask, Streamlit, Lumen / Laravel, Tailwind CSS
 - Data: PostgreSQL, MySQL, SQLite, Supabase (RLS), Relational modeling
 - Infrastructure & quality: Git & GitHub, GitHub Actions, Docker, Vercel, Netlify, pytest
 - Security: OTP & JWT, Ed25519 signatures, Role- and owner-based access control
+- Spoken languages: English (B2)
 
 ## Projects (ordered by relevance)
 ### 1. UrbanMind X
