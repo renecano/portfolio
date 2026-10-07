@@ -53,7 +53,39 @@ if (!base) {
   }
 }
 
-const chrome = await chromeLauncher.launch({ chromeFlags: ["--headless=new", "--no-sandbox"] });
+// `npx next start` corre dentro de un shell: hay que cerrar todo el árbol de procesos.
+function stopServer() {
+  if (!server) return;
+  if (process.platform === "win32") spawnSync("taskkill", ["/F", "/T", "/PID", String(server.pid)]);
+  else {
+    try {
+      process.kill(-server.pid, "SIGTERM");
+    } catch {
+      server.kill();
+    }
+  }
+}
+
+// En CI, Chrome a veces no abre su puerto de depuración al primer intento: se reintenta.
+async function launchChrome(attempts = 3) {
+  for (let i = 1; ; i++) {
+    try {
+      return await chromeLauncher.launch({ chromeFlags: ["--headless=new", "--no-sandbox", "--disable-dev-shm-usage"] });
+    } catch (err) {
+      if (i >= attempts) throw err;
+      console.warn(`  Chrome no arrancó (intento ${i}): ${err.message}`);
+      await new Promise((r) => setTimeout(r, 2000 * i));
+    }
+  }
+}
+
+let chrome;
+try {
+  chrome = await launchChrome();
+} catch (err) {
+  stopServer();
+  throw err;
+}
 const median = (xs) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
 const results = [];
 
@@ -98,15 +130,7 @@ try {
   }
 } finally {
   await chrome.kill();
-  // `npx next start` corre dentro de un shell: hay que cerrar todo el árbol de procesos.
-  if (server && process.platform === "win32") spawnSync("taskkill", ["/F", "/T", "/PID", String(server.pid)]);
-  else if (server) {
-    try {
-      process.kill(-server.pid, "SIGTERM");
-    } catch {
-      server.kill();
-    }
-  }
+  stopServer();
 }
 
 const outDir = join(root, "docs", "lighthouse");
