@@ -141,7 +141,7 @@ public/                  Certificados WebP, diagramas SVG, capturas, CV, foto de
 - **Tema:** respeta `prefers-color-scheme`; el selector (sistema, claro, oscuro) se guarda en `localStorage`.
 - **Correo:** no aparece en el HTML ni en el payload de React; se arma en el navegador al pulsar «Mostrar correo». Así los bots que leen el HTML no lo encuentran. No hay formulario.
 - **Rendimiento en móvil:**
-  - CSS inline (`experimental.inlineCss`): quita una ida y vuelta del camino crítico. Tailwind genera poco CSS y casi todas las visitas a un portafolio son primeras visitas.
+  - CSS inline (`experimental.inlineCss`): quita la petición del CSS del camino crítico (Tailwind genera poco CSS y casi todas las visitas son primeras visitas). En local subió ~2 puntos el rendimiento móvil; en CI salió neutro.
   - Solo se precarga la fuente principal (Geist); Geist Mono, usada en etiquetas, no compite con el texto.
   - El panel del chat (3.8 KB brotli) se carga cuando la sección se acerca a la pantalla.
   - Las secciones bajo el pliegue usan `content-visibility: auto`.
@@ -157,19 +157,66 @@ public/                  Certificados WebP, diagramas SVG, capturas, CV, foto de
 ### Lighthouse por página, idioma y dispositivo
 
 <!-- LIGHTHOUSE:START -->
-Pendiente de la próxima corrida de CI.
+Medido el 2026-10-07 en CI (Ubuntu, GitHub Actions) sobre un build de producción, mediana de 5 corridas en móvil y 1 en escritorio. Móvil: Moto G Power emulado, CPU 4× más lenta y 4G lenta simulada. El umbral del CI es 95 en cada categoría.
+
+| Página | Rend. móvil ES | Rend. móvil EN | Rend. escritorio ES | Rend. escritorio EN | Accesibilidad | Buenas prácticas | SEO |
+|---|---|---|---|---|---|---|---|
+| Inicio | 92 | 93 | 100 | 100 | 100 | 100 | 100 |
+| urbanmindx | 93 | 95 | 100 | 100 | 100 | 100 | 100 |
+| livhire | 96 | 96 | 100 | 100 | 100 | 100 | 100 |
+| helada | 96 | 96 | 100 | 100 | 100 | 100 | 100 |
+| agentbuyer | 95 | 95 | 100 | 100 | 100 | 100 | 100 |
+| cesvi-rat | 91 | 94 | 100 | 100 | 100 | 100 | 100 |
+| packflow | 92 | 95 | 100 | 100 | 100 | 100 | 100 |
+| home-inventory | 93 | 95 | 100 | 100 | 100 | 100 | 100 |
+| fork-join-visualizer | 93 | 95 | 100 | 100 | 100 | 100 | 100 |
+| fakenews-detector | 94 | 96 | 100 | 100 | 100 | 100 | 100 |
+| anfitrion | 96 | 96 | 100 | 100 | 100 | 100 | 100 |
+| neurofocus | 95 | 96 | 100 | 100 | 100 | 100 | 100 |
+| ventas-inventario | 93 | 97 | 100 | 100 | 100 | 100 | 100 |
+| iot-plant-monitoring | 95 | 97 | 100 | 100 | 100 | 100 | 100 |
+| Cómo funciona el chat | 93 | 92 | 100 | 100 | 100 | 100 | 100 |
+
+Accesibilidad, buenas prácticas y SEO muestran el mínimo de los 4 casos (2 idiomas × 2 dispositivos).
 <!-- LIGHTHOUSE:END -->
 
 ### Tiempos de carga
 
 <!-- LOADTIMES:START -->
-Pendiente de la próxima corrida de CI.
+Mediana en móvil (red y CPU simuladas, el peor caso que mide Lighthouse). FCP: primer contenido; LCP: elemento más grande; TBT: bloqueo del hilo principal; CLS: desplazamiento de diseño.
+
+| Página | FCP ES / EN | LCP ES / EN | TBT ES / EN | CLS |
+|---|---|---|---|---|
+| Inicio | 1.11 s / 1.12 s | 2.80 s / 2.75 s | 196 ms / 191 ms | 0.000 |
+| urbanmindx | 0.98 s / 0.95 s | 2.14 s / 2.12 s | 268 ms / 211 ms | 0.000 |
+| livhire | 0.96 s / 0.94 s | 2.12 s / 2.15 s | 180 ms / 198 ms | 0.000 |
+| helada | 0.94 s / 0.95 s | 2.18 s / 2.17 s | 175 ms / 208 ms | 0.000 |
+| agentbuyer | 0.97 s / 0.96 s | 2.12 s / 2.14 s | 222 ms / 230 ms | 0.000 |
+| cesvi-rat | 0.93 s / 0.94 s | 2.71 s / 2.13 s | 268 ms / 241 ms | 0.000 |
+| packflow | 0.94 s / 0.95 s | 2.09 s / 2.09 s | 338 ms / 232 ms | 0.000 |
+| home-inventory | 0.98 s / 0.93 s | 2.08 s / 2.13 s | 283 ms / 203 ms | 0.000 |
+| fork-join-visualizer | 0.95 s / 0.99 s | 2.18 s / 2.11 s | 258 ms / 226 ms | 0.000 |
+| fakenews-detector | 0.96 s / 0.94 s | 1.69 s / 2.10 s | 266 ms / 215 ms | 0.000 |
+| anfitrion | 1.00 s / 0.94 s | 2.05 s / 2.12 s | 203 ms / 189 ms | 0.000 |
+| neurofocus | 0.93 s / 0.93 s | 2.11 s / 2.06 s | 240 ms / 193 ms | 0.000 |
+| ventas-inventario | 0.94 s / 0.98 s | 2.23 s / 2.13 s | 271 ms / 171 ms | 0.000 |
+| iot-plant-monitoring | 0.93 s / 0.93 s | 2.11 s / 2.01 s | 234 ms / 177 ms | 0.000 |
+| Cómo funciona el chat | 0.95 s / 0.95 s | 2.58 s / 2.60 s | 238 ms / 254 ms | 0.000 |
+
+En escritorio, el LCP queda entre 0.51 y 0.65 s.
 <!-- LOADTIMES:END -->
 
 ### Tamaño del bundle
 
 <!-- BUNDLE:START -->
-Pendiente.
+Medido el 2026-10-07 sobre el build de producción (`npm run quality:bundle-size`). Es lo que descarga el navegador en la primera visita; el CSS va dentro del HTML.
+
+| Página | HTML (brotli) | JavaScript (brotli) | JavaScript sin comprimir | Total (brotli) |
+|---|---|---|---|---|
+| Inicio | 30.2 KB | 157.6 KB | 587.1 KB | 187.9 KB |
+| Caso de proyecto | 15.6 KB | 155.6 KB | 580.5 KB | 171.2 KB |
+| Cómo funciona el chat | 14.0 KB | 155.6 KB | 580.5 KB | 169.7 KB |
+| Panel del chat (diferido) | — | 3.8 KB | 11.1 KB | se carga al acercarse al chat |
 <!-- BUNDLE:END -->
 
 ### Accesibilidad (WCAG 2.2 AA)
@@ -195,7 +242,7 @@ En cada push y PR, sin llaves reales (el chat se prueba con `AI_MOCK`):
 2. gitleaks sobre todo el historial, más el escáner propio de secretos.
 3. Build con llaves «canario» falsas y revisión de que ninguna llegue al cliente; luego las e2e.
 4. Links externos (también cada lunes, aunque el código no cambie).
-5. Lighthouse en las 30 páginas: falla si alguna categoría baja de 95.
+5. Lighthouse en las 30 páginas: falla si alguna categoría baja de 95. **Hoy falla en móvil** (ver «Límites conocidos»).
 
 ## Costo estimado del chat
 
@@ -259,7 +306,7 @@ Con el tope diario por defecto (3 USD para la voz y 6 USD en total), un día alc
   - el costo por conversación;
   - la tasa de aciertos de la caché;
   - la calidad de las respuestas, incluidos intentos de inyección de instrucciones.
-- **Rendimiento móvil:** queda entre 95 y 98 en CI y varía ±2–3 puntos entre corridas. El JavaScript del framework (~156 KB brotli) se descarga antes del primer pintado y cuenta en el LCP simulado, así que no hay mucho más margen sin cambiar de arquitectura.
+- **Rendimiento móvil por debajo del umbral:** en CI va de 91 a 97 y 12 de las 30 páginas quedan debajo de 95, así que el job de Lighthouse falla (escritorio da 100 y las demás categorías, 100). El LCP simulado incluye la descarga y ejecución del JavaScript del framework (~156 KB brotli), y el TBT va de 170 a 340 ms. Ver «Siguiente paso».
 - **CSP con `'unsafe-inline'` en scripts:** el sitio es estático y no hay nonce por petición; Next y next-themes inyectan scripts inline.
 - **Precios del tope de gasto fijos en el código:** si un proveedor cambia sus precios, hay que actualizarlos. Si un stream se corta antes de terminar, se cobra el peor caso reservado.
 - **Sin Upstash:** los límites y el gasto se cuentan en memoria por instancia. En producción eso apaga la voz.
@@ -270,10 +317,11 @@ Con el tope diario por defecto (3 USD para la voz y 6 USD en total), un día alc
   - Faltan datos que confirmaré: links de verificación, fechas, semestre.
 
 **Siguiente paso (Fase 6):**
-1. Conectar las llaves y la voz.
-2. Medir costo y calidad reales y actualizar la sección de costo.
-3. Configurar el dominio.
-4. Publicar en producción.
+1. Subir el rendimiento móvil a ≥ 95 en todas las páginas (opciones en revisión con René).
+2. Conectar las llaves y la voz.
+3. Medir costo y calidad reales y actualizar la sección de costo.
+4. Configurar el dominio.
+5. Publicar en producción.
 
 ## Licencia y atribuciones
 
