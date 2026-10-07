@@ -29,6 +29,7 @@ npm run dev                  # http://localhost:3000 → redirige a /es o /en se
 | `npm run content:links` | Comprueba en red cada link publicado |
 | `npm run certs:build -- "<carpeta de PDFs>"` | Regenera las imágenes WebP de certificados (redacta datos personales) |
 | `npm run cv:build` | Regenera los CV en PDF |
+| `npm run profile:photo` | Genera la foto de la credencial (`public/profile/*.webp`, sin metadatos) desde el original en `private/foto.png`, que no se versiona |
 
 ## Estructura
 
@@ -37,7 +38,7 @@ content/                 Todo el texto del sitio (ver content/README.md)
   profile.{es,en}.json   Hero, bio, experiencia, educación, logros, habilidades
   projects.{es,en}.json  Tarjetas de proyectos
   projects/{es,en}/*.mdx Casos de estudio de los destacados
-  ui.{es,en}.json        Textos de interfaz (menú, botones, títulos)
+  ui.{es,en}.json        Textos de interfaz (menú, botones, títulos, credencial)
   certifications.json    Inventario de certificaciones
   sources.json           Respaldo de cada dato
   pages/                 Página «Cómo funciona el chat» (con marcadores de límites)
@@ -54,7 +55,7 @@ src/
   proxy.ts               Detección de idioma y redirecciones (next-intl)
 e2e/                     Playwright: accesibilidad, navegación, responsive, SEO
 scripts/                 Certificados, diagramas, CV, Lighthouse, links
-public/                  Certificados WebP, diagramas SVG, capturas, CV
+public/                  Certificados WebP, diagramas SVG, capturas, CV, foto de perfil
 ```
 
 ## Decisiones
@@ -76,7 +77,8 @@ public/                  Certificados WebP, diagramas SVG, capturas, CV
   - Las secciones bajo el pliegue usan `content-visibility: auto`.
   - La animación de entrada solo desplaza, sin pasar por opacidad 0, para no retrasar el LCP.
   - Las imágenes se sirven en WebP, no en AVIF: en móviles lentos decodificar AVIF sube el tiempo de bloqueo. La captura principal de cada caso se carga con prioridad alta.
-- **Movimiento:** con `prefers-reduced-motion` no hay animaciones. Un test e2e lo verifica.
+- **Credencial del hero:** tarjeta con foto, carrera y enfoque que cuelga de un cordón y se balancea al cargar. Sigue al mouse con una inclinación 3D y se gira con un botón para mostrar el contacto (correo protegido, LinkedIn, GitHub, CV y un QR a LinkedIn generado en el servidor). Es HTML del servidor; el JavaScript solo maneja la inclinación y el giro. La cara oculta queda `inert`, así que ni el teclado ni los lectores de pantalla llegan a ella.
+- **Movimiento:** con `prefers-reduced-motion` no hay animaciones (ni el balanceo ni el giro animado de la credencial) y la inclinación se desactiva; tampoco hay inclinación en pantallas táctiles. Tests e2e lo verifican.
 
 ## Chat «Habla con René»
 
@@ -162,9 +164,9 @@ Sin scroll horizontal a 360, 768, 1280 y 1920 px en todas las páginas (test e2e
 
 | Suite | Pruebas | Qué cubre |
 |---|---|---|
-| Contenido (`node:test`) | 56 | Paridad ES/EN, números respaldados, privacidad, imágenes, documentación y base de conocimiento al día, página del chat, detector de secretos, texto en componentes |
+| Contenido (`node:test`) | 58 | Paridad ES/EN, números respaldados, privacidad, imágenes, foto de perfil sin metadatos, documentación y base de conocimiento al día, página del chat, detector de secretos, texto en componentes |
 | Unitarias (Vitest) | 85 | Sitio (certificaciones, filtros, correo, rutas, idioma) y chat: configuración y prohibición del mock en producción, precios, tope de gasto con reservas concurrentes, límites por IP y sesión, firma del historial, SSE, prompt, y las 4 rutas con proveedores mock |
-| E2E (Playwright + axe) | 187 | Accesibilidad, idioma, tema, teclado, responsive, SEO, OG, CV, encabezados de seguridad; chat sin llaves (503 y «Próximamente») y con `AI_MOCK` (streaming, historial, voz, negativas, límites, otro origen, axe) |
+| E2E (Playwright + axe) | 194 | Accesibilidad, idioma, tema, teclado, responsive, SEO, OG, CV, encabezados de seguridad; credencial (foto, giro, `inert`, teclado, movimiento reducido, axe en ambas caras); chat sin llaves (503 y «Próximamente») y con `AI_MOCK` (streaming, historial, voz, negativas, límites, otro origen, axe) |
 
 ## SEO
 

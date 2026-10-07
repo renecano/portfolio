@@ -129,6 +129,72 @@ body {
   .rise-3 { animation-delay: 0.18s; }
 }
 
+/*
+ * Credencial del hero. Tres capas de transformación independientes:
+ *  .badge-swing  balanceo de entrada desde el gancho (una sola vez, solo transform);
+ *  .badge-tilt   inclinación 3D que sigue al mouse (variables --rx/--ry desde JS);
+ *  .badge-card   giro de 180° para ver el reverso (contacto).
+ * Con prefers-reduced-motion las animaciones y transiciones quedan instantáneas (regla global).
+ */
+.badge-swing {
+  perspective: 1100px;
+  transform-origin: 50% 0;
+  animation: badge-swing 1.9s cubic-bezier(0.25, 0.8, 0.3, 1) 0.15s both;
+}
+@keyframes badge-swing {
+  0% {
+    transform: translateY(-28px) rotate(-8deg);
+  }
+  30% {
+    transform: translateY(0) rotate(5deg);
+  }
+  50% {
+    transform: rotate(-2.6deg);
+  }
+  68% {
+    transform: rotate(1.3deg);
+  }
+  84% {
+    transform: rotate(-0.5deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+.badge-tilt {
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform-style: preserve-3d;
+}
+.badge-tilt[data-tracking="true"] {
+  transition-duration: 0.08s;
+}
+.badge-card {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.badge-card[data-flipped="true"] {
+  transform: rotateY(180deg);
+}
+.badge-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.badge-face-back {
+  transform: rotateY(180deg);
+}
+/* Brillo sutil que sigue al mouse sobre la tarjeta. */
+.badge-sheen {
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.22), transparent 45%);
+  opacity: var(--sheen, 0);
+  transition: opacity 0.3s ease;
+}
+.dark .badge-sheen {
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(147, 180, 255, 0.12), transparent 45%);
+}
+
 /* Solo desplaza (sin opacidad 0) para no retrasar el LCP. */
 @keyframes rise {
   from {

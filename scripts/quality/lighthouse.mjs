@@ -5,6 +5,7 @@
 //      LH_BASE_URL=https://... npm run quality:lighthouse   (mide un despliegue existente)
 import { spawn, spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createServer } from "node:net";
 import { join, resolve } from "node:path";
 import * as chromeLauncher from "chrome-launcher";
 import lighthouse from "lighthouse";
@@ -24,8 +25,19 @@ const RUNS = Number(process.env.LH_RUNS ?? 3); // mediana de varias corridas par
 let server;
 let base = process.env.LH_BASE_URL?.replace(/\/$/, "");
 
+/** Si otro proceso ocupa el puerto, se mediría un build viejo sin saberlo: se aborta. */
+async function assertPortFree(port) {
+  await new Promise((resolve, reject) => {
+    const probe = createServer()
+      .once("error", () => reject(new Error(`El puerto ${port} está ocupado: detén ese servidor antes de medir.`)))
+      .once("listening", () => probe.close(resolve))
+      .listen(port);
+  });
+}
+
 if (!base) {
   base = `http://localhost:${PORT}`;
+  await assertPortFree(PORT);
   const env = { ...process.env, NEXT_DIST_DIR: ".next-lighthouse", SITE_INDEXABLE: "true", NEXT_PUBLIC_SITE_URL: base };
   console.log("Compilando build de medición…");
   const build = spawnSync("npx", ["next", "build"], { cwd: root, env, stdio: "inherit", shell: true });

@@ -19,7 +19,7 @@
     "contact": "Contacto",
     "language": "Idioma",
     "switchTo": "English",
-    "switchToLabel": "Ver este sitio en inglés",
+    "switchToLabel": "English: ver este sitio en inglés",
     "theme": "Tema",
     "themeSystem": "Sistema",
     "themeLight": "Claro",
@@ -192,5 +192,17 @@
     "certifications": "Certificaciones",
     "contact": "Contacto",
     "generated": "Generado a partir del contenido de"
+  },
+  "badge": {
+    "label": "Credencial de René Cano",
+    "kind": "Estudiante",
+    "photoAlt": "Fotografía de René Cano: retrato con saco azul marino, camisa blanca y corbata.",
+    "focus": "Enfoque",
+    "showBack": "Ver contacto",
+    "showFront": "Ver credencial",
+    "contactTitle": "Contacto",
+    "cv": "Descargar CV",
+    "qrAlt": "Código QR que abre mi perfil de LinkedIn",
+    "qrCaption": "Escanéalo para abrir mi LinkedIn"
   }
 }

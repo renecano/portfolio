@@ -11,6 +11,7 @@ export function PersonJsonLd({ locale }: { locale: Locale }) {
     "@type": "Person",
     name: p.hero.name,
     url: getSiteUrl() + localizedPath(locale, "/"),
+    image: `${getSiteUrl()}/profile/rene-cano-640.webp`,
     description: p.hero.tagline,
     jobTitle: p.hero.role,
     affiliation: { "@type": "CollegeOrUniversity", name: `${edu.institution}, ${edu.campus}` },

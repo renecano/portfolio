@@ -22,7 +22,8 @@
     "quality:lighthouse": "node scripts/quality/lighthouse.mjs",
     "test:e2e": "playwright test",
     "content:knowledge": "node scripts/content/build-knowledge.mjs",
-    "quality:secrets": "node scripts/quality/check-secrets.mjs"
+    "quality:secrets": "node scripts/quality/check-secrets.mjs",
+    "profile:photo": "node scripts/profile/build-photo.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.13.0",
@@ -31,12 +32,15 @@
     "@react-pdf/renderer": "4.9.0",
     "@tailwindcss/postcss": "4.3.3",
     "@types/node": "24.19.1",
+    "@types/qrcode": "1.5.6",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "chrome-launcher": "1.2.2",
     "eslint": "9.39.5",
     "eslint-config-next": "16.3.8",
     "lighthouse": "13.5.0",
+    "qrcode": "1.5.4",
+    "sharp": "0.35.5",
     "tailwindcss": "4.3.3",
     "typescript": "5.9.3",
     "vitest": "5.0.3",

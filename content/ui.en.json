@@ -19,7 +19,7 @@
     "contact": "Contact",
     "language": "Language",
     "switchTo": "Español",
-    "switchToLabel": "View this site in Spanish",
+    "switchToLabel": "Español: view this site in Spanish",
     "theme": "Theme",
     "themeSystem": "System",
     "themeLight": "Light",
@@ -192,5 +192,17 @@
     "certifications": "Certifications",
     "contact": "Contact",
     "generated": "Generated from the content of"
+  },
+  "badge": {
+    "label": "René Cano's badge",
+    "kind": "Student",
+    "photoAlt": "Photo of René Cano: portrait in a navy blazer, white shirt and tie.",
+    "focus": "Focus",
+    "showBack": "Show contact",
+    "showFront": "Show badge",
+    "contactTitle": "Contact",
+    "cv": "Download CV",
+    "qrAlt": "QR code that opens my LinkedIn profile",
+    "qrCaption": "Scan it to open my LinkedIn"
   }
 }
