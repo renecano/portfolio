@@ -90,6 +90,14 @@ const median = (xs) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
 const results = [];
 
 try {
+  // Calentamiento: la primera respuesta de un servidor recién arrancado es mucho más lenta
+  // (en producción, Vercel sirve estas páginas estáticas ya listas). Se pide cada página y se
+  // descarta una corrida de Lighthouse por dispositivo antes de medir.
+  for (const path of PAGES) await fetch(`${base}${path}`).catch(() => undefined);
+  for (const formFactor of ["mobile", "desktop"]) {
+    await lighthouse(`${base}${PAGES[0]}`, { port: chrome.port, output: "json", logLevel: "error", onlyCategories: ["performance"] }, formFactor === "desktop" ? desktopConfig : undefined);
+  }
+
   for (const formFactor of ["mobile", "desktop"]) {
     for (const path of PAGES) {
       const runs = [];
