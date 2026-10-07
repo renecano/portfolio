@@ -158,28 +158,6 @@ body {
   box-shadow: var(--shadow-card), 0 24px 48px -32px rgba(29, 78, 216, 0.25);
 }
 
-/* Encabezado: gana sombra al bajar (animación ligada al scroll, sin JavaScript). Se anima la
-   opacidad de una capa con la sombra, no el box-shadow: así lo compone la GPU sin repintar. */
-@supports (animation-timeline: scroll()) {
-  .header-shadow::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    box-shadow: 0 10px 30px -18px rgba(15, 23, 42, 0.35);
-    opacity: 0;
-    animation: header-shadow linear both;
-    animation-timeline: scroll(root);
-    animation-range: 0 120px;
-  }
-}
-@keyframes header-shadow {
-  to {
-    opacity: 1;
-  }
-}
-
 /* Credencial: resplandor detrás y un reflejo que la cruza cuando se mueve la pantalla. */
 .badge-aura {
   background: radial-gradient(closest-side, rgba(29, 78, 216, 0.22), transparent);
@@ -293,8 +271,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .badge-glare,
-  .header-shadow::after {
+  .badge-glare {
     animation: none !important;
   }
   .card::before,

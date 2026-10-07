@@ -16,7 +16,6 @@ async function brokenImages(page: Page) {
       await new Promise((r) => setTimeout(r, 40));
     }
   });
-  await page.waitForLoadState("networkidle");
   // Con carga paralela algunas imágenes diferidas tardan: se espera a que terminen (o fallen).
   await page
     .waitForFunction(() => Array.from(document.images).every((img) => img.closest("[inert]") || img.complete), null, { timeout: 20_000 })
