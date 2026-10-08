@@ -1,0 +1,666 @@
+{
+  "measuredAt": "2026-10-08T21:46:31.459Z",
+  "base": "https://portfolio-knj2qupxp-renecanof-gmailcoms-projects.vercel.app",
+  "strategy": "mobile",
+  "results": [
+    {
+      "path": "/es/proyectos/helada",
+      "strategy": "mobile",
+      "runs": [
+        {
+          "fetchTime": "2026-10-08T21:41:06.075Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 901,
+            "lcp": 2051,
+            "tbt": 17.5,
+            "cls": 0.0001075039367583294,
+            "si": 2123.1647660136823
+          },
+          "benchmarkIndex": 720,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "Demo de Helada: mapa de parcelas del valle de Toluca, el pronóstico regional fr…",
+          "bootup": [
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 173,
+              "scripting": 143
+            },
+            {
+              "url": "/es/proyectos/helada",
+              "total": 135,
+              "scripting": 5
+            },
+            {
+              "url": "Unattributable",
+              "total": 91,
+              "scripting": 2
+            }
+          ],
+          "failingPerformance": [
+            "largest-contentful-paint",
+            "speed-index"
+          ],
+          "runtimeError": null,
+          "lcpBreakdown": {
+            "timeToFirstByte": 5,
+            "resourceLoadDelay": 1033,
+            "resourceLoadDuration": 108,
+            "elementRenderDelay": 105
+          },
+          "images": [
+            {
+              "url": "/_next/image?url=%2Fprojects%2Fhelada%2Fdemo.webp&w=750&q=60",
+              "transferSize": 35764,
+              "mimeType": "image/webp"
+            },
+            {
+              "url": "/diagrams/helada.es.svg",
+              "transferSize": 33017,
+              "mimeType": "image/svg+xml"
+            }
+          ],
+          "imageDeliverySavings": []
+        },
+        {
+          "fetchTime": "2026-10-08T21:42:20.378Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 96,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 901,
+            "lcp": 2731,
+            "tbt": 0,
+            "cls": 0.0001075039367583294,
+            "si": 1058.948074008465
+          },
+          "benchmarkIndex": 1277,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "Demo de Helada: mapa de parcelas del valle de Toluca, el pronóstico regional fr…",
+          "bootup": [
+            {
+              "url": "/es/proyectos/helada",
+              "total": 167,
+              "scripting": 7
+            },
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 97,
+              "scripting": 69
+            }
+          ],
+          "failingPerformance": [
+            "largest-contentful-paint"
+          ],
+          "runtimeError": null,
+          "lcpBreakdown": {
+            "timeToFirstByte": 2,
+            "resourceLoadDelay": 227,
+            "resourceLoadDuration": 162,
+            "elementRenderDelay": 120
+          },
+          "images": [
+            {
+              "url": "/_next/image?url=%2Fprojects%2Fhelada%2Fdemo.webp&w=750&q=60",
+              "transferSize": 35764,
+              "mimeType": "image/webp"
+            },
+            {
+              "url": "/diagrams/helada.es.svg",
+              "transferSize": 33017,
+              "mimeType": "image/svg+xml"
+            }
+          ],
+          "imageDeliverySavings": []
+        },
+        {
+          "fetchTime": "2026-10-08T21:43:36.112Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 95,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 1051,
+            "lcp": 2881,
+            "tbt": 27,
+            "cls": 0,
+            "si": 1051
+          },
+          "benchmarkIndex": 606,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "Demo de Helada: mapa de parcelas del valle de Toluca, el pronóstico regional fr…",
+          "bootup": [
+            {
+              "url": "/es/proyectos/helada",
+              "total": 169,
+              "scripting": 4
+            },
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 128,
+              "scripting": 93
+            },
+            {
+              "url": "/_next/static/immutable/chunks/17tuxysuvqwd2.js",
+              "total": 100,
+              "scripting": 75
+            },
+            {
+              "url": "Unattributable",
+              "total": 76,
+              "scripting": 2
+            }
+          ],
+          "failingPerformance": [
+            "largest-contentful-paint"
+          ],
+          "runtimeError": null,
+          "lcpBreakdown": {
+            "timeToFirstByte": 3,
+            "resourceLoadDelay": 160,
+            "resourceLoadDuration": 119,
+            "elementRenderDelay": 124
+          },
+          "images": [
+            {
+              "url": "/_next/image?url=%2Fprojects%2Fhelada%2Fdemo.webp&w=750&q=60",
+              "transferSize": 35764,
+              "mimeType": "image/webp"
+            },
+            {
+              "url": "/diagrams/helada.es.svg",
+              "transferSize": 33017,
+              "mimeType": "image/svg+xml"
+            }
+          ],
+          "imageDeliverySavings": []
+        },
+        {
+          "fetchTime": "2026-10-08T21:44:51.326Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 1052,
+            "lcp": 1502,
+            "tbt": 30,
+            "cls": 0.0001075039367583294,
+            "si": 1052
+          },
+          "benchmarkIndex": 552,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "Demo de Helada: mapa de parcelas del valle de Toluca, el pronóstico regional fr…",
+          "bootup": [
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 206,
+              "scripting": 169
+            },
+            {
+              "url": "/es/proyectos/helada",
+              "total": 132,
+              "scripting": 4
+            },
+            {
+              "url": "Unattributable",
+              "total": 77,
+              "scripting": 2
+            }
+          ],
+          "failingPerformance": [],
+          "runtimeError": null,
+          "lcpBreakdown": {
+            "timeToFirstByte": 3,
+            "resourceLoadDelay": 210,
+            "resourceLoadDuration": 44,
+            "elementRenderDelay": 103
+          },
+          "images": [
+            {
+              "url": "/_next/image?url=%2Fprojects%2Fhelada%2Fdemo.webp&w=750&q=60",
+              "transferSize": 35764,
+              "mimeType": "image/webp"
+            },
+            {
+              "url": "/diagrams/helada.es.svg",
+              "transferSize": 33017,
+              "mimeType": "image/svg+xml"
+            }
+          ],
+          "imageDeliverySavings": []
+        },
+        {
+          "fetchTime": "2026-10-08T21:46:05.417Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 95,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 1051,
+            "lcp": 2881,
+            "tbt": 12,
+            "cls": 0.0001075039367583294,
+            "si": 1168.9688139729496
+          },
+          "benchmarkIndex": 1188,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "Demo de Helada: mapa de parcelas del valle de Toluca, el pronóstico regional fr…",
+          "bootup": [
+            {
+              "url": "/es/proyectos/helada",
+              "total": 157,
+              "scripting": 4
+            },
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 78,
+              "scripting": 59
+            },
+            {
+              "url": "/_next/static/immutable/chunks/1kjljpd3ph8k4.js",
+              "total": 62,
+              "scripting": 50
+            },
+            {
+              "url": "Unattributable",
+              "total": 56,
+              "scripting": 2
+            }
+          ],
+          "failingPerformance": [
+            "largest-contentful-paint"
+          ],
+          "runtimeError": null,
+          "lcpBreakdown": {
+            "timeToFirstByte": 3,
+            "resourceLoadDelay": 329,
+            "resourceLoadDuration": 255,
+            "elementRenderDelay": 24
+          },
+          "images": [
+            {
+              "url": "/_next/image?url=%2Fprojects%2Fhelada%2Fdemo.webp&w=750&q=60",
+              "transferSize": 35764,
+              "mimeType": "image/webp"
+            },
+            {
+              "url": "/diagrams/helada.es.svg",
+              "transferSize": 33014,
+              "mimeType": "image/svg+xml"
+            }
+          ],
+          "imageDeliverySavings": []
+        }
+      ],
+      "failures": [],
+      "cachedDiscarded": 0,
+      "median": {
+        "performance": 96,
+        "tbt": 17.5,
+        "lcp": 2731,
+        "benchmarkIndex": 720
+      }
+    },
+    {
+      "path": "/en/projects/helada",
+      "strategy": "mobile",
+      "runs": [
+        {
+          "fetchTime": "2026-10-08T21:41:20.855Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 85,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 1052,
+            "lcp": 2957,
+            "tbt": 391,
+            "cls": 0,
+            "si": 2240.367691122508
+          },
+          "benchmarkIndex": 247,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "Helada demo: a map of plots in the Toluca valley, the regional forecast next to…",
+          "bootup": [
+            {
+              "url": "/en/projects/helada",
+              "total": 653,
+              "scripting": 53
+            },
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 466,
+              "scripting": 364
+            },
+            {
+              "url": "Unattributable",
+              "total": 303,
+              "scripting": 4
+            },
+            {
+              "url": "/_next/static/immutable/chunks/17tuxysuvqwd2.js",
+              "total": 276,
+              "scripting": 274
+            }
+          ],
+          "failingPerformance": [
+            "largest-contentful-paint",
+            "total-blocking-time",
+            "speed-index"
+          ],
+          "runtimeError": null,
+          "lcpBreakdown": {
+            "timeToFirstByte": 4,
+            "resourceLoadDelay": 449,
+            "resourceLoadDuration": 279,
+            "elementRenderDelay": 550
+          },
+          "images": [
+            {
+              "url": "/_next/image?url=%2Fprojects%2Fhelada%2Fdemo.webp&w=750&q=60",
+              "transferSize": 35764,
+              "mimeType": "image/webp"
+            },
+            {
+              "url": "/diagrams/helada.en.svg",
+              "transferSize": 33109,
+              "mimeType": "image/svg+xml"
+            }
+          ],
+          "imageDeliverySavings": []
+        },
+        {
+          "fetchTime": "2026-10-08T21:42:33.037Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 901,
+            "lcp": 1995,
+            "tbt": 0,
+            "cls": 0.0001075039367583294,
+            "si": 901
+          },
+          "benchmarkIndex": 1267,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "Helada demo: a map of plots in the Toluca valley, the regional forecast next to…",
+          "bootup": [
+            {
+              "url": "/en/projects/helada",
+              "total": 90,
+              "scripting": 3
+            },
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 67,
+              "scripting": 53
+            },
+            {
+              "url": "Unattributable",
+              "total": 63,
+              "scripting": 2
+            }
+          ],
+          "failingPerformance": [
+            "largest-contentful-paint"
+          ],
+          "runtimeError": null,
+          "lcpBreakdown": {
+            "timeToFirstByte": 2,
+            "resourceLoadDelay": 116,
+            "resourceLoadDuration": 41,
+            "elementRenderDelay": 86
+          },
+          "images": [
+            {
+              "url": "/_next/image?url=%2Fprojects%2Fhelada%2Fdemo.webp&w=750&q=60",
+              "transferSize": 35764,
+              "mimeType": "image/webp"
+            },
+            {
+              "url": "/diagrams/helada.en.svg",
+              "transferSize": 33109,
+              "mimeType": "image/svg+xml"
+            }
+          ],
+          "imageDeliverySavings": []
+        },
+        {
+          "fetchTime": "2026-10-08T21:43:49.793Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 1051,
+            "lcp": 2251,
+            "tbt": 31,
+            "cls": 0.0001075039367583294,
+            "si": 1079.007613960266
+          },
+          "benchmarkIndex": 394,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "Helada demo: a map of plots in the Toluca valley, the regional forecast next to…",
+          "bootup": [
+            {
+              "url": "/en/projects/helada",
+              "total": 245,
+              "scripting": 5
+            },
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 154,
+              "scripting": 104
+            },
+            {
+              "url": "/_next/static/immutable/chunks/1kjljpd3ph8k4.js",
+              "total": 147,
+              "scripting": 93
+            },
+            {
+              "url": "Unattributable",
+              "total": 85,
+              "scripting": 3
+            }
+          ],
+          "failingPerformance": [
+            "largest-contentful-paint"
+          ],
+          "runtimeError": null,
+          "lcpBreakdown": {
+            "timeToFirstByte": 2,
+            "resourceLoadDelay": 201,
+            "resourceLoadDuration": 144,
+            "elementRenderDelay": 156
+          },
+          "images": [
+            {
+              "url": "/_next/image?url=%2Fprojects%2Fhelada%2Fdemo.webp&w=750&q=60",
+              "transferSize": 35764,
+              "mimeType": "image/webp"
+            },
+            {
+              "url": "/diagrams/helada.en.svg",
+              "transferSize": 33110,
+              "mimeType": "image/svg+xml"
+            }
+          ],
+          "imageDeliverySavings": []
+        },
+        {
+          "fetchTime": "2026-10-08T21:45:03.866Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 1051,
+            "lcp": 1951,
+            "tbt": 36,
+            "cls": 0.0001075039367583294,
+            "si": 1051
+          },
+          "benchmarkIndex": 717,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "Helada demo: a map of plots in the Toluca valley, the regional forecast next to…",
+          "bootup": [
+            {
+              "url": "/en/projects/helada",
+              "total": 227,
+              "scripting": 14
+            },
+            {
+              "url": "/_next/static/immutable/chunks/1kjljpd3ph8k4.js",
+              "total": 142,
+              "scripting": 101
+            },
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 110,
+              "scripting": 69
+            },
+            {
+              "url": "Unattributable",
+              "total": 57,
+              "scripting": 2
+            }
+          ],
+          "failingPerformance": [
+            "largest-contentful-paint"
+          ],
+          "runtimeError": null,
+          "lcpBreakdown": {
+            "timeToFirstByte": 3,
+            "resourceLoadDelay": 134,
+            "resourceLoadDuration": 68,
+            "elementRenderDelay": 202
+          },
+          "images": [
+            {
+              "url": "/_next/image?url=%2Fprojects%2Fhelada%2Fdemo.webp&w=750&q=60",
+              "transferSize": 35764,
+              "mimeType": "image/webp"
+            },
+            {
+              "url": "/diagrams/helada.en.svg",
+              "transferSize": 33110,
+              "mimeType": "image/svg+xml"
+            }
+          ],
+          "imageDeliverySavings": []
+        },
+        {
+          "fetchTime": "2026-10-08T21:46:21.053Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 1051,
+            "lcp": 2189,
+            "tbt": 38,
+            "cls": 0,
+            "si": 1051
+          },
+          "benchmarkIndex": 889,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "Helada demo: a map of plots in the Toluca valley, the regional forecast next to…",
+          "bootup": [
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 162,
+              "scripting": 131
+            },
+            {
+              "url": "/en/projects/helada",
+              "total": 121,
+              "scripting": 3
+            },
+            {
+              "url": "Unattributable",
+              "total": 60,
+              "scripting": 2
+            }
+          ],
+          "failingPerformance": [
+            "largest-contentful-paint"
+          ],
+          "runtimeError": null,
+          "lcpBreakdown": {
+            "timeToFirstByte": 2,
+            "resourceLoadDelay": 220,
+            "resourceLoadDuration": 44,
+            "elementRenderDelay": 132
+          },
+          "images": [
+            {
+              "url": "/_next/image?url=%2Fprojects%2Fhelada%2Fdemo.webp&w=750&q=60",
+              "transferSize": 35764,
+              "mimeType": "image/webp"
+            },
+            {
+              "url": "/diagrams/helada.en.svg",
+              "transferSize": 33109,
+              "mimeType": "image/svg+xml"
+            }
+          ],
+          "imageDeliverySavings": []
+        }
+      ],
+      "failures": [],
+      "cachedDiscarded": 0,
+      "median": {
+        "performance": 99,
+        "tbt": 36,
+        "lcp": 2189,
+        "benchmarkIndex": 717
+      }
+    }
+  ]
+}

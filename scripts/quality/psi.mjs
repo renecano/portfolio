@@ -42,6 +42,18 @@ export function summarize(lhr) {
     bootup: (a["bootup-time"]?.details?.items ?? []).slice(0, 6).map((i) => ({ url: i.url.replace(/^https?:\/\/[^/]+/, ""), total: Math.round(i.total), scripting: Math.round(i.scripting) })),
     failingPerformance: (lhr.categories.performance?.auditRefs ?? []).filter((r) => r.weight > 0 && a[r.id]?.score !== null && a[r.id]?.score < 1).map((r) => r.id),
     runtimeError: lhr.runtimeError?.code ?? null,
+    // Desglose del LCP (de la traza observada): espera del servidor, retraso hasta pedir el recurso,
+    // descarga del recurso y retraso hasta pintarlo.
+    lcpBreakdown: Object.fromEntries(
+      (a["lcp-breakdown-insight"]?.details?.items ?? []).filter((i) => i.type === "table").flatMap((t) => t.items).map((i) => [i.subpart, Math.round(i.duration)]),
+    ),
+    // Imágenes descargadas, de mayor a menor, y el ahorro que estima Lighthouse al servirlas mejor.
+    images: (a["network-requests"]?.details?.items ?? [])
+      .filter((r) => r.resourceType === "Image")
+      .sort((x, y) => (y.transferSize ?? 0) - (x.transferSize ?? 0))
+      .slice(0, 4)
+      .map((r) => ({ url: r.url.replace(/^https?:\/\/[^/]+/, ""), transferSize: r.transferSize, mimeType: r.mimeType })),
+    imageDeliverySavings: (a["image-delivery-insight"]?.details?.items ?? []).map((i) => ({ url: String(i.url ?? i.node?.snippet ?? "").replace(/^https?:\/\/[^/]+/, "").slice(0, 120), totalBytes: i.totalBytes, wastedBytes: i.wastedBytes })),
   };
 }
 
