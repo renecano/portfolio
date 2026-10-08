@@ -47,6 +47,7 @@ jobs:
     # Cada réplica cae en una máquina distinta: así se ve cómo cambia el multiplicador correcto con el BenchmarkIndex.
     name: Máquina ${{ matrix.replica }}
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     needs: build
     strategy:
       fail-fast: false

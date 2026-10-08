@@ -163,27 +163,29 @@ docs/brand/              Guía de uso de la marca personal
 ### Lighthouse por página, idioma y dispositivo
 
 <!-- LIGHTHOUSE:START -->
-Medido el 2026-10-08 en CI (Ubuntu, GitHub Actions) sobre un build de producción, mediana de 5 corridas en móvil y 1 en escritorio. Móvil: Moto G Power emulado, CPU 4× más lenta y 4G lenta simulada. El umbral del CI es 95 en cada categoría.
+Medido en CI (Ubuntu, GitHub Actions) sobre un build de producción: 1 corrida(s) completa(s) de CI del 2026-10-08, cada página con 5 corridas en móvil y 3 en escritorio. Cada celda muestra la mediana y, entre paréntesis, el rango de todas las corridas individuales cuando varía. El umbral del CI (95) se aplica a la mediana de cada página.
+
+Móvil: Moto G Power emulado con 4G lenta simulada. El freno de CPU es k × BenchmarkIndex de cada máquina, con k calibrado contra PageSpeed Insights (ver «Calibración contra PageSpeed Insights»): BenchmarkIndex 2276–4135 → multiplicador 2.5–4.5× en 15 máquina(s). Escritorio: sin freno de CPU.
 
 | Página | Rend. móvil ES | Rend. móvil EN | Rend. escritorio ES | Rend. escritorio EN | Accesibilidad | Buenas prácticas | SEO |
 |---|---|---|---|---|---|---|---|
-| Inicio | 94 | 95 | 100 | 100 | 100 | 100 | 100 |
-| urbanmindx | 97 | 98 | 100 | 100 | 100 | 100 | 100 |
-| livhire | 98 | 95 | 100 | 100 | 100 | 100 | 100 |
-| helada | 98 | 98 | 100 | 100 | 100 | 100 | 100 |
-| agentbuyer | 98 | 95 | 100 | 100 | 100 | 100 | 100 |
-| cesvi-rat | 98 | 98 | 100 | 100 | 100 | 100 | 100 |
-| packflow | 98 | 99 | 100 | 100 | 100 | 100 | 100 |
-| home-inventory | 97 | 95 | 100 | 100 | 100 | 100 | 100 |
-| fork-join-visualizer | 98 | 98 | 100 | 100 | 100 | 100 | 100 |
-| fakenews-detector | 98 | 98 | 100 | 100 | 100 | 100 | 100 |
-| anfitrion | 98 | 98 | 100 | 100 | 100 | 100 | 100 |
-| neurofocus | 96 | 98 | 100 | 100 | 100 | 100 | 100 |
-| ventas-inventario | 99 | 98 | 100 | 100 | 100 | 100 | 100 |
-| iot-plant-monitoring | 99 | 99 | 100 | 100 | 100 | 100 | 100 |
-| Cómo funciona el chat | 95 | 94 | 100 | 100 | 100 | 100 | 100 |
+| Inicio | 95 (95–97) | 98 (95–98) | 100 | 100 | 100 | 100 | 100 |
+| urbanmindx | 99 (97–99) | 99 | 100 | 100 | 100 | 100 | 100 |
+| livhire | 99 (96–100) | 99 | 100 | 100 | 100 | 100 | 100 |
+| helada | 96 (95–98) | 96 (95–97) | 100 | 100 | 100 | 100 | 100 |
+| agentbuyer | 99 (99–100) | 99 | 100 | 100 | 100 | 100 | 100 |
+| cesvi-rat | 97 (97–99) | 98 (97–99) | 100 | 100 | 100 | 100 | 100 |
+| packflow | 99 (97–99) | 99 | 100 | 100 | 100 | 100 | 100 |
+| home-inventory | 99 (97–100) | 99 (97–99) | 100 | 100 | 100 | 100 | 100 |
+| fork-join-visualizer | 97 (97–99) | 97 (97–99) | 100 | 100 | 100 | 100 | 100 |
+| fakenews-detector | 99 (97–99) | 99 | 100 | 100 | 100 | 100 | 100 |
+| anfitrion | 99 (97–99) | 99 (99–100) | 100 | 100 | 100 | 100 | 100 |
+| neurofocus | 99 (97–99) | 99 (97–100) | 100 | 100 | 100 | 100 | 100 |
+| ventas-inventario | 99 (97–99) | 99 | 100 | 100 | 100 | 100 | 100 |
+| iot-plant-monitoring | 99 (97–99) | 99 | 100 | 100 | 100 | 100 | 100 |
+| Cómo funciona el chat | 97 (96–98) | 97 | 100 | 100 | 100 | 100 | 100 |
 
-Accesibilidad, buenas prácticas y SEO muestran el mínimo de los 4 casos (2 idiomas × 2 dispositivos).
+Accesibilidad, buenas prácticas y SEO muestran la menor de las medianas de los 4 casos (2 idiomas × 2 dispositivos).
 <!-- LIGHTHOUSE:END -->
 
 ### Tiempos de carga
@@ -193,23 +195,23 @@ Mediana en móvil (red y CPU simuladas, el peor caso que mide Lighthouse). FCP: 
 
 | Página | FCP ES / EN | LCP ES / EN | TBT ES / EN | CLS |
 |---|---|---|---|---|
-| Inicio | 1.12 s / 1.11 s | 2.56 s / 2.54 s | 145 ms / 167 ms | 0.000 |
-| urbanmindx | 1.12 s / 1.12 s | 2.15 s / 2.07 s | 127 ms / 92 ms | 0.000 |
-| livhire | 1.10 s / 1.12 s | 2.02 s / 2.08 s | 128 ms / 131 ms | 0.000 |
-| helada | 1.12 s / 1.11 s | 2.27 s / 2.29 s | 62 ms / 50 ms | 0.000 |
-| agentbuyer | 1.10 s / 1.09 s | 2.14 s / 2.63 s | 85 ms / 131 ms | 0.000 |
-| cesvi-rat | 1.09 s / 1.10 s | 1.97 s / 1.94 s | 118 ms / 130 ms | 0.000 |
-| packflow | 1.10 s / 1.10 s | 1.99 s / 1.94 s | 105 ms / 69 ms | 0.000 |
-| home-inventory | 1.10 s / 1.08 s | 1.99 s / 2.57 s | 135 ms / 145 ms | 0.000 |
-| fork-join-visualizer | 1.10 s / 1.09 s | 1.97 s / 1.97 s | 158 ms / 116 ms | 0.000 |
-| fakenews-detector | 1.08 s / 1.10 s | 1.98 s / 1.93 s | 114 ms / 129 ms | 0.000 |
-| anfitrion | 1.10 s / 1.09 s | 1.94 s / 2.00 s | 133 ms / 143 ms | 0.000 |
-| neurofocus | 1.09 s / 1.10 s | 2.53 s / 1.94 s | 131 ms / 117 ms | 0.000 |
-| ventas-inventario | 1.09 s / 1.09 s | 1.92 s / 1.98 s | 119 ms / 103 ms | 0.000 |
-| iot-plant-monitoring | 1.09 s / 1.10 s | 1.97 s / 1.97 s | 109 ms / 95 ms | 0.000 |
-| Cómo funciona el chat | 1.09 s / 1.10 s | 2.58 s / 2.65 s | 170 ms / 183 ms | 0.000 |
+| Inicio | 1.10 s / 1.10 s | 2.87 s / 2.44 s | 25 ms / 25 ms | 0.000 |
+| urbanmindx | 1.10 s / 1.09 s | 2.04 s / 2.03 s | 22 ms / 24 ms | 0.000 |
+| livhire | 1.12 s / 1.11 s | 2.08 s / 2.06 s | 41 ms / 23 ms | 0.000 |
+| helada | 1.09 s / 1.11 s | 2.77 s / 2.79 s | 38 ms / 32 ms | 0.000 |
+| agentbuyer | 1.11 s / 1.13 s | 2.06 s / 2.05 s | 40 ms / 32 ms | 0.000 |
+| cesvi-rat | 1.11 s / 1.09 s | 2.48 s / 2.50 s | 36 ms / 55 ms | 0.000 |
+| packflow | 1.11 s / 1.12 s | 1.97 s / 1.93 s | 40 ms / 27 ms | 0.000 |
+| home-inventory | 1.11 s / 1.10 s | 1.92 s / 1.93 s | 42 ms / 23 ms | 0.000 |
+| fork-join-visualizer | 1.10 s / 1.10 s | 2.50 s / 2.51 s | 28 ms / 35 ms | 0.000 |
+| fakenews-detector | 1.10 s / 1.11 s | 1.96 s / 1.94 s | 56 ms / 21 ms | 0.000 |
+| anfitrion | 1.11 s / 1.11 s | 1.94 s / 1.90 s | 32 ms / 19 ms | 0.000 |
+| neurofocus | 1.11 s / 1.09 s | 1.93 s / 1.93 s | 56 ms / 43 ms | 0.000 |
+| ventas-inventario | 1.11 s / 1.10 s | 1.92 s / 1.93 s | 45 ms / 22 ms | 0.000 |
+| iot-plant-monitoring | 1.11 s / 1.10 s | 1.93 s / 1.97 s | 40 ms / 29 ms | 0.000 |
+| Cómo funciona el chat | 1.10 s / 1.11 s | 2.50 s / 2.54 s | 72 ms / 85 ms | 0.000 |
 
-En escritorio, el LCP queda entre 0.50 y 0.76 s.
+En escritorio, el LCP queda entre 0.55 y 0.70 s.
 <!-- LOADTIMES:END -->
 
 ### Tamaño del bundle
@@ -256,6 +258,40 @@ En cada push a `main` y en cada PR a `main`, sin llaves reales (el chat se prueb
    - **Cada lunes y a mano**, un trabajo corre PageSpeed sobre el sitio publicado (variable `PSI_URL` del repo) y avisa si el CI se separa más de 3 puntos o si Google cambia de versión mayor de Lighthouse: es la señal para repetir la calibración.
 
 <!-- CALIBRATION:START -->
+### Calibración contra PageSpeed Insights
+
+PageSpeed Insights (PSI) es el entorno de referencia. El CI frena la CPU con `multiplicador = k × BenchmarkIndex` de cada máquina, con **k = 0.0011** (`scripts/quality/psi-reference.json`, medido el 2026-10-08).
+
+Cómo se midió:
+
+1. **PSI:** 5 corridas independientes por página sobre el preview de este código. PSI devuelve el mismo reporte si se pide la misma URL poco después, así que `scripts/quality/psi.mjs` intercala páginas, espera 75 s entre pedidos a una URL y descarta reportes repetidos. Lighthouse 13.5.0 en PSI y 13.5.0 en el CI.
+2. **CI:** las mismas páginas con multiplicadores fijos de 1.5, 2, 2.5, 3, 4× en 6 máquinas de GitHub (BenchmarkIndex 2248–4119; workflow `lighthouse-calibration.yml`, corrida 37844937599).
+3. **Resultado:** no se pudo ajustar k con rectas: ningún ajuste pasa los filtros (R² ≥ 0.8, multiplicador positivo y dentro del rango, página que pierde ≥ 1 punto por 1×). Entre 1.5× y 3× el puntaje del CI casi no cambia; el ruido entre corridas (±2) es mayor que el efecto del freno. Por eso k sale del **rango medido**: los multiplicadores con los que todas las páginas quedan a ±3 puntos de PSI son 1.5, 2, 2.5, 3×. Con k = 0.0011, una máquina típica de GitHub (BenchmarkIndex 2331) usa 2.6×, dentro de ese rango.
+
+Estudio (mediana del CI entre máquinas y diferencia con la mediana de PSI):
+
+| Página | PSI | CI 1.5× | CI 2× | CI 2.5× | CI 3× | CI 4× |
+|---|---|---|---|---|---|---|
+| `/es` | 99 | 96.5 (-2.5) | 97.5 (-1.5) | 97 (-2) | 97 (-2) | 94.5 (-4.5) |
+| `/en` | 99 | 97 (-2) | 97 (-2) | 97 (-2) | 97 (-2) | 95.5 (-3.5) |
+| `/en/projects/livhire` | 98 | 99 (+1) | 99 (+1) | 99 (+1) | 99 (+1) | 98.5 (+0.5) |
+| `/es/proyectos/helada` | 95 | 97 (+2) | 98 (+3) | 98 (+3) | 98 (+3) | 98 (+3) |
+
+Lo que muestra el estudio: el inicio queda ~2 puntos por debajo de PSI con cualquier freno de 1.5× a 3× (la diferencia no viene de la CPU) y se sale del ±3 con 4×. Helada no depende de la CPU: su puntaje lo limita la imagen del LCP.
+
+Comparación con la corrida completa del CI (mediana del CI con k; mediana y corridas de PSI):
+
+| Página | Móvil CI | Móvil PSI | Diferencia | Escritorio CI | Escritorio PSI | Diferencia |
+|---|---|---|---|---|---|---|
+| `/es` | 95 | 99 (94, 99, 100, 94, 99) | -4 | 100 | 100 (100, 100, 100, 100, 100) | 0 |
+| `/en` | 98 | 99 (99, 100, 100, 94, 95) | -1 | 100 | 100 (100, 100, 100, 100, 73) | 0 |
+| `/es/como-funciona-el-chat` | 97 | 100 (100, 100, 100, 97, 96) | -3 | — | — | — |
+| `/es/proyectos/helada` | 96 | 95 (95, 95, 95, 96, 95) | +1 | — | — | — |
+| `/en/projects/livhire` | 99 | 98 (98, 100, 99, 96, 96) | +1 | — | — | — |
+
+Fuera de ±3 en esta comparación: `/es` (-4). Con 5 corridas por lado, ±2 de ruido en cada uno basta para esa diferencia; si se repite en la revisión semanal, hay que repetir el estudio.
+
+En escritorio, PSI varía por la máquina que le toca: una de 10 corridas cayó en una máquina con BenchmarkIndex 201 y dio 73 (bloqueo de 646 ms) contra 100 en las demás; los scripts fueron los mismos, solo más lentos.
 <!-- CALIBRATION:END -->
 
 ## Costo estimado del chat
@@ -320,7 +356,7 @@ Con el tope diario por defecto (3 USD para la voz y 6 USD en total), un día alc
   - el costo por conversación;
   - la tasa de aciertos de la caché;
   - la calidad de las respuestas, incluidos intentos de inyección de instrucciones.
-- **Lighthouse depende de la máquina que lo mide:** el mismo «CPU N× más lenta» da puntajes distintos según la máquina. El CI lo corrige con k medido contra PageSpeed Insights, pero k sale de 6 máquinas de GitHub y de 3 páginas: si GitHub o Google cambian de hardware, o Google cambia de versión de Lighthouse, hay que repetir el estudio (la revisión semanal avisa). PageSpeed también varía: en escritorio, una de 10 corridas cayó en una máquina de Google muy lenta y dio 73 contra 100 en las demás.
+- **Lighthouse depende de la máquina que lo mide:** el mismo «CPU N× más lenta» da puntajes distintos según la máquina. El CI lo corrige con k medido contra PageSpeed Insights, pero k sale de 6 máquinas de GitHub y de 3 páginas: si GitHub o Google cambian de hardware, o Google cambia de versión de Lighthouse, hay que repetir el estudio (la revisión semanal avisa). En la corrida que validó k, el inicio en español quedó en 95, justo en el umbral (PSI le da 99): el CI puede fallar ahí por 1 punto sin que el sitio cambie. Si pasa, primero se compara con corridas anteriores antes de tocar código. PageSpeed también varía: en escritorio, una de 10 corridas cayó en una máquina de Google muy lenta y dio 73 contra 100 en las demás.
 - **CSP con `'unsafe-inline'` en scripts:** el sitio es estático y no hay nonce por petición; Next y next-themes inyectan scripts inline.
 - **Precios del tope de gasto fijos en el código:** si un proveedor cambia sus precios, hay que actualizarlos. Si un stream se corta antes de terminar, se cobra el peor caso reservado.
 - **Sin Upstash:** los límites y el gasto se cuentan en memoria por instancia. En producción eso apaga la voz.

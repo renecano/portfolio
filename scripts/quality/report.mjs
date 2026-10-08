@@ -47,7 +47,7 @@ const lhTable = [
   `Medido en CI (Ubuntu, GitHub Actions) sobre un build de producción: ${measurements.length} corrida(s) completa(s) de CI ${dates.length > 1 ? `entre el ${dates[0]} y el ${dates.at(-1)}` : `del ${dates[0]}`}, cada página con ${runsPerPage.mobile} corridas en móvil y ${runsPerPage.desktop} en escritorio. Cada celda muestra la mediana y, entre paréntesis, el rango de todas las corridas individuales cuando varía. El umbral del CI (95) se aplica a la mediana de cada página.`,
   "",
   calibrations.length
-    ? `Móvil: Moto G Power emulado con 4G lenta simulada. El freno de CPU se calibra en cada máquina con su BenchmarkIndex, con la fórmula de la calculadora oficial de Lighthouse: BenchmarkIndex ${span(calibrations.map((c) => c.benchmarkIndex))} → multiplicador ${span(calibrations.map((c) => c.multiplier))}× en ${calibrations.length} máquina(s). Escritorio: sin freno de CPU.`
+    ? `Móvil: Moto G Power emulado con 4G lenta simulada. El freno de CPU es k × BenchmarkIndex de cada máquina, con k calibrado contra PageSpeed Insights (ver «Calibración contra PageSpeed Insights»): BenchmarkIndex ${span(calibrations.map((c) => c.benchmarkIndex))} → multiplicador ${span(calibrations.map((c) => c.multiplier))}× en ${calibrations.length} máquina(s). Escritorio: sin freno de CPU.`
     : "Móvil: Moto G Power emulado, CPU 4× más lenta y 4G lenta simulada.",
   "",
   "| Página | Rend. móvil ES | Rend. móvil EN | Rend. escritorio ES | Rend. escritorio EN | Accesibilidad | Buenas prácticas | SEO |",
@@ -132,6 +132,15 @@ const calibrationText = [
     const [cm, cd] = [ciMedian("mobile", path), d ? ciMedian("desktop", path) : undefined];
     return `| \`${path}\` | ${cm ?? "—"} | ${m ? `${m.median} (${m.runs.join(", ")})` : "—"} | ${m && cm !== undefined ? signed(cm - m.median) : "—"} | ${d ? cd : "—"} | ${d ? `${d.median} (${d.runs.join(", ")})` : "—"} | ${d && cd !== undefined ? signed(cd - d.median) : "—"} |`;
   }),
+  "",
+  (() => {
+    const out = psiPaths
+      .map((path) => [path, ciMedian("mobile", path), psiCell("mobile", path)?.median])
+      .filter(([, c, p]) => c !== undefined && p !== undefined && Math.abs(c - p) > study.maxDiff);
+    return out.length
+      ? `Fuera de ±${study.maxDiff} en esta comparación: ${out.map(([path, c, p]) => `\`${path}\` (${signed(c - p)})`).join(", ")}. Con 5 corridas por lado, ±2 de ruido en cada uno basta para esa diferencia; si se repite en la revisión semanal, hay que repetir el estudio.`
+      : `Todas las páginas quedan a ±${study.maxDiff} de PSI.`;
+  })(),
   "",
   "En escritorio, PSI varía por la máquina que le toca: una de 10 corridas cayó en una máquina con BenchmarkIndex 201 y dio 73 (bloqueo de 646 ms) contra 100 en las demás; los scripts fueron los mismos, solo más lentos.",
 ].join("\n");

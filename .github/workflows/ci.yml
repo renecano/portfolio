@@ -168,6 +168,8 @@ jobs:
     # Lighthouse a la vez en la misma CPU. Cada uno calibra el freno de CPU con su BenchmarkIndex.
     name: Lighthouse · ${{ matrix.group.id }}
     runs-on: ubuntu-latest
+    # Un grupo tarda ~4 min; si Chrome se cuelga, el trabajo falla en vez de esperar 6 h.
+    timeout-minutes: 25
     needs: [lighthouse-plan, lighthouse-build]
     strategy:
       fail-fast: false
