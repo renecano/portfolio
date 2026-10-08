@@ -1,17 +1,21 @@
 name: CI
 
-# Corre en cada push y en cada PR. Nunca usa llaves reales: el chat se prueba con AI_MOCK y el
-# build de las e2e lleva llaves "canario" falsas solo para comprobar que no llegan al cliente.
+# Corre en cada push a main y en cada PR a main. Nunca usa llaves reales: el chat se prueba con
+# AI_MOCK y el build de las e2e lleva llaves "canario" falsas solo para comprobar que no llegan al
+# cliente. Lighthouse mide todas las páginas en los PR, la corrida semanal y la manual; en un push,
+# solo las páginas que el cambio puede afectar (scripts/quality/lighthouse-pages.mjs).
 on:
   push:
+    branches: [main]
   pull_request:
+    branches: [main]
   workflow_dispatch:
   schedule:
     # Lunes 14:00 UTC: los links externos pueden romperse aunque el código no cambie.
     - cron: "0 14 * * 1"
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -47,6 +51,10 @@ jobs:
   gitleaks:
     name: Escaneo de secretos (gitleaks, historial completo)
     runs-on: ubuntu-latest
+    # En un PR, la acción lee la lista de commits del PR.
+    permissions:
+      contents: read
+      pull-requests: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -112,10 +120,61 @@ jobs:
           path: content/generated/link-report.json
           retention-days: 30
 
-  lighthouse:
-    name: Lighthouse ≥ 95 (móvil y escritorio, ES/EN)
+  lighthouse-plan:
+    name: Lighthouse · páginas a medir
     runs-on: ubuntu-latest
     needs: checks
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      count: ${{ steps.plan.outputs.count }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - id: plan
+        run: node scripts/quality/lighthouse-pages.mjs --mode "$MODE" --base "$BASE"
+        env:
+          MODE: ${{ github.event_name == 'push' && 'affected' || 'full' }}
+          BASE: ${{ github.event.before }}
+
+  lighthouse-build:
+    name: Lighthouse · build de medición
+    runs-on: ubuntu-latest
+    needs: lighthouse-plan
+    if: needs.lighthouse-plan.outputs.count != '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run quality:lighthouse
+        env:
+          LH_BUILD_ONLY: 1
+      # Un solo build para todos los grupos: todos miden exactamente lo mismo.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-build
+          path: |
+            .next-lighthouse
+            !.next-lighthouse/cache
+          include-hidden-files: true
+          retention-days: 1
+
+  lighthouse:
+    # Un trabajo por grupo de páginas, cada uno en su propia máquina: nunca hay dos corridas de
+    # Lighthouse a la vez en la misma CPU. Cada uno calibra el freno de CPU con su BenchmarkIndex.
+    name: Lighthouse · ${{ matrix.group.id }}
+    runs-on: ubuntu-latest
+    # Un grupo tarda ~4 min; si Chrome se cuelga, el trabajo falla en vez de esperar 6 h.
+    timeout-minutes: 25
+    needs: [lighthouse-plan, lighthouse-build]
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ${{ fromJSON(needs.lighthouse-plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -124,13 +183,64 @@ jobs:
           cache: npm
       - run: npm ci
       - uses: browser-actions/setup-chrome@v1
+      - uses: actions/download-artifact@v4
+        with:
+          name: lighthouse-build
+          path: .next-lighthouse
       - run: npm run quality:lighthouse
         env:
+          LH_SKIP_BUILD: 1
+          LH_PAGES: ${{ join(matrix.group.pages, ',') }}
+          LH_GROUP: ${{ matrix.group.id }}
+          LH_OUT: lighthouse-out
           LH_RUNS: 5
-          LH_RUNS_DESKTOP: 1
+          LH_RUNS_DESKTOP: 3
       - uses: actions/upload-artifact@v4
         if: always()
         with:
+          name: lh-${{ matrix.group.id }}
+          path: lighthouse-out
+          retention-days: 7
+
+  lighthouse-report:
+    name: Lighthouse · resultados
+    runs-on: ubuntu-latest
+    needs: [lighthouse-plan, lighthouse]
+    if: always() && needs.lighthouse-plan.outputs.count != '0' && needs.lighthouse.result != 'skipped'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lh-*
+          path: lh-shards
+      - run: node scripts/quality/lighthouse-merge.mjs lh-shards docs/lighthouse
+      - run: cat docs/lighthouse/results.md >> "$GITHUB_STEP_SUMMARY"
+      # Este artefacto es el que lee scripts/quality/report.mjs para el README.
+      - uses: actions/upload-artifact@v4
+        with:
           name: lighthouse
           path: docs/lighthouse
-          retention-days: 30
+          retention-days: 90
+
+  psi-drift:
+    # Cada lunes (y a mano): ¿el CI sigue dando lo mismo que PageSpeed Insights? Solo avisa.
+    name: Lighthouse · comparación con PageSpeed Insights
+    runs-on: ubuntu-latest
+    needs: lighthouse-report
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: lighthouse
+          path: lighthouse-ci
+      - run: node scripts/quality/psi-drift.mjs lighthouse-ci/results.json
+        env:
+          PSI_API_KEY: ${{ secrets.PSI_API_KEY }}
+          PSI_URL: ${{ vars.PSI_URL }}

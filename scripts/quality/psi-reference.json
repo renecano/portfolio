@@ -1,0 +1,253 @@
+{
+  "k": 0.0011,
+  "method": "measured-range",
+  "formula": "cpuSlowdownMultiplier = k × BenchmarkIndex de la máquina (redondeado a 0.1)",
+  "measuredAt": "2026-10-08",
+  "lighthouse": {
+    "ci": "13.5.0",
+    "psi": "13.5.0"
+  },
+  "psi": {
+    "base": "https://portfolio-knj2qupxp-renecanof-gmailcoms-projects.vercel.app",
+    "measuredAt": "2026-10-08T18:52:44.871Z",
+    "strategy": "mobile",
+    "pages": {
+      "/es": {
+        "median": 99,
+        "runs": [
+          94,
+          99,
+          100,
+          94,
+          99
+        ],
+        "medianTbt": 34,
+        "benchmarkIndex": 603
+      },
+      "/en": {
+        "median": 99,
+        "runs": [
+          99,
+          100,
+          100,
+          94,
+          95
+        ],
+        "medianTbt": 23,
+        "benchmarkIndex": 661
+      },
+      "/es/como-funciona-el-chat": {
+        "median": 100,
+        "runs": [
+          100,
+          100,
+          100,
+          97,
+          96
+        ],
+        "medianTbt": 13,
+        "benchmarkIndex": 682
+      },
+      "/es/proyectos/helada": {
+        "median": 95,
+        "runs": [
+          95,
+          95,
+          95,
+          96,
+          95
+        ],
+        "medianTbt": 5,
+        "benchmarkIndex": 1054
+      },
+      "/en/projects/livhire": {
+        "median": 98,
+        "runs": [
+          98,
+          100,
+          99,
+          96,
+          96
+        ],
+        "medianTbt": 25,
+        "benchmarkIndex": 503
+      }
+    }
+  },
+  "study": {
+    "workflowRun": "37844937599",
+    "multipliers": [
+      1.5,
+      2,
+      2.5,
+      3,
+      4
+    ],
+    "typicalBenchmarkIndex": 2330.5,
+    "replicas": [
+      {
+        "replica": "study-1",
+        "benchmarkIndex": 4119,
+        "multiplierAtK": 4.5
+      },
+      {
+        "replica": "study-2",
+        "benchmarkIndex": 2325,
+        "multiplierAtK": 2.6
+      },
+      {
+        "replica": "study-3",
+        "benchmarkIndex": 2325,
+        "multiplierAtK": 2.6
+      },
+      {
+        "replica": "study-4",
+        "benchmarkIndex": 2248,
+        "multiplierAtK": 2.5
+      },
+      {
+        "replica": "study-5",
+        "benchmarkIndex": 2873,
+        "multiplierAtK": 3.2
+      },
+      {
+        "replica": "study-6",
+        "benchmarkIndex": 2336,
+        "multiplierAtK": 2.6
+      }
+    ],
+    "maxDiff": 3,
+    "withinMaxDiff": [
+      1.5,
+      2,
+      2.5,
+      3
+    ],
+    "table": {
+      "/es": {
+        "psi": 99,
+        "byMultiplier": [
+          {
+            "multiplier": 1.5,
+            "ci": 96.5,
+            "diff": -2.5
+          },
+          {
+            "multiplier": 2,
+            "ci": 97.5,
+            "diff": -1.5
+          },
+          {
+            "multiplier": 2.5,
+            "ci": 97,
+            "diff": -2
+          },
+          {
+            "multiplier": 3,
+            "ci": 97,
+            "diff": -2
+          },
+          {
+            "multiplier": 4,
+            "ci": 94.5,
+            "diff": -4.5
+          }
+        ]
+      },
+      "/en": {
+        "psi": 99,
+        "byMultiplier": [
+          {
+            "multiplier": 1.5,
+            "ci": 97,
+            "diff": -2
+          },
+          {
+            "multiplier": 2,
+            "ci": 97,
+            "diff": -2
+          },
+          {
+            "multiplier": 2.5,
+            "ci": 97,
+            "diff": -2
+          },
+          {
+            "multiplier": 3,
+            "ci": 97,
+            "diff": -2
+          },
+          {
+            "multiplier": 4,
+            "ci": 95.5,
+            "diff": -3.5
+          }
+        ]
+      },
+      "/en/projects/livhire": {
+        "psi": 98,
+        "byMultiplier": [
+          {
+            "multiplier": 1.5,
+            "ci": 99,
+            "diff": 1
+          },
+          {
+            "multiplier": 2,
+            "ci": 99,
+            "diff": 1
+          },
+          {
+            "multiplier": 2.5,
+            "ci": 99,
+            "diff": 1
+          },
+          {
+            "multiplier": 3,
+            "ci": 99,
+            "diff": 1
+          },
+          {
+            "multiplier": 4,
+            "ci": 98.5,
+            "diff": 0.5
+          }
+        ]
+      },
+      "/es/proyectos/helada": {
+        "psi": 95,
+        "byMultiplier": [
+          {
+            "multiplier": 1.5,
+            "ci": 97,
+            "diff": 2
+          },
+          {
+            "multiplier": 2,
+            "ci": 98,
+            "diff": 3
+          },
+          {
+            "multiplier": 2.5,
+            "ci": 98,
+            "diff": 3
+          },
+          {
+            "multiplier": 3,
+            "ci": 98,
+            "diff": 3
+          },
+          {
+            "multiplier": 4,
+            "ci": 98,
+            "diff": 3
+          }
+        ]
+      }
+    },
+    "fit": {
+      "usable": 0,
+      "reason": "ningún ajuste pasa los filtros (R² ≥ 0.8, multiplicador positivo y dentro del rango, página que pierde ≥ 1 punto por 1×)"
+    }
+  }
+}

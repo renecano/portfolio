@@ -1,0 +1,1170 @@
+{
+  "measuredAt": "2026-10-08T18:52:44.871Z",
+  "base": "https://portfolio-knj2qupxp-renecanof-gmailcoms-projects.vercel.app",
+  "strategy": "mobile",
+  "results": [
+    {
+      "path": "/es",
+      "strategy": "mobile",
+      "runs": [
+        {
+          "fetchTime": "2026-10-08T18:46:05.876Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 94,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 1690,
+            "lcp": 2956,
+            "tbt": 49,
+            "cls": 0,
+            "si": 1690
+          },
+          "benchmarkIndex": 603,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "Construyo sistemas de aprendizaje por refuerzo, IA aplicada y software full-sta…",
+          "bootup": [
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 266,
+              "scripting": 208
+            },
+            {
+              "url": "/es",
+              "total": 228,
+              "scripting": 8
+            },
+            {
+              "url": "Unattributable",
+              "total": 88,
+              "scripting": 2
+            }
+          ],
+          "failingPerformance": [
+            "first-contentful-paint",
+            "largest-contentful-paint"
+          ],
+          "runtimeError": null
+        },
+        {
+          "fetchTime": "2026-10-08T18:47:28.838Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 1201,
+            "lcp": 1651,
+            "tbt": 33.5,
+            "cls": 0,
+            "si": 3384.1893614044297
+          },
+          "benchmarkIndex": 547,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "Construyo sistemas de aprendizaje por refuerzo, IA aplicada y software full-sta…",
+          "bootup": [
+            {
+              "url": "/es",
+              "total": 356,
+              "scripting": 12
+            },
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 291,
+              "scripting": 231
+            },
+            {
+              "url": "Unattributable",
+              "total": 87,
+              "scripting": 2
+            }
+          ],
+          "failingPerformance": [
+            "first-contentful-paint",
+            "largest-contentful-paint",
+            "speed-index"
+          ],
+          "runtimeError": null
+        },
+        {
+          "fetchTime": "2026-10-08T18:48:53.040Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 1201,
+            "lcp": 1651,
+            "tbt": 21,
+            "cls": 0,
+            "si": 1201
+          },
+          "benchmarkIndex": 538,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "Construyo sistemas de aprendizaje por refuerzo, IA aplicada y software full-sta…",
+          "bootup": [
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 298,
+              "scripting": 221
+            },
+            {
+              "url": "/es",
+              "total": 267,
+              "scripting": 10
+            },
+            {
+              "url": "Unattributable",
+              "total": 81,
+              "scripting": 2
+            }
+          ],
+          "failingPerformance": [
+            "first-contentful-paint",
+            "largest-contentful-paint"
+          ],
+          "runtimeError": null
+        },
+        {
+          "fetchTime": "2026-10-08T18:50:10.302Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 94,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 1201,
+            "lcp": 3031,
+            "tbt": 64,
+            "cls": 0,
+            "si": 1234.8470360027252
+          },
+          "benchmarkIndex": 652,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "Construyo sistemas de aprendizaje por refuerzo, IA aplicada y software full-sta…",
+          "bootup": [
+            {
+              "url": "/es",
+              "total": 426,
+              "scripting": 15
+            },
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 257,
+              "scripting": 197
+            },
+            {
+              "url": "Unattributable",
+              "total": 124,
+              "scripting": 2
+            },
+            {
+              "url": "/_next/static/immutable/chunks/17tuxysuvqwd2.js",
+              "total": 109,
+              "scripting": 108
+            }
+          ],
+          "failingPerformance": [
+            "first-contentful-paint",
+            "largest-contentful-paint"
+          ],
+          "runtimeError": null
+        },
+        {
+          "fetchTime": "2026-10-08T18:51:27.329Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 1201,
+            "lcp": 1951,
+            "tbt": 13,
+            "cls": 0,
+            "si": 1201
+          },
+          "benchmarkIndex": 693,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "Construyo sistemas de aprendizaje por refuerzo, IA aplicada y software full-sta…",
+          "bootup": [
+            {
+              "url": "/es",
+              "total": 270,
+              "scripting": 9
+            },
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 201,
+              "scripting": 146
+            },
+            {
+              "url": "Unattributable",
+              "total": 89,
+              "scripting": 2
+            },
+            {
+              "url": "/_next/static/immutable/chunks/17tuxysuvqwd2.js",
+              "total": 73,
+              "scripting": 72
+            }
+          ],
+          "failingPerformance": [
+            "first-contentful-paint",
+            "largest-contentful-paint"
+          ],
+          "runtimeError": null
+        }
+      ],
+      "failures": [],
+      "cachedDiscarded": 0,
+      "median": {
+        "performance": 99,
+        "tbt": 33.5,
+        "lcp": 1951,
+        "benchmarkIndex": 603
+      }
+    },
+    {
+      "path": "/en",
+      "strategy": "mobile",
+      "runs": [
+        {
+          "fetchTime": "2026-10-08T18:46:22.872Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 1201,
+            "lcp": 1818,
+            "tbt": 33.5,
+            "cls": 0,
+            "si": 1201
+          },
+          "benchmarkIndex": 593,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "I build reinforcement learning, applied AI and full-stack systems you can actua…",
+          "bootup": [
+            {
+              "url": "/en",
+              "total": 369,
+              "scripting": 12
+            },
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 296,
+              "scripting": 251
+            },
+            {
+              "url": "Unattributable",
+              "total": 89,
+              "scripting": 2
+            }
+          ],
+          "failingPerformance": [
+            "first-contentful-paint",
+            "largest-contentful-paint"
+          ],
+          "runtimeError": null
+        },
+        {
+          "fetchTime": "2026-10-08T18:47:56.011Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 1201,
+            "lcp": 1651,
+            "tbt": 23,
+            "cls": 0,
+            "si": 1201
+          },
+          "benchmarkIndex": 716,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "I build reinforcement learning, applied AI and full-stack systems you can actua…",
+          "bootup": [
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 320,
+              "scripting": 255
+            },
+            {
+              "url": "/en",
+              "total": 267,
+              "scripting": 12
+            },
+            {
+              "url": "Unattributable",
+              "total": 83,
+              "scripting": 2
+            }
+          ],
+          "failingPerformance": [
+            "first-contentful-paint",
+            "largest-contentful-paint"
+          ],
+          "runtimeError": null
+        },
+        {
+          "fetchTime": "2026-10-08T18:49:12.176Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 1201,
+            "lcp": 1651,
+            "tbt": 14.5,
+            "cls": 0,
+            "si": 1201
+          },
+          "benchmarkIndex": 661,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "I build reinforcement learning, applied AI and full-stack systems you can actua…",
+          "bootup": [
+            {
+              "url": "/en",
+              "total": 269,
+              "scripting": 9
+            },
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 185,
+              "scripting": 134
+            },
+            {
+              "url": "Unattributable",
+              "total": 83,
+              "scripting": 2
+            },
+            {
+              "url": "/_next/static/immutable/chunks/17tuxysuvqwd2.js",
+              "total": 78,
+              "scripting": 77
+            }
+          ],
+          "failingPerformance": [
+            "first-contentful-paint",
+            "largest-contentful-paint"
+          ],
+          "runtimeError": null
+        },
+        {
+          "fetchTime": "2026-10-08T18:50:28.273Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 94,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 1201,
+            "lcp": 2881,
+            "tbt": 121,
+            "cls": 0,
+            "si": 1201
+          },
+          "benchmarkIndex": 566,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "I build reinforcement learning, applied AI and full-stack systems you can actua…",
+          "bootup": [
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 383,
+              "scripting": 304
+            },
+            {
+              "url": "/en",
+              "total": 373,
+              "scripting": 15
+            },
+            {
+              "url": "Unattributable",
+              "total": 129,
+              "scripting": 3
+            }
+          ],
+          "failingPerformance": [
+            "first-contentful-paint",
+            "largest-contentful-paint",
+            "total-blocking-time"
+          ],
+          "runtimeError": null
+        },
+        {
+          "fetchTime": "2026-10-08T18:51:45.977Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 95,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 1201,
+            "lcp": 2956,
+            "tbt": 0,
+            "cls": 0,
+            "si": 1201
+          },
+          "benchmarkIndex": 1232,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "I build reinforcement learning, applied AI and full-stack systems you can actua…",
+          "bootup": [
+            {
+              "url": "/en",
+              "total": 203,
+              "scripting": 9
+            },
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 160,
+              "scripting": 104
+            },
+            {
+              "url": "Unattributable",
+              "total": 68,
+              "scripting": 2
+            },
+            {
+              "url": "/_next/static/immutable/chunks/1kjljpd3ph8k4.js",
+              "total": 51,
+              "scripting": 43
+            }
+          ],
+          "failingPerformance": [
+            "first-contentful-paint",
+            "largest-contentful-paint"
+          ],
+          "runtimeError": null
+        }
+      ],
+      "failures": [],
+      "cachedDiscarded": 0,
+      "median": {
+        "performance": 99,
+        "tbt": 23,
+        "lcp": 1818,
+        "benchmarkIndex": 661
+      }
+    },
+    {
+      "path": "/es/como-funciona-el-chat",
+      "strategy": "mobile",
+      "runs": [
+        {
+          "fetchTime": "2026-10-08T18:46:42.031Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 66
+          },
+          "metrics": {
+            "fcp": 901,
+            "lcp": 1501,
+            "tbt": 0,
+            "cls": 0,
+            "si": 901
+          },
+          "benchmarkIndex": 1292,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "Solo sabe lo que está publicado en este sitio: perfil, proyectos, casos, logros…",
+          "bootup": [
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 97,
+              "scripting": 83
+            }
+          ],
+          "failingPerformance": [],
+          "runtimeError": null
+        },
+        {
+          "fetchTime": "2026-10-08T18:48:17.080Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 66
+          },
+          "metrics": {
+            "fcp": 1051,
+            "lcp": 1651,
+            "tbt": 13,
+            "cls": 0,
+            "si": 1051
+          },
+          "benchmarkIndex": 874,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "Solo sabe lo que está publicado en este sitio: perfil, proyectos, casos, logros…",
+          "bootup": [
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 129,
+              "scripting": 105
+            },
+            {
+              "url": "/es/como-funciona-el-chat",
+              "total": 60,
+              "scripting": 4
+            },
+            {
+              "url": "Unattributable",
+              "total": 54,
+              "scripting": 2
+            }
+          ],
+          "failingPerformance": [
+            "largest-contentful-paint"
+          ],
+          "runtimeError": null
+        },
+        {
+          "fetchTime": "2026-10-08T18:49:32.329Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 66
+          },
+          "metrics": {
+            "fcp": 901,
+            "lcp": 1651,
+            "tbt": 45,
+            "cls": 0,
+            "si": 1478.7509118356704
+          },
+          "benchmarkIndex": 682,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "Solo sabe lo que está publicado en este sitio: perfil, proyectos, casos, logros…",
+          "bootup": [
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 98,
+              "scripting": 67
+            },
+            {
+              "url": "/_next/static/immutable/chunks/1kjljpd3ph8k4.js",
+              "total": 95,
+              "scripting": 79
+            },
+            {
+              "url": "/es/como-funciona-el-chat",
+              "total": 72,
+              "scripting": 3
+            },
+            {
+              "url": "Unattributable",
+              "total": 63,
+              "scripting": 2
+            }
+          ],
+          "failingPerformance": [
+            "largest-contentful-paint"
+          ],
+          "runtimeError": null
+        },
+        {
+          "fetchTime": "2026-10-08T18:50:49.272Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 97,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 66
+          },
+          "metrics": {
+            "fcp": 901,
+            "lcp": 2581,
+            "tbt": 11,
+            "cls": 0,
+            "si": 901
+          },
+          "benchmarkIndex": 413,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "Solo sabe lo que está publicado en este sitio: perfil, proyectos, casos, logros…",
+          "bootup": [
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 78,
+              "scripting": 55
+            },
+            {
+              "url": "/es/como-funciona-el-chat",
+              "total": 71,
+              "scripting": 3
+            },
+            {
+              "url": "/_next/static/immutable/chunks/17tuxysuvqwd2.js",
+              "total": 60,
+              "scripting": 59
+            },
+            {
+              "url": "Unattributable",
+              "total": 53,
+              "scripting": 2
+            }
+          ],
+          "failingPerformance": [
+            "largest-contentful-paint"
+          ],
+          "runtimeError": null
+        },
+        {
+          "fetchTime": "2026-10-08T18:52:04.353Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 96,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 66
+          },
+          "metrics": {
+            "fcp": 1051,
+            "lcp": 2731,
+            "tbt": 49,
+            "cls": 0,
+            "si": 1051
+          },
+          "benchmarkIndex": 678,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "Solo sabe lo que está publicado en este sitio: perfil, proyectos, casos, logros…",
+          "bootup": [
+            {
+              "url": "/es/como-funciona-el-chat",
+              "total": 149,
+              "scripting": 5
+            },
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 108,
+              "scripting": 74
+            },
+            {
+              "url": "/_next/static/immutable/chunks/17tuxysuvqwd2.js",
+              "total": 97,
+              "scripting": 96
+            },
+            {
+              "url": "Unattributable",
+              "total": 75,
+              "scripting": 2
+            }
+          ],
+          "failingPerformance": [
+            "largest-contentful-paint"
+          ],
+          "runtimeError": null
+        }
+      ],
+      "failures": [],
+      "cachedDiscarded": 0,
+      "median": {
+        "performance": 100,
+        "tbt": 13,
+        "lcp": 1651,
+        "benchmarkIndex": 682
+      }
+    },
+    {
+      "path": "/es/proyectos/helada",
+      "strategy": "mobile",
+      "runs": [
+        {
+          "fetchTime": "2026-10-08T18:46:51.578Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 95,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 1371,
+            "lcp": 2881,
+            "tbt": 7,
+            "cls": 0,
+            "si": 1371
+          },
+          "benchmarkIndex": 1054,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "Demo de Helada: mapa de parcelas del valle de Toluca, el pronóstico regional fr…",
+          "bootup": [
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 141,
+              "scripting": 107
+            },
+            {
+              "url": "/es/proyectos/helada",
+              "total": 80,
+              "scripting": 3
+            }
+          ],
+          "failingPerformance": [
+            "first-contentful-paint",
+            "largest-contentful-paint"
+          ],
+          "runtimeError": null
+        },
+        {
+          "fetchTime": "2026-10-08T18:48:28.273Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 95,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 1051,
+            "lcp": 2881,
+            "tbt": 5,
+            "cls": 0,
+            "si": 1051
+          },
+          "benchmarkIndex": 1032,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "Demo de Helada: mapa de parcelas del valle de Toluca, el pronóstico regional fr…",
+          "bootup": [
+            {
+              "url": "/es/proyectos/helada",
+              "total": 115,
+              "scripting": 7
+            },
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 106,
+              "scripting": 73
+            },
+            {
+              "url": "/_next/static/immutable/chunks/1kjljpd3ph8k4.js",
+              "total": 55,
+              "scripting": 46
+            },
+            {
+              "url": "Unattributable",
+              "total": 51,
+              "scripting": 2
+            }
+          ],
+          "failingPerformance": [
+            "largest-contentful-paint"
+          ],
+          "runtimeError": null
+        },
+        {
+          "fetchTime": "2026-10-08T18:49:43.606Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 95,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 1051,
+            "lcp": 2881,
+            "tbt": 0,
+            "cls": 0.0001075039367583294,
+            "si": 1051
+          },
+          "benchmarkIndex": 1282,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "Demo de Helada: mapa de parcelas del valle de Toluca, el pronóstico regional fr…",
+          "bootup": [
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 74,
+              "scripting": 48
+            },
+            {
+              "url": "/es/proyectos/helada",
+              "total": 68,
+              "scripting": 3
+            }
+          ],
+          "failingPerformance": [
+            "largest-contentful-paint"
+          ],
+          "runtimeError": null
+        },
+        {
+          "fetchTime": "2026-10-08T18:51:00.994Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 96,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 901,
+            "lcp": 2731,
+            "tbt": 1,
+            "cls": 0.0001075039367583294,
+            "si": 929.401118005514
+          },
+          "benchmarkIndex": 1106,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "Demo de Helada: mapa de parcelas del valle de Toluca, el pronóstico regional fr…",
+          "bootup": [
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 93,
+              "scripting": 61
+            },
+            {
+              "url": "/es/proyectos/helada",
+              "total": 91,
+              "scripting": 3
+            }
+          ],
+          "failingPerformance": [
+            "largest-contentful-paint"
+          ],
+          "runtimeError": null
+        },
+        {
+          "fetchTime": "2026-10-08T18:52:16.469Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 95,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 1051,
+            "lcp": 2881,
+            "tbt": 70,
+            "cls": 0,
+            "si": 1051
+          },
+          "benchmarkIndex": 339,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "Demo de Helada: mapa de parcelas del valle de Toluca, el pronóstico regional fr…",
+          "bootup": [
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 241,
+              "scripting": 183
+            },
+            {
+              "url": "/es/proyectos/helada",
+              "total": 166,
+              "scripting": 5
+            },
+            {
+              "url": "Unattributable",
+              "total": 79,
+              "scripting": 2
+            }
+          ],
+          "failingPerformance": [
+            "largest-contentful-paint",
+            "total-blocking-time"
+          ],
+          "runtimeError": null
+        }
+      ],
+      "failures": [],
+      "cachedDiscarded": 0,
+      "median": {
+        "performance": 95,
+        "tbt": 5,
+        "lcp": 2881,
+        "benchmarkIndex": 1054
+      }
+    },
+    {
+      "path": "/en/projects/livhire",
+      "strategy": "mobile",
+      "runs": [
+        {
+          "fetchTime": "2026-10-08T18:47:04.216Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 98,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 1051,
+            "lcp": 1501,
+            "tbt": 176,
+            "cls": 0.0001462053539913281,
+            "si": 1334.5506593120151
+          },
+          "benchmarkIndex": 284,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "LivHire sign-in screen: on the left the headline “El copiloto de tu proceso de …",
+          "bootup": [
+            {
+              "url": "/en/projects/livhire",
+              "total": 476,
+              "scripting": 6
+            },
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 397,
+              "scripting": 349
+            },
+            {
+              "url": "Unattributable",
+              "total": 236,
+              "scripting": 3
+            }
+          ],
+          "failingPerformance": [
+            "total-blocking-time"
+          ],
+          "runtimeError": null
+        },
+        {
+          "fetchTime": "2026-10-08T18:48:43.162Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 1051,
+            "lcp": 1801,
+            "tbt": 7,
+            "cls": 0.0001462053539913281,
+            "si": 1051
+          },
+          "benchmarkIndex": 774,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "LivHire sign-in screen: on the left the headline “El copiloto de tu proceso de …",
+          "bootup": [
+            {
+              "url": "/en/projects/livhire",
+              "total": 92,
+              "scripting": 3
+            },
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 75,
+              "scripting": 53
+            },
+            {
+              "url": "/_next/static/immutable/chunks/1kjljpd3ph8k4.js",
+              "total": 64,
+              "scripting": 52
+            }
+          ],
+          "failingPerformance": [
+            "largest-contentful-paint"
+          ],
+          "runtimeError": null
+        },
+        {
+          "fetchTime": "2026-10-08T18:49:58.629Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 901,
+            "lcp": 2026,
+            "tbt": 25,
+            "cls": 0.0001462053539913281,
+            "si": 901
+          },
+          "benchmarkIndex": 357,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "LivHire sign-in screen: on the left the headline “El copiloto de tu proceso de …",
+          "bootup": [
+            {
+              "url": "/en/projects/livhire",
+              "total": 143,
+              "scripting": 5
+            },
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 116,
+              "scripting": 86
+            },
+            {
+              "url": "/_next/static/immutable/chunks/17tuxysuvqwd2.js",
+              "total": 73,
+              "scripting": 72
+            },
+            {
+              "url": "Unattributable",
+              "total": 67,
+              "scripting": 2
+            }
+          ],
+          "failingPerformance": [
+            "largest-contentful-paint"
+          ],
+          "runtimeError": null
+        },
+        {
+          "fetchTime": "2026-10-08T18:51:15.893Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 96,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 1375.5,
+            "lcp": 2731.5,
+            "tbt": 11,
+            "cls": 0,
+            "si": 1424.8194392405903
+          },
+          "benchmarkIndex": 1002,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "LivHire sign-in screen: on the left the headline “El copiloto de tu proceso de …",
+          "bootup": [
+            {
+              "url": "/en/projects/livhire",
+              "total": 104,
+              "scripting": 7
+            },
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 99,
+              "scripting": 70
+            },
+            {
+              "url": "Unattributable",
+              "total": 71,
+              "scripting": 2
+            },
+            {
+              "url": "/_next/static/immutable/chunks/01pbcw8-l-g-9.js",
+              "total": 61,
+              "scripting": 57
+            }
+          ],
+          "failingPerformance": [
+            "first-contentful-paint",
+            "largest-contentful-paint"
+          ],
+          "runtimeError": null
+        },
+        {
+          "fetchTime": "2026-10-08T18:52:31.928Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 96,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 1051,
+            "lcp": 2806,
+            "tbt": 31,
+            "cls": 0,
+            "si": 1098.0720160013734
+          },
+          "benchmarkIndex": 503,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "LivHire sign-in screen: on the left the headline “El copiloto de tu proceso de …",
+          "bootup": [
+            {
+              "url": "/en/projects/livhire",
+              "total": 289,
+              "scripting": 35
+            },
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 204,
+              "scripting": 152
+            },
+            {
+              "url": "Unattributable",
+              "total": 103,
+              "scripting": 3
+            },
+            {
+              "url": "/_next/static/immutable/chunks/17tuxysuvqwd2.js",
+              "total": 102,
+              "scripting": 80
+            }
+          ],
+          "failingPerformance": [
+            "largest-contentful-paint"
+          ],
+          "runtimeError": null
+        }
+      ],
+      "failures": [],
+      "cachedDiscarded": 0,
+      "median": {
+        "performance": 98,
+        "tbt": 25,
+        "lcp": 2026,
+        "benchmarkIndex": 503
+      }
+    }
+  ]
+}

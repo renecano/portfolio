@@ -27,6 +27,8 @@
     "quality:bundle": "node scripts/quality/check-bundle.mjs",
     "quality:bundle-size": "node scripts/quality/bundle-report.mjs",
     "quality:report": "node scripts/quality/report.mjs",
+    "quality:psi": "node scripts/quality/psi.mjs",
+    "quality:calibrate": "node scripts/quality/calibration-fit.mjs",
     "projects:media": "node scripts/projects/build-media.mjs"
   },
   "devDependencies": {
