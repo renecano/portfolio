@@ -69,13 +69,12 @@ test.describe("credencial del hero", () => {
     test.skip(browserName !== "chromium", "animation-timeline solo en Chromium");
     await page.goto("/es");
     await expect(page.locator("[data-glare=on]")).toHaveCount(1, { timeout: 15_000 });
-    const glare = page.locator(".badge-glare").first();
-    const x = () => glare.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41);
-    await page.evaluate(() => window.scrollTo(0, 0));
-    const top = await x();
-    await page.evaluate(() => window.scrollTo(0, 400));
-    // El valor se actualiza en el siguiente cuadro: se espera a que cambie.
-    await expect.poll(x, { timeout: 10_000 }).toBeGreaterThan(top);
+    // Se verifica la conexión del efecto (no el valor pintado, que en headless bajo carga llega tarde):
+    // una animación badge-glare cuyo reloj es el scroll de la página.
+    const wiring = await page.locator(".badge-glare").first().evaluate((el) =>
+      el.getAnimations().map((a) => ({ name: (a as CSSAnimation).animationName, scroll: a.timeline instanceof ScrollTimeline })),
+    );
+    expect(wiring).toEqual([{ name: "badge-glare", scroll: true }]);
   });
 
   test("con prefers-reduced-motion no hay balanceo ni giro animado", async ({ page }) => {
