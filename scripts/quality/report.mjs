@@ -44,7 +44,7 @@ const dates = measurements.map((lh) => lh.measuredAt.slice(0, 10)).sort();
 const { runsPerPage } = measurements[0];
 
 const lhTable = [
-  `Medido en CI (Ubuntu, GitHub Actions) sobre un build de producción: ${measurements.length} corrida(s) completa(s) de CI ${dates.length > 1 ? `entre el ${dates[0]} y el ${dates.at(-1)}` : `del ${dates[0]}`}, cada página con ${runsPerPage.mobile} corridas en móvil y ${runsPerPage.desktop} en escritorio. Cada celda muestra la mediana y, entre paréntesis, el rango de todas las corridas individuales cuando varía. El umbral del CI (95) se aplica a la mediana de cada página.`,
+  `Medido en CI (Ubuntu, GitHub Actions) sobre un build de producción: ${measurements.length} corrida(s) completa(s) de CI ${dates[0] !== dates.at(-1) ? `entre el ${dates[0]} y el ${dates.at(-1)}` : `del ${dates[0]}`}, cada página con ${runsPerPage.mobile} corridas en móvil y ${runsPerPage.desktop} en escritorio. Cada celda muestra la mediana y, entre paréntesis, el rango de todas las corridas individuales cuando varía. El umbral del CI (95) se aplica a la mediana de cada página.`,
   "",
   calibrations.length
     ? `Móvil: Moto G Power emulado con 4G lenta simulada. El freno de CPU es k × BenchmarkIndex de cada máquina, con k calibrado contra PageSpeed Insights (ver «Calibración contra PageSpeed Insights»): BenchmarkIndex ${span(calibrations.map((c) => c.benchmarkIndex))} → multiplicador ${span(calibrations.map((c) => c.multiplier))}× en ${calibrations.length} máquina(s). Escritorio: sin freno de CPU.`
