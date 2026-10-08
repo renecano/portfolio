@@ -1,40 +1,40 @@
 {
-  "measuredAt": "2026-10-07T21:13:27.268Z",
+  "measuredAt": "2026-10-08T01:48:56.247Z",
   "pages": [
     {
       "label": "Inicio",
       "html": {
-        "raw": 278055,
-        "gzip": 36871,
-        "brotli": 23980
+        "raw": 278925,
+        "gzip": 37035,
+        "brotli": 24044
       },
       "css": {
-        "raw": 37149,
-        "gzip": 8474,
-        "brotli": 7470
+        "raw": 38908,
+        "gzip": 8914,
+        "brotli": 7869
       },
       "js": {
-        "raw": 601157,
-        "gzip": 186229,
-        "brotli": 161397
+        "raw": 601605,
+        "gzip": 186372,
+        "brotli": 161549
       },
       "total": {
-        "raw": 916361,
-        "gzip": 231574,
-        "brotli": 192847
+        "raw": 919438,
+        "gzip": 232321,
+        "brotli": 193462
       }
     },
     {
       "label": "Caso de proyecto",
       "html": {
-        "raw": 48521,
-        "gzip": 10186,
-        "brotli": 8519
+        "raw": 48539,
+        "gzip": 10195,
+        "brotli": 8557
       },
       "css": {
-        "raw": 37149,
-        "gzip": 8474,
-        "brotli": 7470
+        "raw": 38908,
+        "gzip": 8914,
+        "brotli": 7869
       },
       "js": {
         "raw": 594401,
@@ -42,22 +42,22 @@
         "brotli": 159346
       },
       "total": {
-        "raw": 680071,
-        "gzip": 202605,
-        "brotli": 175335
+        "raw": 681848,
+        "gzip": 203054,
+        "brotli": 175772
       }
     },
     {
       "label": "Cómo funciona el chat",
       "html": {
-        "raw": 35454,
-        "gzip": 7665,
-        "brotli": 6624
+        "raw": 35432,
+        "gzip": 7664,
+        "brotli": 6628
       },
       "css": {
-        "raw": 37149,
-        "gzip": 8474,
-        "brotli": 7470
+        "raw": 38908,
+        "gzip": 8914,
+        "brotli": 7869
       },
       "js": {
         "raw": 594401,
@@ -65,9 +65,9 @@
         "brotli": 159346
       },
       "total": {
-        "raw": 667004,
-        "gzip": 200084,
-        "brotli": 173440
+        "raw": 668741,
+        "gzip": 200523,
+        "brotli": 173843
       }
     }
   ],

@@ -162,25 +162,25 @@ docs/brand/              Guía de uso de la marca personal
 ### Lighthouse por página, idioma y dispositivo
 
 <!-- LIGHTHOUSE:START -->
-Medido el 2026-10-07 en CI (Ubuntu, GitHub Actions) sobre un build de producción, mediana de 5 corridas en móvil y 1 en escritorio. Móvil: Moto G Power emulado, CPU 4× más lenta y 4G lenta simulada. El umbral del CI es 95 en cada categoría.
+Medido el 2026-10-08 en CI (Ubuntu, GitHub Actions) sobre un build de producción, mediana de 5 corridas en móvil y 1 en escritorio. Móvil: Moto G Power emulado, CPU 4× más lenta y 4G lenta simulada. El umbral del CI es 95 en cada categoría.
 
 | Página | Rend. móvil ES | Rend. móvil EN | Rend. escritorio ES | Rend. escritorio EN | Accesibilidad | Buenas prácticas | SEO |
 |---|---|---|---|---|---|---|---|
-| Inicio | 96 | 95 | 100 | 100 | 100 | 100 | 100 |
+| Inicio | 94 | 95 | 100 | 100 | 100 | 100 | 100 |
 | urbanmindx | 97 | 98 | 100 | 100 | 100 | 100 | 100 |
-| livhire | 99 | 99 | 100 | 100 | 100 | 100 | 100 |
-| helada | 96 | 98 | 100 | 100 | 100 | 100 | 100 |
-| agentbuyer | 99 | 99 | 100 | 100 | 100 | 100 | 100 |
-| cesvi-rat | 99 | 97 | 100 | 100 | 100 | 100 | 100 |
-| packflow | 99 | 97 | 100 | 100 | 100 | 100 | 100 |
-| home-inventory | 99 | 99 | 100 | 100 | 100 | 100 | 100 |
-| fork-join-visualizer | 97 | 99 | 100 | 100 | 100 | 100 | 100 |
-| fakenews-detector | 97 | 99 | 100 | 100 | 100 | 100 | 100 |
-| anfitrion | 97 | 99 | 100 | 100 | 100 | 100 | 100 |
-| neurofocus | 99 | 99 | 100 | 100 | 100 | 100 | 100 |
-| ventas-inventario | 99 | 99 | 100 | 100 | 100 | 100 | 100 |
+| livhire | 98 | 95 | 100 | 100 | 100 | 100 | 100 |
+| helada | 98 | 98 | 100 | 100 | 100 | 100 | 100 |
+| agentbuyer | 98 | 95 | 100 | 100 | 100 | 100 | 100 |
+| cesvi-rat | 98 | 98 | 100 | 100 | 100 | 100 | 100 |
+| packflow | 98 | 99 | 100 | 100 | 100 | 100 | 100 |
+| home-inventory | 97 | 95 | 100 | 100 | 100 | 100 | 100 |
+| fork-join-visualizer | 98 | 98 | 100 | 100 | 100 | 100 | 100 |
+| fakenews-detector | 98 | 98 | 100 | 100 | 100 | 100 | 100 |
+| anfitrion | 98 | 98 | 100 | 100 | 100 | 100 | 100 |
+| neurofocus | 96 | 98 | 100 | 100 | 100 | 100 | 100 |
+| ventas-inventario | 99 | 98 | 100 | 100 | 100 | 100 | 100 |
 | iot-plant-monitoring | 99 | 99 | 100 | 100 | 100 | 100 | 100 |
-| Cómo funciona el chat | 97 | 97 | 100 | 100 | 100 | 100 | 100 |
+| Cómo funciona el chat | 95 | 94 | 100 | 100 | 100 | 100 | 100 |
 
 Accesibilidad, buenas prácticas y SEO muestran el mínimo de los 4 casos (2 idiomas × 2 dispositivos).
 <!-- LIGHTHOUSE:END -->
@@ -192,35 +192,35 @@ Mediana en móvil (red y CPU simuladas, el peor caso que mide Lighthouse). FCP: 
 
 | Página | FCP ES / EN | LCP ES / EN | TBT ES / EN | CLS |
 |---|---|---|---|---|
-| Inicio | 1.12 s / 1.09 s | 2.73 s / 2.86 s | 29 ms / 31 ms | 0.000 |
-| urbanmindx | 1.10 s / 1.09 s | 2.51 s / 2.25 s | 27 ms / 25 ms | 0.000 |
-| livhire | 1.09 s / 1.09 s | 2.05 s / 2.18 s | 20 ms / 21 ms | 0.000 |
-| helada | 1.09 s / 1.09 s | 2.76 s / 2.37 s | 20 ms / 22 ms | 0.000 |
-| agentbuyer | 1.10 s / 1.08 s | 2.06 s / 2.03 s | 30 ms / 22 ms | 0.000 |
-| cesvi-rat | 1.09 s / 1.08 s | 1.91 s / 2.45 s | 20 ms / 26 ms | 0.000 |
-| packflow | 1.10 s / 1.08 s | 1.93 s / 2.45 s | 24 ms / 22 ms | 0.000 |
-| home-inventory | 1.08 s / 1.09 s | 1.92 s / 1.91 s | 28 ms / 25 ms | 0.000 |
-| fork-join-visualizer | 1.08 s / 1.09 s | 2.47 s / 1.98 s | 25 ms / 26 ms | 0.000 |
-| fakenews-detector | 1.08 s / 1.08 s | 2.48 s / 1.94 s | 37 ms / 22 ms | 0.000 |
-| anfitrion | 1.08 s / 1.09 s | 2.45 s / 1.94 s | 33 ms / 24 ms | 0.000 |
-| neurofocus | 1.08 s / 1.08 s | 1.92 s / 2.06 s | 26 ms / 29 ms | 0.000 |
-| ventas-inventario | 1.08 s / 1.08 s | 2.05 s / 1.95 s | 34 ms / 35 ms | 0.000 |
-| iot-plant-monitoring | 1.09 s / 1.08 s | 1.92 s / 1.95 s | 20 ms / 26 ms | 0.000 |
-| Cómo funciona el chat | 1.08 s / 1.09 s | 2.47 s / 2.47 s | 96 ms / 59 ms | 0.000 |
+| Inicio | 1.12 s / 1.11 s | 2.56 s / 2.54 s | 145 ms / 167 ms | 0.000 |
+| urbanmindx | 1.12 s / 1.12 s | 2.15 s / 2.07 s | 127 ms / 92 ms | 0.000 |
+| livhire | 1.10 s / 1.12 s | 2.02 s / 2.08 s | 128 ms / 131 ms | 0.000 |
+| helada | 1.12 s / 1.11 s | 2.27 s / 2.29 s | 62 ms / 50 ms | 0.000 |
+| agentbuyer | 1.10 s / 1.09 s | 2.14 s / 2.63 s | 85 ms / 131 ms | 0.000 |
+| cesvi-rat | 1.09 s / 1.10 s | 1.97 s / 1.94 s | 118 ms / 130 ms | 0.000 |
+| packflow | 1.10 s / 1.10 s | 1.99 s / 1.94 s | 105 ms / 69 ms | 0.000 |
+| home-inventory | 1.10 s / 1.08 s | 1.99 s / 2.57 s | 135 ms / 145 ms | 0.000 |
+| fork-join-visualizer | 1.10 s / 1.09 s | 1.97 s / 1.97 s | 158 ms / 116 ms | 0.000 |
+| fakenews-detector | 1.08 s / 1.10 s | 1.98 s / 1.93 s | 114 ms / 129 ms | 0.000 |
+| anfitrion | 1.10 s / 1.09 s | 1.94 s / 2.00 s | 133 ms / 143 ms | 0.000 |
+| neurofocus | 1.09 s / 1.10 s | 2.53 s / 1.94 s | 131 ms / 117 ms | 0.000 |
+| ventas-inventario | 1.09 s / 1.09 s | 1.92 s / 1.98 s | 119 ms / 103 ms | 0.000 |
+| iot-plant-monitoring | 1.09 s / 1.10 s | 1.97 s / 1.97 s | 109 ms / 95 ms | 0.000 |
+| Cómo funciona el chat | 1.09 s / 1.10 s | 2.58 s / 2.65 s | 170 ms / 183 ms | 0.000 |
 
-En escritorio, el LCP queda entre 0.52 y 0.70 s.
+En escritorio, el LCP queda entre 0.50 y 0.76 s.
 <!-- LOADTIMES:END -->
 
 ### Tamaño del bundle
 
 <!-- BUNDLE:START -->
-Medido el 2026-10-07 sobre el build de producción (`npm run quality:bundle-size`). Es lo que descarga el navegador en la primera visita.
+Medido el 2026-10-08 sobre el build de producción (`npm run quality:bundle-size`). Es lo que descarga el navegador en la primera visita.
 
 | Página | HTML (brotli) | CSS (brotli) | JavaScript (brotli) | JavaScript sin comprimir | Total (brotli) |
 |---|---|---|---|---|---|
-| Inicio | 23.4 KB | 7.3 KB | 157.6 KB | 587.1 KB | 188.3 KB |
-| Caso de proyecto | 8.3 KB | 7.3 KB | 155.6 KB | 580.5 KB | 171.2 KB |
-| Cómo funciona el chat | 6.5 KB | 7.3 KB | 155.6 KB | 580.5 KB | 169.4 KB |
+| Inicio | 23.5 KB | 7.7 KB | 157.8 KB | 587.5 KB | 188.9 KB |
+| Caso de proyecto | 8.4 KB | 7.7 KB | 155.6 KB | 580.5 KB | 171.7 KB |
+| Cómo funciona el chat | 6.5 KB | 7.7 KB | 155.6 KB | 580.5 KB | 169.8 KB |
 | Panel del chat (diferido) | — | — | 3.8 KB | 11.1 KB | se carga al acercarse al chat |
 <!-- BUNDLE:END -->
 
@@ -247,7 +247,7 @@ En cada push y PR, sin llaves reales (el chat se prueba con `AI_MOCK`):
 2. gitleaks sobre todo el historial, más el escáner propio de secretos.
 3. Build con llaves «canario» falsas y revisión de que ninguna llegue al cliente; luego las e2e.
 4. Links externos (también cada lunes, aunque el código no cambie).
-5. Lighthouse en las 30 páginas: falla si alguna categoría baja de 95.
+5. Lighthouse en las 30 páginas: falla si alguna categoría baja de 95. En runners lentos falla por 1 punto en 1–2 páginas (ver «Límites conocidos»).
 
 ## Costo estimado del chat
 
@@ -311,7 +311,7 @@ Con el tope diario por defecto (3 USD para la voz y 6 USD en total), un día alc
   - el costo por conversación;
   - la tasa de aciertos de la caché;
   - la calidad de las respuestas, incluidos intentos de inyección de instrucciones.
-- **Margen de rendimiento móvil:** en CI queda entre 95 y 99 (promedio 98). El JavaScript de React/Next (~156 KB brotli) es casi todo el JS de la primera carga y cuenta en el LCP simulado; como las corridas varían ±2–3 puntos, una página en 95 podría bajar a 94 en una corrida ruidosa y hacer fallar el CI.
+- **Rendimiento móvil al borde del umbral en máquinas de CI lentas:** el puntaje depende de la máquina que asigna GitHub. Con un runner rápido (TBT ~25 ms) las 30 páginas dan 95–99 (promedio 98); con uno lento (TBT ~120 ms) el inicio y una página de texto quedan en 94 y el job falla. Esto pasaba igual antes de los efectos visuales. La causa es que Lighthouse aplica siempre «CPU 4× más lenta» sobre la CPU que le toque; su documentación recomienda calibrar ese multiplicador con el BenchmarkIndex de la máquina, que ahora se guarda en cada medición. Calibrarlo es una decisión pendiente de René.
 - **CSP con `'unsafe-inline'` en scripts:** el sitio es estático y no hay nonce por petición; Next y next-themes inyectan scripts inline.
 - **Precios del tope de gasto fijos en el código:** si un proveedor cambia sus precios, hay que actualizarlos. Si un stream se corta antes de terminar, se cobra el peor caso reservado.
 - **Sin Upstash:** los límites y el gasto se cuentan en memoria por instancia. En producción eso apaga la voz.

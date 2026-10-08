@@ -129,7 +129,7 @@ try {
       const mid = runs.toSorted((a, b) => a.audits["largest-contentful-paint"].numericValue - b.audits["largest-contentful-paint"].numericValue)[Math.floor(runs.length / 2)];
       const lcpNode = (mid.audits["lcp-breakdown-insight"]?.details?.items ?? []).find((i) => i.type === "node");
       const observed = mid.audits.metrics?.details?.items?.[0] ?? {};
-      const diagnostics = { lcpElement: lcpNode?.nodeLabel?.slice(0, 80) ?? null, lcpSelector: lcpNode?.selector ?? null, observedFcp: observed.observedFirstContentfulPaint, observedLcp: observed.observedLargestContentfulPaint };
+      const diagnostics = { lcpElement: lcpNode?.nodeLabel?.slice(0, 80) ?? null, lcpSelector: lcpNode?.selector ?? null, observedFcp: observed.observedFirstContentfulPaint, observedLcp: observed.observedLargestContentfulPaint, benchmarkIndex: Math.round(mid.environment?.benchmarkIndex ?? 0) };
       const failing = runs.at(-1);
       const issues = CATEGORIES.flatMap((c) =>
         failing.categories[c].auditRefs
