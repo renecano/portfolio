@@ -38,7 +38,8 @@ Con el chat real, copia [`.env.example`](.env.example) a `.env.local` y llena la
 | `npm test` | Unitarias e integración (Vitest): utilidades, contenido, i18n, proveedores, límites, gasto y rutas del chat con mocks |
 | `npm run content:test` | Validación del contenido: paridad ES/EN, respaldo de cada número, privacidad, imágenes, documentos generados al día |
 | `npm run test:e2e` | Playwright + axe en escritorio y móvil sobre el build de producción (levanta un servidor sin llaves y otro con `AI_MOCK`) |
-| `npm run quality:lighthouse` | Lighthouse en móvil y escritorio, ambos idiomas: mediana de 5 corridas en móvil y 3 en escritorio, CPU calibrada con el BenchmarkIndex de la máquina; falla si la mediana de alguna categoría queda debajo de 95 |
+| `npm run quality:lighthouse` | Lighthouse en móvil y escritorio, ambos idiomas: mediana de 5 corridas en móvil y 3 en escritorio, con el freno de CPU calibrado contra PageSpeed Insights; falla si la mediana de alguna categoría queda debajo de 95 |
+| `npm run quality:psi` · `npm run quality:calibrate` | Corre PageSpeed Insights sobre un despliegue (necesita `PSI_API_KEY`) y calcula k a partir del estudio de calibración |
 | `npm run quality:secrets` | Busca llaves y archivos `.env` en todo lo que versiona git |
 | `npm run quality:bundle` | Revisa que ninguna llave (nombre o valor) llegue al JavaScript, HTML o RSC del cliente |
 | `npm run quality:bundle-size` · `npm run quality:report` | Mide el bundle y vuelca las mediciones (Lighthouse, tiempos, bundle) en este README |
@@ -250,8 +251,12 @@ En cada push a `main` y en cada PR a `main`, sin llaves reales (el chat se prueb
 5. Lighthouse, repartido en un trabajo por grupo de páginas (inicio, cada proyecto y la página del chat, cada uno con sus dos idiomas), cada trabajo en su propia máquina y sobre el mismo build:
    - **Qué páginas:** las 30 en los PR a `main`, cada lunes y a mano; en un push, solo las que el cambio puede afectar. Para eso, `scripts/quality/lighthouse-pages.mjs` sigue los imports desde cada ruta; la documentación y las pruebas no disparan nada, y lo que no sabe clasificar mide todo.
    - **Cómo:** mediana de 5 corridas en móvil y 3 en escritorio por página; el umbral de 95 se aplica a la mediana.
-   - **CPU calibrada:** cada trabajo mide el BenchmarkIndex de su máquina (3 muestras) y calcula el freno de CPU con la fórmula de la [calculadora oficial de Lighthouse](https://lighthouse-cpu-throttling-calculator.vercel.app/), como recomienda su [documentación](https://github.com/GoogleChrome/lighthouse/blob/main/docs/throttling.md). Así el móvil emulado es el mismo aunque GitHub asigne una máquina más rápida o más lenta. El multiplicador que Lighthouse aplicó queda registrado en cada medición.
+   - **CPU calibrada contra PageSpeed Insights:** cada trabajo mide el BenchmarkIndex de su máquina (3 muestras) y usa `multiplicador = k × BenchmarkIndex`, con k medido para que el CI dé lo mismo que PageSpeed (ver «Calibración contra PageSpeed Insights»). El multiplicador que Lighthouse aplicó queda registrado en cada medición.
    - Un último trabajo une los resultados en el artefacto `lighthouse`; `npm run quality:report` lo vuelca en este README.
+   - **Cada lunes y a mano**, un trabajo corre PageSpeed sobre el sitio publicado (variable `PSI_URL` del repo) y avisa si el CI se separa más de 3 puntos o si Google cambia de versión mayor de Lighthouse: es la señal para repetir la calibración.
+
+<!-- CALIBRATION:START -->
+<!-- CALIBRATION:END -->
 
 ## Costo estimado del chat
 
@@ -315,7 +320,7 @@ Con el tope diario por defecto (3 USD para la voz y 6 USD en total), un día alc
   - el costo por conversación;
   - la tasa de aciertos de la caché;
   - la calidad de las respuestas, incluidos intentos de inyección de instrucciones.
-- **Lighthouse depende de la máquina que lo mide:** antes se usaba siempre «CPU 4× más lenta», sin importar la máquina. Con eso, el puntaje móvil cambiaba según el runner que asignara GitHub: con uno rápido, las 30 páginas daban 95–99; con uno lento, el inicio y una página de texto quedaban en 94. Ahora el freno se calibra por máquina (ver CI). Los runners de GitHub midieron un BenchmarkIndex de ~2340, que según la calculadora pide ~7.5×, no 4×: el móvil emulado ahora es más lento y más fiel que antes, y los puntajes de este README reflejan esa medición más estricta. La calibración también es una medición con ruido; por eso se toman 3 muestras y se avisa si el índice cambia más de 15 % mientras se mide.
+- **Lighthouse depende de la máquina que lo mide:** el mismo «CPU N× más lenta» da puntajes distintos según la máquina. El CI lo corrige con k medido contra PageSpeed Insights, pero k sale de 6 máquinas de GitHub y de 3 páginas: si GitHub o Google cambian de hardware, o Google cambia de versión de Lighthouse, hay que repetir el estudio (la revisión semanal avisa). PageSpeed también varía: en escritorio, una de 10 corridas cayó en una máquina de Google muy lenta y dio 73 contra 100 en las demás.
 - **CSP con `'unsafe-inline'` en scripts:** el sitio es estático y no hay nonce por petición; Next y next-themes inyectan scripts inline.
 - **Precios del tope de gasto fijos en el código:** si un proveedor cambia sus precios, hay que actualizarlos. Si un stream se corta antes de terminar, se cobra el peor caso reservado.
 - **Sin Upstash:** los límites y el gasto se cuentan en memoria por instancia. En producción eso apaga la voz.

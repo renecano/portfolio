@@ -87,6 +87,43 @@ const bundleTable = [
   ...(bundle.lazy ? [`| ${bundle.lazy.label} | — | — | ${kb(bundle.lazy.brotli)} | ${kb(bundle.lazy.raw)} | se carga al acercarse al chat |`] : []),
 ].join("\n");
 
+// Calibración: k, el estudio y la comparación por página entre el CI y PageSpeed Insights.
+const reference = JSON.parse(readFileSync(join(ROOT, "scripts", "quality", "psi-reference.json"), "utf8"));
+const psiFiles = Object.fromEntries(["mobile", "desktop"].map((ff) => [ff, JSON.parse(readFileSync(join(ROOT, "docs", "lighthouse-calibration", `psi-${ff}.json`), "utf8"))]));
+const psiPaths = [...new Set(Object.values(psiFiles).flatMap((f) => f.results.map((r) => r.path)))];
+const ciMedian = (ff, path) => median(measurements.map((lh) => lh.results.find((r) => r.formFactor === ff && r.path === path)?.scores.performance).filter((n) => n !== undefined));
+const psiCell = (ff, path) => {
+  const r = psiFiles[ff].results.find((x) => x.path === path);
+  return r ? { median: r.median.performance, runs: r.runs.map((x) => x.scores.performance) } : null;
+};
+const diff = (a, b) => (a === undefined || b === undefined ? "—" : `${a - b > 0 ? "+" : ""}${a - b}`);
+const used = reference.study.fits.filter((f) => f.usable);
+const excluded = reference.study.fits.filter((f) => !f.usable);
+const reasons = [...new Set(excluded.map((f) => `${f.path}: ${f.reason.replace(/\(.*\)/, "").trim()}`))];
+const calibrationText = [
+  "### Calibración contra PageSpeed Insights",
+  "",
+  `PageSpeed Insights (PSI) es el entorno de referencia. El CI frena la CPU con \`multiplicador = k × BenchmarkIndex\` y k sale de medir lo mismo en los dos lados (\`scripts/quality/psi-reference.json\`, medido el ${reference.measuredAt}):`,
+  "",
+  `1. **PSI:** 5 corridas independientes por página sobre el preview (${reference.psi.base}). PSI devuelve el mismo reporte si se pide la misma URL poco después, así que \`scripts/quality/psi.mjs\` intercala páginas, espera 75 s entre pedidos a una URL y descarta reportes repetidos. Lighthouse ${reference.lighthouse.psi} en PSI y ${reference.lighthouse.ci} en el CI.`,
+  `2. **CI:** las mismas páginas con multiplicadores fijos (${[...new Set(used.flatMap((f) => f.range ?? []))].join("–")}×) en ${reference.study.replicas.length} máquinas de GitHub, con BenchmarkIndex ${span(reference.study.replicas.map((r) => Math.round(r.benchmarkIndex)))} (workflow \`lighthouse-calibration.yml\`, corrida ${reference.study.workflowRun}).`,
+  `3. **Ajuste:** por máquina y página, una recta puntaje = a + b × multiplicador; se despeja el multiplicador que da la mediana de PSI y k es la mediana de multiplicador / BenchmarkIndex. Se usan ${used.length} de ${reference.study.fits.length} ajustes; quedan fuera los que no son confiables: R² < ${reference.study.filters.minR2}, multiplicador no positivo o fuera del rango medido, páginas en 100 en PSI (no informan) y páginas que pierden menos de ${reference.study.filters.minCpuSlopePointsPerX} punto por 1× (no dependen de la CPU).`,
+  "",
+  `**Resultado:** k = ${reference.k}. En las máquinas del estudio eso da ${span(reference.study.replicas.map((r) => r.multiplierAtK))}×. Con k, las rectas predicen el puntaje de PSI con un error mediano de ${reference.study.medianAbsError} puntos (máximo ${reference.study.maxAbsError}).`,
+  "",
+  `Fuera del ajuste: ${reasons.join("; ")}.`,
+  "",
+  "Comparación con la corrida completa del CI (mediana del CI; mediana y corridas de PSI):",
+  "",
+  "| Página | Móvil CI | Móvil PSI | Diferencia | Escritorio CI | Escritorio PSI | Diferencia |",
+  "|---|---|---|---|---|---|---|",
+  ...psiPaths.map((path) => {
+    const [m, d] = [psiCell("mobile", path), psiCell("desktop", path)];
+    const [cm, cd] = [ciMedian("mobile", path), d ? ciMedian("desktop", path) : undefined];
+    return `| \`${path}\` | ${cm} | ${m ? `${m.median} (${m.runs.join(", ")})` : "—"} | ${diff(cm, m?.median)} | ${d ? cd : "—"} | ${d ? `${d.median} (${d.runs.join(", ")})` : "—"} | ${d ? diff(cd, d.median) : "—"} |`;
+  }),
+].join("\n");
+
 const replace = (text, tag, body) => {
   const re = new RegExp(`<!-- ${tag}:START -->[\\s\\S]*<!-- ${tag}:END -->`);
   if (!re.test(text)) throw new Error(`Falta el marcador ${tag} en el README`);
@@ -98,5 +135,6 @@ let readme = readFileSync(readmePath, "utf8");
 readme = replace(readme, "LIGHTHOUSE", lhTable);
 readme = replace(readme, "LOADTIMES", timesTable);
 readme = replace(readme, "BUNDLE", bundleTable);
+readme = replace(readme, "CALIBRATION", calibrationText);
 writeFileSync(readmePath, readme);
 console.log(`ok  README actualizado con Lighthouse (${measurements.length} corrida(s) de CI), tiempos de carga y bundle`);
