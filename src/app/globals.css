@@ -169,8 +169,9 @@ body {
   background: linear-gradient(105deg, transparent 38%, var(--glare) 50%, transparent 62%);
   transform: translateX(-70%);
 }
+/* Se activa cuando la página terminó de cargar (data-glare="on" desde badge-card): no compite con la carga. */
 @supports (animation-timeline: scroll()) {
-  .badge-glare {
+  [data-glare="on"] .badge-glare {
     animation: badge-glare linear both;
     animation-timeline: scroll(root);
     animation-range: 0 90vh;

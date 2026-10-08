@@ -65,6 +65,21 @@ test.describe("credencial del hero", () => {
     expect(focusedHidden).toBe(false);
   });
 
+  test("el reflejo se enciende cuando la página ya cargó y se mueve con el scroll", async ({ page, browserName }) => {
+    test.skip(browserName !== "chromium", "animation-timeline solo en Chromium");
+    await page.goto("/es");
+    await expect(page.locator("[data-glare=on]")).toHaveCount(1, { timeout: 15_000 });
+    const glare = page.locator(".badge-glare").first();
+    const at = async (y: number) => {
+      await page.evaluate((v) => window.scrollTo(0, v), y);
+      await page.waitForTimeout(200);
+      return glare.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41);
+    };
+    const top = await at(0);
+    const lower = await at(400);
+    expect(lower).toBeGreaterThan(top);
+  });
+
   test("con prefers-reduced-motion no hay balanceo ni giro animado", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/es");

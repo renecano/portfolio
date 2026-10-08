@@ -13,6 +13,7 @@ const MAX_TILT = 9;
  */
 export function BadgeCard({ front, back, labels }: { front: ReactNode; back: ReactNode; labels: BadgeLabels }) {
   const [flipped, setFlipped] = useState(false);
+  const [glare, setGlare] = useState(false);
   const tiltRef = useRef<HTMLDivElement | null>(null);
   const motionOk = useRef(false);
   const cardId = useId();
@@ -23,6 +24,22 @@ export function BadgeCard({ front, back, labels }: { front: ReactNode; back: Rea
     sync();
     mq.addEventListener("change", sync);
     return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  // El reflejo ligado al scroll se enciende cuando la página ya cargó y el navegador está libre.
+  useEffect(() => {
+    let idle = 0;
+    const start = () => {
+      // Safari no tiene requestIdleCallback: ahí basta un retraso corto.
+      idle = typeof window.requestIdleCallback === "function" ? window.requestIdleCallback(() => setGlare(true), { timeout: 3000 }) : window.setTimeout(() => setGlare(true), 1500);
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      window.removeEventListener("load", start);
+      if (typeof window.cancelIdleCallback === "function") window.cancelIdleCallback(idle);
+      clearTimeout(idle);
+    };
   }, []);
 
   function onMove(e: PointerEvent<HTMLDivElement>) {
@@ -47,7 +64,7 @@ export function BadgeCard({ front, back, labels }: { front: ReactNode; back: Rea
   }
 
   return (
-    <div className="flex flex-col items-center gap-4">
+    <div className="flex flex-col items-center gap-4" data-glare={glare ? "on" : "off"}>
       <div ref={tiltRef} className="badge-tilt w-full" onPointerMove={onMove} onPointerLeave={onLeave}>
         <div id={cardId} role="group" aria-label={labels.label} className="badge-card" data-flipped={flipped}>
           <div className="badge-face h-full" inert={flipped} aria-hidden={flipped || undefined}>
