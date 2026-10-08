@@ -51,6 +51,10 @@ jobs:
   gitleaks:
     name: Escaneo de secretos (gitleaks, historial completo)
     runs-on: ubuntu-latest
+    # En un PR, la acción lee la lista de commits del PR.
+    permissions:
+      contents: read
+      pull-requests: read
     steps:
       - uses: actions/checkout@v4
         with:
