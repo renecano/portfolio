@@ -25,6 +25,12 @@ export function linearFit(points) {
   return { a, b, r2: ssTot === 0 ? 1 : 1 - ssRes / ssTot };
 }
 
+// Filtros de confiabilidad de cada ajuste.
+export const MIN_R2 = 0.8;
+// Una página depende de la CPU si pierde al menos este puntaje por cada 1× de freno (mediana entre
+// máquinas). Si no, su puntaje lo decide otra cosa (p. ej. una imagen en el LCP) y no sirve para k.
+export const MIN_CPU_SLOPE = 1;
+
 /**
  * @param replicas [{ replica, benchmarkIndex, pages: { path: [[multiplicador, mediana], …] } }]
  * @param psi { path: mediana de rendimiento en PSI }
@@ -34,20 +40,33 @@ export function fitK(replicas, psi) {
   for (const r of replicas) {
     for (const [path, points] of Object.entries(r.pages)) {
       if (!(path in psi)) continue;
+      const base = { replica: r.replica, path, benchmarkIndex: r.benchmarkIndex };
       if (psi[path] >= 100) {
         // Con PSI en 100 cualquier freno suave también da 100: no dice qué multiplicador corresponde.
-        fits.push({ replica: r.replica, path, benchmarkIndex: r.benchmarkIndex, usable: false, reason: "PSI en 100: saturado" });
+        fits.push({ ...base, usable: false, reason: "PSI en 100: saturado" });
         continue;
       }
       const { a, b, r2 } = linearFit(points);
-      if (!(b < 0)) {
-        fits.push({ replica: r.replica, path, benchmarkIndex: r.benchmarkIndex, usable: false, reason: "el puntaje no baja con el multiplicador", r2 });
-        continue;
-      }
-      const mStar = (psi[path] - a) / b;
       const ms = points.map(([m]) => m);
-      fits.push({ replica: r.replica, path, benchmarkIndex: r.benchmarkIndex, usable: true, a, b, r2, mStar, extrapolated: mStar < Math.min(...ms) || mStar > Math.max(...ms), k: mStar / r.benchmarkIndex });
+      const mStar = b < 0 ? (psi[path] - a) / b : null;
+      fits.push({ ...base, a, b, r2, mStar, k: mStar && mStar / r.benchmarkIndex, usable: true, range: [Math.min(...ms), Math.max(...ms)] });
     }
+  }
+  // Páginas que no dependen de la CPU: fuera, en todas las máquinas.
+  const slopes = {};
+  for (const f of fits.filter((f) => f.b !== undefined)) (slopes[f.path] ??= []).push(f.b);
+  const cpuInsensitive = Object.entries(slopes).filter(([, bs]) => -median(bs) < MIN_CPU_SLOPE).map(([p]) => p);
+  for (const f of fits.filter((f) => f.usable)) {
+    const reason = cpuInsensitive.includes(f.path)
+      ? `no depende de la CPU (pierde ${(-median(slopes[f.path])).toFixed(1)} puntos por 1×; mínimo ${MIN_CPU_SLOPE})`
+      : !(f.mStar > 0)
+        ? "el multiplicador despejado no es positivo"
+        : f.r2 < MIN_R2
+          ? `ajuste poco confiable (R² ${f.r2.toFixed(2)} < ${MIN_R2})`
+          : f.mStar < f.range[0] || f.mStar > f.range[1]
+            ? `fuera del rango medido (${f.mStar.toFixed(2)}× fuera de ${f.range[0]}–${f.range[1]}×)`
+            : null;
+    if (reason) Object.assign(f, { usable: false, reason });
   }
   const usable = fits.filter((f) => f.usable);
   if (!usable.length) throw new Error("Ningún ajuste utilizable: revisa el estudio.");
@@ -57,7 +76,7 @@ export function fitK(replicas, psi) {
     f.predictedAtK = f.a + f.b * k * f.benchmarkIndex;
     f.errorVsPsi = f.predictedAtK - psi[f.path];
   }
-  return { k, fits, medianAbsError: median(usable.map((f) => Math.abs(f.errorVsPsi))), maxAbsError: Math.max(...usable.map((f) => Math.abs(f.errorVsPsi))) };
+  return { k, fits, cpuInsensitive, medianAbsError: median(usable.map((f) => Math.abs(f.errorVsPsi))), maxAbsError: Math.max(...usable.map((f) => Math.abs(f.errorVsPsi))) };
 }
 
 /** Lee la carpeta del estudio: <réplica>/m<multiplicador>/results.json. */
@@ -106,12 +125,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     study: {
       workflowRun: runId ?? null,
       replicas: replicas.map((r) => ({ replica: r.replica, benchmarkIndex: r.benchmarkIndex, multiplierAtK: round(fit.k * r.benchmarkIndex, 1) })),
-      fits: fit.fits.map((f) => ({ ...f, a: f.a && round(f.a), b: f.b && round(f.b), r2: round(f.r2), mStar: f.mStar && round(f.mStar), k: f.k && round(f.k, 6), predictedAtK: f.predictedAtK && round(f.predictedAtK, 1), errorVsPsi: f.errorVsPsi && round(f.errorVsPsi, 1) })),
+      filters: { minR2: MIN_R2, minCpuSlopePointsPerX: MIN_CPU_SLOPE, excludedPages: fit.cpuInsensitive },
+      fits: fit.fits.map((f) => ({ ...f, a: f.a && round(f.a), b: f.b && round(f.b), r2: f.r2 === undefined ? undefined : round(f.r2), mStar: f.mStar && round(f.mStar), k: f.k && round(f.k, 6), predictedAtK: f.predictedAtK && round(f.predictedAtK, 1), errorVsPsi: f.errorVsPsi && round(f.errorVsPsi, 1) })),
       medianAbsError: round(fit.medianAbsError, 1),
       maxAbsError: round(fit.maxAbsError, 1),
     },
   };
   writeFileSync(resolve(outFile), JSON.stringify(reference, null, 2) + "\n");
-  console.log(`k = ${reference.k} · error mediano frente a PSI ${reference.study.medianAbsError} puntos (máx. ${reference.study.maxAbsError})`);
+  console.log(`k = ${reference.k} · ${fit.fits.filter((f) => f.usable).length} de ${fit.fits.length} ajustes utilizables · error mediano frente a PSI ${reference.study.medianAbsError} puntos (máx. ${reference.study.maxAbsError})`);
+  for (const f of fit.fits.filter((f) => !f.usable)) console.log(`  fuera: ${f.replica} ${f.path}: ${f.reason}`);
   for (const r of reference.study.replicas) console.log(`  máquina ${r.replica}: BenchmarkIndex ${r.benchmarkIndex} → ${r.multiplierAtK}×`);
 }

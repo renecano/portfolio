@@ -51,7 +51,7 @@ describe("ajuste de k", () => {
   });
 
   it("dos máquinas con distinto BenchmarkIndex: k es la mediana y se reporta el error", () => {
-    const pages = (shift) => ({ "/en": [3, 4, 5, 6].map((m) => [m, 110 - 4 * (m - shift)]) });
+    const pages = (shift) => ({ "/en": [3, 4, 5, 6, 7, 8, 9].map((m) => [m, 110 - 4 * (m - shift)]) });
     const out = fitK(
       [
         { replica: "lenta", benchmarkIndex: 2000, pages: pages(0) },
@@ -63,13 +63,34 @@ describe("ajuste de k", () => {
     assert.equal(out.k, 0.002);
   });
 
-  it("ignora una página cuyo puntaje no baja con el multiplicador", () => {
+  it("deja fuera una página que no depende de la CPU (como Helada), en todas las máquinas", () => {
+    const flat = [[1.5, 98], [2, 97], [3, 98], [4, 97]];
+    const line = [1.5, 2, 3, 4].map((m) => [m, 104 - 4 * m]);
     const out = fitK(
-      [{ replica: "a", benchmarkIndex: 2000, pages: { "/es": [[3, 99], [4, 99], [5, 99], [6, 99]], "/en": [3, 4, 5, 6].map((m) => [m, 110 - 4 * m]) } }],
-      { "/es": 99, "/en": 94 },
+      [
+        { replica: "a", benchmarkIndex: 2000, pages: { "/helada": flat, "/en": line } },
+        { replica: "b", benchmarkIndex: 2000, pages: { "/helada": flat, "/en": line } },
+      ],
+      { "/helada": 95, "/en": 94 },
     );
-    assert.equal(out.fits.find((f) => f.path === "/es").usable, false);
-    assert.equal(out.k, 0.002);
+    assert.deepEqual(out.cpuInsensitive, ["/helada"]);
+    assert.ok(out.fits.filter((f) => f.path === "/helada").every((f) => !f.usable && /no depende de la CPU/.test(f.reason)));
+    assert.equal(out.k, 2.5 / 2000);
+  });
+
+  it("descarta multiplicadores no positivos, R² bajo y extrapolaciones", () => {
+    const pages = {
+      "/neg": [1.5, 2, 3, 4].map((m) => [m, 90 - 4 * m]), // PSI 99 → m* negativo
+      "/ruido": [[1.5, 99], [2, 92], [3, 98], [4, 90]], // R² bajo
+      "/fuera": [1.5, 2, 3, 4].map((m) => [m, 110 - 4 * m]), // PSI 92 → m* = 4.5, fuera de 1.5–4
+      "/ok": [1.5, 2, 3, 4].map((m) => [m, 104 - 4 * m]),
+    };
+    const out = fitK([{ replica: "a", benchmarkIndex: 2000, pages }], { "/neg": 99, "/ruido": 95, "/fuera": 92, "/ok": 94 });
+    const reason = (p) => out.fits.find((f) => f.path === p).reason;
+    assert.match(reason("/neg"), /no es positivo/);
+    assert.match(reason("/ruido"), /poco confiable/);
+    assert.match(reason("/fuera"), /fuera del rango/);
+    assert.equal(out.k, 2.5 / 2000);
   });
 
   it("una página con PSI en 100 no entra al ajuste (saturada)", () => {

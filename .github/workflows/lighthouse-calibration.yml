@@ -14,8 +14,11 @@ permissions:
   contents: read
 
 env:
-  STUDY_PAGES: /es,/en,/es/como-funciona-el-chat,/es/proyectos/helada,/en/projects/livhire
-  STUDY_MULTIPLIERS: "3 4 5 6"
+  # Páginas con mediana de PSI por debajo de 100 (en 100 no informan). Helada queda para que el
+  # filtro de dependencia de CPU la descarte con datos.
+  STUDY_PAGES: /es,/en,/en/projects/livhire,/es/proyectos/helada
+  # Cubre el multiplicador que corresponde a PSI en las máquinas de GitHub (el estudio con 3–6× mostró que es < 3×).
+  STUDY_MULTIPLIERS: "1.5 2 2.5 3 4"
 
 jobs:
   build:
