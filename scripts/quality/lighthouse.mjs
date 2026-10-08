@@ -125,6 +125,11 @@ try {
         fcp: median(runs.map((r) => r.audits["first-contentful-paint"].numericValue)),
         si: median(runs.map((r) => r.audits["speed-index"].numericValue)),
       };
+      // Diagnóstico: qué elemento fue el LCP y cuándo se pintó de verdad (sin simulación).
+      const mid = runs.toSorted((a, b) => a.audits["largest-contentful-paint"].numericValue - b.audits["largest-contentful-paint"].numericValue)[Math.floor(runs.length / 2)];
+      const lcpNode = (mid.audits["lcp-breakdown-insight"]?.details?.items ?? []).find((i) => i.type === "node");
+      const observed = mid.audits.metrics?.details?.items?.[0] ?? {};
+      const diagnostics = { lcpElement: lcpNode?.nodeLabel?.slice(0, 80) ?? null, lcpSelector: lcpNode?.selector ?? null, observedFcp: observed.observedFirstContentfulPaint, observedLcp: observed.observedLargestContentfulPaint };
       const failing = runs.at(-1);
       const issues = CATEGORIES.flatMap((c) =>
         failing.categories[c].auditRefs
@@ -132,7 +137,7 @@ try {
           .filter((a) => a.score !== null && a.score < 1 && a.scoreDisplayMode !== "informative" && a.scoreDisplayMode !== "manual")
           .map((a) => `${c}: ${a.id}`),
       );
-      results.push({ formFactor, path, scores, metrics, issues });
+      results.push({ formFactor, path, scores, metrics, issues, diagnostics });
       console.log(`${formFactor.padEnd(7)} ${path.padEnd(28)} ${CATEGORIES.map((c) => `${c.slice(0, 4)} ${scores[c]}`).join("  ")}`);
     }
   }
