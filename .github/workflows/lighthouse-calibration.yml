@@ -1,0 +1,79 @@
+name: Estudio de calibración de Lighthouse
+
+# Mide las mismas páginas con varios multiplicadores de CPU fijos en varias máquinas de GitHub,
+# cada una con su BenchmarkIndex. scripts/quality/calibration-fit.mjs cruza esto con las medianas
+# de PageSpeed Insights y calcula k (multiplicador = k × BenchmarkIndex) para el CI.
+# Se corre a mano o al subir una rama calibration-study/*; el resultado queda en
+# scripts/quality/psi-reference.json con su evidencia.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["calibration-study/**"]
+
+permissions:
+  contents: read
+
+env:
+  STUDY_PAGES: /es,/en,/es/como-funciona-el-chat,/es/proyectos/helada,/en/projects/livhire
+  STUDY_MULTIPLIERS: "3 4 5 6"
+
+jobs:
+  build:
+    name: Build de medición
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run quality:lighthouse
+        env:
+          LH_BUILD_ONLY: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-build
+          path: |
+            .next-lighthouse
+            !.next-lighthouse/cache
+          include-hidden-files: true
+          retention-days: 1
+
+  study:
+    # Cada réplica cae en una máquina distinta: así se ve cómo cambia el multiplicador correcto con el BenchmarkIndex.
+    name: Máquina ${{ matrix.replica }}
+    runs-on: ubuntu-latest
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        replica: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - uses: browser-actions/setup-chrome@v1
+      - uses: actions/download-artifact@v4
+        with:
+          name: lighthouse-build
+          path: .next-lighthouse
+      - name: Medir con cada multiplicador
+        run: |
+          for m in $STUDY_MULTIPLIERS; do
+            # Por debajo de 95 el script sale con 1: aquí solo interesa el número.
+            LH_CPU_MULTIPLIER=$m LH_OUT=study/m$m LH_GROUP=replica-${{ matrix.replica }} npm run quality:lighthouse || true
+          done
+        env:
+          LH_SKIP_BUILD: 1
+          LH_PAGES: ${{ env.STUDY_PAGES }}
+          LH_RUNS: 5
+          LH_RUNS_DESKTOP: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: study-${{ matrix.replica }}
+          path: study
+          retention-days: 30

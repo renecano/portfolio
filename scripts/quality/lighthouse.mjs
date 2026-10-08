@@ -131,7 +131,8 @@ try {
   console.log(`BenchmarkIndex ${benchmarkIndex} (muestras ${samples.join(", ")}) → multiplicador de CPU ${calibration.multiplier}× ${fixed ? "(fijo por LH_CPU_MULTIPLIER)" : "(calibrado)"}`);
   const configs = { mobile: mobileConfig(calibration.multiplier), desktop: desktopConfig };
 
-  for (const formFactor of ["mobile", "desktop"]) {
+  // LH_RUNS_DESKTOP=0 (o LH_RUNS=0) omite ese dispositivo; lo usa el estudio de calibración.
+  for (const formFactor of ["mobile", "desktop"].filter((ff) => RUNS[ff] > 0)) {
     for (const path of PAGES) {
       const runs = [];
       for (let i = 0; i < RUNS[formFactor]; i++) {
