@@ -38,7 +38,7 @@ Con el chat real, copia [`.env.example`](.env.example) a `.env.local` y llena la
 | `npm test` | Unitarias e integración (Vitest): utilidades, contenido, i18n, proveedores, límites, gasto y rutas del chat con mocks |
 | `npm run content:test` | Validación del contenido: paridad ES/EN, respaldo de cada número, privacidad, imágenes, documentos generados al día |
 | `npm run test:e2e` | Playwright + axe en escritorio y móvil sobre el build de producción (levanta un servidor sin llaves y otro con `AI_MOCK`) |
-| `npm run quality:lighthouse` | Lighthouse en móvil y escritorio, ambos idiomas; falla si alguna categoría queda debajo de 95 |
+| `npm run quality:lighthouse` | Lighthouse en móvil y escritorio, ambos idiomas: mediana de 5 corridas en móvil y 3 en escritorio, CPU calibrada con el BenchmarkIndex de la máquina; falla si la mediana de alguna categoría queda debajo de 95 |
 | `npm run quality:secrets` | Busca llaves y archivos `.env` en todo lo que versiona git |
 | `npm run quality:bundle` | Revisa que ninguna llave (nombre o valor) llegue al JavaScript, HTML o RSC del cliente |
 | `npm run quality:bundle-size` · `npm run quality:report` | Mide el bundle y vuelca las mediciones (Lighthouse, tiempos, bundle) en este README |
@@ -127,7 +127,7 @@ src/
   instrumentation.ts     Impide arrancar con AI_MOCK en producción
   proxy.ts               Detección de idioma y redirecciones (next-intl)
 e2e/                     Playwright: navegación, casos, certificaciones, CV, chat, credencial, a11y, SEO
-tests/                   node:test: contenido, base de conocimiento, secretos, foto
+tests/                   node:test: contenido, base de conocimiento, secretos, foto, método de Lighthouse
 scripts/                 Contenido, certificados, CV, foto, Lighthouse, bundle, links, secretos
 public/                  Certificados WebP, diagramas SVG, capturas, CV, foto de perfil, marca (public/brand)
 docs/brand/              Guía de uso de la marca personal
@@ -235,19 +235,23 @@ Medido el 2026-10-08 sobre el build de producción (`npm run quality:bundle-size
 
 | Suite | Pruebas | Qué cubre |
 |---|---|---|
-| Contenido (`node:test`) | 61 | Paridad ES/EN, números respaldados, privacidad, imágenes, foto sin metadatos, documentos y base de conocimiento al día, página del chat, detectores de secretos y del bundle |
+| Contenido y herramientas (`node:test`) | 73 | Paridad ES/EN, números respaldados, privacidad, imágenes, foto sin metadatos, documentos y base de conocimiento al día, página del chat, detectores de secretos y del bundle; calibración de CPU de Lighthouse, páginas afectadas por un cambio y unión de resultados |
 | Unitarias e integración (Vitest) | 96 | Utilidades, contenido, i18n (toda clave usada existe en ambos idiomas); proveedores mock; `AI_MOCK` prohibido en producción; 503 sin llaves; solo texto sin ElevenLabs; límite por IP (Upstash, caído o lento, y memoria); mensajes por sesión; largo de entrada; tope diario que apaga la voz; respuesta vacía y API caída |
 | E2E (Playwright + axe) | 324 | En escritorio y móvil, /es y /en: navegación completa, marca y favicon, egreso e inglés en el hero, galerías de capturas, idioma y tema recordados, los 13 casos con imágenes, diagramas y links, certificaciones, descarga del CV, links internos y anclas, credencial, chat sin llaves y con `AI_MOCK` (streaming, voz con micrófono simulado, audio, Web Speech de respaldo, fallos con mensaje claro), axe en todas las páginas, SEO y encabezados de seguridad |
 
 ### CI (GitHub Actions)
 
-En cada push y PR, sin llaves reales (el chat se prueba con `AI_MOCK`):
+En cada push a `main` y en cada PR a `main`, sin llaves reales (el chat se prueba con `AI_MOCK`):
 
 1. Lint, tipos, contenido y unitarias.
 2. gitleaks sobre todo el historial, más el escáner propio de secretos.
 3. Build con llaves «canario» falsas y revisión de que ninguna llegue al cliente; luego las e2e.
 4. Links externos (también cada lunes, aunque el código no cambie).
-5. Lighthouse en las 30 páginas: falla si alguna categoría baja de 95. En runners lentos falla por 1 punto en 1–2 páginas (ver «Límites conocidos»).
+5. Lighthouse, repartido en un trabajo por grupo de páginas (inicio, cada proyecto y la página del chat, cada uno con sus dos idiomas), cada trabajo en su propia máquina y sobre el mismo build:
+   - **Qué páginas:** las 30 en los PR a `main`, cada lunes y a mano; en un push, solo las que el cambio puede afectar. Para eso, `scripts/quality/lighthouse-pages.mjs` sigue los imports desde cada ruta; la documentación y las pruebas no disparan nada, y lo que no sabe clasificar mide todo.
+   - **Cómo:** mediana de 5 corridas en móvil y 3 en escritorio por página; el umbral de 95 se aplica a la mediana.
+   - **CPU calibrada:** cada trabajo mide el BenchmarkIndex de su máquina (3 muestras) y calcula el freno de CPU con la fórmula de la [calculadora oficial de Lighthouse](https://lighthouse-cpu-throttling-calculator.vercel.app/), como recomienda su [documentación](https://github.com/GoogleChrome/lighthouse/blob/main/docs/throttling.md). Así el móvil emulado es el mismo aunque GitHub asigne una máquina más rápida o más lenta. El multiplicador que Lighthouse aplicó queda registrado en cada medición.
+   - Un último trabajo une los resultados en el artefacto `lighthouse`; `npm run quality:report` lo vuelca en este README.
 
 ## Costo estimado del chat
 
@@ -311,7 +315,7 @@ Con el tope diario por defecto (3 USD para la voz y 6 USD en total), un día alc
   - el costo por conversación;
   - la tasa de aciertos de la caché;
   - la calidad de las respuestas, incluidos intentos de inyección de instrucciones.
-- **Rendimiento móvil al borde del umbral en máquinas de CI lentas:** el puntaje depende de la máquina que asigna GitHub. Con un runner rápido (TBT ~25 ms) las 30 páginas dan 95–99 (promedio 98); con uno lento (TBT ~120 ms) el inicio y una página de texto quedan en 94 y el job falla. Esto pasaba igual antes de los efectos visuales. La causa es que Lighthouse aplica siempre «CPU 4× más lenta» sobre la CPU que le toque; su documentación recomienda calibrar ese multiplicador con el BenchmarkIndex de la máquina, que ahora se guarda en cada medición. Calibrarlo es una decisión pendiente de René.
+- **Lighthouse depende de la máquina que lo mide:** antes se usaba siempre «CPU 4× más lenta», sin importar la máquina. Con eso, el puntaje móvil cambiaba según el runner que asignara GitHub: con uno rápido, las 30 páginas daban 95–99; con uno lento, el inicio y una página de texto quedaban en 94. Ahora el freno se calibra por máquina (ver CI). Los runners de GitHub midieron un BenchmarkIndex de ~2340, que según la calculadora pide ~7.5×, no 4×: el móvil emulado ahora es más lento y más fiel que antes, y los puntajes de este README reflejan esa medición más estricta. La calibración también es una medición con ruido; por eso se toman 3 muestras y se avisa si el índice cambia más de 15 % mientras se mide.
 - **CSP con `'unsafe-inline'` en scripts:** el sitio es estático y no hay nonce por petición; Next y next-themes inyectan scripts inline.
 - **Precios del tope de gasto fijos en el código:** si un proveedor cambia sus precios, hay que actualizarlos. Si un stream se corta antes de terminar, se cobra el peor caso reservado.
 - **Sin Upstash:** los límites y el gasto se cuentan en memoria por instancia. En producción eso apaga la voz.
