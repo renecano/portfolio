@@ -103,16 +103,61 @@ export function readStudy(dir) {
   return replicas;
 }
 
+/**
+ * Tabla del estudio: mediana del CI entre máquinas para cada página y multiplicador, su diferencia
+ * con PSI y los multiplicadores con los que todas las páginas quedan a ±maxDiff de PSI.
+ */
+export function measuredRange(replicas, psi, maxDiff = 3) {
+  const table = {};
+  for (const r of replicas) {
+    for (const [path, points] of Object.entries(r.pages)) {
+      if (!(path in psi)) continue;
+      for (const [m, score] of points) ((table[path] ??= { psi: psi[path], runs: {} }).runs[m] ??= []).push(score);
+    }
+  }
+  const multipliers = [...new Set(Object.values(table).flatMap((t) => Object.keys(t.runs).map(Number)))].sort((a, b) => a - b);
+  for (const t of Object.values(table)) {
+    // Lista en orden de multiplicador (un objeto pondría primero las claves enteras).
+    t.byMultiplier = multipliers.filter((m) => t.runs[m]).map((m) => ({ multiplier: m, ci: median(t.runs[m]), diff: median(t.runs[m]) - t.psi }));
+  }
+  const diffAt = (t, m) => t.byMultiplier.find((x) => x.multiplier === m)?.diff;
+  const within = multipliers.filter((m) => Object.values(table).every((t) => diffAt(t, m) !== undefined && Math.abs(diffAt(t, m)) <= maxDiff));
+  return { table, multipliers, within, maxDiff };
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const [studyDir, psiFile, outFile, runId] = process.argv.slice(2);
+  // Uso: … <estudio> <psi móvil.json> <salida.json> [id de la corrida] [--k valor]
+  // Con --k (o si ningún ajuste pasa los filtros) se usa el modo «rango medido»: k se elige dentro
+  // de los multiplicadores con los que todas las páginas quedan a ±3 de PSI, y se valida aquí.
+  const args = process.argv.slice(2);
+  const kArg = args.includes("--k") ? Number(args[args.indexOf("--k") + 1]) : null;
+  const [studyDir, psiFile, outFile, runId] = args.filter((a, i) => a !== "--k" && args[i - 1] !== "--k");
   const psiData = JSON.parse(readFileSync(resolve(psiFile), "utf8"));
   const psi = Object.fromEntries(psiData.results.map((r) => [r.path, r.median.performance]));
   const replicas = readStudy(resolve(studyDir));
-  const fit = fitK(replicas, psi);
-  const ciVersion = JSON.parse(readFileSync(resolve(import.meta.dirname, "..", "..", "node_modules", "lighthouse", "package.json"), "utf8")).version;
+  const range = measuredRange(replicas, psi);
+  let fit = null;
+  try {
+    fit = fitK(replicas, psi);
+  } catch {
+    // ningún ajuste confiable: queda el rango medido
+  }
   const round = (n, d = 2) => Math.round(n * 10 ** d) / 10 ** d;
+  const typicalBi = median(replicas.map((r) => r.benchmarkIndex));
+  let method, k;
+  if (kArg === null && fit) [method, k] = ["fit", fit.k];
+  else {
+    if (!(kArg > 0)) throw new Error("Ningún ajuste pasa los filtros: elige k dentro del rango medido con --k.");
+    if (!range.within.length) throw new Error("Con ningún multiplicador medido el CI queda a ±3 de PSI en todas las páginas.");
+    const atTypical = kArg * typicalBi;
+    const [lo, hi] = [Math.min(...range.within), Math.max(...range.within)];
+    if (atTypical < lo || atTypical > hi) throw new Error(`k = ${kArg} da ${atTypical.toFixed(2)}× con BenchmarkIndex ${typicalBi}, fuera del rango medido ${lo}–${hi}×.`);
+    [method, k] = ["measured-range", kArg];
+  }
+  const ciVersion = JSON.parse(readFileSync(resolve(import.meta.dirname, "..", "..", "node_modules", "lighthouse", "package.json"), "utf8")).version;
   const reference = {
-    k: round(fit.k, 6),
+    k: round(k, 6),
+    method,
     formula: "cpuSlowdownMultiplier = k × BenchmarkIndex de la máquina (redondeado a 0.1)",
     measuredAt: new Date().toISOString().slice(0, 10),
     lighthouse: { ci: ciVersion, psi: psiData.results[0].runs[0].lighthouseVersion },
@@ -120,19 +165,22 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       base: psiData.base,
       measuredAt: psiData.measuredAt,
       strategy: psiData.strategy,
-      pages: Object.fromEntries(psiData.results.map((r) => [r.path, { median: r.median.performance, runs: r.runs.map((x) => x.scores.performance), medianTbt: Math.round(r.median.tbt), benchmarkIndex: r.median.benchmarkIndex, cpuSlowdownMultiplier: r.runs[0].cpuSlowdownMultiplier }])),
+      pages: Object.fromEntries(psiData.results.map((r) => [r.path, { median: r.median.performance, runs: r.runs.map((x) => x.scores.performance), medianTbt: Math.round(r.median.tbt), benchmarkIndex: r.median.benchmarkIndex }])),
     },
     study: {
       workflowRun: runId ?? null,
-      replicas: replicas.map((r) => ({ replica: r.replica, benchmarkIndex: r.benchmarkIndex, multiplierAtK: round(fit.k * r.benchmarkIndex, 1) })),
-      filters: { minR2: MIN_R2, minCpuSlopePointsPerX: MIN_CPU_SLOPE, excludedPages: fit.cpuInsensitive },
-      fits: fit.fits.map((f) => ({ ...f, a: f.a && round(f.a), b: f.b && round(f.b), r2: f.r2 === undefined ? undefined : round(f.r2), mStar: f.mStar && round(f.mStar), k: f.k && round(f.k, 6), predictedAtK: f.predictedAtK && round(f.predictedAtK, 1), errorVsPsi: f.errorVsPsi && round(f.errorVsPsi, 1) })),
-      medianAbsError: round(fit.medianAbsError, 1),
-      maxAbsError: round(fit.maxAbsError, 1),
+      multipliers: range.multipliers,
+      typicalBenchmarkIndex: typicalBi,
+      replicas: replicas.map((r) => ({ replica: r.replica, benchmarkIndex: r.benchmarkIndex, multiplierAtK: round(k * r.benchmarkIndex, 1) })),
+      maxDiff: range.maxDiff,
+      withinMaxDiff: range.within,
+      table: Object.fromEntries(Object.entries(range.table).map(([p, t]) => [p, { psi: t.psi, byMultiplier: t.byMultiplier }])),
+      fit: fit
+        ? { usable: fit.fits.filter((f) => f.usable).length, of: fit.fits.length, k: round(fit.k, 6), medianAbsError: round(fit.medianAbsError, 1) }
+        : { usable: 0, reason: `ningún ajuste pasa los filtros (R² ≥ ${MIN_R2}, multiplicador positivo y dentro del rango, página que pierde ≥ ${MIN_CPU_SLOPE} punto por 1×)` },
     },
   };
   writeFileSync(resolve(outFile), JSON.stringify(reference, null, 2) + "\n");
-  console.log(`k = ${reference.k} · ${fit.fits.filter((f) => f.usable).length} de ${fit.fits.length} ajustes utilizables · error mediano frente a PSI ${reference.study.medianAbsError} puntos (máx. ${reference.study.maxAbsError})`);
-  for (const f of fit.fits.filter((f) => !f.usable)) console.log(`  fuera: ${f.replica} ${f.path}: ${f.reason}`);
-  for (const r of reference.study.replicas) console.log(`  máquina ${r.replica}: BenchmarkIndex ${r.benchmarkIndex} → ${r.multiplierAtK}×`);
+  console.log(`k = ${reference.k} (${method}) · rango a ±${range.maxDiff} de PSI: ${range.within.join(", ")}× · BenchmarkIndex típico ${typicalBi} → ${round(k * typicalBi, 1)}×`);
+  for (const [p, t] of Object.entries(range.table)) console.log(`  ${p.padEnd(24)} PSI ${t.psi} · ${t.byMultiplier.map((x) => `${x.multiplier}×: ${x.ci} (${x.diff > 0 ? "+" : ""}${x.diff})`).join("  ")}`);
 }

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { fitK, linearFit } from "../scripts/quality/calibration-fit.mjs";
+import { fitK, linearFit, measuredRange } from "../scripts/quality/calibration-fit.mjs";
 import { cpuMultiplierFor, median, readReference } from "../scripts/quality/cpu-calibration.mjs";
 import { mergeShards, renderMarkdown } from "../scripts/quality/lighthouse-merge.mjs";
 import { affectedGroups, groupsForFile, importedBy, pageGroups } from "../scripts/quality/lighthouse-pages.mjs";
@@ -98,6 +98,20 @@ describe("ajuste de k", () => {
     const out = fitK([{ replica: "a", benchmarkIndex: 2000, pages: { "/es": line, "/en": line } }], { "/es": 100, "/en": 94 });
     assert.equal(out.fits.find((f) => f.path === "/es").reason, "PSI en 100: saturado");
     assert.equal(out.k, 0.002);
+  });
+
+  it("rango medido: tabla por multiplicador y los que quedan a ±3 de PSI en todas las páginas", () => {
+    const rep = (bi, es, en) => ({ replica: bi, benchmarkIndex: bi, pages: { "/es": es, "/en": en } });
+    const out = measuredRange(
+      [
+        rep(2300, [[1.5, 97], [3, 97], [4, 94]], [[1.5, 98], [3, 97], [4, 96]]),
+        rep(2350, [[1.5, 96], [3, 97], [4, 95]], [[1.5, 97], [3, 97], [4, 95]]),
+      ],
+      { "/es": 99, "/en": 99 },
+    );
+    assert.deepEqual(out.multipliers, [1.5, 3, 4]);
+    assert.deepEqual(out.table["/es"].byMultiplier.map((x) => x.diff), [-2.5, -2, -4.5]);
+    assert.deepEqual(out.within, [1.5, 3]);
   });
 
   it("linearFit da R² 1 en una recta", () => {

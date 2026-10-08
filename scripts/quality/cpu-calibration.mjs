@@ -2,9 +2,9 @@
 //
 // Lighthouse emula un móvil frenando la CPU de la máquina, así que el mismo multiplicador da
 // resultados distintos en máquinas más rápidas o más lentas. La referencia es PageSpeed Insights
-// (PSI): el CI usa multiplicador = k × BenchmarkIndex, con k medido para que el CI dé lo mismo que
-// PSI en las mismas páginas (scripts/quality/calibration-fit.mjs). k y su evidencia viven en
-// scripts/quality/psi-reference.json.
+// (PSI): el CI usa multiplicador = k × BenchmarkIndex, con k elegido dentro del rango de
+// multiplicadores en que el CI queda a ±3 puntos de PSI en las mismas páginas
+// (scripts/quality/calibration-fit.mjs). k y su evidencia viven en scripts/quality/psi-reference.json.
 //
 // Antes se usó la fórmula de la calculadora oficial de Lighthouse; en las máquinas de GitHub
 // (BenchmarkIndex 2200–4300) daba 6.9–15.8× y el CI quedaba 10–15 puntos por debajo de PSI.

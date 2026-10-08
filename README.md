@@ -236,7 +236,7 @@ Medido el 2026-10-08 sobre el build de producción (`npm run quality:bundle-size
 
 | Suite | Pruebas | Qué cubre |
 |---|---|---|
-| Contenido y herramientas (`node:test`) | 73 | Paridad ES/EN, números respaldados, privacidad, imágenes, foto sin metadatos, documentos y base de conocimiento al día, página del chat, detectores de secretos y del bundle; calibración de CPU de Lighthouse, páginas afectadas por un cambio y unión de resultados |
+| Contenido y herramientas (`node:test`) | 83 | Paridad ES/EN, números respaldados, privacidad, imágenes, foto sin metadatos, documentos y base de conocimiento al día, página del chat, detectores de secretos y del bundle; calibración de CPU de Lighthouse (rango medido contra PageSpeed, filtros del ajuste), páginas afectadas por un cambio, unión de resultados y manejo de la llave de PageSpeed |
 | Unitarias e integración (Vitest) | 96 | Utilidades, contenido, i18n (toda clave usada existe en ambos idiomas); proveedores mock; `AI_MOCK` prohibido en producción; 503 sin llaves; solo texto sin ElevenLabs; límite por IP (Upstash, caído o lento, y memoria); mensajes por sesión; largo de entrada; tope diario que apaga la voz; respuesta vacía y API caída |
 | E2E (Playwright + axe) | 324 | En escritorio y móvil, /es y /en: navegación completa, marca y favicon, egreso e inglés en el hero, galerías de capturas, idioma y tema recordados, los 13 casos con imágenes, diagramas y links, certificaciones, descarga del CV, links internos y anclas, credencial, chat sin llaves y con `AI_MOCK` (streaming, voz con micrófono simulado, audio, Web Speech de respaldo, fallos con mensaje claro), axe en todas las páginas, SEO y encabezados de seguridad |
 
@@ -251,7 +251,7 @@ En cada push a `main` y en cada PR a `main`, sin llaves reales (el chat se prueb
 5. Lighthouse, repartido en un trabajo por grupo de páginas (inicio, cada proyecto y la página del chat, cada uno con sus dos idiomas), cada trabajo en su propia máquina y sobre el mismo build:
    - **Qué páginas:** las 30 en los PR a `main`, cada lunes y a mano; en un push, solo las que el cambio puede afectar. Para eso, `scripts/quality/lighthouse-pages.mjs` sigue los imports desde cada ruta; la documentación y las pruebas no disparan nada, y lo que no sabe clasificar mide todo.
    - **Cómo:** mediana de 5 corridas en móvil y 3 en escritorio por página; el umbral de 95 se aplica a la mediana.
-   - **CPU calibrada contra PageSpeed Insights:** cada trabajo mide el BenchmarkIndex de su máquina (3 muestras) y usa `multiplicador = k × BenchmarkIndex`, con k medido para que el CI dé lo mismo que PageSpeed (ver «Calibración contra PageSpeed Insights»). El multiplicador que Lighthouse aplicó queda registrado en cada medición.
+   - **CPU calibrada contra PageSpeed Insights:** cada trabajo mide el BenchmarkIndex de su máquina (3 muestras) y usa `multiplicador = k × BenchmarkIndex`, con k elegido dentro del rango de multiplicadores en que el CI queda a ±3 puntos de PageSpeed (ver «Calibración contra PageSpeed Insights»). El multiplicador que Lighthouse aplicó queda registrado en cada medición.
    - Un último trabajo une los resultados en el artefacto `lighthouse`; `npm run quality:report` lo vuelca en este README.
    - **Cada lunes y a mano**, un trabajo corre PageSpeed sobre el sitio publicado (variable `PSI_URL` del repo) y avisa si el CI se separa más de 3 puntos o si Google cambia de versión mayor de Lighthouse: es la señal para repetir la calibración.
 
