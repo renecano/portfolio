@@ -48,7 +48,7 @@ const IGNORED = [
   /^content\/README\.md$/,
   /^content\/sources\.json$/,
   /^public\/cv\//,
-  /^scripts\/(?!quality\/(lighthouse|lighthouse-pages|cpu-calibration)\.mjs$)/,
+  /^scripts\/(?!quality\/((lighthouse|lighthouse-pages|cpu-calibration)\.mjs|psi-reference\.json)$)/,
   /^\.github\/(?!workflows\/ci\.yml$)/,
   /^(playwright|vitest)\.config\.ts$/,
   /^eslint\.config\.mjs$/,

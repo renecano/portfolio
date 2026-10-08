@@ -1,0 +1,486 @@
+{
+  "k": 0.001259,
+  "formula": "cpuSlowdownMultiplier = k × BenchmarkIndex de la máquina (redondeado a 0.1)",
+  "measuredAt": "2026-10-08",
+  "lighthouse": {
+    "ci": "13.5.0",
+    "psi": "13.5.0"
+  },
+  "psi": {
+    "base": "https://portfolio-knj2qupxp-renecanof-gmailcoms-projects.vercel.app",
+    "measuredAt": "2026-10-08T18:52:44.871Z",
+    "strategy": "mobile",
+    "pages": {
+      "/es": {
+        "median": 99,
+        "runs": [
+          94,
+          99,
+          100,
+          94,
+          99
+        ],
+        "medianTbt": 34,
+        "benchmarkIndex": 603,
+        "cpuSlowdownMultiplier": null
+      },
+      "/en": {
+        "median": 99,
+        "runs": [
+          99,
+          100,
+          100,
+          94,
+          95
+        ],
+        "medianTbt": 23,
+        "benchmarkIndex": 661,
+        "cpuSlowdownMultiplier": null
+      },
+      "/es/como-funciona-el-chat": {
+        "median": 100,
+        "runs": [
+          100,
+          100,
+          100,
+          97,
+          96
+        ],
+        "medianTbt": 13,
+        "benchmarkIndex": 682,
+        "cpuSlowdownMultiplier": null
+      },
+      "/es/proyectos/helada": {
+        "median": 95,
+        "runs": [
+          95,
+          95,
+          95,
+          96,
+          95
+        ],
+        "medianTbt": 5,
+        "benchmarkIndex": 1054,
+        "cpuSlowdownMultiplier": null
+      },
+      "/en/projects/livhire": {
+        "median": 98,
+        "runs": [
+          98,
+          100,
+          99,
+          96,
+          96
+        ],
+        "medianTbt": 25,
+        "benchmarkIndex": 503,
+        "cpuSlowdownMultiplier": null
+      }
+    }
+  },
+  "study": {
+    "workflowRun": "37825628700",
+    "replicas": [
+      {
+        "replica": "study-1",
+        "benchmarkIndex": 2358.5,
+        "multiplierAtK": 3
+      },
+      {
+        "replica": "study-2",
+        "benchmarkIndex": 2236.5,
+        "multiplierAtK": 2.8
+      },
+      {
+        "replica": "study-3",
+        "benchmarkIndex": 4234.5,
+        "multiplierAtK": 5.3
+      },
+      {
+        "replica": "study-4",
+        "benchmarkIndex": 2323.5,
+        "multiplierAtK": 2.9
+      },
+      {
+        "replica": "study-5",
+        "benchmarkIndex": 4001.5,
+        "multiplierAtK": 5
+      },
+      {
+        "replica": "study-6",
+        "benchmarkIndex": 2333,
+        "multiplierAtK": 2.9
+      }
+    ],
+    "fits": [
+      {
+        "replica": "study-1",
+        "path": "/es",
+        "benchmarkIndex": 2358.5,
+        "usable": true,
+        "a": 106,
+        "b": -3,
+        "r2": 0.92,
+        "mStar": 2.33,
+        "extrapolated": true,
+        "k": 0.000989,
+        "predictedAtK": 97.1,
+        "errorVsPsi": -1.9
+      },
+      {
+        "replica": "study-1",
+        "path": "/en",
+        "benchmarkIndex": 2358.5,
+        "usable": true,
+        "a": 105.2,
+        "b": -2.6,
+        "r2": 0.97,
+        "mStar": 2.38,
+        "extrapolated": true,
+        "k": 0.001011,
+        "predictedAtK": 97.5,
+        "errorVsPsi": -1.5
+      },
+      {
+        "replica": "study-1",
+        "path": "/es/como-funciona-el-chat",
+        "benchmarkIndex": 2358.5,
+        "usable": false,
+        "reason": "PSI en 100: saturado",
+        "r2": null
+      },
+      {
+        "replica": "study-1",
+        "path": "/es/proyectos/helada",
+        "benchmarkIndex": 2358.5,
+        "usable": true,
+        "a": 102.4,
+        "b": -1.2,
+        "r2": 0.6,
+        "mStar": 6.17,
+        "extrapolated": true,
+        "k": 0.002615,
+        "predictedAtK": 98.8,
+        "errorVsPsi": 3.8
+      },
+      {
+        "replica": "study-1",
+        "path": "/en/projects/livhire",
+        "benchmarkIndex": 2358.5,
+        "usable": true,
+        "a": 102,
+        "b": -1,
+        "r2": 1,
+        "mStar": 4,
+        "extrapolated": false,
+        "k": 0.001696,
+        "predictedAtK": 99,
+        "errorVsPsi": 1
+      },
+      {
+        "replica": "study-2",
+        "path": "/es",
+        "benchmarkIndex": 2236.5,
+        "usable": true,
+        "a": 103.5,
+        "b": -2.5,
+        "r2": 0.9,
+        "mStar": 1.8,
+        "extrapolated": true,
+        "k": 0.000805,
+        "predictedAtK": 96.5,
+        "errorVsPsi": -2.5
+      },
+      {
+        "replica": "study-2",
+        "path": "/en",
+        "benchmarkIndex": 2236.5,
+        "usable": true,
+        "a": 105.5,
+        "b": -3,
+        "r2": 0.98,
+        "mStar": 2.17,
+        "extrapolated": true,
+        "k": 0.000969,
+        "predictedAtK": 97,
+        "errorVsPsi": -2
+      },
+      {
+        "replica": "study-2",
+        "path": "/es/como-funciona-el-chat",
+        "benchmarkIndex": 2236.5,
+        "usable": false,
+        "reason": "PSI en 100: saturado",
+        "r2": null
+      },
+      {
+        "replica": "study-2",
+        "path": "/es/proyectos/helada",
+        "benchmarkIndex": 2236.5,
+        "usable": true,
+        "a": 101.7,
+        "b": -1.1,
+        "r2": 0.9,
+        "mStar": 6.09,
+        "extrapolated": true,
+        "k": 0.002723,
+        "predictedAtK": 98.6,
+        "errorVsPsi": 3.6
+      },
+      {
+        "replica": "study-2",
+        "path": "/en/projects/livhire",
+        "benchmarkIndex": 2236.5,
+        "usable": true,
+        "a": 105.8,
+        "b": -1.9,
+        "r2": 0.73,
+        "mStar": 4.11,
+        "extrapolated": false,
+        "k": 0.001836,
+        "predictedAtK": 100.4,
+        "errorVsPsi": 2.4
+      },
+      {
+        "replica": "study-3",
+        "path": "/es",
+        "benchmarkIndex": 4234.5,
+        "usable": true,
+        "a": 97.2,
+        "b": -0.1,
+        "r2": 0.02,
+        "mStar": -18,
+        "extrapolated": true,
+        "k": -0.004251,
+        "predictedAtK": 96.7,
+        "errorVsPsi": -2.3
+      },
+      {
+        "replica": "study-3",
+        "path": "/en",
+        "benchmarkIndex": 4234.5,
+        "usable": false,
+        "reason": "el puntaje no baja con el multiplicador",
+        "r2": 0
+      },
+      {
+        "replica": "study-3",
+        "path": "/es/como-funciona-el-chat",
+        "benchmarkIndex": 4234.5,
+        "usable": false,
+        "reason": "PSI en 100: saturado",
+        "r2": null
+      },
+      {
+        "replica": "study-3",
+        "path": "/es/proyectos/helada",
+        "benchmarkIndex": 4234.5,
+        "usable": true,
+        "a": 99.1,
+        "b": -0.3,
+        "r2": 0.6,
+        "mStar": 13.67,
+        "extrapolated": true,
+        "k": 0.003227,
+        "predictedAtK": 97.5,
+        "errorVsPsi": 2.5
+      },
+      {
+        "replica": "study-3",
+        "path": "/en/projects/livhire",
+        "benchmarkIndex": 4234.5,
+        "usable": true,
+        "a": 101.2,
+        "b": -0.6,
+        "r2": 0.6,
+        "mStar": 5.33,
+        "extrapolated": false,
+        "k": 0.001259,
+        "predictedAtK": 98,
+        "errorVsPsi": 0
+      },
+      {
+        "replica": "study-4",
+        "path": "/es",
+        "benchmarkIndex": 2323.5,
+        "usable": true,
+        "a": 107.7,
+        "b": -3.6,
+        "r2": 0.94,
+        "mStar": 2.42,
+        "extrapolated": true,
+        "k": 0.00104,
+        "predictedAtK": 97.2,
+        "errorVsPsi": -1.8
+      },
+      {
+        "replica": "study-4",
+        "path": "/en",
+        "benchmarkIndex": 2323.5,
+        "usable": true,
+        "a": 111.2,
+        "b": -4.1,
+        "r2": 0.79,
+        "mStar": 2.98,
+        "extrapolated": true,
+        "k": 0.001281,
+        "predictedAtK": 99.2,
+        "errorVsPsi": 0.2
+      },
+      {
+        "replica": "study-4",
+        "path": "/es/como-funciona-el-chat",
+        "benchmarkIndex": 2323.5,
+        "usable": false,
+        "reason": "PSI en 100: saturado",
+        "r2": null
+      },
+      {
+        "replica": "study-4",
+        "path": "/es/proyectos/helada",
+        "benchmarkIndex": 2323.5,
+        "usable": true,
+        "a": 99.4,
+        "b": -0.7,
+        "r2": 0.28,
+        "mStar": 6.29,
+        "extrapolated": true,
+        "k": 0.002705,
+        "predictedAtK": 97.4,
+        "errorVsPsi": 2.4
+      },
+      {
+        "replica": "study-4",
+        "path": "/en/projects/livhire",
+        "benchmarkIndex": 2323.5,
+        "usable": true,
+        "a": 100.6,
+        "b": -0.8,
+        "r2": 0.53,
+        "mStar": 3.25,
+        "extrapolated": false,
+        "k": 0.001399,
+        "predictedAtK": 98.3,
+        "errorVsPsi": 0.3
+      },
+      {
+        "replica": "study-5",
+        "path": "/es",
+        "benchmarkIndex": 4001.5,
+        "usable": true,
+        "a": 106.7,
+        "b": -2.6,
+        "r2": 0.89,
+        "mStar": 2.96,
+        "extrapolated": true,
+        "k": 0.00074,
+        "predictedAtK": 93.6,
+        "errorVsPsi": -5.4
+      },
+      {
+        "replica": "study-5",
+        "path": "/en",
+        "benchmarkIndex": 4001.5,
+        "usable": true,
+        "a": 100.5,
+        "b": -1,
+        "r2": 0.83,
+        "mStar": 1.5,
+        "extrapolated": true,
+        "k": 0.000375,
+        "predictedAtK": 95.5,
+        "errorVsPsi": -3.5
+      },
+      {
+        "replica": "study-5",
+        "path": "/es/como-funciona-el-chat",
+        "benchmarkIndex": 4001.5,
+        "usable": false,
+        "reason": "PSI en 100: saturado",
+        "r2": null
+      },
+      {
+        "replica": "study-5",
+        "path": "/es/proyectos/helada",
+        "benchmarkIndex": 4001.5,
+        "usable": false,
+        "reason": "el puntaje no baja con el multiplicador",
+        "r2": 0.6
+      },
+      {
+        "replica": "study-5",
+        "path": "/en/projects/livhire",
+        "benchmarkIndex": 4001.5,
+        "usable": true,
+        "a": 99.6,
+        "b": -0.3,
+        "r2": 0.16,
+        "mStar": 5.33,
+        "extrapolated": false,
+        "k": 0.001333,
+        "predictedAtK": 98.1,
+        "errorVsPsi": 0.1
+      },
+      {
+        "replica": "study-6",
+        "path": "/es",
+        "benchmarkIndex": 2333,
+        "usable": true,
+        "a": 107.7,
+        "b": -3.1,
+        "r2": 0.91,
+        "mStar": 2.81,
+        "extrapolated": true,
+        "k": 0.001203,
+        "predictedAtK": 98.6,
+        "errorVsPsi": -0.4
+      },
+      {
+        "replica": "study-6",
+        "path": "/en",
+        "benchmarkIndex": 2333,
+        "usable": true,
+        "a": 109,
+        "b": -3.5,
+        "r2": 0.95,
+        "mStar": 2.86,
+        "extrapolated": true,
+        "k": 0.001225,
+        "predictedAtK": 98.7,
+        "errorVsPsi": -0.3
+      },
+      {
+        "replica": "study-6",
+        "path": "/es/como-funciona-el-chat",
+        "benchmarkIndex": 2333,
+        "usable": false,
+        "reason": "PSI en 100: saturado",
+        "r2": null
+      },
+      {
+        "replica": "study-6",
+        "path": "/es/proyectos/helada",
+        "benchmarkIndex": 2333,
+        "usable": false,
+        "reason": "el puntaje no baja con el multiplicador",
+        "r2": 0
+      },
+      {
+        "replica": "study-6",
+        "path": "/en/projects/livhire",
+        "benchmarkIndex": 2333,
+        "usable": true,
+        "a": 101.5,
+        "b": -1,
+        "r2": 0.83,
+        "mStar": 3.5,
+        "extrapolated": false,
+        "k": 0.0015,
+        "predictedAtK": 98.6,
+        "errorVsPsi": 0.6
+      }
+    ],
+    "medianAbsError": 1.9,
+    "maxAbsError": 5.4
+  }
+}

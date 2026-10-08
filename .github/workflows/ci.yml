@@ -222,3 +222,23 @@ jobs:
           name: lighthouse
           path: docs/lighthouse
           retention-days: 90
+
+  psi-drift:
+    # Cada lunes (y a mano): ¿el CI sigue dando lo mismo que PageSpeed Insights? Solo avisa.
+    name: Lighthouse · comparación con PageSpeed Insights
+    runs-on: ubuntu-latest
+    needs: lighthouse-report
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: lighthouse
+          path: lighthouse-ci
+      - run: node scripts/quality/psi-drift.mjs lighthouse-ci/results.json
+        env:
+          PSI_API_KEY: ${{ secrets.PSI_API_KEY }}
+          PSI_URL: ${{ vars.PSI_URL }}

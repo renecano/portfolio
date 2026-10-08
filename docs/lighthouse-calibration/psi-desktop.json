@@ -1,0 +1,485 @@
+{
+  "measuredAt": "2026-10-08T18:52:08.627Z",
+  "base": "https://portfolio-knj2qupxp-renecanof-gmailcoms-projects.vercel.app",
+  "strategy": "desktop",
+  "results": [
+    {
+      "path": "/es",
+      "strategy": "desktop",
+      "runs": [
+        {
+          "fetchTime": "2026-10-08T18:46:05.869Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 321,
+            "lcp": 432,
+            "tbt": 12,
+            "cls": 0.002230958941117603,
+            "si": 445.29397333310493
+          },
+          "benchmarkIndex": 895,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "Construyo sistemas de aprendizaje por refuerzo, IA aplicada y software full-sta…",
+          "bootup": [
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 187,
+              "scripting": 148
+            },
+            {
+              "url": "/es",
+              "total": 173,
+              "scripting": 7
+            },
+            {
+              "url": "Unattributable",
+              "total": 80,
+              "scripting": 2
+            }
+          ],
+          "failingPerformance": [],
+          "runtimeError": null
+        },
+        {
+          "fetchTime": "2026-10-08T18:47:21.547Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 351,
+            "lcp": 480.5,
+            "tbt": 62.5,
+            "cls": 0.002230958941117603,
+            "si": 771.5933238480559
+          },
+          "benchmarkIndex": 553,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "Construyo sistemas de aprendizaje por refuerzo, IA aplicada y software full-sta…",
+          "bootup": [
+            {
+              "url": "/es",
+              "total": 390,
+              "scripting": 12
+            },
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 284,
+              "scripting": 188
+            },
+            {
+              "url": "/_next/static/immutable/chunks/1kjljpd3ph8k4.js",
+              "total": 164,
+              "scripting": 124
+            },
+            {
+              "url": "Unattributable",
+              "total": 121,
+              "scripting": 4
+            }
+          ],
+          "failingPerformance": [
+            "speed-index"
+          ],
+          "runtimeError": null
+        },
+        {
+          "fetchTime": "2026-10-08T18:48:35.642Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 281,
+            "lcp": 410.5,
+            "tbt": 15.5,
+            "cls": 0.002178728033733292,
+            "si": 384.9715776496869
+          },
+          "benchmarkIndex": 812,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "Construyo sistemas de aprendizaje por refuerzo, IA aplicada y software full-sta…",
+          "bootup": [
+            {
+              "url": "/es",
+              "total": 234,
+              "scripting": 7
+            },
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 139,
+              "scripting": 98
+            },
+            {
+              "url": "/_next/static/immutable/chunks/1kjljpd3ph8k4.js",
+              "total": 80,
+              "scripting": 65
+            },
+            {
+              "url": "Unattributable",
+              "total": 69,
+              "scripting": 2
+            }
+          ],
+          "failingPerformance": [],
+          "runtimeError": null
+        },
+        {
+          "fetchTime": "2026-10-08T18:49:51.992Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 378,
+            "lcp": 476,
+            "tbt": 72,
+            "cls": 0.002230958941117603,
+            "si": 732.199184588205
+          },
+          "benchmarkIndex": 403,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "Construyo sistemas de aprendizaje por refuerzo, IA aplicada y software full-sta…",
+          "bootup": [
+            {
+              "url": "/es",
+              "total": 408,
+              "scripting": 20
+            },
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 268,
+              "scripting": 205
+            },
+            {
+              "url": "Unattributable",
+              "total": 162,
+              "scripting": 2
+            },
+            {
+              "url": "/_next/static/immutable/chunks/01pbcw8-l-g-9.js",
+              "total": 105,
+              "scripting": 100
+            }
+          ],
+          "failingPerformance": [
+            "total-blocking-time"
+          ],
+          "runtimeError": null
+        },
+        {
+          "fetchTime": "2026-10-08T18:51:05.697Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 281,
+            "lcp": 691,
+            "tbt": 21,
+            "cls": 0.002230958941117603,
+            "si": 364.5523256366313
+          },
+          "benchmarkIndex": 454,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "Construyo sistemas de aprendizaje por refuerzo, IA aplicada y software full-sta…",
+          "bootup": [
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 164,
+              "scripting": 125
+            },
+            {
+              "url": "/es",
+              "total": 118,
+              "scripting": 6
+            },
+            {
+              "url": "Unattributable",
+              "total": 57,
+              "scripting": 2
+            }
+          ],
+          "failingPerformance": [
+            "largest-contentful-paint"
+          ],
+          "runtimeError": null
+        }
+      ],
+      "failures": [],
+      "cachedDiscarded": 0,
+      "median": {
+        "performance": 100,
+        "tbt": 21,
+        "lcp": 476,
+        "benchmarkIndex": 553
+      }
+    },
+    {
+      "path": "/en",
+      "strategy": "desktop",
+      "runs": [
+        {
+          "fetchTime": "2026-10-08T18:46:21.772Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 281,
+            "lcp": 671,
+            "tbt": 0,
+            "cls": 0.0001409306977323051,
+            "si": 769.481602990014
+          },
+          "benchmarkIndex": 1253,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "I build reinforcement learning, applied AI and full-stack systems you can actua…",
+          "bootup": [
+            {
+              "url": "/en",
+              "total": 127,
+              "scripting": 5
+            },
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 87,
+              "scripting": 63
+            },
+            {
+              "url": "Unattributable",
+              "total": 53,
+              "scripting": 1
+            }
+          ],
+          "failingPerformance": [
+            "largest-contentful-paint",
+            "speed-index"
+          ],
+          "runtimeError": null
+        },
+        {
+          "fetchTime": "2026-10-08T18:47:45.452Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 311,
+            "lcp": 516,
+            "tbt": 4,
+            "cls": 0.0001409306977323051,
+            "si": 485.91045967174347
+          },
+          "benchmarkIndex": 634,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "I build reinforcement learning, applied AI and full-stack systems you can actua…",
+          "bootup": [
+            {
+              "url": "/en",
+              "total": 227,
+              "scripting": 13
+            },
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 184,
+              "scripting": 122
+            },
+            {
+              "url": "Unattributable",
+              "total": 74,
+              "scripting": 2
+            },
+            {
+              "url": "/_next/static/immutable/chunks/17tuxysuvqwd2.js",
+              "total": 57,
+              "scripting": 55
+            }
+          ],
+          "failingPerformance": [],
+          "runtimeError": null
+        },
+        {
+          "fetchTime": "2026-10-08T18:49:01.624Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 321,
+            "lcp": 731,
+            "tbt": 58,
+            "cls": 0,
+            "si": 613.3228183083089
+          },
+          "benchmarkIndex": 372,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "I build reinforcement learning, applied AI and full-stack systems you can actua…",
+          "bootup": [
+            {
+              "url": "/en",
+              "total": 509,
+              "scripting": 34
+            },
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 272,
+              "scripting": 213
+            },
+            {
+              "url": "Unattributable",
+              "total": 107,
+              "scripting": 2
+            },
+            {
+              "url": "/_next/static/immutable/chunks/17tuxysuvqwd2.js",
+              "total": 63,
+              "scripting": 62
+            }
+          ],
+          "failingPerformance": [
+            "largest-contentful-paint"
+          ],
+          "runtimeError": null
+        },
+        {
+          "fetchTime": "2026-10-08T18:50:15.530Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 321,
+            "lcp": 381,
+            "tbt": 27,
+            "cls": 0.0001409306977323051,
+            "si": 395.00441080559665
+          },
+          "benchmarkIndex": 850,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "I build reinforcement learning, applied AI and full-stack systems you can actua…",
+          "bootup": [
+            {
+              "url": "/en",
+              "total": 256,
+              "scripting": 15
+            },
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 237,
+              "scripting": 194
+            },
+            {
+              "url": "Unattributable",
+              "total": 66,
+              "scripting": 2
+            }
+          ],
+          "failingPerformance": [],
+          "runtimeError": null
+        },
+        {
+          "fetchTime": "2026-10-08T18:51:33.424Z",
+          "lighthouseVersion": "13.5.0",
+          "scores": {
+            "performance": 73,
+            "accessibility": 100,
+            "best-practices": 92,
+            "seo": 69
+          },
+          "metrics": {
+            "fcp": 295,
+            "lcp": 1047,
+            "tbt": 645.5,
+            "cls": 0,
+            "si": 1171.4982670069603
+          },
+          "benchmarkIndex": 201,
+          "cpuSlowdownMultiplier": null,
+          "screenWidth": null,
+          "lcpElement": "I build reinforcement learning, applied AI and full-stack systems you can actua…",
+          "bootup": [
+            {
+              "url": "/en",
+              "total": 864,
+              "scripting": 15
+            },
+            {
+              "url": "/_next/static/immutable/chunks/3-e2to3j58_xh.js",
+              "total": 610,
+              "scripting": 507
+            },
+            {
+              "url": "/_next/static/immutable/chunks/17tuxysuvqwd2.js",
+              "total": 302,
+              "scripting": 300
+            },
+            {
+              "url": "Unattributable",
+              "total": 289,
+              "scripting": 5
+            },
+            {
+              "url": "/_next/static/immutable/chunks/1kjljpd3ph8k4.js",
+              "total": 82,
+              "scripting": 0
+            }
+          ],
+          "failingPerformance": [
+            "largest-contentful-paint",
+            "total-blocking-time",
+            "speed-index"
+          ],
+          "runtimeError": null
+        }
+      ],
+      "failures": [],
+      "cachedDiscarded": 0,
+      "median": {
+        "performance": 100,
+        "tbt": 27,
+        "lcp": 671,
+        "benchmarkIndex": 634
+      }
+    }
+  ]
+}

@@ -1,38 +1,33 @@
 // Calibración del multiplicador de CPU de Lighthouse según la máquina que mide.
 //
-// Lighthouse emula un móvil de gama media frenando la CPU de la máquina (por defecto 4×), pero
-// ese 4× solo es correcto en una máquina de referencia: en una más rápida, el móvil emulado queda
-// más rápido que el real, y viceversa. Su documentación (docs/throttling.md) pide calibrar el
-// multiplicador con el BenchmarkIndex de la máquina usando su calculadora oficial
-// (lighthouse-cpu-throttling-calculator.vercel.app). Esta es la misma fórmula, tal cual.
+// Lighthouse emula un móvil frenando la CPU de la máquina, así que el mismo multiplicador da
+// resultados distintos en máquinas más rápidas o más lentas. La referencia es PageSpeed Insights
+// (PSI): el CI usa multiplicador = k × BenchmarkIndex, con k medido para que el CI dé lo mismo que
+// PSI en las mismas páginas (scripts/quality/calibration-fit.mjs). k y su evidencia viven en
+// scripts/quality/psi-reference.json.
+//
+// Antes se usó la fórmula de la calculadora oficial de Lighthouse; en las máquinas de GitHub
+// (BenchmarkIndex 2200–4300) daba 6.9–15.8× y el CI quedaba 10–15 puntos por debajo de PSI.
+import { readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
 
-/** El BenchmarkIndex mínimo con el que la calculadora acepta emular el dispositivo objetivo. */
-export const MIN_BENCHMARK_INDEX = 150;
+const ROOT = resolve(import.meta.dirname, "..", "..");
 
-/**
- * Multiplicador recomendado para un BenchmarkIndex, con el rango que la calculadora considera
- * plausible. Lanza un error si la máquina es demasiado lenta para emular el dispositivo.
- */
-export function cpuMultiplierFor(benchmarkIndex) {
+export function readReference(root = ROOT) {
+  const ref = JSON.parse(readFileSync(join(root, "scripts", "quality", "psi-reference.json"), "utf8"));
+  if (!(ref.k > 0)) throw new Error("psi-reference.json no tiene un k válido.");
+  return ref;
+}
+
+/** Multiplicador para esta máquina: k × BenchmarkIndex, redondeado a 0.1. */
+export function cpuMultiplierFor(benchmarkIndex, k) {
   const bi = Number(benchmarkIndex);
-  if (!Number.isFinite(bi) || bi < MIN_BENCHMARK_INDEX) {
-    throw new Error(`BenchmarkIndex ${benchmarkIndex}: la máquina es demasiado lenta para emular el dispositivo de Lighthouse.`);
-  }
-  let multiplier, spread;
-  if (bi >= 1300) {
-    const t = (bi - 1300) / 233;
-    multiplier = 3 + t;
-    // Así está en la calculadora: Math.min(Math.max(t, 1.5, 0.3 * n)), es decir, el mayor de los tres.
-    spread = Math.max(t, 1.5, 0.3 * multiplier);
-  } else if (bi >= 800) {
-    multiplier = 2 + (bi - 800) / 500;
-    spread = 1.5;
-  } else {
-    multiplier = 1 + (bi - 150) / 650;
-    spread = 0.5;
-  }
-  const round = (n) => Math.round(n * 10) / 10;
-  return { multiplier: round(multiplier), range: [round(multiplier - spread / 2), round(multiplier + spread / 2)] };
+  if (!Number.isFinite(bi) || bi <= 0) throw new Error(`BenchmarkIndex inválido: ${benchmarkIndex}`);
+  if (!(k > 0)) throw new Error(`k inválido: ${k}`);
+  const multiplier = Math.round(k * bi * 10) / 10;
+  // Por debajo de 1× habría que acelerar la CPU: la máquina es más lenta que el móvil emulado.
+  if (multiplier < 1) throw new Error(`BenchmarkIndex ${bi}: la máquina es demasiado lenta para emular el móvil de referencia (${multiplier}×).`);
+  return multiplier;
 }
 
 export const median = (xs) => {

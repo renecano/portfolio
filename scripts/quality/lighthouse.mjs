@@ -16,7 +16,7 @@ import * as chromeLauncher from "chrome-launcher";
 import lighthouse from "lighthouse";
 import { throttling } from "lighthouse/core/config/constants.js";
 import desktopConfig from "lighthouse/core/config/desktop-config.js";
-import { cpuMultiplierFor, median } from "./cpu-calibration.mjs";
+import { cpuMultiplierFor, median, readReference } from "./cpu-calibration.mjs";
 import { renderMarkdown } from "./lighthouse-merge.mjs";
 import { pageGroups } from "./lighthouse-pages.mjs";
 
@@ -118,7 +118,8 @@ try {
   await run(PAGES[0], desktopConfig, ["performance"]);
 
   // Calibración: Lighthouse calcula el BenchmarkIndex de esta máquina al inicio de cada corrida.
-  // Las corridas de calentamiento en móvil dan las muestras y luego se descartan.
+  // Las corridas de calentamiento en móvil dan las muestras y luego se descartan. El multiplicador
+  // es k × BenchmarkIndex, con k medido contra PageSpeed Insights (psi-reference.json).
   const fixed = process.env.LH_CPU_MULTIPLIER ? Number(process.env.LH_CPU_MULTIPLIER) : null;
   const samples = [];
   for (let i = 0; i < CALIBRATION_SAMPLES; i++) {
@@ -126,8 +127,10 @@ try {
     samples.push(Math.round(lhr.environment.benchmarkIndex));
   }
   const benchmarkIndex = median(samples);
-  const calibrated = cpuMultiplierFor(benchmarkIndex);
-  calibration = { method: fixed ? "fixed" : "benchmarkIndex", benchmarkIndex, samples, multiplier: fixed ?? calibrated.multiplier, recommendedRange: calibrated.range };
+  const reference = fixed ? null : readReference(root);
+  calibration = fixed
+    ? { method: "fixed", benchmarkIndex, samples, multiplier: fixed }
+    : { method: "psi-k", k: reference.k, referenceDate: reference.measuredAt, benchmarkIndex, samples, multiplier: cpuMultiplierFor(benchmarkIndex, reference.k) };
   console.log(`BenchmarkIndex ${benchmarkIndex} (muestras ${samples.join(", ")}) → multiplicador de CPU ${calibration.multiplier}× ${fixed ? "(fijo por LH_CPU_MULTIPLIER)" : "(calibrado)"}`);
   const configs = { mobile: mobileConfig(calibration.multiplier), desktop: desktopConfig };
 

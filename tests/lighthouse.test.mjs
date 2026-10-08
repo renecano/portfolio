@@ -1,34 +1,97 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { cpuMultiplierFor, median } from "../scripts/quality/cpu-calibration.mjs";
+import { fitK, linearFit } from "../scripts/quality/calibration-fit.mjs";
+import { cpuMultiplierFor, median, readReference } from "../scripts/quality/cpu-calibration.mjs";
 import { mergeShards, renderMarkdown } from "../scripts/quality/lighthouse-merge.mjs";
 import { affectedGroups, groupsForFile, importedBy, pageGroups } from "../scripts/quality/lighthouse-pages.mjs";
+import { readKey, redact } from "../scripts/quality/psi.mjs";
 
-describe("calibración del multiplicador de CPU (fórmula de la calculadora de Lighthouse)", () => {
-  it("da los valores de la calculadora en cada tramo", () => {
-    assert.deepEqual(cpuMultiplierFor(1300), { multiplier: 3, range: [2.3, 3.8] });
-    // El runner de CI medido el 2026-10-08: BenchmarkIndex ~2340.
-    assert.deepEqual(cpuMultiplierFor(2340), { multiplier: 7.5, range: [5.2, 9.7] });
-    assert.deepEqual(cpuMultiplierFor(1000), { multiplier: 2.4, range: [1.7, 3.2] });
-    assert.deepEqual(cpuMultiplierFor(800), { multiplier: 2, range: [1.3, 2.8] });
-    assert.deepEqual(cpuMultiplierFor(475), { multiplier: 1.5, range: [1.3, 1.8] });
+describe("calibración del multiplicador de CPU contra PageSpeed Insights", () => {
+  it("multiplicador = k × BenchmarkIndex, redondeado a 0.1", () => {
+    assert.equal(cpuMultiplierFor(2340, 0.0017), 4);
+    assert.equal(cpuMultiplierFor(4283, 0.0017), 7.3);
+    assert.equal(cpuMultiplierFor(1300, 0.002), 2.6);
   });
 
   it("crece con el BenchmarkIndex: una máquina más rápida necesita más freno", () => {
-    const ms = [200, 600, 900, 1299, 1300, 1800, 2500, 3200].map((bi) => cpuMultiplierFor(bi).multiplier);
+    const ms = [700, 1300, 2300, 3600, 4300].map((bi) => cpuMultiplierFor(bi, 0.0017));
     assert.deepEqual(ms, [...ms].sort((a, b) => a - b));
   });
 
-  it("rechaza una máquina demasiado lenta o un valor inválido", () => {
-    assert.throws(() => cpuMultiplierFor(149), /demasiado lenta/);
-    assert.throws(() => cpuMultiplierFor(Number.NaN), /demasiado lenta/);
-    assert.throws(() => cpuMultiplierFor(undefined), /demasiado lenta/);
+  it("rechaza una máquina más lenta que el móvil emulado o valores inválidos", () => {
+    assert.throws(() => cpuMultiplierFor(400, 0.0017), /demasiado lenta/);
+    assert.throws(() => cpuMultiplierFor(Number.NaN, 0.0017), /inválido/);
+    assert.throws(() => cpuMultiplierFor(2000, 0), /k inválido/);
+  });
+
+  it("el k del repo existe, es positivo y viene con su evidencia", () => {
+    const ref = readReference();
+    assert.ok(ref.k > 0);
+    assert.match(ref.measuredAt, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(Object.keys(ref.psi.pages).length >= 3, "medianas de PSI de al menos 3 páginas");
+    assert.ok(ref.study.replicas.length >= 3, "al menos 3 máquinas en el estudio");
+    for (const p of Object.values(ref.psi.pages)) assert.ok(p.runs.length >= 3);
   });
 
   it("median: impar, par y sin datos", () => {
     assert.equal(median([94, 98, 95]), 95);
     assert.equal(median([94, 98, 95, 97]), 96);
     assert.throws(() => median([]));
+  });
+});
+
+describe("ajuste de k", () => {
+  it("recta exacta: despeja el multiplicador con el que el CI da lo mismo que PSI", () => {
+    // puntaje = 110 − 4 × m → para 94, m = 4.
+    const line = [3, 4, 5, 6].map((m) => [m, 110 - 4 * m]);
+    const { k, fits, maxAbsError } = fitK([{ replica: "a", benchmarkIndex: 2000, pages: { "/es": line } }], { "/es": 94 });
+    assert.equal(fits[0].mStar, 4);
+    assert.equal(k, 4 / 2000);
+    assert.ok(maxAbsError < 1e-9);
+  });
+
+  it("dos máquinas con distinto BenchmarkIndex: k es la mediana y se reporta el error", () => {
+    const pages = (shift) => ({ "/en": [3, 4, 5, 6].map((m) => [m, 110 - 4 * (m - shift)]) });
+    const out = fitK(
+      [
+        { replica: "lenta", benchmarkIndex: 2000, pages: pages(0) },
+        { replica: "rápida", benchmarkIndex: 4000, pages: pages(4) },
+      ],
+      { "/en": 94 },
+    );
+    assert.deepEqual(out.fits.map((f) => f.mStar), [4, 8]);
+    assert.equal(out.k, 0.002);
+  });
+
+  it("ignora una página cuyo puntaje no baja con el multiplicador", () => {
+    const out = fitK(
+      [{ replica: "a", benchmarkIndex: 2000, pages: { "/es": [[3, 99], [4, 99], [5, 99], [6, 99]], "/en": [3, 4, 5, 6].map((m) => [m, 110 - 4 * m]) } }],
+      { "/es": 99, "/en": 94 },
+    );
+    assert.equal(out.fits.find((f) => f.path === "/es").usable, false);
+    assert.equal(out.k, 0.002);
+  });
+
+  it("una página con PSI en 100 no entra al ajuste (saturada)", () => {
+    const line = [3, 4, 5, 6].map((m) => [m, 110 - 4 * m]);
+    const out = fitK([{ replica: "a", benchmarkIndex: 2000, pages: { "/es": line, "/en": line } }], { "/es": 100, "/en": 94 });
+    assert.equal(out.fits.find((f) => f.path === "/es").reason, "PSI en 100: saturado");
+    assert.equal(out.k, 0.002);
+  });
+
+  it("linearFit da R² 1 en una recta", () => {
+    assert.equal(linearFit([[1, 2], [2, 4], [3, 6]]).r2, 1);
+  });
+});
+
+describe("PageSpeed Insights", () => {
+  it("la llave nunca sale en un mensaje", () => {
+    assert.equal(redact("fallo en https://x/?key=ABC123&url=y", "ABC123"), "fallo en https://x/?key=***&url=y");
+  });
+
+  it("lee la llave del entorno o de .env.local, y falla claro si no hay", () => {
+    assert.equal(readKey({ PSI_API_KEY: " abc " }), "abc");
+    assert.throws(() => readKey({}, "/no/existe"), /Falta PSI_API_KEY/);
   });
 });
 
@@ -60,7 +123,7 @@ describe("páginas afectadas por un cambio", () => {
   });
 
   it("lo global o desconocido mide todo", () => {
-    for (const f of ["src/app/globals.css", "src/components/site-header.tsx", "src/proxy.ts", "content/ui.es.json", "package.json", ".github/workflows/ci.yml", "scripts/quality/lighthouse.mjs", "algo/nuevo.txt"]) {
+    for (const f of ["src/app/globals.css", "src/components/site-header.tsx", "src/proxy.ts", "content/ui.es.json", "package.json", ".github/workflows/ci.yml", "scripts/quality/lighthouse.mjs", "scripts/quality/psi-reference.json", "algo/nuevo.txt"]) {
       assert.equal(groupsForFile(f, { groups, reverse }), "all", f);
     }
     assert.equal(ids(["README.md", "src/app/globals.css"]).length, groups.length);
@@ -85,8 +148,8 @@ describe("unión de los resultados de los trabajos paralelos", () => {
     })),
   });
   const shards = [
-    shard("chat", "/es/como-funciona-el-chat", [94, 95, 96, 97, 98], { method: "benchmarkIndex", benchmarkIndex: 2340, multiplier: 7.5 }),
-    shard("home", "/es", [96, 96, 96, 96, 96], { method: "benchmarkIndex", benchmarkIndex: 1500, multiplier: 3.9 }),
+    shard("chat", "/es/como-funciona-el-chat", [94, 95, 96, 97, 98], { method: "psi-k", k: 0.0017, benchmarkIndex: 2340, multiplier: 4 }),
+    shard("home", "/es", [96, 96, 96, 96, 96], { method: "psi-k", k: 0.0017, benchmarkIndex: 1500, multiplier: 2.6 }),
   ];
 
   it("ordena por grupo y deja primero móvil, luego escritorio", () => {
@@ -99,8 +162,8 @@ describe("unión de los resultados de los trabajos paralelos", () => {
     const md = renderMarkdown(mergeShards(shards, ["home", "chat"]));
     assert.match(md, /\| Móvil \| `\/es\/como-funciona-el-chat` \| 96 \(94–98\) \|/);
     assert.match(md, /\| Móvil \| `\/es` \| 96 \|/);
-    assert.match(md, /BenchmarkIndex 1500–2340, multiplicador 3\.9–7\.5×/);
-    assert.match(md, /2340 · 7\.5×/);
+    assert.match(md, /k = 0\.0017\): BenchmarkIndex 1500–2340, multiplicador 2\.6–4×/);
+    assert.match(md, /2340 · 4×/);
   });
 
   it("sin resultados, falla en vez de escribir un reporte vacío", () => {

@@ -27,7 +27,7 @@ export function mergeShards(shards, order = []) {
 
 export function renderMarkdown(merged) {
   const cal = merged.shards.map((s) => s.calibration).filter(Boolean);
-  const method = cal.every((c) => c.method === "fixed") ? "fijo" : "calibrado por máquina con su BenchmarkIndex";
+  const method = cal.every((c) => c.method === "fixed") ? "fijo" : `calibrado por máquina contra PageSpeed Insights (k × BenchmarkIndex, k = ${cal[0].k})`;
   return [
     `Medido el ${merged.measuredAt.slice(0, 10)} con Lighthouse ${merged.lighthouseVersion} sobre un build de producción. Cada celda es la mediana de ${merged.runsPerPage.mobile} corridas en móvil y ${merged.runsPerPage.desktop} en escritorio, con el rango (mín–máx) de esas corridas cuando varía. El umbral de ${merged.threshold} se aplica a la mediana.`,
     "",

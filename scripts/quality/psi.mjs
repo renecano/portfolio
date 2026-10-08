@@ -45,7 +45,7 @@ export function summarize(lhr) {
   };
 }
 
-export async function runPsi(url, strategy, key, attempts = 3) {
+export async function runPsi(url, strategy, key, attempts = 5) {
   const q = new URLSearchParams({ url, strategy });
   for (const c of CATEGORIES) q.append("category", c);
   for (let i = 1; ; i++) {
@@ -56,30 +56,60 @@ export async function runPsi(url, strategy, key, attempts = 3) {
       return summarize(body.lighthouseResult);
     } catch (err) {
       if (i >= attempts) throw new Error(redact(err.message, key));
-      await new Promise((r) => setTimeout(r, 5000 * i));
+      await new Promise((r) => setTimeout(r, 10_000 * i));
     }
   }
 }
 
-/** Corre `runs` veces cada página (de a `concurrency` páginas a la vez; cada corrida de PSI va en su propia máquina de Google). */
-export async function measure({ base, pages, strategy, runs, key, concurrency = 2, log = console.log }) {
-  const jobs = pages.flatMap((path) => Array.from({ length: runs }, (_, i) => ({ path, i })));
+// PSI devuelve el mismo reporte si se pide la misma URL poco después (se vio con 14–30 s): se
+// deja al menos este tiempo entre dos pedidos de una URL y se descartan los reportes repetidos.
+const MIN_GAP_MS = 75_000;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/**
+ * Corre `runs` veces cada página, intercalando páginas y una a la vez (cada corrida de PSI va en
+ * una máquina de Google). Solo cuenta corridas independientes: un reporte con la misma hora de
+ * captura que otro ya contado es una copia en caché y se repite.
+ */
+export async function measure({ base, pages, strategy, runs, key, log = console.log, gapMs = MIN_GAP_MS }) {
   const out = Object.fromEntries(pages.map((p) => [p, []]));
-  let next = 0;
-  await Promise.all(
-    Array.from({ length: concurrency }, async () => {
-      while (next < jobs.length) {
-        const { path, i } = jobs[next++];
-        const r = await runPsi(`${base}${path}`, strategy, key);
-        out[path].push(r);
-        log(`${strategy.padEnd(7)} ${path.padEnd(32)} #${i + 1} rend. ${r.scores.performance} TBT ${Math.round(r.metrics.tbt)} ms LCP ${Math.round(r.metrics.lcp)} ms BI ${r.benchmarkIndex} CPU ${r.cpuSlowdownMultiplier}×${r.runtimeError ? ` error ${r.runtimeError}` : ""}`);
+  const seen = Object.fromEntries(pages.map((p) => [p, new Set()]));
+  const last = {};
+  const failures = [];
+  const cached = Object.fromEntries(pages.map((p) => [p, 0]));
+  for (let round = 0; round < runs * 3 && pages.some((p) => out[p].length < runs); round++) {
+    for (const path of pages.filter((p) => out[p].length < runs)) {
+      const wait = (last[path] ?? 0) + gapMs - Date.now();
+      if (wait > 0) await sleep(wait);
+      last[path] = Date.now();
+      let r;
+      try {
+        r = await runPsi(`${base}${path}`, strategy, key);
+      } catch (err) {
+        // Una corrida que PSI no pudo completar se registra y no se cuenta (nunca como 0).
+        failures.push({ path, error: err.message });
+        log(`${strategy.padEnd(7)} ${path.padEnd(32)} falló: ${err.message.slice(0, 120)}`);
+        continue;
       }
-    }),
-  );
+      if (seen[path].has(r.fetchTime)) {
+        cached[path]++;
+        log(`${strategy.padEnd(7)} ${path.padEnd(32)} reporte repetido (caché de PSI), se repite`);
+        continue;
+      }
+      seen[path].add(r.fetchTime);
+      out[path].push(r);
+      log(`${strategy.padEnd(7)} ${path.padEnd(32)} #${out[path].length} rend. ${r.scores.performance} TBT ${Math.round(r.metrics.tbt)} ms LCP ${Math.round(r.metrics.lcp)} ms BI ${r.benchmarkIndex}${r.runtimeError ? ` error ${r.runtimeError}` : ""}`);
+    }
+  }
+  for (const [path, rs] of Object.entries(out)) {
+    if (rs.length < 3) throw new Error(`PSI: solo ${rs.length} corrida(s) independientes en ${path}; hacen falta al menos 3.`);
+  }
   return Object.entries(out).map(([path, rs]) => ({
     path,
     strategy,
     runs: rs,
+    failures: failures.filter((f) => f.path === path),
+    cachedDiscarded: cached[path],
     median: { performance: median(rs.map((r) => r.scores.performance)), tbt: median(rs.map((r) => r.metrics.tbt)), lcp: median(rs.map((r) => r.metrics.lcp)), benchmarkIndex: median(rs.map((r) => r.benchmarkIndex)) },
   }));
 }
