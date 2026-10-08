@@ -39,7 +39,7 @@ export default async function HowTheChatWorksPage({ params }: PageProps<"/[local
           </div>
         </header>
         <div className="mx-auto max-w-[1200px] px-5 pb-16 sm:px-8">
-          <div className="prose-case max-w-[72ch] min-w-0">
+          <div className="max-w-[72ch] min-w-0">
             <CaseMarkdown body={page.body} diagramAlt="" openDiagramLabel="" />
           </div>
         </div>

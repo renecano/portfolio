@@ -113,7 +113,10 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
                           alt={m.alt}
                           width={m.width}
                           height={m.height}
-                          sizes="(min-width: 1200px) 560px, (min-width: 640px) 50vw, 100vw"
+                          // WebP ya optimizados (scripts/projects/build-media.mjs) y con carga diferida al final
+                          // de la página: se sirven tal cual, sin variantes del optimizador.
+                          unoptimized
+                          loading="lazy"
                           className={`w-full ${m.height > m.width ? "h-72 object-contain sm:h-80" : "h-auto"}`}
                         />
                       </a>
