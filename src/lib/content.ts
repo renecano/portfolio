@@ -42,7 +42,7 @@ export function getProjectPage(locale: Locale, slug: string): ProjectPage | null
   if (!existsSync(file)) return null;
   const raw = readFileSync(file, "utf8");
   const { data, body } = splitFrontmatter(raw);
-  const d = data as Omit<ProjectPage, "body" | "diagram"> & { diagram: { src: string; alt: string } };
+  const d = data as Omit<ProjectPage, "body" | "diagram" | "video"> & { diagram: { src: string; alt: string }; video?: ProjectPage["video"] };
   return {
     slug: d.slug,
     locale: d.locale,
@@ -54,6 +54,7 @@ export function getProjectPage(locale: Locale, slug: string): ProjectPage | null
     stack: d.stack,
     links: d.links,
     diagram: { src: d.diagram.src, alt: d.diagram.alt },
+    video: d.video ?? null,
     body,
   };
 }

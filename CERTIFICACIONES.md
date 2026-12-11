@@ -6,9 +6,9 @@ Revisión de links: 2026-10-06. Fuente: PDFs originales en la carpeta local de R
 
 ## Resumen
 
-- 37 documentos: 13 certificaciones, 19 cursos y 5 reconocimientos.
-- 35 se muestran; 2 ocultos (motivo abajo).
-- Verificación: 4 con link verificado, 2 con link que bloquea la verificación automática y 31 sin link en el certificado.
+- 38 documentos: 13 certificaciones, 19 cursos y 6 reconocimientos.
+- 36 se muestran; 2 ocultos (motivo abajo).
+- Verificación: 4 con link verificado, 2 con link que bloquea la verificación automática y 32 sin link en el certificado.
 - Vencidas: 0.
 
 ## IA y machine learning
@@ -78,6 +78,7 @@ Revisión de links: 2026-10-06. Fuente: PDFs originales en la carpeta local de R
 | Nombre | Emisor | Fecha | Se muestra |
 |---|---|---|---|
 | 3er lugar, Desarrollo de prototipo digital, Expo Ingenierías agosto-diciembre 2025 | Escuela de Ingeniería y Ciencias, Tecnológico de Monterrey, Campus Toluca | 2025-12-12 | Sí |
+| 1er lugar, Prototipo digital, proyecto PD08 Croquis, Expo Ingenierías agosto-diciembre 2026 | Escuela de Ingeniería y Ciencias, Tecnológico de Monterrey, Campus Toluca | 2026-12-10 | Sí |
 | NextWave Hackathon 2026, certificado de participación | Yuno × Nauta | 2026-08-30 | Sí |
 | Reconocimiento del grupo estudiantil The Warriors | Grupo estudiantil The Warriors, Tecnológico de Monterrey, Campus Toluca | 2025-04-03 | Sí |
 | Participación destacada, proyecto PD02 UrbanMind X, Expo Ingenierías febrero-junio 2026 | Escuela de Ingeniería y Ciencias, Tecnológico de Monterrey, Campus Toluca | 2026-06-18 | No: Pendiente: René confirmó el 1er lugar; se mostrará la constancia de 1er lugar cuando la comparta. |

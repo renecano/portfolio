@@ -52,7 +52,7 @@ test.describe("navegación completa", () => {
       }
     });
 
-    test(`${l}: se recorren los 13 casos con «siguiente» y se vuelve a la lista`, async ({ page }) => {
+    test(`${l}: se recorren todos los casos con «siguiente» y se vuelve a la lista`, async ({ page }) => {
       test.setTimeout(120_000);
       const list = projects[l];
       await page.goto(projectPath(l, list[0].slug));

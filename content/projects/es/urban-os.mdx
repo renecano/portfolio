@@ -1,0 +1,75 @@
+---
+title: "Urban OS"
+slug: "urban-os"
+locale: "es"
+subtitle: "Motor algorítmico en C++ para una Smart City, como aplicación de consola"
+badge: "Calificación de 100 · equipo de 4"
+period: "Oct – dic 2026"
+role: "Integration Architect: repositorio, PRs, integración y arquitectura · equipo de 4"
+stack: ["C++17", "CMake", "GoogleTest", "GitHub Actions", "ASan / UBSan", "Python", "OpenStreetMap"]
+links:
+  demo: null
+  repo: "https://github.com/renecano/T3repository"
+diagram:
+  src: "/diagrams/urban-os.es.svg"
+  source: "content/diagrams/urban-os.es.mmd"
+  alt: "Diagrama de Urban OS: la red vial de Toluca y Metepec de OpenStreetMap, las estaciones y colonias del DENUE del INEGI, y el catálogo IFRC/ICRC con los proyectos de obra de DSLIB entran a una ingesta con contratos de datos y tope de memoria; un registro de algoritmos permite correr los 8 desde una sola línea de comandos: módulo 2 con Dijkstra y camino crítico en DAG, módulo 3 con Kruskal y flujo máximo, módulo 4 con mochila 0/1 y TSP, y módulo 5 con Voronoi y ABB óptimo; el resultado, los tiempos y la memoria salen en consola y en JSON. Un CI con GCC, Clang y MSVC más ASan y UBSan vigila el registro. La leyenda distingue los algoritmos de los módulos 2 a 5, de mis compañeros, de la integración, el CLI, el CI y la arquitectura, que son mi parte."
+claims:
+  - uos.context
+  - uos.team
+  - uos.role
+  - uos.grade
+  - uos.results
+  - uos.tests
+  - uos.limits
+---
+
+## El problema
+
+El reto «Urban OS – Motor Algorítmico para una Smart City», del curso TC2038 del Tecnológico de Monterrey, pide un motor que, a partir de datos de la ciudad (nodos y calles de una red vial), resuelva problemas operativos con algoritmos clásicos y mida su desempeño. Nuestro equipo eligió la opción A: una aplicación de consola en C++17, con los módulos 2 (ruteo de emergencias), 3 (infraestructura y evacuación), 4 (logística operativa) y 5 (sectorización), que suman 8 algoritmos. Dejamos fuera el módulo 1, de cadenas.
+
+## Qué construí
+
+Éramos un equipo de 4 y yo fui el Integration Architect: el repositorio, la revisión y fusión de PRs, la integración, la arquitectura y el CI. Los algoritmos de los módulos son de mis compañeros, y así lo dice el comentario de cabecera de cada archivo: Vanessa Hermosillo hizo los módulos 2 y 3, Yael los módulos 4 y 5, y Alberto Guillen se encargó de Data & QA (los datasets, los casos de prueba, las pruebas de estrés y el reporte técnico).
+
+Mi aporte, con evidencia del repositorio:
+
+- **PRs.** De 19 PRs del repositorio original, 11 son míos, 5 de Vanessa y 3 de Alberto, y yo fusioné 18. Los míos incluyen la base del proyecto (CLI, contratos de datos y CI), las pruebas del menú, el job de CI con Clang, el tope de memoria del proceso, el reporte técnico y la sincronización con el repositorio público.
+- **Integración.** El núcleo que une los 8 algoritmos: el registro, los lectores de CSV y de datos, el CLI (menú interactivo y ejecución directa), la salida en JSON y los módulos que envuelven cada algoritmo. Cada módulo se integra por un registro, así que un algoritmo nuevo se conecta sin tocar el CLI.
+- **Arquitectura y calidad.** CMake con presets, advertencias como errores, CI con GCC, Clang y MSVC más sanitizadores, un tope de memoria del proceso con su propio código de salida y los diagramas de arquitectura.
+- **Datos para la demo.** La matriz de distancias reales por calle del TSP y las colonias del DENUE, junto con Alberto.
+
+El repositorio pasó de una organización privada a mi cuenta el 1 de diciembre de 2026, con el historial completo: mismos commits y autores. Los PRs numerados en el reporte técnico viven en el repositorio anterior.
+
+## Arquitectura
+
+![Arquitectura de Urban OS](/diagrams/urban-os.es.svg)
+
+## Resultados
+
+La campaña de estrés con datos reales (del 3 de diciembre de 2026) la corrió Alberto en una Apple M1 de 16 GB con Clang 21, en modo Release, con 10 repeticiones y 2 de calentamiento. Se repite con un solo comando. Medianas:
+
+| Algoritmo | Datos | Tamaño | Mediana |
+|---|---|---|---|
+| Dijkstra | Red de OpenStreetMap, demo | 9,543 nodos y 12,713 calles | 1.711 ms |
+| Dijkstra | Red de OpenStreetMap, estrés | 75,105 nodos y 91,756 calles | 13.447 ms |
+| Kruskal | Red completa, estrés | 75,105 nodos | 25.559 ms |
+| Edmonds-Karp | Red con capacidades, estrés | 168,924 arcos | 21.560 ms |
+| Camino crítico en DAG | Proyecto de obra de DSLIB | 2,840 actividades | 0.276 ms |
+| ABB óptimo | Colonias del DENUE | 937 colonias | 188.343 ms |
+| TSP con ramificación y poda | Matriz real por calle | 13 puntos | 47.789 ms |
+
+En un recorrido completo de la red de estrés, Dijkstra con min-heap tarda 17.355 ms y la versión sin heap, 3,260.630 ms. La suite tiene 313 pruebas de `ctest` y todas pasan, y el CI compila con GCC y Clang en Linux y con MSVC en Windows, con ASan y UBSan. El equipo obtuvo una calificación de 100.
+
+## Límites conocidos
+
+- **Es un trabajo de curso, no un sistema en producción.** Es una aplicación de consola, sin interfaz gráfica ni servicio.
+- **Mi parte es la integración, no los algoritmos.** Los algoritmos de los módulos 2 a 5 son de Vanessa y Yael; yo no me atribuyo su código.
+- **La calificación de 100 la confirmo yo.** No está documentada en el repositorio.
+- **Supuestos de datos.** `Es_Un_Sentido` se interpreta como «solo de origen a destino» según lo confirmado con el profesor; el datum WGS84 de las coordenadas sigue siendo una suposición, y Voronoi usa una proyección equirectangular local, aproximada a escala de ciudad.
+- **Todo cabe en memoria.** Bien para una ciudad, no para un país. El tope de memoria no existe en macOS ni con sanitizadores.
+- **Un dataset no se versiona.** Los proyectos de obra de DSLIB no están en el repositorio.
+
+## Links
+
+- [Código en GitHub](https://github.com/renecano/T3repository)

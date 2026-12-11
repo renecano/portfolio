@@ -1,0 +1,78 @@
+---
+title: "PMS · Sargassum Movement Prediction"
+slug: "pms"
+locale: "en"
+subtitle: "Web simulator of sargassum movement off the Yucatán Peninsula, built for SEMAR"
+badge: "Validated against satellite, with a negative result"
+period: "Oct – Nov 2026"
+role: "Repository code (76 commits) · Team 2, 6 members"
+stack: ["Python", "FastAPI", "NumPy", "JavaScript", "Leaflet", "OpenStreetMap", "pytest", "GitHub Actions", "Vercel"]
+links:
+  demo: "https://pms-sargazo.vercel.app"
+  repo: "https://github.com/renecano/sargazo_prototipo"
+diagram:
+  src: "/diagrams/pms.en.svg"
+  source: "content/diagrams/pms.en.mmd"
+  alt: "PMS diagram: a sample wave file goes through a reader and validator and feeds a Brownian particle model, with the wave's Stokes drift plus random motion and a coastline derived from OpenStreetMap; a FastAPI API serves it to a web interface with a map, guided tour and arrivals table, which exports an image and a printable summary. In parallel, a validation compares the model and its variants with current and wind against the sargassum seen by satellite at 3, 5 and 7 days, using the reference of assuming the sargassum does not move, and publishes the result with confidence intervals on the validation page."
+claims:
+  - pms.context
+  - pms.team
+  - pms.authorship
+  - pms.semar
+  - pms.model
+  - pms.validation
+  - pms.tests
+  - pms.perf
+  - pms.limits
+  - pms.demo
+---
+
+## The problem
+
+The sargassum that reaches the coasts of the Yucatán Peninsula is tracked with bulletins and satellite images. PMS is a prototype that estimates where a sargassum mass could drift over the next 5 days (120 h) and which stretches of coast it would reach first. We built it for SEMAR (the Mexican Navy) as a Team 2 project of 6 members.
+
+The result is a probability, not a certainty, and the input data is a limitation: the wave file is a sample the professor gave us, not official SEMAR data.
+
+## What I built
+
+In the repository, all 76 commits come from my account: the application code, the model, the tests and the deployment. The repository does not show what each team member did, so I do not detail roles; the README credits all 6 by name.
+
+- **The model.** Brownian particles: each one moves with the Stokes drift of the wind wave from the wave file plus random motion. It includes neither wind nor currents.
+- **The coastline.** A mask of about 105 m derived from the OpenStreetMap coastline, the same one the map draws: "stranded" means touching that line, and no particle is drawn over land.
+- **The interface.** A map with its own nautical chart, satellite or streets; a guided tour; a sheet that guides step by step; moving waves; scales in kilometers and nautical miles; and an arrivals table per stretch of coast with the first arrival and the percentage that arrives. It exports a map image and a printable summary.
+- **SEMAR's observations.** SEMAR saw version 0.4.0 and gave 7 observations: false contact with land, interpolation, moving waves, non-uniform movement, scales, geographic information and cleaning up the interface. Version 0.5.0 addresses them one by one and keeps what they liked: the guided tour and the guide sheet.
+- **The validation.** A pipeline that compares the model with the sargassum the satellite saw, described below.
+
+## Architecture
+
+![PMS architecture](/diagrams/pms.en.svg)
+
+## Results
+
+**Validation against satellite-observed sargassum.** Using 2022–2026 satellite images (AFAI from the University of South Florida, via NOAA AOML), the pipeline seeds particles where the sargassum was, moves them with the model and the real waves of those dates (MFWAM from Copernicus Marine), and compares with what the satellite saw 3, 5 and 7 days later. The minimum reference is to assume the sargassum does not move (persistence, E0). The metric is FSS at 25 km (1 is perfect), on 11 evaluation cases from 2025–2026; the model parameters were calibrated on 13 earlier cases.
+
+| Experiment | +3 days | +5 days | +7 days |
+|---|---|---|---|
+| E0 Persistence (the sargassum does not move) | 0.374 | 0.353 | 0.363 |
+| E2 PMS as is | 0.377 | 0.332 | 0.344 |
+| E3 PMS calibrated | 0.377 | 0.351 | 0.363 |
+| E4 Full SMOC current + Brownian | 0.358 | 0.284 | 0.256 |
+
+**The model does not beat assuming the sargassum does not move.** Neither PMS as is nor calibrated can be told apart from persistence at any horizon (with 95 % confidence intervals), and the calibration chose the grid's minimum movement. Adding currents makes it worse: at +7 days, the difference against persistence is −0.107 (interval −0.164 to −0.047). I publish this result because it is what the pipeline measured; today PMS adds no information about where the sargassum moves beyond where it already is, and the repository itself recommends not using it to decide anything.
+
+**Tests and performance.** 242 fast tests and 38 interface tests, green in GitHub Actions CI (Windows and Ubuntu, with Python 3.12 and 3.14). A simulation of 2,000 particles over 120 h off Cancún takes 0.21 s, and one of 5,000 in open sea takes 0.96 s, on an 8 GB laptop.
+
+## Known limits
+
+- **Validation against real sargassum data has been done and it is negative.** The model does not beat persistence, and currents, as tested, make it worse. The repository's next step is to diagnose why.
+- **Sample data, not official.** The wave file is a sample the professor gave us, not official SEMAR data; its distribution is pending authorization. Its 41 hourly blocks are identical, so the waves do not change over the 120 h.
+- **The satellite "truth" is noisy.** AFAI has noise of the order of the literature's threshold and many clouds; not even persistence reaches a useful FSS.
+- **A coastline of about 100 m and waves at about 17 km.** The wave comes from a 0.16° grid, with no refraction or breaking.
+- **The arrivals table inherits all of the above.** The first arrival depends on the number of particles and the seed, and the stretches of coast are a PMS convention.
+- **Minimal infrastructure.** No users or authentication; the public demo keeps an ephemeral history.
+
+## Links
+
+- [Demo](https://pms-sargazo.vercel.app)
+- [Validation page](https://pms-sargazo.vercel.app/validacion)
+- [Code on GitHub](https://github.com/renecano/sargazo_prototipo)

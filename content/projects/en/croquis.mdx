@@ -1,0 +1,102 @@
+---
+title: "Croquis"
+slug: "croquis"
+locale: "en"
+subtitle: "Physics-based crash reconstruction with 3D for CESVI México's experts"
+badge: "1st place · Digital prototype and Entrepreneurship · Expo Ingenierías (Aug–Dec 2026)"
+period: "Oct – Dec 2026"
+role: "Solver, cesvi package and evaluation · with Alberto Guillen on the web app and the Unity viewer"
+stack: ["TypeScript", "Next.js", "Python", "Unity (C#)", "Three.js", "Claude API", "JSON Schema", "Playwright", "Vercel"]
+links:
+  demo: "https://croquis-sage.vercel.app/cesvi"
+  repo: null
+diagram:
+  src: "/diagrams/croquis.en.svg"
+  source: "content/diagrams/croquis.en.mmd"
+  alt: "Croquis flow diagram: the expert narrates the event as text or with a PDF report; the browser strips personal data; Claude turns the text into data with its literal quote and a verifier drops every quote that is not in the text; the expert places impacts, waypoints, objects and terrain on the map; an own TypeScript solver computes the speeds with their range and, if two hypotheses do not fit together, the expert chooses; the Unity 3D viewer only replays the result and its 3D editing reruns the solver; the result is compared with the CESVI report and comes out as a dictamen in PDF and Word. The legend separates the web app and the Unity viewer, built with Alberto Guillen, from my part: solver, cesvi package and evaluation."
+claims:
+  - ach.croquis-1st-prototype
+  - ach.croquis-1st-entrepreneurship
+  - cq.context
+  - cq.terms
+  - cq.problem
+  - cq.flow
+  - cq.split
+  - cq.authorship
+  - cq.collab
+  - cq.eval
+  - cq.axa
+  - cq.coverage
+  - cq.checks
+  - cq.unity
+  - cq.ci
+  - cq.ai
+  - cq.limits
+  - cq.demo
+---
+
+## The problem
+
+A CESVI México expert receives a claim, reviews damage, positions and marks, computes speeds and writes a report. They do it by hand, with spreadsheets and a sketch. CESVI handed over 671 reports for this project: the vocabulary, the structure of the dictamen and the cases Croquis is measured against all come from them.
+
+Croquis is a prototype for those experts: the expert narrates the event, Croquis analyzes it and shows it in 3D. It can load a PDF report and handles pile-ups. I keep one distinction throughout the project: the report is what CESVI has; the dictamen (the expert opinion) is what Croquis produces.
+
+## What I built
+
+Alberto Guillen and I built it. According to the repository's git history I have 1,171 commits and Alberto 195, out of 1,368 not counting bots. My part is the solver (in TypeScript, which is the production one, and its Python reference), the `cesvi` package (from the case file to the scene, the reconstruction, the hypotheses, the comparison with the report and the dictamen) and the evaluation. Alberto worked on the web app and on part of the Unity viewer.
+
+The flow, end to end:
+
+1. **Narrate.** The expert writes or pastes the narration. Before it leaves the browser, names, phone numbers, plates, VINs, file numbers, policies and claim numbers are removed; the figures of the event are kept. Claude turns the text into data with its literal quote, and a verifier drops every quote that is not in the text.
+2. **Place.** On the map, one question at a time: where it happened, impact and final positions, the first hit, waypoints, objects and terrain.
+3. **Reconstruct.** The solver looks for the speeds that reproduce the evidence and gives their range. It says which evidence fixes each number and what remains an assumption. If two hypotheses do not fit together, it shows both and the expert chooses.
+4. **View.** The 3D viewer replays the result: trajectories, people, day and night, rain and body damage. It lets you edit objects in 3D, and then the solver runs again.
+5. **Compare and issue the dictamen.** The result is compared with the CESVI report, with the value and percentage of each difference, and a dictamen comes out as PDF and Word with the structure of CESVI's reports.
+
+**What is web and what is Unity.** The web app (Next.js) does the narration reading, the map, the 2D sketch, the solver, the comparison and the dictamen. Unity is the 3D viewer: it is embedded in the web app as a WebGL build and there is also a desktop one. Unity computes nothing: every movement comes from the solver's result, which runs in the page. A frozen three.js fallback viewer is used when there is no network. The AI only orders what was narrated; it does not generate geometry, trajectories or physical numbers.
+
+## Architecture
+
+![Croquis architecture](/diagrams/croquis.en.svg)
+
+## Results
+
+Every figure comes from evaluation scripts in the repository whose output is versioned, and a verifier fails if a published figure stops matching.
+
+**Against CESVI's reports.** Croquis is given only each report's narration, without its conclusions, and what it produces is compared with what CESVI concluded. The test is 205 reports set aside before anything was tuned.
+
+| What is compared | Croquis | Baseline |
+|---|---|---|
+| Crash type, against the report's title | 91 of 156 (58.3 %) | 58 of 156 (37.2 %) with "always rear-end" |
+| Contact zones the report gives and Croquis finds | 222 of 312 (71.2 %) | — |
+| First impact of the sequence | 92 of 135 (68.1 %) | — |
+| Full sequence | 69 of 135 (51.1 %) | — |
+| Reports reconstructed and viewable in 3D | 205 of 205 | — |
+| Speeds from deformation | 0 of 5 | The narrations do not include the damaged width |
+
+**The AXA case (A2010930), authorized as public.** Croquis reproduces CESVI's method by debris separation at 60.27 km/h, the same as CESVI, and by deformation at 63.90 km/h against 63.15. The physical reconstruction of vehicle 2 gives 57 km/h (range 55–79), −9.94 % against CESVI's 63.15 km/h, and vehicle 1 gives 15 km/h (range 0–22). There are two hypotheses, because the rest position the report does not give and the measured deformation do not fit together; the expert chooses.
+
+**Solver and viewer.**
+
+- The TypeScript solver matches the Python reference on 89,710 numbers across 14 scenes, with a maximum difference of 0, and gives the same result in Chromium, Firefox and WebKit on 14 of 14 scenes.
+- The full AXA result takes a median of 5.1 s on an 8 GB laptop.
+- The Unity viewer on the web, on a laptop with Intel UHD at 1080p, gives 64.7 and 62.1 fps on the reference scene (day and night) and 59.6 and 56.3 fps on a pile-up. Those figures are from a build earlier than the one that now includes body damage, which weighs 69.4 MB and starts in 12.7 s; the current build's fps has not been measured again.
+- CI requires 5 checks (lint, types and TypeScript tests; Python in two parts; the viewer core; e2e of the main flows) and takes under 10 minutes.
+
+**Recognition.** 1st place at Expo Ingenierías (August–December 2026), Tec de Monterrey, Toluca campus, in two categories: Digital prototype (project PD08, with certificate) and Entrepreneurship.
+
+## Known limits
+
+- **The range is not a guarantee.** On fabricated cases with a known true speed, the range contained that speed 404 times out of 579 (69.8 %), and about 80 % is expected. In side impacts it tends to fall short on the high side: 28 of the 34 cases that fell outside the range are side impacts.
+- **It is compared against CESVI, not against a measured truth.** It measures uncertainty inside the model, not how close it is to a real crash.
+- **The narration rules.** If it does not say who was reversing or does not include the damaged width, Croquis does not guess: that is why speeds from deformation stand at 0 of 5.
+- **Another fleet's stiffness.** Stiffness per class comes from tests on United States vehicles.
+- **Rest position and damage in 3D.** The simulation does not always end at the rest position the expert marked; if it ends more than 3 m away, the app warns. Without the damage measurements, the 3D shows a uniform dent, not the real sheet metal.
+- **No real use yet.** The demo with CESVI is still pending; `/cesvi` is public and there are no accounts.
+- **Unity builds do not run in CI.** They are published with tools from the repository.
+- **Illustrative reconstruction.** It assigns no fault and estimates no injuries; the expert signs the dictamen.
+
+## Links
+
+- [Live site (AXA case and examples)](https://croquis-sage.vercel.app/cesvi)
+- Repository: pending publication in a new repository.

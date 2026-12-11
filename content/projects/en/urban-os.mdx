@@ -1,0 +1,75 @@
+---
+title: "Urban OS"
+slug: "urban-os"
+locale: "en"
+subtitle: "C++ algorithmic engine for a Smart City, as a console application"
+badge: "Grade of 100 · team of 4"
+period: "Oct – Dec 2026"
+role: "Integration Architect: repository, PRs, integration and architecture · team of 4"
+stack: ["C++17", "CMake", "GoogleTest", "GitHub Actions", "ASan / UBSan", "Python", "OpenStreetMap"]
+links:
+  demo: null
+  repo: "https://github.com/renecano/T3repository"
+diagram:
+  src: "/diagrams/urban-os.en.svg"
+  source: "content/diagrams/urban-os.en.mmd"
+  alt: "Urban OS diagram: the Toluca and Metepec road network from OpenStreetMap, the stations and neighborhoods from INEGI's DENUE, and the IFRC/ICRC catalog with DSLIB construction projects go into an ingestion step with data contracts and a memory cap; an algorithm registry lets all 8 run from a single command line: module 2 with Dijkstra and critical path in a DAG, module 3 with Kruskal and max flow, module 4 with 0/1 knapsack and TSP, and module 5 with Voronoi and optimal BST; the result, timings and memory come out on the console and as JSON. A CI with GCC, Clang and MSVC plus ASan and UBSan watches the registry. The legend separates the algorithms of modules 2 to 5, by my teammates, from the integration, CLI, CI and architecture, which are my part."
+claims:
+  - uos.context
+  - uos.team
+  - uos.role
+  - uos.grade
+  - uos.results
+  - uos.tests
+  - uos.limits
+---
+
+## The problem
+
+The challenge "Urban OS – Algorithmic Engine for a Smart City", from course TC2038 at Tecnológico de Monterrey, asks for an engine that, from city data (nodes and streets of a road network), solves operational problems with classic algorithms and measures their performance. Our team chose option A: a C++17 console application, with modules 2 (emergency routing), 3 (infrastructure and evacuation), 4 (operational logistics) and 5 (sectorization), adding up to 8 algorithms. We left out module 1, on strings.
+
+## What I built
+
+We were a team of 4 and I was the Integration Architect: the repository, reviewing and merging PRs, integration, architecture and CI. The module algorithms are my teammates', as the header comment of each file says: Vanessa Hermosillo did modules 2 and 3, Yael modules 4 and 5, and Alberto Guillen handled Data & QA (datasets, test cases, stress tests and the technical report).
+
+My contribution, with evidence from the repository:
+
+- **PRs.** Of 19 PRs in the original repository, 11 are mine, 5 are Vanessa's and 3 are Alberto's, and I merged 18. Mine include the project base (CLI, data contracts and CI), the menu tests, the CI job with Clang, the process memory cap, the technical report and the sync with the public repository.
+- **Integration.** The core that ties the 8 algorithms together: the registry, the CSV and data loaders, the CLI (interactive menu and direct execution), the JSON output and the modules that wrap each algorithm. Each module plugs in through a registry, so a new algorithm connects without touching the CLI.
+- **Architecture and quality.** CMake with presets, warnings as errors, CI with GCC, Clang and MSVC plus sanitizers, a process memory cap with its own exit code and the architecture diagrams.
+- **Data for the demo.** The real street-distance matrix for the TSP and the DENUE neighborhoods, together with Alberto.
+
+The repository moved from a private organization to my account on December 1, 2026, with the full history: same commits and authors. The PRs numbered in the technical report live in the earlier repository.
+
+## Architecture
+
+![Urban OS architecture](/diagrams/urban-os.en.svg)
+
+## Results
+
+The stress campaign with real data (December 3, 2026) was run by Alberto on a 16 GB Apple M1 with Clang 21, in Release mode, with 10 repetitions and 2 warm-up runs. It is repeated with a single command. Medians:
+
+| Algorithm | Data | Size | Median |
+|---|---|---|---|
+| Dijkstra | OpenStreetMap network, demo | 9,543 nodes and 12,713 streets | 1.711 ms |
+| Dijkstra | OpenStreetMap network, stress | 75,105 nodes and 91,756 streets | 13.447 ms |
+| Kruskal | Full network, stress | 75,105 nodes | 25.559 ms |
+| Edmonds-Karp | Network with capacities, stress | 168,924 arcs | 21.560 ms |
+| Critical path in a DAG | DSLIB construction project | 2,840 activities | 0.276 ms |
+| Optimal BST | DENUE neighborhoods | 937 neighborhoods | 188.343 ms |
+| TSP with branch and bound | Real street-based matrix | 13 points | 47.789 ms |
+
+On a full traversal of the stress network, Dijkstra with a min-heap takes 17.355 ms and the version without a heap, 3,260.630 ms. The suite has 313 `ctest` tests and all of them pass, and CI builds with GCC and Clang on Linux and with MSVC on Windows, with ASan and UBSan. The team got a grade of 100.
+
+## Known limits
+
+- **It is coursework, not a production system.** It is a console application, with no graphical interface or service.
+- **My part is integration, not the algorithms.** The algorithms of modules 2 to 5 are Vanessa's and Yael's; I do not claim their code.
+- **The grade of 100 is confirmed by me.** It is not documented in the repository.
+- **Data assumptions.** `Es_Un_Sentido` is read as "only from origin to destination" as confirmed with the professor; the WGS84 datum of the coordinates remains an assumption, and Voronoi uses a local equirectangular projection, approximate at city scale.
+- **Everything fits in memory.** Fine for a city, not for a country. The memory cap does not exist on macOS or with sanitizers.
+- **One dataset is not versioned.** The DSLIB construction projects are not in the repository.
+
+## Links
+
+- [Code on GitHub](https://github.com/renecano/T3repository)

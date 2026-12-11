@@ -15,8 +15,13 @@ const [sans600, sans400, mono500] = await Promise.all([
 // Paleta del sitio (dirección "Ejecutivo"): fondo frío, tinta, acento azul marino.
 const C = { bg: "#f8fafc", ink: "#0f172a", muted: "#475569", line: "#e2e8f0", accent: "#1d4ed8" };
 
-/** Tarjeta OG con la estética del sitio y la marca personal (misma geometría que components/brand-mark). */
-export function ogCard({ eyebrow, title, subtitle, footer, brand }: { eyebrow: string; title: string; subtitle: string; footer: string; brand: string }) {
+export type OgTitleImage = { src: string; width: number; height: number };
+
+/**
+ * Tarjeta OG con la estética del sitio y la marca personal (misma geometría que components/brand-mark).
+ * Si el título es una marca con logo (Croquis), `titleImage` lo reemplaza: el nombre va como logo, no escrito.
+ */
+export function ogCard({ eyebrow, title, subtitle, footer, brand, titleImage }: { eyebrow: string; title: string; subtitle: string; footer: string; brand: string; titleImage?: OgTitleImage }) {
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: C.bg, color: C.ink, padding: "60px 72px", fontFamily: "Plex Sans" }}>
@@ -29,7 +34,14 @@ export function ogCard({ eyebrow, title, subtitle, footer, brand }: { eyebrow: s
             </svg>
           </div>
         </div>
-        <div style={{ display: "flex", marginTop: 20, fontSize: title.length > 18 ? 76 : 96, fontWeight: 600, letterSpacing: -3, lineHeight: 1.02 }}>{title}</div>
+        {titleImage ? (
+          <div style={{ display: "flex", marginTop: 20 }}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- Satori (next/og) no usa next/image */}
+            <img src={titleImage.src} width={titleImage.width} height={titleImage.height} alt={title} />
+          </div>
+        ) : (
+          <div style={{ display: "flex", marginTop: 20, fontSize: title.length > 18 ? 76 : 96, fontWeight: 600, letterSpacing: -3, lineHeight: 1.02 }}>{title}</div>
+        )}
         <div style={{ display: "flex", marginTop: 24, fontSize: 34, lineHeight: 1.35, color: C.muted, maxWidth: 980 }}>{subtitle}</div>
         <div style={{ display: "flex", marginTop: "auto", paddingTop: 22, borderTop: `2px solid ${C.line}`, justifyContent: "space-between", fontFamily: "Plex Mono", fontSize: 24, color: C.muted }}>
           <span>{footer}</span>

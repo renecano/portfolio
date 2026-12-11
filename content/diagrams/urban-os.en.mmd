@@ -1,0 +1,21 @@
+flowchart LR
+  subgraph datos["Data"]
+    OSM["Toluca and Metepec road network<br/>OpenStreetMap"]:::team
+    DEN["Stations and neighborhoods<br/>INEGI DENUE"]:::team
+    OTR["IFRC/ICRC catalog<br/>and DSLIB projects"]:::team
+  end
+  datos --> ING["Ingestion with data contracts<br/>and a memory cap"]:::mine
+  ING --> REG["Algorithm registry<br/>a single CLI for all 8"]:::mine
+  REG --> M2["Module 2: Dijkstra,<br/>critical path in a DAG"]:::team
+  REG --> M3["Module 3: Kruskal,<br/>max flow"]:::team
+  REG --> M4["Module 4: 0/1 knapsack,<br/>TSP"]:::team
+  REG --> M5["Module 5: Voronoi,<br/>optimal BST"]:::team
+  M2 & M3 & M4 & M5 --> OUT(["Result, timings and memory<br/>on the console and as JSON"]):::mine
+  CI["CI: GCC, Clang and MSVC<br/>plus ASan and UBSan"]:::mine -.-> REG
+  classDef mine fill:#d9f2e6,stroke:#1f7a52,stroke-width:2px,color:#0b3d27
+  classDef team fill:#eef0f3,stroke:#8a94a3,color:#2b3340
+  subgraph legend["Legend"]
+    direction TB
+    L1["Module 2 to 5 algorithms: my teammates.<br/>Data: Alberto and me"]:::team
+    L2["Integration, CLI, CI and architecture: my part"]:::mine
+  end

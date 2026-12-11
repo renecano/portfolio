@@ -2,7 +2,7 @@
   "locale": "es",
   "meta": {
     "title": "René Cano · Ingeniería en Tecnologías Computacionales",
-    "description": "Portafolio de René Cano, estudiante de ITC en el Tec de Monterrey: aprendizaje por refuerzo, IA aplicada y desarrollo full-stack, con demos, código y resultados.",
+    "description": "Portafolio de René Cano, estudiante de ITC en el Tec de Monterrey: aprendizaje por refuerzo, IA aplicada, simulación y desarrollo full-stack, con demos, código y resultados.",
     "src": [
       "profile.degree",
       "profile.interests"
@@ -18,9 +18,11 @@
       "profile.campus",
       "profile.interests",
       "profile.graduation",
-      "profile.english"
+      "profile.english",
+      "ach.croquis-1st-prototype",
+      "ach.urbanmindx-1st"
     ],
-    "headline": "Aprendizaje por refuerzo, IA aplicada y full-stack.",
+    "headline": "Aprendizaje por refuerzo, IA aplicada, simulación y full-stack.",
     "facts": [
       {
         "label": "Egreso",
@@ -29,6 +31,10 @@
       {
         "label": "Inglés",
         "value": "B2"
+      },
+      {
+        "label": "1er lugar, Expo Ingenierías",
+        "value": "Croquis (ago–dic 2026) · UrbanMind X (feb–jun 2026)"
       }
     ]
   },
@@ -43,11 +49,13 @@
         ]
       },
       {
-        "text": "Mi proyecto principal es UrbanMind X, un control de semáforos con PPO sobre una intersección de Toluca simulada en SUMO, que ganó el 1er lugar en la Expo Ingenierías 2026. Antes, un visualizador de programación paralela con grafos obtuvo el 3er lugar en la edición de diciembre de 2025.",
+        "text": "Mi proyecto principal es Croquis, una reconstrucción de choques con física y 3D para los peritos de CESVI México, que ganó el 1er lugar en la Expo Ingenierías de agosto a diciembre de 2026, en las categorías de prototipo digital y de emprendimiento. En la edición de febrero a junio de 2026 había ganado el 1er lugar con UrbanMind X, un control de semáforos con PPO sobre una intersección de Toluca simulada en SUMO. Antes, un visualizador de programación paralela con grafos obtuvo el 3er lugar en la edición de agosto a diciembre de 2025.",
         "src": [
           "ach.urbanmindx-1st",
           "ach.forkjoin-3rd",
-          "umx.intersection"
+          "umx.intersection",
+          "ach.croquis-1st-prototype",
+          "ach.croquis-1st-entrepreneurship"
         ]
       },
       {
@@ -195,6 +203,35 @@
   ],
   "achievements": [
     {
+      "title": "1er lugar, Prototipo digital, Expo Ingenierías (agosto–diciembre 2026)",
+      "detail": "Croquis, reconstrucción de choques para los peritos de CESVI México. Tec de Monterrey Campus Toluca.",
+      "date": "2026-12",
+      "evidence": "expo-ingenierias-2026-pd08-1st-place",
+      "src": [
+        "ach.croquis-1st-prototype",
+        "cq.context"
+      ]
+    },
+    {
+      "title": "1er lugar, Emprendimiento, Expo Ingenierías (agosto–diciembre 2026)",
+      "detail": "Croquis, en la misma Expo Ingenierías del Tec de Monterrey Campus Toluca.",
+      "date": "2026-12",
+      "evidence": null,
+      "src": [
+        "ach.croquis-1st-entrepreneurship"
+      ]
+    },
+    {
+      "title": "Mixtle al rescate en la prensa: Milenio",
+      "detail": "Nota de Milenio del 24 de noviembre de 2026 sobre la presentación del juego, hecho para Eco Urban A.C.",
+      "date": "2026-11",
+      "evidence": null,
+      "src": [
+        "mx.press-milenio",
+        "mx.context"
+      ]
+    },
+    {
       "title": "4º lugar, hub de México, World Bank Small AI for Development",
       "detail": "Helada, con el equipo SysCallOx4 (Hack-Nation, 3–4 de octubre de 2026).",
       "date": "2026-10",
@@ -224,8 +261,8 @@
       ]
     },
     {
-      "title": "1er lugar, Expo Ingenierías 2026",
-      "detail": "UrbanMind X, Tec de Monterrey Campus Toluca (febrero–junio 2026).",
+      "title": "1er lugar, Expo Ingenierías (febrero–junio 2026)",
+      "detail": "UrbanMind X, Tec de Monterrey Campus Toluca.",
       "date": "2026-06",
       "evidence": null,
       "src": [
@@ -233,7 +270,7 @@
       ]
     },
     {
-      "title": "3er lugar, Desarrollo de prototipo digital, Expo Ingenierías",
+      "title": "3er lugar, Desarrollo de prototipo digital, Expo Ingenierías (agosto–diciembre 2025)",
       "detail": "Visualizador de grafos de precedencia para programación paralela (agosto–diciembre 2025).",
       "date": "2025-12",
       "evidence": "expo-ingenierias-2025-pd03-3rd-place",
@@ -362,9 +399,19 @@
   "highlights": [
     {
       "big": "1º",
-      "title": "Expo Ingenierías 2026",
-      "meta": "UrbanMind X · Tec Campus Toluca",
+      "title": "Expo Ingenierías ago–dic 2026",
+      "meta": "Croquis · prototipo digital y emprendimiento",
       "tone": "coral",
+      "src": [
+        "ach.croquis-1st-prototype",
+        "ach.croquis-1st-entrepreneurship"
+      ]
+    },
+    {
+      "big": "1º",
+      "title": "Expo Ingenierías feb–jun 2026",
+      "meta": "UrbanMind X · Tec Campus Toluca",
+      "tone": "sun",
       "src": [
         "ach.urbanmindx-1st"
       ]
@@ -373,16 +420,25 @@
       "big": "4º",
       "title": "Hub México · World Bank",
       "meta": "Helada · Hack-Nation 2026",
-      "tone": "sun",
+      "tone": "mint",
       "src": [
         "ach.helada-4th"
       ]
     },
     {
       "big": "3º",
-      "title": "Expo Ingenierías 2025",
+      "title": "LiverHack 2026",
+      "meta": "LivHire · El Puerto de Liverpool",
+      "tone": "violet",
+      "src": [
+        "ach.liverhack-3rd"
+      ]
+    },
+    {
+      "big": "3º",
+      "title": "Expo Ingenierías ago–dic 2025",
       "meta": "Prototipo digital · grafos",
-      "tone": "mint",
+      "tone": "coral",
       "src": [
         "ach.forkjoin-3rd"
       ]
@@ -391,7 +447,7 @@
       "big": "12",
       "title": "Certificaciones Oracle",
       "meta": "3 de nivel Professional",
-      "tone": "violet",
+      "tone": "sun",
       "src": [
         "ach.oracle-count"
       ]

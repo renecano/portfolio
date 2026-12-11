@@ -2,15 +2,212 @@
   "locale": "es",
   "projects": [
     {
-      "slug": "urbanmindx",
+      "slug": "croquis",
       "rank": 1,
+      "size": "large",
+      "areas": [
+        "ia-ml",
+        "full-stack"
+      ],
+      "title": "Croquis",
+      "subtitle": "Reconstrucción de choques con física y 3D para los peritos de CESVI México",
+      "badge": "1er lugar en dos categorías · Expo Ingenierías (ago–dic 2026)",
+      "period": "Oct – dic 2026",
+      "role": "Solver, paquete cesvi y evaluación · con Alberto Guillen",
+      "summary": "El perito narra el choque y Croquis lo reconstruye con un solver propio, lo muestra en 3D y arma el dictamen. Cada cifra sale de una evaluación contra 205 reportes de CESVI.",
+      "fact": {
+        "label": "Prueba contra CESVI",
+        "value": "205 reportes apartados"
+      },
+      "tags": [
+        "TypeScript",
+        "Next.js",
+        "Unity",
+        "Python",
+        "Claude API"
+      ],
+      "media": [],
+      "links": {
+        "demo": "https://croquis-sage.vercel.app/cesvi",
+        "repo": null
+      },
+      "src": [
+        "ach.croquis-1st-prototype",
+        "ach.croquis-1st-entrepreneurship",
+        "cq.context",
+        "cq.problem",
+        "cq.eval",
+        "cq.authorship"
+      ]
+    },
+    {
+      "slug": "mixtle-al-rescate",
+      "rank": 2,
+      "size": "large",
+      "areas": [
+        "full-stack"
+      ],
+      "title": "Mixtle al rescate",
+      "subtitle": "Videojuego educativo sobre cuidado de animales y reciclaje, para Eco Urban A.C.",
+      "badge": "Adoptado por Eco Urban A.C. · en vivo en mixtle.org",
+      "period": "Oct – nov 2026",
+      "role": "Todo el desarrollo de la app · hecho en equipo para Eco Urban A.C.",
+      "summary": "Para niñas y niños de 1º a 3º de primaria: 5 unidades, 20 lecciones y una aventura por unidad, con el cacomixtle Mixtle de guía. Funciona sin internet y no guarda datos de los niños. Prototipo para validación de Eco Urban.",
+      "fact": {
+        "label": "Pruebas",
+        "value": "1,499 unitarias y 58 e2e"
+      },
+      "tags": [
+        "TypeScript",
+        "React",
+        "Phaser",
+        "Vite",
+        "Playwright"
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/mixtle-al-rescate/inicio.webp",
+          "width": 1600,
+          "height": 900,
+          "alt": "Pantalla de inicio de Mixtle al rescate: el cacomixtle Mixtle, mascota del juego, sobre un parque ilustrado con el botón para jugar."
+        },
+        {
+          "type": "image",
+          "src": "/projects/mixtle-al-rescate/camino.webp",
+          "width": 1600,
+          "height": 900,
+          "alt": "El camino de aprendizaje de un grupo llamado Ajolote: el parque arriba, la unidad 1 «Separa tu basura» con sus tres botes y Mixtle con un globo de diálogo."
+        },
+        {
+          "type": "image",
+          "src": "/projects/mixtle-al-rescate/aventura.webp",
+          "width": 1600,
+          "height": 900,
+          "alt": "Aventura de la unidad 2, «Rescate en el parque»: liberar a los animales atrapados y separar su basura."
+        },
+        {
+          "type": "image",
+          "src": "/projects/mixtle-al-rescate/presentacion.webp",
+          "width": 720,
+          "height": 1280,
+          "alt": "René Cano durante la presentación del juego, con el chaleco de Eco Urban, frente a una cámara en un tripié."
+        }
+      ],
+      "links": {
+        "demo": "https://mixtle.org",
+        "repo": "https://github.com/ecourbanac-max/mixtle-al-rescate"
+      },
+      "src": [
+        "mx.context",
+        "mx.role",
+        "mx.credit",
+        "mx.content",
+        "mx.results",
+        "mx.press-milenio"
+      ]
+    },
+    {
+      "slug": "pms",
+      "rank": 3,
+      "size": "large",
+      "areas": [
+        "ia-ml",
+        "data"
+      ],
+      "title": "PMS · Predicción de Movimiento del Sargazo",
+      "subtitle": "Simulador web del movimiento del sargazo frente a la Península de Yucatán, para la SEMAR",
+      "badge": "Validado contra satélite, con resultado negativo",
+      "period": "Oct – nov 2026",
+      "role": "Código del repositorio (76 commits) · Equipo 2, de 6 integrantes",
+      "summary": "Modelo de partículas brownianas con recorrido guiado y tabla de arribos por tramo de costa. La validación contra satélite muestra que todavía no supera a suponer que el sargazo no se mueve, y se publica tal cual.",
+      "fact": {
+        "label": "Validación",
+        "value": "11 casos de satélite, sin superar la persistencia"
+      },
+      "tags": [
+        "Python",
+        "FastAPI",
+        "NumPy",
+        "Leaflet",
+        "pytest"
+      ],
+      "media": [],
+      "links": {
+        "demo": "https://pms-sargazo.vercel.app",
+        "repo": "https://github.com/renecano/sargazo_prototipo"
+      },
+      "src": [
+        "pms.context",
+        "pms.team",
+        "pms.authorship",
+        "pms.semar",
+        "pms.validation",
+        "pms.tests"
+      ]
+    },
+    {
+      "slug": "urban-os",
+      "rank": 4,
+      "size": "large",
+      "areas": [
+        "systems"
+      ],
+      "title": "Urban OS",
+      "subtitle": "Motor algorítmico en C++ para una Smart City, como aplicación de consola",
+      "badge": "Calificación de 100 · equipo de 4",
+      "period": "Oct – dic 2026",
+      "role": "Integration Architect: repositorio, PRs, integración y arquitectura · equipo de 4",
+      "summary": "Ocho algoritmos de cuatro módulos integrados en un solo CLI, medidos con datos reales de Toluca y Metepec. Mi parte fue integrarlos: PRs, núcleo, CI y arquitectura; los algoritmos son de mis compañeros.",
+      "fact": {
+        "label": "Pruebas",
+        "value": "313 con ctest"
+      },
+      "tags": [
+        "C++17",
+        "CMake",
+        "GoogleTest",
+        "GitHub Actions"
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/urban-os/dijkstra.webp",
+          "width": 1430,
+          "height": 608,
+          "alt": "Terminal de Urban OS con la corrida de Dijkstra sobre la red de Toluca y Metepec: 9,543 nodos, 12,713 calles, mediana de 1.5988 ms, y la ruta resultante, con la salida sin editar."
+        },
+        {
+          "type": "image",
+          "src": "/projects/urban-os/tsp.webp",
+          "width": 1430,
+          "height": 735,
+          "alt": "Terminal de Urban OS con la corrida del TSP con ramificación y poda sobre una matriz real por calle, con la salida sin editar."
+        }
+      ],
+      "links": {
+        "demo": null,
+        "repo": "https://github.com/renecano/T3repository"
+      },
+      "src": [
+        "uos.context",
+        "uos.team",
+        "uos.role",
+        "uos.grade",
+        "uos.results",
+        "uos.tests"
+      ]
+    },
+    {
+      "slug": "urbanmindx",
+      "rank": 5,
       "size": "large",
       "areas": [
         "ia-ml"
       ],
       "title": "UrbanMind X",
       "subtitle": "Control de semáforos con aprendizaje por refuerzo",
-      "badge": "1er lugar · Expo Ingenierías 2026",
+      "badge": "1er lugar · Expo Ingenierías (feb–jun 2026)",
       "period": "May – jun 2026",
       "role": "Autor principal (con una compañera en la red de SUMO)",
       "summary": "Dos agentes PPO, un semáforo y un vehículo, entrenados en SUMO sobre el cruce de Carranza y Pino Suárez en Toluca, con dashboard en vivo.",
@@ -51,8 +248,8 @@
     },
     {
       "slug": "livhire",
-      "rank": 2,
-      "size": "large",
+      "rank": 6,
+      "size": "compact",
       "areas": [
         "full-stack",
         "ia-ml",
@@ -101,8 +298,8 @@
     },
     {
       "slug": "helada",
-      "rank": 3,
-      "size": "large",
+      "rank": 7,
+      "size": "compact",
       "areas": [
         "ia-ml",
         "hackathon"
@@ -162,8 +359,8 @@
     },
     {
       "slug": "agentbuyer",
-      "rank": 4,
-      "size": "large",
+      "rank": 8,
+      "size": "compact",
       "areas": [
         "full-stack",
         "hackathon"
@@ -226,8 +423,8 @@
     },
     {
       "slug": "cesvi-rat",
-      "rank": 5,
-      "size": "large",
+      "rank": 9,
+      "size": "compact",
       "areas": [
         "data"
       ],
@@ -264,8 +461,8 @@
     },
     {
       "slug": "packflow",
-      "rank": 6,
-      "size": "large",
+      "rank": 10,
+      "size": "compact",
       "areas": [
         "ia-ml",
         "full-stack"
@@ -303,7 +500,7 @@
     },
     {
       "slug": "home-inventory",
-      "rank": 7,
+      "rank": 11,
       "size": "compact",
       "areas": [
         "full-stack",
@@ -338,14 +535,14 @@
     },
     {
       "slug": "fork-join-visualizer",
-      "rank": 8,
+      "rank": 12,
       "size": "compact",
       "areas": [
         "systems"
       ],
       "title": "Visualizador Fork/Join de DAGs",
       "subtitle": "Grafos de precedencia y programación paralela",
-      "badge": "3er lugar · Expo Ingenierías 2025",
+      "badge": "3er lugar · Expo Ingenierías (ago–dic 2025)",
       "period": "Ago – dic 2025",
       "role": "Autor del repositorio",
       "summary": "Herramienta JavaFX que dibuja grafos de precedencia por niveles, genera pseudocódigo FORK/JOIN y anima su ejecución.",
@@ -373,7 +570,7 @@
     },
     {
       "slug": "fakenews-detector",
-      "rank": 9,
+      "rank": 13,
       "size": "compact",
       "areas": [
         "ia-ml"
@@ -407,7 +604,7 @@
     },
     {
       "slug": "anfitrion",
-      "rank": 10,
+      "rank": 14,
       "size": "compact",
       "areas": [
         "full-stack"
@@ -442,7 +639,7 @@
     },
     {
       "slug": "neurofocus",
-      "rank": 11,
+      "rank": 15,
       "size": "compact",
       "areas": [
         "ia-ml"
@@ -476,7 +673,7 @@
     },
     {
       "slug": "ventas-inventario",
-      "rank": 12,
+      "rank": 16,
       "size": "compact",
       "areas": [
         "full-stack",
@@ -510,7 +707,7 @@
     },
     {
       "slug": "iot-plant-monitoring",
-      "rank": 13,
+      "rank": 17,
       "size": "compact",
       "areas": [
         "systems"

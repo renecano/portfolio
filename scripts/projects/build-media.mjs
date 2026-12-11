@@ -20,6 +20,17 @@ export const MEDIA = [
   { src: "helada_landing.jpg", slug: "helada", name: "landing" },
   { src: "Helada.jpg", slug: "helada", name: "demo" },
   { src: "Helada_movil.jpg", slug: "helada", name: "phone" },
+  // Terminal de Urban OS: salida sin editar de dos corridas de la campaña con datos reales (2026-12-03).
+  { src: "urbanos-dijkstra.png", slug: "urban-os", name: "dijkstra", crop: { bottom: 270 } },
+  { src: "urbanos-tsp.png", slug: "urban-os", name: "tsp" },
+  // Mixtle al rescate: capturas del propio juego (arte original, sin personas).
+  { src: "mixtle-v3-1-inicio.png", slug: "mixtle-al-rescate", name: "inicio" },
+  { src: "mixtle-v3-3-camino.png", slug: "mixtle-al-rescate", name: "camino" },
+  { src: "mixtle-aventura-u2-rescate.png", slug: "mixtle-al-rescate", name: "aventura" },
+  // Foto de la presentación (la persona es René; sin niñas ni niños). Los originales no se commitean.
+  { src: "mixtle-presentacion.jpeg", slug: "mixtle-al-rescate", name: "presentacion" },
+  // Póster del tráiler (un cuadro del juego, no un cuadro del video).
+  { src: "mixtle-v3-1-inicio.png", slug: "mixtle-al-rescate", name: "trailer-poster", width: 1280 },
 ];
 
 if (import.meta.main) {
@@ -27,11 +38,11 @@ if (import.meta.main) {
     const input = sharp(join(SRC, m.src));
     const meta = await input.metadata();
     let img = sharp(join(SRC, m.src));
-    if (m.crop) img = img.extract({ left: 0, top: m.crop.top, width: meta.width, height: meta.height - m.crop.top });
+    if (m.crop) { const top = m.crop.top ?? 0; const bottom = m.crop.bottom ?? 0; img = img.extract({ left: 0, top, width: meta.width, height: meta.height - top - bottom }); }
     const outDir = join(ROOT, "public", "projects", m.slug);
     mkdirSync(outDir, { recursive: true });
     const info = await img
-      .resize({ width: MAX_WIDTH, withoutEnlargement: true })
+      .resize({ width: m.width ?? MAX_WIDTH, withoutEnlargement: true })
       .webp({ quality: 80, effort: 6 })
       .toFile(join(outDir, `${m.name}.webp`));
     console.log(`ok  public/projects/${m.slug}/${m.name}.webp  ${info.width}×${info.height}  ${Math.round(info.size / 1024)} KB`);

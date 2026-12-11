@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CaseMarkdown } from "@/components/case-markdown";
 import { ProjectMedia } from "@/components/project-media";
+import { ProjectVideo } from "@/components/project-video";
 import { routing, type Locale } from "@/i18n/routing";
 import { getProjectSlugs, getNeighbors, getProjectPage, getProjects } from "@/lib/content";
 import { getSiteUrl, languageAlternates, localizedPath } from "@/lib/site";
@@ -99,6 +100,8 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
               <ProjectMedia media={card.media} diagram={page.diagram} sizes="(min-width: 1200px) 1136px, 100vw" preload />
             </figure>
           ) : null}
+
+          {page.video ? <ProjectVideo video={page.video} labels={{ play: t("playVideo", { title: page.title }) }} /> : null}
 
           <div className="mt-4 grid gap-10 lg:grid-cols-[1fr_17rem]">
             <div className="min-w-0">

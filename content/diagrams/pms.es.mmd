@@ -1,0 +1,17 @@
+flowchart LR
+  subgraph sim["Simulación"]
+    D["Archivo de oleaje de muestra<br/>dirmarea.txt"] --> L["Lector y validador<br/>del archivo"]
+    L --> M["Modelo de partículas brownianas<br/>deriva de Stokes de la ola + movimiento aleatorio"]
+    K["Costa del modelo<br/>derivada de OpenStreetMap"] --> M
+    M --> A["API en FastAPI"]
+  end
+  A --> U["Interfaz web con mapa<br/>recorrido guiado y tabla de arribos"]
+  U --> X(["Imagen del mapa y resumen<br/>para imprimir"])
+  subgraph val["Validación contra satélite"]
+    S["Sargazo visto por satélite<br/>AFAI de USF en NOAA AOML"] --> F["Compara a 3, 5 y 7 días<br/>FSS a 25 km"]
+    W["Oleaje y corriente reales<br/>de Copernicus Marine"] --> P["Mismo modelo y variantes<br/>con corriente y viento"]
+    P --> F
+    B["Referencia: suponer que<br/>el sargazo no se mueve"] --> F
+    F --> V(["Página /validacion<br/>con intervalos de confianza"])
+  end
+  M -.-> P

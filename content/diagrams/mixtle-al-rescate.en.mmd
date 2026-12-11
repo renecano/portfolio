@@ -1,0 +1,15 @@
+flowchart LR
+  C["Educational content<br/>units, lessons and stickers<br/>in data files"]:::team --> U["React interface<br/>path, lessons and 7 exercise types"]:::mine
+  U --> G["Adventures with Phaser<br/>one per unit"]:::mine
+  V["Mixtle's voice<br/>synthetic, generated when preparing the game"]:::mine --> U
+  U --> S[("Group progress<br/>only on the device, in IndexedDB")]:::mine
+  U --> B["Static site with Vite"]:::mine
+  B --> W["Vercel · mixtle.org<br/>works offline after the first visit"]:::mine
+  T["Tests: unit, browser walkthroughs<br/>and load budget"]:::mine -.-> B
+  classDef mine fill:#d9f2e6,stroke:#1f7a52,stroke-width:2px,color:#0b3d27
+  classDef team fill:#eef0f3,stroke:#8a94a3,color:#2b3340
+  subgraph legend["Legend"]
+    direction TB
+    L1["Educational content: validated by the Eco Urban team"]:::team
+    L2["App development: my part"]:::mine
+  end
