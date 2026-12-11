@@ -29,7 +29,7 @@
       "media": [],
       "links": {
         "demo": "https://croquis-sage.vercel.app/cesvi",
-        "repo": null
+        "repo": "https://github.com/renecano/croquis"
       },
       "src": [
         "ach.croquis-1st-prototype",
@@ -132,7 +132,29 @@
         "Leaflet",
         "pytest"
       ],
-      "media": [],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/pms/resultado.webp",
+          "width": 1366,
+          "height": 768,
+          "alt": "PMS result screen: map of the Quintana Roo coast with the sargassum patch in purple off Cancún, wave arrows and, on the left, the table of coast segments with the first arrival and the arrival percentage."
+        },
+        {
+          "type": "image",
+          "src": "/projects/pms/arribos.webp",
+          "width": 1366,
+          "height": 768,
+          "alt": "The same screen later in the simulation: the patch reaches the coast between Cancún and Isla Mujeres and the stranded particles are marked with red rings."
+        },
+        {
+          "type": "image",
+          "src": "/projects/pms/validacion.webp",
+          "width": 1100,
+          "height": 825,
+          "alt": "PMS validation figure: mean FSS with confidence interval by experiment, horizon and neighborhood over 11 evaluation cases, with persistence as a gray line; the model does not rise above it."
+        }
+      ],
       "links": {
         "demo": "https://pms-sargazo.vercel.app",
         "repo": "https://github.com/renecano/sargazo_prototipo"
@@ -249,7 +271,7 @@
     {
       "slug": "livhire",
       "rank": 6,
-      "size": "compact",
+      "size": "large",
       "areas": [
         "full-stack",
         "ia-ml",

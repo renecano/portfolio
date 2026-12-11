@@ -66,7 +66,7 @@ Tengo 12 certificaciones de Oracle University, 3 de nivel Professional (IA gener
 - Resumen: El perito narra el choque y Croquis lo reconstruye con un solver propio, lo muestra en 3D y arma el dictamen. Cada cifra sale de una evaluación contra 205 reportes de CESVI.
 - Prueba contra CESVI: 205 reportes apartados
 - Tecnologías: TypeScript, Next.js, Python, Unity (C#), Three.js, Claude API, JSON Schema, Playwright, Vercel
-- Links: demo: https://croquis-sage.vercel.app/cesvi
+- Links: demo: https://croquis-sage.vercel.app/cesvi · repo: https://github.com/renecano/croquis
 - Página del caso: /es/proyectos/croquis
 
 #### El problema
@@ -77,7 +77,7 @@ Croquis es un prototipo para esos peritos: el perito narra el hecho, Croquis lo 
 
 #### Qué construí
 
-Lo hicimos Alberto Guillen y yo. Según el historial de git del repositorio, yo tengo 1,171 commits y Alberto 195, de 1,368 sin contar bots. Mi parte es el solver (en TypeScript, que es el de producción, y su referencia en Python), el paquete `cesvi` (del expediente a la escena, la reconstrucción, las hipótesis, la comparación con el reporte y el dictamen) y la evaluación. Alberto trabajó en la web y en parte del visor Unity.
+Lo hicimos Alberto Guillen y yo. Según el historial de git del repositorio original, que no se trasladó al público, yo tengo 1,171 commits y Alberto 195, de 1,368 sin contar bots. Mi parte es el solver (en TypeScript, que es el de producción, y su referencia en Python), el paquete `cesvi` (del expediente a la escena, la reconstrucción, las hipótesis, la comparación con el reporte y el dictamen) y la evaluación. Alberto trabajó en la web y en parte del visor Unity.
 
 El flujo, de punta a punta:
 
@@ -131,7 +131,7 @@ Todas las cifras salen de scripts de evaluación del repositorio cuya salida est
 #### Links
 
 - [Sitio en vivo (caso de AXA y ejemplos)](https://croquis-sage.vercel.app/cesvi)
-- Repositorio: pendiente de publicar en un repositorio nuevo.
+- [Repositorio en GitHub](https://github.com/renecano/croquis)
 
 ### 2. Mixtle al rescate
 - Descripción: Videojuego educativo sobre cuidado de animales y reciclaje, para Eco Urban A.C.
@@ -243,7 +243,7 @@ En el repositorio, los 76 commits salen de mi cuenta: el código de la aplicaci�
 #### Límites conocidos
 
 - **La validación contra datos reales de sargazo ya se hizo y es negativa.** El modelo no supera a la persistencia, y las corrientes, tal como se probaron, empeoran. El siguiente paso del repositorio es diagnosticar por qué.
-- **Datos de muestra, no oficiales.** El archivo de oleaje es una muestra que nos dio el profesor, no datos oficiales de la SEMAR; su difusión está pendiente de autorización. Sus 41 bloques horarios son idénticos, así que el oleaje no cambia en las 120 h.
+- **Datos de muestra, no oficiales.** El archivo de oleaje es una muestra que nos dio el profesor, no datos oficiales de la SEMAR; el profesor autorizó mostrar capturas hechas con ella. Sus 41 bloques horarios son idénticos, así que el oleaje no cambia en las 120 h.
 - **La «verdad» satelital es ruidosa.** El AFAI tiene ruido del orden del umbral de la literatura y muchas nubes; ni la persistencia alcanza un FSS útil.
 - **Costa de unos 100 m y oleaje de unos 17 km.** La ola viene de una malla de 0.16°, sin refracción ni rompiente.
 - **La tabla de arribos hereda todo lo anterior.** El primer arribo depende del número de partículas y de la semilla, y los tramos son una convención de PMS.

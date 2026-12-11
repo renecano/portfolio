@@ -29,7 +29,7 @@
       "media": [],
       "links": {
         "demo": "https://croquis-sage.vercel.app/cesvi",
-        "repo": null
+        "repo": "https://github.com/renecano/croquis"
       },
       "src": [
         "ach.croquis-1st-prototype",
@@ -132,7 +132,29 @@
         "Leaflet",
         "pytest"
       ],
-      "media": [],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/pms/resultado.webp",
+          "width": 1366,
+          "height": 768,
+          "alt": "Pantalla de resultado de PMS: mapa de la costa de Quintana Roo con la mancha de sargazo en púrpura frente a Cancún, flechas de oleaje y, a la izquierda, la tabla de tramos de costa con el primer arribo y el porcentaje de llegada."
+        },
+        {
+          "type": "image",
+          "src": "/projects/pms/arribos.webp",
+          "width": 1366,
+          "height": 768,
+          "alt": "La misma pantalla más adelante en la simulación: la mancha llega a la costa entre Cancún e Isla Mujeres y las partículas varadas se marcan con anillos rojos."
+        },
+        {
+          "type": "image",
+          "src": "/projects/pms/validacion.webp",
+          "width": 1100,
+          "height": 825,
+          "alt": "Figura de validación de PMS: FSS medio con intervalo de confianza por experimento, horizonte y vecindad en 11 casos de evaluación, con la persistencia como línea gris; el modelo no queda por encima de ella."
+        }
+      ],
       "links": {
         "demo": "https://pms-sargazo.vercel.app",
         "repo": "https://github.com/renecano/sargazo_prototipo"
@@ -249,7 +271,7 @@
     {
       "slug": "livhire",
       "rank": 6,
-      "size": "compact",
+      "size": "large",
       "areas": [
         "full-stack",
         "ia-ml",
