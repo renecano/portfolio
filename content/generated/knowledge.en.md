@@ -200,7 +200,7 @@ On November 24, 2026, Milenio (Comunidad section) published a note by Alondra Á
 - Description: Web simulator of sargassum movement off the Yucatán Peninsula, built for SEMAR
 - Distinction: Validated against satellite, with a negative result
 - Period: Oct – Nov 2026
-- My role: Repository code (76 commits) · Team 2, 6 members
+- My role: Lead developer (76 commits) · Team 2, 6 members
 - Summary: A Brownian particle model with a guided tour and an arrivals table per stretch of coast. Validation against satellite shows it still does not beat assuming the sargassum does not move, and it is published as is.
 - Validation: 11 satellite cases, not beating persistence
 - Technologies: Python, FastAPI, NumPy, JavaScript, Leaflet, OpenStreetMap, pytest, GitHub Actions, Vercel
@@ -215,7 +215,7 @@ The result is a probability, not a certainty, and the input data is a limitation
 
 #### What I built
 
-In the repository, all 76 commits come from my account: the application code, the model, the tests and the deployment. The repository does not show what each team member did, so I do not detail roles; the README credits all 6 by name.
+I was the lead developer: all 76 commits in the repository come from my account (the application code, the model, the tests and the deployment). The README credits all 6 members by name; I do not detail what each one did.
 
 - **The model.** Brownian particles: each one moves with the Stokes drift of the wind wave from the wave file plus random motion. It includes neither wind nor currents.
 - **The coastline.** A mask of about 105 m derived from the OpenStreetMap coastline, the same one the map draws: "stranded" means touching that line, and no particle is drawn over land.

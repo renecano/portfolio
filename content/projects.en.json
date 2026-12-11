@@ -26,7 +26,15 @@
         "Python",
         "Claude API"
       ],
-      "media": [],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/croquis/escena.webp",
+          "width": 1600,
+          "height": 1000,
+          "alt": "The «Scene» screen of the app, with the Croquis logo at the top left: on the left the list of facts of the event to review and correct, and on the right the map of the intersection with the two vehicles and the point of impact."
+        }
+      ],
       "links": {
         "demo": "https://croquis-sage.vercel.app/cesvi",
         "repo": "https://github.com/renecano/croquis"
@@ -119,7 +127,7 @@
       "subtitle": "Web simulator of sargassum movement off the Yucatán Peninsula, built for SEMAR",
       "badge": "Validated against satellite, with a negative result",
       "period": "Oct – Nov 2026",
-      "role": "Repository code (76 commits) · Team 2, 6 members",
+      "role": "Lead developer (76 commits) · Team 2, 6 members",
       "summary": "A Brownian particle model with a guided tour and an arrivals table per stretch of coast. Validation against satellite shows it still does not beat assuming the sargassum does not move, and it is published as is.",
       "fact": {
         "label": "Validation",

@@ -26,7 +26,15 @@
         "Python",
         "Claude API"
       ],
-      "media": [],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/croquis/escena.webp",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Pantalla «La escena» de la app, con el logo de Croquis arriba a la izquierda: a la izquierda la lista de datos del hecho por revisar y corregir, y a la derecha el mapa del cruce con los dos vehículos y el punto del choque."
+        }
+      ],
       "links": {
         "demo": "https://croquis-sage.vercel.app/cesvi",
         "repo": "https://github.com/renecano/croquis"
@@ -119,7 +127,7 @@
       "subtitle": "Simulador web del movimiento del sargazo frente a la Península de Yucatán, para la SEMAR",
       "badge": "Validado contra satélite, con resultado negativo",
       "period": "Oct – nov 2026",
-      "role": "Código del repositorio (76 commits) · Equipo 2, de 6 integrantes",
+      "role": "Desarrollador principal (76 commits) · Equipo 2, de 6 integrantes",
       "summary": "Modelo de partículas brownianas con recorrido guiado y tabla de arribos por tramo de costa. La validación contra satélite muestra que todavía no supera a suponer que el sargazo no se mueve, y se publica tal cual.",
       "fact": {
         "label": "Validación",
