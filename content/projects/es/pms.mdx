@@ -1,0 +1,78 @@
+---
+title: "PMS · Predicción de Movimiento del Sargazo"
+slug: "pms"
+locale: "es"
+subtitle: "Simulador web del movimiento del sargazo frente a la Península de Yucatán, para la SEMAR"
+badge: "Validado contra satélite, con resultado negativo"
+period: "Oct – nov 2026"
+role: "Código del repositorio (76 commits) · Equipo 2, de 6 integrantes"
+stack: ["Python", "FastAPI", "NumPy", "JavaScript", "Leaflet", "OpenStreetMap", "pytest", "GitHub Actions", "Vercel"]
+links:
+  demo: "https://pms-sargazo.vercel.app"
+  repo: "https://github.com/renecano/sargazo_prototipo"
+diagram:
+  src: "/diagrams/pms.es.svg"
+  source: "content/diagrams/pms.es.mmd"
+  alt: "Diagrama de PMS: un archivo de oleaje de muestra pasa por un lector y validador y alimenta un modelo de partículas brownianas, con la deriva de Stokes de la ola más un movimiento aleatorio y una costa derivada de OpenStreetMap; una API en FastAPI lo sirve a una interfaz web con mapa, recorrido guiado y tabla de arribos, que exporta una imagen y un resumen para imprimir. En paralelo, una validación compara el modelo y sus variantes con corriente y viento contra el sargazo visto por satélite a 3, 5 y 7 días, con la referencia de suponer que el sargazo no se mueve, y publica el resultado con intervalos de confianza en la página de validación."
+claims:
+  - pms.context
+  - pms.team
+  - pms.authorship
+  - pms.semar
+  - pms.model
+  - pms.validation
+  - pms.tests
+  - pms.perf
+  - pms.limits
+  - pms.demo
+---
+
+## El problema
+
+El sargazo que llega a las costas de la Península de Yucatán se vigila con boletines y con imágenes de satélite. PMS es un prototipo que estima hacia dónde podría derivar un conglomerado de sargazo durante los próximos 5 días (120 h) y a qué tramos de costa llegaría primero. Lo hicimos para la SEMAR, como proyecto del Equipo 2, de 6 integrantes.
+
+El resultado es una probabilidad, no una certeza, y los datos de entrada son una limitación: el archivo de oleaje es una muestra que nos dio el profesor, no datos oficiales de la SEMAR.
+
+## Qué construí
+
+En el repositorio, los 76 commits salen de mi cuenta: el código de la aplicación, el modelo, las pruebas y el despliegue. El repositorio no muestra qué hizo cada integrante del equipo, así que no detallo roles; el README acredita a los 6 por nombre.
+
+- **El modelo.** Partículas brownianas: cada una se mueve con la deriva de Stokes de la ola de viento del archivo de oleaje más un movimiento aleatorio. No incluye viento ni corrientes.
+- **La costa.** Una máscara de unos 105 m derivada de la línea de costa de OpenStreetMap, la misma que dibuja el mapa: «varado» es tocar esa línea y ninguna partícula se dibuja sobre tierra.
+- **La interfaz.** Un mapa con carta náutica propia, satélite o calles; un recorrido guiado; una hoja que guía paso a paso; oleaje en movimiento; escalas en kilómetros y millas náuticas; y una tabla de arribos por tramo de costa con el primer arribo y el porcentaje que llega. Exporta una imagen del mapa y un resumen para imprimir.
+- **Las observaciones de la SEMAR.** La SEMAR vio la versión 0.4.0 y dio 7 observaciones: el falso contacto con tierra, la interpolación, el oleaje en movimiento, el movimiento no uniforme, las escalas, la información geográfica y la limpieza de la interfaz. La versión 0.5.0 las atiende una por una, y conserva lo que les gustó: el recorrido guiado y la hoja guía.
+- **La validación.** Un pipeline que compara el modelo con el sargazo que vio el satélite, descrito abajo.
+
+## Arquitectura
+
+![Arquitectura de PMS](/diagrams/pms.es.svg)
+
+## Resultados
+
+**Validación contra el sargazo visto por satélite.** Con imágenes de satélite de 2022 a 2026 (AFAI de la University of South Florida, vía NOAA AOML), el pipeline siembra partículas donde estaba el sargazo, las mueve con el modelo y el oleaje real de esas fechas (MFWAM de Copernicus Marine), y compara con lo que el satélite vio 3, 5 y 7 días después. La referencia mínima es suponer que el sargazo no se mueve (persistencia, E0). La métrica es el FSS a 25 km (1 es perfecto), en 11 casos de evaluación de 2025–2026; los parámetros del modelo se calibraron con 13 casos anteriores.
+
+| Experimento | +3 días | +5 días | +7 días |
+|---|---|---|---|
+| E0 Persistencia (el sargazo no se mueve) | 0.374 | 0.353 | 0.363 |
+| E2 PMS tal cual | 0.377 | 0.332 | 0.344 |
+| E3 PMS calibrado | 0.377 | 0.351 | 0.363 |
+| E4 Corriente SMOC total + browniano | 0.358 | 0.284 | 0.256 |
+
+**El modelo no le gana a suponer que el sargazo no se mueve.** Ni PMS tal cual ni calibrado se distinguen de la persistencia en ningún horizonte (con intervalos de confianza al 95 %), y la calibración eligió el mínimo movimiento de la rejilla. Agregar corrientes empeora: a +7 días, la diferencia contra la persistencia es de −0.107 (intervalo −0.164 a −0.047). Publico este resultado porque es el que midió el pipeline; hoy PMS no aporta información sobre hacia dónde se mueve el sargazo más allá de dónde ya está, y el propio repositorio recomienda no usarlo para decidir.
+
+**Pruebas y rendimiento.** 242 pruebas rápidas y 38 de interfaz, en verde en el CI de GitHub Actions (Windows y Ubuntu, con Python 3.12 y 3.14). Una simulación de 2,000 partículas por 120 h frente a Cancún tarda 0.21 s, y una de 5,000 en mar abierto, 0.96 s, en una laptop de 8 GB.
+
+## Límites conocidos
+
+- **La validación contra datos reales de sargazo ya se hizo y es negativa.** El modelo no supera a la persistencia, y las corrientes, tal como se probaron, empeoran. El siguiente paso del repositorio es diagnosticar por qué.
+- **Datos de muestra, no oficiales.** El archivo de oleaje es una muestra que nos dio el profesor, no datos oficiales de la SEMAR; su difusión está pendiente de autorización. Sus 41 bloques horarios son idénticos, así que el oleaje no cambia en las 120 h.
+- **La «verdad» satelital es ruidosa.** El AFAI tiene ruido del orden del umbral de la literatura y muchas nubes; ni la persistencia alcanza un FSS útil.
+- **Costa de unos 100 m y oleaje de unos 17 km.** La ola viene de una malla de 0.16°, sin refracción ni rompiente.
+- **La tabla de arribos hereda todo lo anterior.** El primer arribo depende del número de partículas y de la semilla, y los tramos son una convención de PMS.
+- **Infraestructura mínima.** Sin usuarios ni autenticación; la demo pública guarda un historial efímero.
+
+## Links
+
+- [Demo](https://pms-sargazo.vercel.app)
+- [Página de validación](https://pms-sargazo.vercel.app/validacion)
+- [Código en GitHub](https://github.com/renecano/sargazo_prototipo)

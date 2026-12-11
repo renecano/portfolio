@@ -1,0 +1,89 @@
+---
+title: "Mixtle al rescate"
+slug: "mixtle-al-rescate"
+locale: "es"
+subtitle: "Videojuego educativo sobre cuidado de animales y reciclaje, para Eco Urban A.C."
+badge: "Adoptado por Eco Urban A.C. · en vivo en mixtle.org"
+period: "Oct – nov 2026"
+role: "Todo el desarrollo de la app · hecho en equipo para Eco Urban A.C."
+stack: ["TypeScript", "React", "Phaser", "Vite", "Zustand", "IndexedDB", "Azure AI Speech", "Vitest", "Playwright", "Vercel"]
+links:
+  demo: "https://mixtle.org"
+  repo: "https://github.com/ecourbanac-max/mixtle-al-rescate"
+video:
+  src: "/projects/mixtle-al-rescate/trailer.mp4"
+  poster: "/projects/mixtle-al-rescate/trailer-poster.webp"
+  width: 1920
+  height: 1080
+  alt: "Tráiler de 39 segundos de Mixtle al rescate, con la voz anterior de Mixtle. No tiene subtítulos."
+diagram:
+  src: "/diagrams/mixtle-al-rescate.es.svg"
+  source: "content/diagrams/mixtle-al-rescate.es.mmd"
+  alt: "Diagrama de Mixtle al rescate: el contenido educativo, en archivos de datos que valida el equipo de Eco Urban, alimenta una interfaz en React con el camino, las lecciones y 7 tipos de ejercicio; de ella salen las aventuras hechas con Phaser, una por unidad; la voz sintética de Mixtle se genera al preparar el juego; el avance de cada grupo se guarda solo en el aparato, en IndexedDB; el juego se compila como sitio estático con Vite y se publica en Vercel, en mixtle.org, donde funciona sin internet después de la primera visita. Las pruebas unitarias, los recorridos en el navegador y el presupuesto de carga vigilan la compilación. La leyenda distingue el contenido educativo, que valida Eco Urban, del desarrollo de la app, que es mi parte."
+claims:
+  - mx.context
+  - mx.role
+  - mx.credit
+  - mx.content
+  - mx.privacy
+  - mx.ai
+  - mx.results
+  - mx.limits
+  - mx.live
+  - mx.press-milenio
+  - mx.trailer
+---
+
+## El problema
+
+Eco Urban A.C. es una organización de Toluca con un programa llamado Escuelas Comprometidas con el Medio Ambiente. El juego se hizo para ese programa: está pensado para niñas y niños de 1º a 3º de primaria (de 6 a 8 años), sobre cuidado de animales y reciclaje, para usarse en un salón con una laptop proyectada o con tablets, y sin guardar datos de las niñas y los niños.
+
+## Qué construí
+
+Lo hicimos en equipo, como estudiantes del Tecnológico de Monterrey, para Eco Urban A.C., que lo adoptó y hoy es dueña del repositorio y del dominio. Mi parte fue todo el desarrollo de la app; en el repositorio, los 118 commits salen de mi cuenta. El contenido educativo lo valida el equipo de Eco Urban.
+
+Mixtle, un cacomixtle que vive en los árboles del parque, guía a cada grupo de salón por un camino de aprendizaje de 5 unidades: separa tu basura, los animales del parque, árboles y áreas verdes, aire limpio, y reduce y reutiliza. Son 20 lecciones (4 por unidad) y cada unidad termina con una aventura, que es un minijuego, y una estampa para el álbum.
+
+- **Siete tipos de ejercicio**, entre ellos uno sin texto (escucha y toca) para quienes todavía no leen. Un error nunca castiga: Mixtle da una pista y el ejercicio vuelve al final para repasar.
+- **Privacidad.** No se guarda nada de las niñas y los niños: los grupos se identifican con un animal, un color y una etiqueta corta, nunca con nombres. El avance vive solo en el aparato, en IndexedDB, sin servidor, cuentas ni analítica, y el juego solo descarga: las pruebas verifican que ninguna petición envíe datos.
+- **Sin internet.** Después de la primera visita, el juego funciona sin conexión, y se actualiza solo sin perder los grupos.
+- **IA solo en la voz y solo al preparar el juego.** La voz de Mixtle es sintética (Azure AI Speech, voz Alejo), se genera al preparar el juego y se guarda como audio en el repositorio. Mientras se juega no se llama a ningún modelo ni servicio de IA, y el juego dice que la voz es sintética.
+- **Diseño persuasivo responsable.** Sin anuncios, compras, premios aleatorios, rachas diarias que se pierdan, temporizadores ni tablas de posiciones; hay pruebas automáticas para varias de estas reglas.
+
+## Arquitectura
+
+![Arquitectura de Mixtle al rescate](/diagrams/mixtle-al-rescate.es.svg)
+
+## Resultados
+
+Medido entre el 27 y el 30 de octubre de 2026 en una laptop de 8 GB y en el sitio publicado.
+
+| Qué | Resultado |
+|---|---|
+| Descarga antes de la primera pantalla | 240.4 KB comprimidos, con un límite de 250 KB que vigila una prueba |
+| Cuadros por segundo con tarjeta de video | 59–60 fps en los momentos más pesados |
+| Sin aceleración por tarjeta de video | 11–33 fps con todo; el juego lo detecta y pasa a animaciones suaves: 57–60 fps |
+| De «¡Jugar!» a «¿Quién va a jugar?» con red lenta, primera visita | 0.35–0.38 s (antes de optimizar: 5.2 s) |
+| Listo para usar sin internet con red lenta | 3.8 min, 845 archivos, 28 MB, en segundo plano |
+| Pruebas unitarias | 1,499 pruebas en 43 archivos, todas pasan |
+| Recorridos en el navegador contra producción | 58 de 58 pasan |
+
+### En medios
+
+El 24 de noviembre de 2026, Milenio (sección Comunidad) publicó una nota de Alondra Ávila sobre la presentación del juego, con el subtítulo «Presentan juego Mixtle al Rescate; buscan promover educación ambiental». La nota describe el juego como gratuito y como una aplicación web que no necesita descargarse, dice que fue desarrollado por alumnos del Tecnológico de Monterrey y nombra a «René Cano, creador y estudiante de Ingeniería en Tecnologías Computacionales del Tecnológico de Monterrey». El titular y el centro de la nota son la petición de Eco Urban de crear corredores ambientales para proteger la fauna de Toluca; el juego aparece en la entrevista tras la presentación.
+
+- [Milenio: «Eco Urban pide corredores ambientales para proteger fauna endémica en Toluca»](https://www.milenio.com/comunidad/toluca-piden-crear-corredores-ambientales-para-proteger-fauna)
+
+## Límites conocidos
+
+- **Es un prototipo para validación de Eco Urban, no un producto robusto.** El contenido (la redacción por grado, las categorías de separación de Toluca y una ley citada) necesita el visto bueno de su equipo educativo.
+- **No se ha probado con niñas y niños** ni en un iPad real con Safari; se probó con Chrome en Windows, también con emulación táctil.
+- **El avance vive en un solo aparato.** Si se borran los datos del navegador, el grupo empieza de nuevo. Es a propósito: no hay servidor ni cuentas.
+- **La voz es sintética** y alguna palabra puede sonar rara. El tráiler conserva la voz anterior de Mixtle, no la del juego publicado.
+- **La primera visita necesita internet** (unos 28 MB en segundo plano).
+- **Pendiente con Eco Urban:** los precios de los accesorios del vestidor y la frase de Mixtle. El siguiente paso recomendado es un piloto con un grupo real.
+
+## Links
+
+- [Jugar en mixtle.org](https://mixtle.org)
+- [Código en GitHub (repositorio de Eco Urban)](https://github.com/ecourbanac-max/mixtle-al-rescate)

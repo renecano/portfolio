@@ -4,15 +4,16 @@ This document is everything you know about René. It is generated from the conte
 ## Profile
 - Name: René Cano
 - Role: Computer Technologies Engineering student · Tec de Monterrey, Toluca campus
-- Reinforcement learning, applied AI and full-stack.
+- Reinforcement learning, applied AI, simulation and full-stack.
 - I build reinforcement learning, applied AI and full-stack systems you can actually check: a demo, the code and the results.
 - Graduation: June 2028
 - English: B2
+- 1st place, Expo Ingenierías: Croquis (Aug–Dec 2026) · UrbanMind X (Feb–Jun 2026)
 
 ### About me
 I study Computer Technologies Engineering at Tec de Monterrey, Toluca campus. I like turning theory into systems that work: reinforcement learning agents, full-stack apps with AI inside, and well-designed databases.
 
-My main project is UrbanMind X, a PPO-based traffic light controller for a Toluca intersection simulated in SUMO, which won 1st place at Expo Ingenierías 2026. Before that, a graph-based parallel programming visualizer took 3rd place at the December 2025 edition.
+My main project is Croquis, a physics-based crash reconstruction with 3D for CESVI México's experts, which won 1st place at the August–December 2026 Expo Ingenierías, in the digital prototype and entrepreneurship categories. In the February–June 2026 edition I had won 1st place with UrbanMind X, a PPO-based traffic light controller for a Toluca intersection simulated in SUMO. Before that, a graph-based parallel programming visualizer won 3rd place in the August–December 2025 edition.
 
 I work well in teams and on real briefs: I coordinated the database for CESVI RAT, built for CESVI México; I built the process domain of LivHire at LiverHack 2026 for El Puerto de Liverpool; I hardened AgentBuyer's security after the NextWave Hackathon 2026; and I took part in the World Bank Small AI for Development challenge, where my team placed 4th in the Mexico hub.
 
@@ -37,11 +38,14 @@ I hold 12 Oracle University certifications, 3 of them at Professional level (gen
   - 4th place in the Mexico hub.
 
 ### Achievements
+- 1st place, Digital Prototype, Expo Ingenierías (August–December 2026). Croquis, crash reconstruction for CESVI México's experts. Tec de Monterrey Toluca campus.
+- 1st place, Entrepreneurship, Expo Ingenierías (August–December 2026). Croquis, at the same Expo Ingenierías at Tec de Monterrey Toluca campus.
+- Mixtle al rescate in the press: Milenio. Milenio note of November 24, 2026 about the presentation of the game, made for Eco Urban A.C.
 - 4th place, Mexico hub, World Bank Small AI for Development. Helada, with team SysCallOx4 (Hack-Nation, October 3–4, 2026).
 - 3rd place, LiverHack 2026. LivHire, El Puerto de Liverpool's talent acquisition challenge (September 2026).
 - NextWave Hackathon 2026. 24 hours building AI agents, Mexico City (August 29–30, 2026).
-- 1st place, Expo Ingenierías 2026. UrbanMind X, Tec de Monterrey Toluca campus (February–June 2026).
-- 3rd place, Digital Prototype Development, Expo Ingenierías. Precedence-graph visualizer for parallel programming (August–December 2025).
+- 1st place, Expo Ingenierías (February–June 2026). UrbanMind X, Tec de Monterrey Toluca campus.
+- 3rd place, Digital Prototype Development, Expo Ingenierías (August–December 2025). Precedence-graph visualizer for parallel programming (August–December 2025).
 - The Warriors recognition. For technological innovation and programming and robotics skills (April 3, 2025).
 
 ### Skills
@@ -54,9 +58,265 @@ I hold 12 Oracle University certifications, 3 of them at Professional level (gen
 - Spoken languages: English (B2)
 
 ## Projects (ordered by relevance)
-### 1. UrbanMind X
+### 1. Croquis
+- Description: Physics-based crash reconstruction with 3D for CESVI México's experts
+- Distinction: 1st place in two categories · Expo Ingenierías (Aug–Dec 2026)
+- Period: Oct – Dec 2026
+- My role: Solver, cesvi package and evaluation · with Alberto Guillen
+- Summary: The expert narrates the crash and Croquis reconstructs it with its own solver, shows it in 3D and builds the dictamen. Every figure comes from an evaluation against 205 CESVI reports.
+- Test against CESVI: 205 reports set aside
+- Technologies: TypeScript, Next.js, Python, Unity (C#), Three.js, Claude API, JSON Schema, Playwright, Vercel
+- Links: demo: https://croquis-sage.vercel.app/cesvi
+- Case study page: /en/projects/croquis
+
+#### The problem
+
+A CESVI México expert receives a claim, reviews damage, positions and marks, computes speeds and writes a report. They do it by hand, with spreadsheets and a sketch. CESVI handed over 671 reports for this project: the vocabulary, the structure of the dictamen and the cases Croquis is measured against all come from them.
+
+Croquis is a prototype for those experts: the expert narrates the event, Croquis analyzes it and shows it in 3D. It can load a PDF report and handles pile-ups. I keep one distinction throughout the project: the report is what CESVI has; the dictamen (the expert opinion) is what Croquis produces.
+
+#### What I built
+
+Alberto Guillen and I built it. According to the repository's git history I have 1,171 commits and Alberto 195, out of 1,368 not counting bots. My part is the solver (in TypeScript, which is the production one, and its Python reference), the `cesvi` package (from the case file to the scene, the reconstruction, the hypotheses, the comparison with the report and the dictamen) and the evaluation. Alberto worked on the web app and on part of the Unity viewer.
+
+The flow, end to end:
+
+1. **Narrate.** The expert writes or pastes the narration. Before it leaves the browser, names, phone numbers, plates, VINs, file numbers, policies and claim numbers are removed; the figures of the event are kept. Claude turns the text into data with its literal quote, and a verifier drops every quote that is not in the text.
+2. **Place.** On the map, one question at a time: where it happened, impact and final positions, the first hit, waypoints, objects and terrain.
+3. **Reconstruct.** The solver looks for the speeds that reproduce the evidence and gives their range. It says which evidence fixes each number and what remains an assumption. If two hypotheses do not fit together, it shows both and the expert chooses.
+4. **View.** The 3D viewer replays the result: trajectories, people, day and night, rain and body damage. It lets you edit objects in 3D, and then the solver runs again.
+5. **Compare and issue the dictamen.** The result is compared with the CESVI report, with the value and percentage of each difference, and a dictamen comes out as PDF and Word with the structure of CESVI's reports.
+
+**What is web and what is Unity.** The web app (Next.js) does the narration reading, the map, the 2D sketch, the solver, the comparison and the dictamen. Unity is the 3D viewer: it is embedded in the web app as a WebGL build and there is also a desktop one. Unity computes nothing: every movement comes from the solver's result, which runs in the page. A frozen three.js fallback viewer is used when there is no network. The AI only orders what was narrated; it does not generate geometry, trajectories or physical numbers.
+
+#### Architecture
+
+#### Results
+
+Every figure comes from evaluation scripts in the repository whose output is versioned, and a verifier fails if a published figure stops matching.
+
+**Against CESVI's reports.** Croquis is given only each report's narration, without its conclusions, and what it produces is compared with what CESVI concluded. The test is 205 reports set aside before anything was tuned.
+
+| What is compared | Croquis | Baseline |
+|---|---|---|
+| Crash type, against the report's title | 91 of 156 (58.3 %) | 58 of 156 (37.2 %) with "always rear-end" |
+| Contact zones the report gives and Croquis finds | 222 of 312 (71.2 %) | — |
+| First impact of the sequence | 92 of 135 (68.1 %) | — |
+| Full sequence | 69 of 135 (51.1 %) | — |
+| Reports reconstructed and viewable in 3D | 205 of 205 | — |
+| Speeds from deformation | 0 of 5 | The narrations do not include the damaged width |
+
+**The AXA case (A2010930), authorized as public.** Croquis reproduces CESVI's method by debris separation at 60.27 km/h, the same as CESVI, and by deformation at 63.90 km/h against 63.15. The physical reconstruction of vehicle 2 gives 57 km/h (range 55–79), −9.94 % against CESVI's 63.15 km/h, and vehicle 1 gives 15 km/h (range 0–22). There are two hypotheses, because the rest position the report does not give and the measured deformation do not fit together; the expert chooses.
+
+**Solver and viewer.**
+
+- The TypeScript solver matches the Python reference on 89,710 numbers across 14 scenes, with a maximum difference of 0, and gives the same result in Chromium, Firefox and WebKit on 14 of 14 scenes.
+- The full AXA result takes a median of 5.1 s on an 8 GB laptop.
+- The Unity viewer on the web, on a laptop with Intel UHD at 1080p, gives 64.7 and 62.1 fps on the reference scene (day and night) and 59.6 and 56.3 fps on a pile-up. Those figures are from a build earlier than the one that now includes body damage, which weighs 69.4 MB and starts in 12.7 s; the current build's fps has not been measured again.
+- CI requires 5 checks (lint, types and TypeScript tests; Python in two parts; the viewer core; e2e of the main flows) and takes under 10 minutes.
+
+**Recognition.** 1st place at Expo Ingenierías (August–December 2026), Tec de Monterrey, Toluca campus, in two categories: Digital prototype (project PD08, with certificate) and Entrepreneurship.
+
+#### Known limits
+
+- **The range is not a guarantee.** On fabricated cases with a known true speed, the range contained that speed 404 times out of 579 (69.8 %), and about 80 % is expected. In side impacts it tends to fall short on the high side: 28 of the 34 cases that fell outside the range are side impacts.
+- **It is compared against CESVI, not against a measured truth.** It measures uncertainty inside the model, not how close it is to a real crash.
+- **The narration rules.** If it does not say who was reversing or does not include the damaged width, Croquis does not guess: that is why speeds from deformation stand at 0 of 5.
+- **Another fleet's stiffness.** Stiffness per class comes from tests on United States vehicles.
+- **Rest position and damage in 3D.** The simulation does not always end at the rest position the expert marked; if it ends more than 3 m away, the app warns. Without the damage measurements, the 3D shows a uniform dent, not the real sheet metal.
+- **No real use yet.** The demo with CESVI is still pending; `/cesvi` is public and there are no accounts.
+- **Unity builds do not run in CI.** They are published with tools from the repository.
+- **Illustrative reconstruction.** It assigns no fault and estimates no injuries; the expert signs the dictamen.
+
+#### Links
+
+- [Live site (AXA case and examples)](https://croquis-sage.vercel.app/cesvi)
+- Repository: pending publication in a new repository.
+
+### 2. Mixtle al rescate
+- Description: Educational video game about animal care and recycling, for Eco Urban A.C.
+- Distinction: Adopted by Eco Urban A.C. · live at mixtle.org
+- Period: Oct – Nov 2026
+- My role: All of the app's development · built as a team for Eco Urban A.C.
+- Summary: For children in 1st to 3rd grade of primary school: 5 units, 20 lessons and one adventure per unit, guided by the ringtail Mixtle. It works offline and saves no data about the children. A prototype for Eco Urban to validate.
+- Tests: 1,499 unit and 58 e2e
+- Technologies: TypeScript, React, Phaser, Vite, Zustand, IndexedDB, Azure AI Speech, Vitest, Playwright, Vercel
+- Links: demo: https://mixtle.org · repo: https://github.com/ecourbanac-max/mixtle-al-rescate
+- Case study page: /en/projects/mixtle-al-rescate
+
+#### The problem
+
+Eco Urban A.C. is a Toluca organization with a program called Escuelas Comprometidas con el Medio Ambiente (Schools Committed to the Environment). The game was made for that program: it is meant for children in 1st to 3rd grade of primary school (ages 6 to 8), about animal care and recycling, to be used in a classroom with a projected laptop or with tablets, and without saving any data about the children.
+
+#### What I built
+
+We built it as a team, as Tecnológico de Monterrey students, for Eco Urban A.C., which adopted it and now owns the repository and the domain. My part was all of the app's development; in the repository, all 118 commits come from my account. The educational content is validated by the Eco Urban team.
+
+Mixtle, a ringtail who lives in the park's trees, guides each classroom group along a learning path of 5 units: sort your trash, the park's animals, trees and green areas, clean air, and reduce and reuse. There are 20 lessons (4 per unit) and each unit ends with an adventure, which is a minigame, and a sticker for the album.
+
+- **Seven exercise types**, including one without text (listen and tap) for children who cannot read yet. A mistake never punishes: Mixtle gives a hint and the exercise comes back at the end for review.
+- **Privacy.** Nothing about the children is saved: groups are identified with an animal, a color and a short label, never with names. Progress lives only on the device, in IndexedDB, with no server, accounts or analytics, and the game only downloads: tests verify that no request sends data.
+- **Offline.** After the first visit, the game works without a connection, and updates itself without losing the groups.
+- **AI only in the voice, and only when preparing the game.** Mixtle's voice is synthetic (Azure AI Speech, voice Alejo), generated when preparing the game and stored as audio in the repository. While playing, no model or AI service is called, and the game says the voice is synthetic.
+- **Responsible persuasive design.** No ads, purchases, random rewards, daily streaks that can be lost, timers or leaderboards; automated tests cover several of these rules.
+
+#### Architecture
+
+#### Results
+
+Measured between October 27 and 30, 2026 on an 8 GB laptop and on the published site.
+
+| What | Result |
+|---|---|
+| Download before the first screen | 240.4 KB compressed, with a 250 KB limit that a test enforces |
+| Frames per second with a graphics card | 59–60 fps at the heaviest moments |
+| Without graphics acceleration | 11–33 fps with everything on; the game detects it and switches to soft animations: 57–60 fps |
+| From "Play!" to "Who is going to play?" on a slow network, first visit | 0.35–0.38 s (before optimizing: 5.2 s) |
+| Ready to use offline on a slow network | 3.8 min, 845 files, 28 MB, in the background |
+| Unit tests | 1,499 tests in 43 files, all pass |
+| Browser walkthroughs against production | 58 of 58 pass |
+
+### In the media
+
+On November 24, 2026, Milenio (Comunidad section) published a note by Alondra Ávila about the game's presentation, with the subtitle "Presentan juego Mixtle al Rescate; buscan promover educación ambiental" (the game Mixtle al Rescate is presented; they seek to promote environmental education). The note describes the game as free and as a web app that does not need to be downloaded, says it was developed by students of the Tecnológico de Monterrey, and names "René Cano, creador y estudiante de Ingeniería en Tecnologías Computacionales del Tecnológico de Monterrey" (the creator and a Computer Technologies Engineering student). The note's headline and focus are Eco Urban's request to create environmental corridors to protect Toluca's fauna; the game appears in the interview after the presentation.
+
+- [Milenio: "Eco Urban pide corredores ambientales para proteger fauna endémica en Toluca"](https://www.milenio.com/comunidad/toluca-piden-crear-corredores-ambientales-para-proteger-fauna) (in Spanish)
+
+#### Known limits
+
+- **It is a prototype for Eco Urban's validation, not a robust product.** The content (wording by grade, Toluca's sorting categories and a cited law) needs sign-off from their educational team.
+- **It has not been tested with children** or on a real iPad with Safari; it was tested with Chrome on Windows, also with touch emulation.
+- **Progress lives on a single device.** If the browser's data is cleared, the group starts over. That is on purpose: there is no server or accounts.
+- **The voice is synthetic** and some word may sound odd. The trailer keeps Mixtle's earlier voice, not the published game's.
+- **The first visit needs internet** (about 28 MB in the background).
+- **Pending with Eco Urban:** the prices of the dressing-room accessories and Mixtle's catchphrase. The recommended next step is a pilot with a real group.
+
+#### Links
+
+- [Play at mixtle.org](https://mixtle.org)
+- [Code on GitHub (Eco Urban's repository)](https://github.com/ecourbanac-max/mixtle-al-rescate)
+
+### 3. PMS · Sargassum Movement Prediction
+- Description: Web simulator of sargassum movement off the Yucatán Peninsula, built for SEMAR
+- Distinction: Validated against satellite, with a negative result
+- Period: Oct – Nov 2026
+- My role: Repository code (76 commits) · Team 2, 6 members
+- Summary: A Brownian particle model with a guided tour and an arrivals table per stretch of coast. Validation against satellite shows it still does not beat assuming the sargassum does not move, and it is published as is.
+- Validation: 11 satellite cases, not beating persistence
+- Technologies: Python, FastAPI, NumPy, JavaScript, Leaflet, OpenStreetMap, pytest, GitHub Actions, Vercel
+- Links: demo: https://pms-sargazo.vercel.app · repo: https://github.com/renecano/sargazo_prototipo
+- Case study page: /en/projects/pms
+
+#### The problem
+
+The sargassum that reaches the coasts of the Yucatán Peninsula is tracked with bulletins and satellite images. PMS is a prototype that estimates where a sargassum mass could drift over the next 5 days (120 h) and which stretches of coast it would reach first. We built it for SEMAR (the Mexican Navy) as a Team 2 project of 6 members.
+
+The result is a probability, not a certainty, and the input data is a limitation: the wave file is a sample the professor gave us, not official SEMAR data.
+
+#### What I built
+
+In the repository, all 76 commits come from my account: the application code, the model, the tests and the deployment. The repository does not show what each team member did, so I do not detail roles; the README credits all 6 by name.
+
+- **The model.** Brownian particles: each one moves with the Stokes drift of the wind wave from the wave file plus random motion. It includes neither wind nor currents.
+- **The coastline.** A mask of about 105 m derived from the OpenStreetMap coastline, the same one the map draws: "stranded" means touching that line, and no particle is drawn over land.
+- **The interface.** A map with its own nautical chart, satellite or streets; a guided tour; a sheet that guides step by step; moving waves; scales in kilometers and nautical miles; and an arrivals table per stretch of coast with the first arrival and the percentage that arrives. It exports a map image and a printable summary.
+- **SEMAR's observations.** SEMAR saw version 0.4.0 and gave 7 observations: false contact with land, interpolation, moving waves, non-uniform movement, scales, geographic information and cleaning up the interface. Version 0.5.0 addresses them one by one and keeps what they liked: the guided tour and the guide sheet.
+- **The validation.** A pipeline that compares the model with the sargassum the satellite saw, described below.
+
+#### Architecture
+
+#### Results
+
+**Validation against satellite-observed sargassum.** Using 2022–2026 satellite images (AFAI from the University of South Florida, via NOAA AOML), the pipeline seeds particles where the sargassum was, moves them with the model and the real waves of those dates (MFWAM from Copernicus Marine), and compares with what the satellite saw 3, 5 and 7 days later. The minimum reference is to assume the sargassum does not move (persistence, E0). The metric is FSS at 25 km (1 is perfect), on 11 evaluation cases from 2025–2026; the model parameters were calibrated on 13 earlier cases.
+
+| Experiment | +3 days | +5 days | +7 days |
+|---|---|---|---|
+| E0 Persistence (the sargassum does not move) | 0.374 | 0.353 | 0.363 |
+| E2 PMS as is | 0.377 | 0.332 | 0.344 |
+| E3 PMS calibrated | 0.377 | 0.351 | 0.363 |
+| E4 Full SMOC current + Brownian | 0.358 | 0.284 | 0.256 |
+
+**The model does not beat assuming the sargassum does not move.** Neither PMS as is nor calibrated can be told apart from persistence at any horizon (with 95 % confidence intervals), and the calibration chose the grid's minimum movement. Adding currents makes it worse: at +7 days, the difference against persistence is −0.107 (interval −0.164 to −0.047). I publish this result because it is what the pipeline measured; today PMS adds no information about where the sargassum moves beyond where it already is, and the repository itself recommends not using it to decide anything.
+
+**Tests and performance.** 242 fast tests and 38 interface tests, green in GitHub Actions CI (Windows and Ubuntu, with Python 3.12 and 3.14). A simulation of 2,000 particles over 120 h off Cancún takes 0.21 s, and one of 5,000 in open sea takes 0.96 s, on an 8 GB laptop.
+
+#### Known limits
+
+- **Validation against real sargassum data has been done and it is negative.** The model does not beat persistence, and currents, as tested, make it worse. The repository's next step is to diagnose why.
+- **Sample data, not official.** The wave file is a sample the professor gave us, not official SEMAR data; its distribution is pending authorization. Its 41 hourly blocks are identical, so the waves do not change over the 120 h.
+- **The satellite "truth" is noisy.** AFAI has noise of the order of the literature's threshold and many clouds; not even persistence reaches a useful FSS.
+- **A coastline of about 100 m and waves at about 17 km.** The wave comes from a 0.16° grid, with no refraction or breaking.
+- **The arrivals table inherits all of the above.** The first arrival depends on the number of particles and the seed, and the stretches of coast are a PMS convention.
+- **Minimal infrastructure.** No users or authentication; the public demo keeps an ephemeral history.
+
+#### Links
+
+- [Demo](https://pms-sargazo.vercel.app)
+- [Validation page](https://pms-sargazo.vercel.app/validacion)
+- [Code on GitHub](https://github.com/renecano/sargazo_prototipo)
+
+### 4. Urban OS
+- Description: C++ algorithmic engine for a Smart City, as a console application
+- Distinction: Grade of 100 · team of 4
+- Period: Oct – Dec 2026
+- My role: Integration Architect: repository, PRs, integration and architecture · team of 4
+- Summary: Eight algorithms from four modules integrated into a single CLI, measured with real data from Toluca and Metepec. My part was integrating them: PRs, core, CI and architecture; the algorithms are my teammates'.
+- Tests: 313 with ctest
+- Technologies: C++17, CMake, GoogleTest, GitHub Actions, ASan / UBSan, Python, OpenStreetMap
+- Links: repo: https://github.com/renecano/T3repository
+- Case study page: /en/projects/urban-os
+
+#### The problem
+
+The challenge "Urban OS – Algorithmic Engine for a Smart City", from course TC2038 at Tecnológico de Monterrey, asks for an engine that, from city data (nodes and streets of a road network), solves operational problems with classic algorithms and measures their performance. Our team chose option A: a C++17 console application, with modules 2 (emergency routing), 3 (infrastructure and evacuation), 4 (operational logistics) and 5 (sectorization), adding up to 8 algorithms. We left out module 1, on strings.
+
+#### What I built
+
+We were a team of 4 and I was the Integration Architect: the repository, reviewing and merging PRs, integration, architecture and CI. The module algorithms are my teammates', as the header comment of each file says: Vanessa Hermosillo did modules 2 and 3, Yael modules 4 and 5, and Alberto Guillen handled Data & QA (datasets, test cases, stress tests and the technical report).
+
+My contribution, with evidence from the repository:
+
+- **PRs.** Of 19 PRs in the original repository, 11 are mine, 5 are Vanessa's and 3 are Alberto's, and I merged 18. Mine include the project base (CLI, data contracts and CI), the menu tests, the CI job with Clang, the process memory cap, the technical report and the sync with the public repository.
+- **Integration.** The core that ties the 8 algorithms together: the registry, the CSV and data loaders, the CLI (interactive menu and direct execution), the JSON output and the modules that wrap each algorithm. Each module plugs in through a registry, so a new algorithm connects without touching the CLI.
+- **Architecture and quality.** CMake with presets, warnings as errors, CI with GCC, Clang and MSVC plus sanitizers, a process memory cap with its own exit code and the architecture diagrams.
+- **Data for the demo.** The real street-distance matrix for the TSP and the DENUE neighborhoods, together with Alberto.
+
+The repository moved from a private organization to my account on December 1, 2026, with the full history: same commits and authors. The PRs numbered in the technical report live in the earlier repository.
+
+#### Architecture
+
+#### Results
+
+The stress campaign with real data (December 3, 2026) was run by Alberto on a 16 GB Apple M1 with Clang 21, in Release mode, with 10 repetitions and 2 warm-up runs. It is repeated with a single command. Medians:
+
+| Algorithm | Data | Size | Median |
+|---|---|---|---|
+| Dijkstra | OpenStreetMap network, demo | 9,543 nodes and 12,713 streets | 1.711 ms |
+| Dijkstra | OpenStreetMap network, stress | 75,105 nodes and 91,756 streets | 13.447 ms |
+| Kruskal | Full network, stress | 75,105 nodes | 25.559 ms |
+| Edmonds-Karp | Network with capacities, stress | 168,924 arcs | 21.560 ms |
+| Critical path in a DAG | DSLIB construction project | 2,840 activities | 0.276 ms |
+| Optimal BST | DENUE neighborhoods | 937 neighborhoods | 188.343 ms |
+| TSP with branch and bound | Real street-based matrix | 13 points | 47.789 ms |
+
+On a full traversal of the stress network, Dijkstra with a min-heap takes 17.355 ms and the version without a heap, 3,260.630 ms. The suite has 313 `ctest` tests and all of them pass, and CI builds with GCC and Clang on Linux and with MSVC on Windows, with ASan and UBSan. The team got a grade of 100.
+
+#### Known limits
+
+- **It is coursework, not a production system.** It is a console application, with no graphical interface or service.
+- **My part is integration, not the algorithms.** The algorithms of modules 2 to 5 are Vanessa's and Yael's; I do not claim their code.
+- **The grade of 100 is confirmed by me.** It is not documented in the repository.
+- **Data assumptions.** `Es_Un_Sentido` is read as "only from origin to destination" as confirmed with the professor; the WGS84 datum of the coordinates remains an assumption, and Voronoi uses a local equirectangular projection, approximate at city scale.
+- **Everything fits in memory.** Fine for a city, not for a country. The memory cap does not exist on macOS or with sanitizers.
+- **One dataset is not versioned.** The DSLIB construction projects are not in the repository.
+
+#### Links
+
+- [Code on GitHub](https://github.com/renecano/T3repository)
+
+### 5. UrbanMind X
 - Description: Traffic light control with reinforcement learning
-- Distinction: 1st place · Expo Ingenierías 2026
+- Distinction: 1st place · Expo Ingenierías (Feb–Jun 2026)
 - Period: May – Jun 2026
 - My role: Lead author (a teammate built the SUMO network)
 - Summary: Two PPO agents, a traffic light and a vehicle, trained in SUMO on the Carranza × Pino Suárez intersection in Toluca, with a live dashboard.
@@ -112,7 +372,7 @@ With the full system, throughput dropped from 1,924 to 1,811 vehicles per hour: 
 - [Live dashboard](https://urbanmindx.netlify.app)
 - [Code on GitHub](https://github.com/renecano/UrbanMindX)
 
-### 2. LivHire
+### 6. LivHire
 - Description: Talent acquisition copilot · LiverHack 2026
 - Distinction: 3rd place · LiverHack 2026
 - Period: Sep 2026
@@ -155,7 +415,7 @@ We placed 3rd at LiverHack 2026. It's a hackathon prototype deployed on Vercel t
 - [Live demo](https://liverhack.vercel.app)
 - [Code on GitHub](https://github.com/renecano/liverhack)
 
-### 3. Helada
+### 7. Helada
 - Description: Parcel-level frost warnings with small AI · Hack-Nation 2026
 - Distinction: 4th place · Mexico hub · World Bank Small AI for Development
 - Period: Oct 2026
@@ -217,7 +477,7 @@ Near a station the model adds real skill. Away from one it removes the warm bias
 - [Officer dashboard](https://panel.helada.app)
 - [Code on GitHub](https://github.com/frogzdany/helada-app)
 
-### 4. AgentBuyer
+### 8. AgentBuyer
 - Description: Safe purchasing for AI agents · NextWave Hackathon 2026
 - Distinction: Hackathon + security hardening
 - Period: Aug – Sep 2026
@@ -272,7 +532,7 @@ GitHub Actions runs the tests and the frontend build on every push: 19 runs, 18 
 - [My repository (hardening)](https://github.com/renecano/AgentBuyer)
 - [Original team repository](https://github.com/anapaolaoviedo/AgentBuyer)
 
-### 5. CESVI RAT
+### 9. CESVI RAT
 - Description: Accident reconstruction database · CESVI México
 - Distinction: Built for CESVI México
 - Period: Feb – Apr 2026
@@ -312,7 +572,7 @@ There are no usage metrics: the deliverable was the data model and its documenta
 
 - [Code on GitHub](https://github.com/IsoleucineDev/CESVI-PROYECTO)
 
-### 6. PackFlow
+### 10. PackFlow
 - Description: 3D truck loading with reinforcement learning
 - Period: Jun – Jul 2026
 - My role: Sole author
@@ -355,7 +615,7 @@ There are no measured results yet. The repository has no checkpoint and no train
 
 - [Code on GitHub](https://github.com/renecano/packflow)
 
-### 7. Home Inventory System
+### 11. Home Inventory System
 - Description: Household inventory with usage forecasting
 - Period: Dec 2025
 - My role: Sole author
@@ -395,9 +655,9 @@ It's a personal project with no usage metrics. What can be checked is the code: 
 
 - [Code on GitHub](https://github.com/renecano/home-inventory-system)
 
-### 8. Fork/Join DAG Visualizer
+### 12. Fork/Join DAG Visualizer
 - Description: Precedence graphs and parallel programming
-- Distinction: 3rd place · Expo Ingenierías 2025
+- Distinction: 3rd place · Expo Ingenierías (Aug–Dec 2025)
 - Period: Aug – Dec 2025
 - My role: Repository author
 - Summary: A JavaFX tool that lays out precedence graphs by level, generates FORK/JOIN pseudocode and animates its execution.
@@ -436,7 +696,7 @@ The Expo award is the only external result; there are no usage metrics. I publis
 
 - [Code on GitHub](https://github.com/renecano/grafos-fork-join-visualizer)
 
-### 9. FakeNewsDetector AI
+### 13. FakeNewsDetector AI
 - Description: News classifier with DistilBERT and heuristics
 - Period: Mar 2026
 - My role: Sole author
@@ -479,7 +739,7 @@ I don't publish an accuracy figure. The README reports a very high accuracy, but
 
 - [Code on GitHub](https://github.com/renecano/FakeNewsDetectorAI)
 
-### 10. Anfitrión
+### 14. Anfitrión
 - Description: Tools for a hotel website studio
 - Period: Aug 2026
 - My role: Studio partner · CRM and site generator
@@ -516,7 +776,7 @@ I have no business metrics to publish. What can be checked is the code: the CRM 
 
 The repositories are private and there are no public links yet.
 
-### 11. NeuroFocusAI
+### 15. NeuroFocusAI
 - Description: Webcam attention monitor
 - Period: Mar 2026
 - My role: Sole author
@@ -557,7 +817,7 @@ There's no measured evaluation. The thresholds are fixed and I haven't validated
 
 - [Code on GitHub](https://github.com/renecano/NeuroFocusAI)
 
-### 12. Sales & inventory
+### 16. Sales & inventory
 - Description: Streamlit point of sale and inventory
 - Period: Nov 2025
 - My role: Sole author
@@ -598,7 +858,7 @@ There are no usage metrics to report. What can be checked is the code: the sale,
 
 - [Code on GitHub](https://github.com/renecano/ventas-inventario-streamlit)
 
-### 13. IoT plant monitoring
+### 17. IoT plant monitoring
 - Description: Temperature and humidity with ESP8266 and MQTT
 - Period: Dec 2025
 - My role: Repository author
@@ -639,6 +899,10 @@ It's a local-network prototype. There are no metrics and no log of readings in t
 - [Code on GitHub](https://github.com/renecano/IoT-Plant-Monitoring-System-ESP8266-MQTT-Flask-SQLite)
 
 ## Certifications and courses
+- Recognition: 1er lugar, Prototipo digital, proyecto PD08 Croquis, Expo Ingenierías agosto-diciembre 2026
+  - Issuer: Escuela de Ingeniería y Ciencias, Tecnológico de Monterrey, Campus Toluca. Issued: 2026-12-10.
+  - Crash reconstruction, Physics simulation, Digital prototype
+  - Verification: no verification link published
 - Recognition: NextWave Hackathon 2026, certificado de participación
   - Issuer: Yuno × Nauta. Issued: 2026-08-30.
   - AI agents

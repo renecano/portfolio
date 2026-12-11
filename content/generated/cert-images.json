@@ -691,5 +691,20 @@
       "bytes": 16662
     },
     "redactions": []
+  },
+  "expo-ingenierias-2026-pd08-1st-place": {
+    "full": {
+      "src": "/certs/expo-ingenierias-2026-pd08-1st-place.webp",
+      "width": 1400,
+      "height": 1082,
+      "bytes": 82544
+    },
+    "thumb": {
+      "src": "/certs/expo-ingenierias-2026-pd08-1st-place-thumb.webp",
+      "width": 480,
+      "height": 371,
+      "bytes": 16554
+    },
+    "redactions": []
   }
 }

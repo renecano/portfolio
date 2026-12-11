@@ -1,0 +1,20 @@
+flowchart LR
+  N(["Narración del perito<br/>texto o reporte en PDF"]) --> R["Quitar datos personales<br/>en el navegador"]:::team
+  R --> C["Claude ordena el texto en datos<br/>cada dato con su cita literal"]:::team
+  C --> V["Verificador: descarta toda cita<br/>que no esté en el texto"]:::mine
+  V --> M["El perito coloca en el mapa<br/>impactos, puntos de paso, objetos y terreno"]:::team
+  M --> S["Solver propio en TypeScript<br/>velocidades con su rango"]:::mine
+  S --> H{"¿Dos hipótesis<br/>no caben juntas?"}:::mine
+  H -- "sí" --> E["El perito elige"]:::team
+  H -- "no" --> U
+  E --> U["Visor 3D en Unity<br/>solo reproduce el resultado"]:::team
+  U -- "edición en 3D" --> S
+  S --> K["Comparación con el reporte de CESVI<br/>valor y porcentaje de cada diferencia"]:::mine
+  K --> D(["Dictamen en PDF y Word"]):::mine
+  classDef mine fill:#d9f2e6,stroke:#1f7a52,stroke-width:2px,color:#0b3d27
+  classDef team fill:#eef0f3,stroke:#8a94a3,color:#2b3340
+  subgraph legend["Leyenda"]
+    direction TB
+    L1["Web (con Alberto Guillen) y visor Unity"]:::team
+    L2["Mi parte: solver, paquete cesvi y evaluación"]:::mine
+  end

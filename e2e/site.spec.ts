@@ -16,7 +16,7 @@ test.describe("contenido", () => {
     await expect(page.getByRole("link", { name: profileEs.contact.email })).toHaveAttribute("href", `mailto:${profileEs.contact.email}`);
   });
 
-  test("los 13 proyectos aparecen en orden y el filtro por área los reduce", async ({ page }) => {
+  test("todos los proyectos aparecen en orden y el filtro por área los reduce", async ({ page }) => {
     await page.goto("/es");
     const cards = page.locator("#projects-grid [data-areas]:visible");
     await expect(cards).toHaveCount(projectSlugs.length);

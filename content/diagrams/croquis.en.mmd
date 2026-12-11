@@ -1,0 +1,20 @@
+flowchart LR
+  N(["Expert's narration<br/>text or PDF report"]) --> R["Strip personal data<br/>in the browser"]:::team
+  R --> C["Claude turns the text into data<br/>each item with its literal quote"]:::team
+  C --> V["Verifier: drops every quote<br/>that is not in the text"]:::mine
+  V --> M["The expert places on the map<br/>impacts, waypoints, objects and terrain"]:::team
+  M --> S["Own solver in TypeScript<br/>speeds with their range"]:::mine
+  S --> H{"Do two hypotheses<br/>not fit together?"}:::mine
+  H -- "yes" --> E["The expert chooses"]:::team
+  H -- "no" --> U
+  E --> U["3D viewer in Unity<br/>only replays the result"]:::team
+  U -- "3D editing" --> S
+  S --> K["Comparison with the CESVI report<br/>value and percentage of each difference"]:::mine
+  K --> D(["Dictamen as PDF and Word"]):::mine
+  classDef mine fill:#d9f2e6,stroke:#1f7a52,stroke-width:2px,color:#0b3d27
+  classDef team fill:#eef0f3,stroke:#8a94a3,color:#2b3340
+  subgraph legend["Legend"]
+    direction TB
+    L1["Web (with Alberto Guillen) and Unity viewer"]:::team
+    L2["My part: solver, cesvi package and evaluation"]:::mine
+  end

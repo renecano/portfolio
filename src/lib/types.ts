@@ -2,6 +2,15 @@ export type Bilingual<T = string> = { es: T; en: T };
 
 export type Media = { type: "image"; src: string; width: number; height: number; alt: string };
 
+export type ProjectVideo = {
+  src: string;
+  poster: string;
+  width: number;
+  height: number;
+  alt: string;
+  captions?: { src: string; lang: string; label: string };
+};
+
 export type Links = { demo: string | null; repo: string | null; original?: string | null };
 
 export type Area = "ia-ml" | "full-stack" | "data" | "hackathon" | "systems";
@@ -92,5 +101,6 @@ export type ProjectPage = {
   stack: string[];
   links: Links;
   diagram: { src: string; alt: string };
+  video: ProjectVideo | null;
   body: string;
 };

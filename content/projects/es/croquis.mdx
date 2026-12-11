@@ -1,0 +1,102 @@
+---
+title: "Croquis"
+slug: "croquis"
+locale: "es"
+subtitle: "Reconstrucción de choques con física y 3D para los peritos de CESVI México"
+badge: "1er lugar · Prototipo digital y Emprendimiento · Expo Ingenierías (ago–dic 2026)"
+period: "Oct – dic 2026"
+role: "Solver, paquete cesvi y evaluación · con Alberto Guillen en la web y el visor Unity"
+stack: ["TypeScript", "Next.js", "Python", "Unity (C#)", "Three.js", "Claude API", "JSON Schema", "Playwright", "Vercel"]
+links:
+  demo: "https://croquis-sage.vercel.app/cesvi"
+  repo: null
+diagram:
+  src: "/diagrams/croquis.es.svg"
+  source: "content/diagrams/croquis.es.mmd"
+  alt: "Diagrama del flujo de Croquis: el perito narra el hecho en texto o con un reporte en PDF; el navegador quita los datos personales; Claude ordena el texto en datos con su cita literal y un verificador descarta toda cita que no esté en el texto; el perito coloca impactos, puntos de paso, objetos y terreno en el mapa; un solver propio en TypeScript calcula las velocidades con su rango y, si dos hipótesis no caben juntas, el perito elige; el visor 3D de Unity solo reproduce el resultado y su edición en 3D vuelve a correr el solver; el resultado se compara con el reporte de CESVI y sale como dictamen en PDF y Word. La leyenda distingue la web y el visor Unity, hechos con Alberto Guillen, de mi parte: solver, paquete cesvi y evaluación."
+claims:
+  - ach.croquis-1st-prototype
+  - ach.croquis-1st-entrepreneurship
+  - cq.context
+  - cq.terms
+  - cq.problem
+  - cq.flow
+  - cq.split
+  - cq.authorship
+  - cq.collab
+  - cq.eval
+  - cq.axa
+  - cq.coverage
+  - cq.checks
+  - cq.unity
+  - cq.ci
+  - cq.ai
+  - cq.limits
+  - cq.demo
+---
+
+## El problema
+
+Un perito de CESVI México recibe un siniestro, revisa daños, posiciones y huellas, calcula velocidades y escribe un reporte. Lo hace a mano, con hojas de cálculo y un croquis. CESVI entregó 671 reportes para este proyecto: de ahí salen el vocabulario, la estructura del dictamen y los casos con los que se mide Croquis.
+
+Croquis es un prototipo para esos peritos: el perito narra el hecho, Croquis lo analiza y lo muestra en 3D. Puede cargar un reporte en PDF y maneja carambolas. Una distinción que respeto en todo el proyecto: el reporte es lo que tiene CESVI; el dictamen es lo que produce Croquis.
+
+## Qué construí
+
+Lo hicimos Alberto Guillen y yo. Según el historial de git del repositorio, yo tengo 1,171 commits y Alberto 195, de 1,368 sin contar bots. Mi parte es el solver (en TypeScript, que es el de producción, y su referencia en Python), el paquete `cesvi` (del expediente a la escena, la reconstrucción, las hipótesis, la comparación con el reporte y el dictamen) y la evaluación. Alberto trabajó en la web y en parte del visor Unity.
+
+El flujo, de punta a punta:
+
+1. **Narrar.** El perito escribe o pega su narración. Antes de salir del navegador se quitan nombres, teléfonos, placas, VIN, folios, pólizas y números de siniestro; las cifras del hecho se conservan. Claude ordena el texto en datos con su cita literal, y un verificador descarta toda cita que no esté en el texto.
+2. **Colocar.** En el mapa, una pregunta a la vez: dónde fue, posiciones de impacto y finales, el primer golpe, puntos de paso, objetos y terreno.
+3. **Reconstruir.** El solver busca las velocidades que reproducen la evidencia y da su rango. Dice qué evidencia fija cada número y qué queda como supuesto. Si dos hipótesis no caben juntas, muestra las dos y el perito elige.
+4. **Ver.** El visor 3D reproduce el resultado: trayectorias, personas, día y noche, lluvia y daño en la carrocería. Permite editar objetos en 3D, y entonces el solver vuelve a correr.
+5. **Comparar y dictaminar.** El resultado se compara con el reporte de CESVI, con el valor y el porcentaje de cada diferencia, y sale un dictamen en PDF y Word con la estructura de los reportes de CESVI.
+
+**Qué es web y qué es Unity.** La web (Next.js) hace la lectura de la narración, el mapa, el croquis en 2D, el solver, la comparación y el dictamen. Unity es el visor 3D: va incrustado en la web como build WebGL y también existe uno de escritorio. Unity no calcula nada: todo movimiento sale del resultado del solver, que corre en la página. Un visor de respaldo en three.js, congelado, se usa cuando no hay red. La IA solo ordena lo narrado; no genera geometría, trayectorias ni números físicos.
+
+## Arquitectura
+
+![Arquitectura de Croquis](/diagrams/croquis.es.svg)
+
+## Resultados
+
+Todas las cifras salen de scripts de evaluación del repositorio cuya salida está versionada, y un verificador falla si alguna publicada deja de coincidir.
+
+**Contra los reportes de CESVI.** A Croquis se le da solo la narración de cada reporte, sin sus conclusiones, y se compara lo que obtiene con lo que concluyó CESVI. La prueba son 205 reportes apartados antes de ajustar nada.
+
+| Qué se compara | Croquis | Línea base |
+|---|---|---|
+| Modalidad del choque, contra el título del reporte | 91 de 156 (58.3 %) | 58 de 156 (37.2 %) con «siempre alcance» |
+| Zonas de contacto que da el reporte y Croquis encuentra | 222 de 312 (71.2 %) | — |
+| Primer impacto de la secuencia | 92 de 135 (68.1 %) | — |
+| Secuencia completa | 69 de 135 (51.1 %) | — |
+| Reportes que se reconstruyen y se ven en 3D | 205 de 205 | — |
+| Velocidades por deformación | 0 de 5 | Las narraciones no traen el ancho dañado |
+
+**El caso de AXA (A2010930), autorizado como público.** Croquis reproduce el método de CESVI por la separación de los restos con 60.27 km/h, igual que CESVI, y por deformación con 63.90 km/h contra 63.15. La reconstrucción física del vehículo 2 da 57 km/h (rango 55–79), −9.94 % contra los 63.15 km/h de CESVI, y la del vehículo 1 da 15 km/h (rango 0–22). Hay dos hipótesis, porque el reposo que el reporte no da y la deformación medida no caben juntos; el perito elige.
+
+**Solver y visor.**
+
+- El solver en TypeScript coincide con la referencia en Python en 89,710 números de 14 escenas, con diferencia máxima de 0, y da el mismo resultado en Chromium, Firefox y WebKit en 14 de 14 escenas.
+- El resultado completo de AXA tarda una mediana de 5.1 s en una laptop de 8 GB.
+- El visor Unity en la web, con una laptop con Intel UHD a 1080p, da 64.7 y 62.1 fps en la escena de referencia (día y noche) y 59.6 y 56.3 fps en una carambola. Esas cifras son de un build anterior al que hoy trae el daño en la carrocería, que pesa 69.4 MB y arranca en 12.7 s; los fps del build actual no se han vuelto a medir.
+- El CI exige 5 comprobaciones (lint, tipos y pruebas de TypeScript; Python en dos partes; el núcleo del visor; e2e de los flujos principales) y tarda menos de 10 minutos.
+
+**Reconocimiento.** 1er lugar en la Expo Ingenierías (agosto–diciembre 2026), Tec de Monterrey, Campus Toluca, en dos categorías: Prototipo digital (proyecto PD08, con constancia) y Emprendimiento.
+
+## Límites conocidos
+
+- **El rango no es una garantía.** En casos fabricados con velocidad verdadera conocida, el rango contuvo esa velocidad 404 de 579 veces (69.8 %), y lo esperado es cerca de 80 %. En choques laterales tiende a quedarse corto por arriba: 28 de los 34 casos que salieron del rango son laterales.
+- **Se compara contra CESVI, no contra una verdad medida.** Mide la incertidumbre dentro del modelo, no su parecido con un choque real.
+- **La narración manda.** Si no dice quién retrocedía o no trae el ancho dañado, Croquis no lo adivina: por eso las velocidades por deformación quedan en 0 de 5.
+- **Rigidez de otra flota.** La rigidez por clase viene de pruebas de vehículos de Estados Unidos.
+- **Reposo y daño en el 3D.** La simulación no siempre termina en el reposo que marcó el perito; si queda a más de 3 m, la app lo avisa. Sin las medidas del daño, el 3D muestra un hundimiento uniforme, no la lámina real.
+- **Todavía sin uso real.** La demo con CESVI sigue pendiente; `/cesvi` es público y no hay cuentas.
+- **Los builds de Unity no corren en el CI.** Se publican con herramientas del repositorio.
+- **Reconstrucción ilustrativa.** No asigna culpa ni estima lesiones; el dictamen lo firma el perito.
+
+## Links
+
+- [Sitio en vivo (caso de AXA y ejemplos)](https://croquis-sage.vercel.app/cesvi)
+- Repositorio: pendiente de publicar en un repositorio nuevo.

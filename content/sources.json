@@ -7,17 +7,22 @@
     "agentbuyer-team": "https://github.com/anapaolaoviedo/AgentBuyer",
     "cesvi": "https://github.com/IsoleucineDev/CESVI-PROYECTO",
     "helada": "https://github.com/frogzdany/helada-app",
-    "helada-team": "frogzdany/helada (privado)",
+    "helada-team": "repositorio privado",
     "packflow": "https://github.com/renecano/packflow",
     "forkjoin": "https://github.com/renecano/grafos-fork-join-visualizer",
     "home-inventory": "https://github.com/renecano/home-inventory-system",
     "fakenews": "https://github.com/renecano/FakeNewsDetectorAI",
     "neurofocus": "https://github.com/renecano/NeuroFocusAI",
-    "anfitrion": "renecano/anfitrion-crm, renecano/sitiosweb, SebasPlata/LandingPagesAnfitrion (privados)",
+    "anfitrion": "repositorios privados",
     "ventas": "https://github.com/renecano/ventas-inventario-streamlit",
     "iot": "https://github.com/renecano/IoT-Plant-Monitoring-System-ESP8266-MQTT-Flask-SQLite",
     "profile": "https://github.com/renecano/renecano",
-    "pages": "https://github.com/renecano/renecano.github.io"
+    "pages": "repositorio privado (sitio anterior en GitHub Pages)",
+    "croquis": "repositorio actual (se publicará en uno nuevo)",
+    "pms": "https://github.com/renecano/sargazo_prototipo",
+    "mixtle": "https://github.com/ecourbanac-max/mixtle-al-rescate",
+    "urban-os": "https://github.com/renecano/T3repository",
+    "urban-os-orig": "repositorio privado (repositorio original hasta el 1 de diciembre de 2026)"
   },
   "claims": {
     "profile.name": {
@@ -29,7 +34,7 @@
     "profile.degree": {
       "claim": "Estudiante de Ingeniería en Tecnologías Computacionales (ITC) en el Tecnológico de Monterrey",
       "type": "profile",
-      "ref": "profile: README.md línea 3; pages: about.md; confirmado por René el 2026-10-06",
+      "ref": "profile: README.md línea 3; pages: about.md; declarado por el autor el 2026-10-06",
       "values": []
     },
     "profile.campus": {
@@ -41,7 +46,7 @@
     "profile.graduation": {
       "claim": "Egreso previsto de ITC en junio de 2028",
       "type": "confirmed",
-      "ref": "Confirmado por René el 2026-10-07",
+      "ref": "Declarado por el autor el 2026-10-07",
       "values": [
         2028
       ]
@@ -49,7 +54,7 @@
     "profile.english": {
       "claim": "Nivel de inglés B2 (marco común europeo)",
       "type": "confirmed",
-      "ref": "Confirmado por René el 2026-10-07",
+      "ref": "Declarado por el autor el 2026-10-07",
       "values": []
     },
     "profile.contact": {
@@ -67,7 +72,7 @@
     "ach.urbanmindx-1st": {
       "claim": "1er lugar en la Expo Ingenierías (periodo febrero-junio 2026), Tec de Monterrey Campus Toluca, con UrbanMind X",
       "type": "confirmed",
-      "ref": "Confirmado por René el 2026-10-06; urbanmindx: README.md:6; periodo según constancia PD02 (18 jun 2026). Constancia de 1er lugar pendiente de compartir.",
+      "ref": "Declarado por el autor el 2026-10-06; urbanmindx: README.md:6; periodo según constancia PD02 (18 jun 2026).",
       "values": [
         1,
         2026
@@ -85,7 +90,7 @@
     "ach.helada-4th": {
       "claim": "4º lugar en el hub de México del reto World Bank 'Small AI for Development' (Hack-Nation, 3-4 oct 2026)",
       "type": "confirmed",
-      "ref": "Confirmado por René el 2026-10-06; fechas: helada: README.md:28",
+      "ref": "Declarado por el autor el 2026-10-06; fechas: helada: README.md:28",
       "values": [
         4,
         3,
@@ -106,7 +111,7 @@
     "ach.liverhack-3rd": {
       "claim": "3er lugar en LiverHack 2026, reto de atracción de talento de El Puerto de Liverpool, con LivHire",
       "type": "confirmed",
-      "ref": "Confirmado por René el 2026-10-06 (sin constancia en la carpeta de certificados todavía)",
+      "ref": "Declarado por el autor el 2026-10-06",
       "values": [
         3,
         2026
@@ -151,7 +156,7 @@
     "exp.cesvi-role": {
       "claim": "Coordinador de base de datos en el proyecto CESVI RAT para CESVI México",
       "type": "pages",
-      "ref": "pages: about.md (Highlights), _posts/2026-04-20-cesvi-rat.md; René confirmó ser colaborador el 2026-10-06",
+      "ref": "pages: about.md (Highlights), _posts/2026-04-20-cesvi-rat.md; colaboración declarada por el autor el 2026-10-06",
       "values": []
     },
     "exp.cesvi-dates": {
@@ -650,7 +655,7 @@
     "cs.public": {
       "claim": "René es colaborador del proyecto; el responsable hará público el repositorio",
       "type": "confirmed",
-      "ref": "Confirmado por René el 2026-10-06",
+      "ref": "Declarado por el autor el 2026-10-06",
       "values": []
     },
     "cs.limits": {
@@ -1024,13 +1029,13 @@
     "an.what": {
       "claim": "Herramientas de Anfitrión, estudio de sitios web para hoteles con un socio: CRM (Next.js, Supabase con RLS, Kanban), generador de sitios desde JSON con Google Places y landings ES/EN",
       "type": "repo",
-      "ref": "anfitrion: anfitrion-crm/README.md, sitiosweb/build.js, LandingPagesAnfitrion",
+      "ref": "anfitrion: README y código de los tres repositorios privados (CRM, generador de sitios y landings)",
       "values": []
     },
     "an.crm": {
       "claim": "CRM: tabla de tratos con 5 etapas (de prospecto a cerrado ganado o perdido) y 4 planes, RLS que solo permite leer y escribir a usuarios autenticados, cuentas creadas a mano sin registro público, Kanban con dnd-kit, gráficas con Recharts y despliegue preparado para Netlify",
       "type": "repo",
-      "ref": "anfitrion: anfitrion-crm/supabase/schema.sql; anfitrion-crm/src/types/deal.ts; anfitrion-crm/README.md",
+      "ref": "anfitrion: esquema SQL, tipos y README del repositorio privado del CRM",
       "values": [
         5,
         4
@@ -1039,7 +1044,7 @@
     "an.kit": {
       "claim": "Generador: una plantilla HTML y un JSON por hotel; fetch-place.js trae ubicación, rating y reseñas de Google Places (la API da hasta 5 y toma las 3 mejores, sin editarlas); 5 prompts de IA para contenido, SEO, traducción y FAQ; build.js produce un sitio estático por hotel",
       "type": "repo",
-      "ref": "anfitrion: sitiosweb/README.md; sitiosweb/build.js; sitiosweb/fetch-place.js; sitiosweb/prompts.md",
+      "ref": "anfitrion: README, script de construcción, script de Google Places y prompts del repositorio privado del generador",
       "values": [
         5,
         3
@@ -1048,7 +1053,7 @@
     "an.landings": {
       "claim": "Landings en Next.js con exportación estática, cambio ES/EN y solicitud por WhatsApp sin backend, desplegadas en Netlify; en ese repo René hizo 6 de 21 commits (el demo genérico con placeholders y una landing) y el socio el resto",
       "type": "git-analysis",
-      "ref": "anfitrion: LandingPagesAnfitrion git log --all --no-merges (2026-10-06); README.md; next.config.mjs",
+      "ref": "anfitrion: historial git completo sin merges del repositorio privado de las landings (2026-10-06); README; configuración de Next.js",
       "values": [
         6,
         21
@@ -1057,7 +1062,7 @@
     "an.dates": {
       "claim": "Los tres repos son de agosto de 2026 (del 11 al 18 de agosto)",
       "type": "git-analysis",
-      "ref": "anfitrion: git log de anfitrion-crm, sitiosweb y LandingPagesAnfitrion (2026-10-06)",
+      "ref": "anfitrion: historial git de los tres repositorios privados (2026-10-06)",
       "values": [
         11,
         18,
@@ -1067,7 +1072,7 @@
     "an.limits": {
       "claim": "Repos privados; sin tests; la RLS da acceso completo a cualquier usuario autenticado, sin distinguir entre usuarios; sin métricas de negocio publicadas",
       "type": "repo",
-      "ref": "anfitrion: anfitrion-crm/supabase/schema.sql (políticas 'to authenticated using (true)'); sin carpetas de tests",
+      "ref": "anfitrion: esquema SQL del repositorio privado del CRM (políticas 'to authenticated using (true)'); sin carpetas de tests",
       "values": []
     },
     "vs.what": {
@@ -1182,6 +1187,533 @@
       "values": [
         25519
       ]
+    },
+    "ach.croquis-1st-prototype": {
+      "claim": "1er lugar, categoría Prototipo digital, con el proyecto PD08 - Croquis, en la Expo Ingenierías agosto-diciembre 2026 (Tec de Monterrey, Campus Toluca)",
+      "type": "certificate",
+      "ref": "Constancia 'Rene Emiliano Cano Fuentes_1er lugar.pdf', 10 dic 2026",
+      "values": [
+        1,
+        8,
+        10
+      ]
+    },
+    "ach.croquis-1st-entrepreneurship": {
+      "claim": "1er lugar, categoría Emprendimiento, con Croquis, en la misma Expo Ingenierías agosto-diciembre 2026",
+      "type": "confirmed",
+      "ref": "Declarado por el autor el 2026-12-10.",
+      "values": [
+        1
+      ]
+    },
+    "cq.context": {
+      "claim": "Croquis reconstruye choques vehiculares para los peritos de CESVI México: el perito narra el hecho y Croquis lo analiza y lo muestra en 3D; puede cargar un reporte en PDF y maneja carambolas. La IA ordena lo narrado, la física decide los números y el 3D solo reproduce",
+      "type": "confirmed",
+      "ref": "Declarado por el autor el 2026-12-10; croquis: README.md:1-15, 35-41",
+      "values": [
+        3
+      ]
+    },
+    "cq.terms": {
+      "claim": "Terminología: el reporte es lo que tiene CESVI; el dictamen es lo que produce Croquis",
+      "type": "confirmed",
+      "ref": "Declarado por el autor el 2026-12-10; croquis: README.md:3, 17-19",
+      "values": []
+    },
+    "cq.problem": {
+      "claim": "El perito recibe el siniestro, revisa daños, posiciones y huellas, calcula velocidades y escribe un reporte a mano, con hojas de cálculo y un croquis; CESVI entregó 671 reportes para el proyecto",
+      "type": "repo",
+      "ref": "croquis: README.md:19, eval/results/cesvi_corpus_extraccion.json",
+      "values": [
+        671
+      ]
+    },
+    "cq.flow": {
+      "claim": "Flujo de Croquis: narrar (se quitan datos personales en el navegador; Claude ordena el texto en datos con su cita literal y un verificador descarta toda cita que no esté en el texto), colocar en el mapa, reconstruir con el solver (rango, evidencia, supuestos, dos hipótesis si no caben juntas), ver en 3D (edición que vuelve a correr el solver), comparar con el reporte y dictaminar en PDF y Word (5 pasos: narrar, colocar, reconstruir, ver, comparar y dictaminar)",
+      "type": "repo",
+      "ref": "croquis: README.md:23-33",
+      "values": [
+        3,
+        2,
+        4,
+        5
+      ]
+    },
+    "cq.split": {
+      "claim": "Web (Next.js): narración, mapa, croquis 2D, solver de producción en TypeScript con referencia en Python, comparación y dictamen. Unity: visor 3D (build WebGL incrustado en la web y build de escritorio), no calcula nada. Visor three.js congelado como respaldo",
+      "type": "repo",
+      "ref": "croquis: README.md:35-41, 370-390 (Mapa del repo); docs/ESTADO.md",
+      "values": [
+        3,
+        2
+      ]
+    },
+    "cq.authorship": {
+      "claim": "Commits de origin/main al 2026-12-10, sin bots: 1,171 de René (cuentas Rene y René) y 195 de Alberto (elbicho707 y Alberto), de 1,368. René: solver-ts, solver Python, packages/cesvi y eval; Alberto: apps/web y parte del visor Unity (apps/visor-unity)",
+      "type": "git-analysis",
+      "ref": "croquis: git shortlog -sn origin/main; git log --numstat -- packages/solver-ts packages/cesvi eval apps/web apps/visor-unity (commit 6c3ae927)",
+      "values": [
+        1171,
+        195,
+        1368
+      ]
+    },
+    "cq.collab": {
+      "claim": "elbicho707 / aguillenray es Alberto Guillen; se acredita como colaborador por su parte real (apps/web y Unity)",
+      "type": "confirmed",
+      "ref": "Declarado por el autor el 2026-12-10",
+      "values": []
+    },
+    "cq.eval": {
+      "claim": "Prueba E-R4 v4: 205 reportes de CESVI apartados antes de ajustar nada; solo se da la narración. Modalidad contra el título 91 de 156 (58.3 %) contra línea base 58 de 156 (37.2 %); zonas de contacto 222 de 312 (71.2 %); primer impacto 92 de 135 (68.1 %); secuencia completa 69 de 135 (51.1 %); 205 de 205 se reconstruyen y se ven en 3D; velocidades por deformación 0 de 5",
+      "type": "repo",
+      "ref": "croquis: README.md:300-322; eval/results/cesvi_r4_v4_reproduccion_prueba.json; eval/results/cifras.json",
+      "values": [
+        205,
+        91,
+        156,
+        58.3,
+        58,
+        37.2,
+        222,
+        312,
+        71.2,
+        92,
+        135,
+        68.1,
+        69,
+        51.1,
+        0,
+        5
+      ]
+    },
+    "cq.axa": {
+      "claim": "Caso AXA (A2010930), autorizado como público: método de CESVI por separación de restos 60.27 km/h (igual); por deformación 63.90 contra 63.15 (+0.75); reconstrucción física del vehículo 2 a 57 km/h (55–79), -9.94 % contra 63.15; vehículo 1 a 15 km/h (0–22); 2 hipótesis",
+      "type": "repo",
+      "ref": "croquis: README.md:336-352; eval/results/axa_diagnostico.json; eval/results/axa_rango_estable.json; caso declarado público por el autor el 2026-12-10",
+      "values": [
+        60.27,
+        63.9,
+        63.15,
+        0.75,
+        57,
+        55,
+        79,
+        9.94,
+        15,
+        0,
+        22,
+        2,
+        1,
+        2
+      ]
+    },
+    "cq.coverage": {
+      "claim": "Cobertura del rango: en casos fabricados con velocidad verdadera conocida, el p10–p90 la contuvo 404 de 579 veces (69.8 %), contra ~80 % esperado; en choques laterales tiende a quedarse corto por arriba: 28 de los 34 casos fuera del rango son laterales",
+      "type": "repo",
+      "ref": "croquis: README.md:346-347; eval/results/t3_cobertura.json",
+      "values": [
+        404,
+        579,
+        69.8,
+        80,
+        28,
+        34
+      ]
+    },
+    "cq.checks": {
+      "claim": "Paridad del solver TS con la referencia Python: 89,710 números en 14 escenas, diferencia máxima 0; mismo resultado en Chromium, Firefox y WebKit en 14 de 14 escenas; AXA completo en el navegador, mediana de 5.1 s en tres corridas en una laptop de 8 GB",
+      "type": "repo",
+      "ref": "croquis: README.md:353-362; eval/results/e7_parity.json, e8_determinism.json, axa_tiempo_navegador.json",
+      "values": [
+        89710,
+        14,
+        0,
+        5.1,
+        3,
+        8
+      ]
+    },
+    "cq.unity": {
+      "claim": "Visor Unity web, nivel medio, laptop con Intel UHD a 1080p: 64.7 y 62.1 fps en la escena de referencia y 59.6 y 56.3 en carambola (build anterior al daño); el build actual, con el daño en la carrocería, pesa 69.4 MB y arranca en 12.7 s; sus fps no se han vuelto a medir",
+      "type": "repo",
+      "ref": "croquis: README.md:358-364; eval/results/e6_unity_media.json; eval/results/unity_build.json",
+      "values": [
+        64.7,
+        62.1,
+        59.6,
+        56.3,
+        1080,
+        69.4,
+        12.7
+      ]
+    },
+    "cq.ci": {
+      "claim": "CI con cinco comprobaciones obligatorias (lint, tipos y pruebas de TS; Python en dos partes; Croquis.Core; e2e en Chromium) y la regla de que el CI completo tarde menos de 10 minutos; los builds de Unity no corren en CI",
+      "type": "repo",
+      "ref": "croquis: docs/ESTADO.md (Medido); README.md:70-73",
+      "values": [
+        5,
+        10,
+        2
+      ]
+    },
+    "cq.ai": {
+      "claim": "La IA solo ordena: no genera geometría, trayectorias ni números físicos; los datos personales se quitan en el navegador antes de enviar el texto a Claude; leyenda ilustrativa en cada vista; no asigna culpa ni estima lesiones",
+      "type": "repo",
+      "ref": "croquis: README.md:35-41, 410-419",
+      "values": []
+    },
+    "cq.limits": {
+      "claim": "Límites declarados: el rango contuvo la velocidad verdadera menos veces de lo esperado; la narración manda (sin ancho dañado no hay velocidad por deformación); rigidez de pruebas de vehículos de EE. UU.; el reposo de la animación no siempre coincide con el del perito y la app avisa si pasa de 3 m; el daño en 3D es un hundimiento uniforme si el perito no captura las medidas; sin cuentas en /cesvi; la demo con CESVI sigue pendiente",
+      "type": "repo",
+      "ref": "croquis: README.md:421-438; docs/ESTADO.md",
+      "values": [
+        3,
+        404,
+        579,
+        69.8,
+        80,
+        28,
+        34,
+        0,
+        5
+      ]
+    },
+    "cq.demo": {
+      "claim": "Sitio en vivo con el caso de AXA y los ejemplos: https://croquis-sage.vercel.app/cesvi",
+      "type": "live",
+      "ref": "Comprobado el 2026-12-10 (HTTP 200)",
+      "values": []
+    },
+    "pms.context": {
+      "claim": "PMS estima hacia dónde podría derivar un conglomerado de sargazo frente a la Península de Yucatán durante 5 días (120 h) y a qué tramos de costa llegaría primero, con un modelo de partículas brownianas (deriva de Stokes de la ola más movimiento aleatorio); el resultado es una probabilidad. Hecho para la SEMAR",
+      "type": "repo",
+      "ref": "pms: README.md:1-14; declarado por el autor el 2026-12-10",
+      "values": [
+        5,
+        120
+      ]
+    },
+    "pms.team": {
+      "claim": "Proyecto del Equipo 2, de 6 integrantes (el README los acredita por nombre); no se detallan los roles",
+      "type": "repo",
+      "ref": "pms: README.md sección «Créditos y atribuciones»; declarado por el autor el 2026-12-10",
+      "values": [
+        2,
+        6
+      ]
+    },
+    "pms.authorship": {
+      "claim": "El historial del repositorio tiene 76 commits, todos de la cuenta de René (73 Rene y 3 René, merges de PR); no muestra qué hizo cada integrante del equipo",
+      "type": "git-analysis",
+      "ref": "pms: git shortlog -sne origin/main (2026-10-07 a 2026-11-13)",
+      "values": [
+        76
+      ]
+    },
+    "pms.semar": {
+      "claim": "La SEMAR vio la v0.4.0 y dio 7 observaciones (falso contacto con tierra, interpolación, oleaje en movimiento, movimiento no uniforme, escalas, información geográfica, limpieza de la interfaz); la v0.5.0 las atiende y conserva el recorrido guiado y la hoja guía",
+      "type": "repo",
+      "ref": "pms: README.md:20-24, 85-108",
+      "values": [
+        7,
+        0.4,
+        0.5
+      ]
+    },
+    "pms.model": {
+      "claim": "Modelo de partículas brownianas con deriva de Stokes de la ola más movimiento aleatorio, sin viento ni corrientes; costa del modelo como máscara de ~105 m derivada de OpenStreetMap; interfaz con carta propia, satélite y calles, recorrido guiado, escalas en km y millas náuticas, tabla de arribos por tramo de costa, exportación de imagen y resumen",
+      "type": "repo",
+      "ref": "pms: README.md:1-14, 85-108, 239-374",
+      "values": [
+        105
+      ]
+    },
+    "pms.validation": {
+      "claim": "Validación contra sargazo visto por satélite (AFAI de USF vía NOAA AOML, 2022–2026; oleaje MFWAM de Copernicus Marine), FSS a 25 km en 11 casos de evaluación 2025–2026 con parámetros calibrados en 13 casos: E0 persistencia 0.374, 0.353, 0.363 (+3, +5, +7 d); E2 0.377, 0.332, 0.344; E3 0.377, 0.351, 0.363; E4 corriente 0.358, 0.284, 0.256 (Δ vs E0 a +7 d: -0.107 [-0.164, -0.047]); ni E2 ni E3 se distinguen de la persistencia",
+      "type": "repo",
+      "ref": "pms: README.md:110-150 (generado por scripts/validar.py); docs/validacion.md",
+      "values": [
+        2022,
+        25,
+        11,
+        13,
+        0.374,
+        0.353,
+        0.363,
+        0.377,
+        0.332,
+        0.344,
+        0.351,
+        0.358,
+        0.284,
+        0.256,
+        0.107,
+        0.164,
+        0.047,
+        95,
+        3,
+        5,
+        7,
+        2,
+        1,
+        0,
+        2025,
+        2026
+      ]
+    },
+    "pms.tests": {
+      "claim": "242 pruebas rápidas y 38 de interfaz, en verde en el CI de GitHub Actions (Windows y Ubuntu, Python 3.12 y 3.14)",
+      "type": "repo",
+      "ref": "pms: README.md:768-775",
+      "values": [
+        242,
+        38,
+        3.12,
+        3.14
+      ]
+    },
+    "pms.perf": {
+      "claim": "2,000 partículas por 120 h frente a Cancún: 0.21 s; 5,000 partículas por 120 h en mar abierto: 0.96 s (Windows 11, 8 GB de RAM)",
+      "type": "repo",
+      "ref": "pms: README.md:818-830; docs/rendimiento.md",
+      "values": [
+        2000,
+        120,
+        0.21,
+        5000,
+        0.96,
+        8,
+        11
+      ]
+    },
+    "pms.limits": {
+      "claim": "Límites: no supera a la persistencia; las corrientes, tal como se probaron, empeoran; el archivo de oleaje es una muestra con 41 bloques idénticos; la verdad satelital es ruidosa; costa de ~100 m y oleaje de ~17 km (malla de 0.16°); la tabla de arribos depende del número de partículas y la semilla; sin usuarios. Los datos de entrada son muestras que dio el profesor, no datos oficiales de la SEMAR",
+      "type": "repo",
+      "ref": "pms: README.md:834-870, 897-899; declarado por el autor el 2026-12-10",
+      "values": [
+        41,
+        120,
+        100,
+        17,
+        0.16,
+        5,
+        7,
+        3
+      ]
+    },
+    "pms.demo": {
+      "claim": "Demo en vivo y página de validación: https://pms-sargazo.vercel.app y /validacion",
+      "type": "live",
+      "ref": "Comprobado el 2026-12-10 (HTTP 200)",
+      "values": []
+    },
+    "mx.context": {
+      "claim": "Juego educativo para niñas y niños de 1º a 3º de primaria (6 a 8 años) sobre cuidado de animales y reciclaje, con el cacomixtle Mixtle como mascota, hecho en equipo para Eco Urban A.C. (Toluca), para su programa Escuelas Comprometidas con el Medio Ambiente",
+      "type": "repo",
+      "ref": "mixtle: README.md:1-10; declarado por el autor el 2026-12-10",
+      "values": [
+        1,
+        3,
+        6,
+        8
+      ]
+    },
+    "mx.role": {
+      "claim": "René hizo todo el desarrollo de la app; los 118 commits del repositorio son de su cuenta; el equipo es de estudiantes del Tec de Monterrey y la licencia nombra a 5 autoras y autores",
+      "type": "confirmed",
+      "ref": "Declarado por el autor el 2026-12-10; mixtle: git shortlog (118 commits, 1 autor); LICENSE",
+      "values": [
+        118,
+        5
+      ]
+    },
+    "mx.credit": {
+      "claim": "Eco Urban A.C. adoptó el juego y es dueña del repositorio y del dominio mixtle.org; es un prototipo para su validación, no un producto robusto",
+      "type": "confirmed",
+      "ref": "Declarado por el autor el 2026-12-10; mixtle: README.md:9-12, docs/traspaso.md; el repositorio está en la cuenta ecourbanac-max",
+      "values": []
+    },
+    "mx.content": {
+      "claim": "5 unidades de 4 lecciones (20 en total), cada una con una aventura y una estampa; 7 tipos de ejercicio; un error nunca castiga",
+      "type": "repo",
+      "ref": "mixtle: README.md:3-5, 50-78",
+      "values": [
+        5,
+        20,
+        4,
+        7,
+        2
+      ]
+    },
+    "mx.privacy": {
+      "claim": "No se guarda nada de niñas y niños: grupos con animal, color y etiqueta; avance solo en el aparato (IndexedDB), sin servidor, cuentas ni analítica; solo descarga (GET); sin cámara ni micrófono; funciona sin internet tras la primera visita; sin anuncios, compras, premios aleatorios, rachas que se pierdan, temporizadores ni tablas de posiciones",
+      "type": "repo",
+      "ref": "mixtle: README.md:19-22, 66-97",
+      "values": []
+    },
+    "mx.ai": {
+      "claim": "IA solo en la voz y solo al preparar el juego: voz sintética con Azure AI Speech (Alejo, español de México) guardada como audio; el sitio publicado no llama a ningún modelo ni servicio de IA",
+      "type": "repo",
+      "ref": "mixtle: README.md sección «IA responsable»",
+      "values": []
+    },
+    "mx.results": {
+      "claim": "Medido el 27–30 oct 2026 en una laptop de 8 GB y en el sitio publicado: 240.4 KB comprimidos antes de la primera pantalla (límite 250 KB); 59–60 fps con tarjeta de video; 11–33 fps sin ella y 57–60 con animaciones suaves; 0.35–0.38 s de «¡Jugar!» a «¿Quién va a jugar?» con red lenta (antes 5.2 s); 3.8 min para quedar listo sin internet (845 archivos, 28 MB); 1,499 pruebas unitarias en 43 archivos; 58 de 58 recorridos en el navegador contra producción",
+      "type": "repo",
+      "ref": "mixtle: README.md sección «Resultados medidos y pruebas»; docs/mediciones/",
+      "values": [
+        27,
+        30,
+        8,
+        240.4,
+        250,
+        59,
+        60,
+        11,
+        33,
+        57,
+        0.35,
+        0.38,
+        5.2,
+        3.8,
+        845,
+        28,
+        1499,
+        43,
+        58
+      ]
+    },
+    "mx.limits": {
+      "claim": "Límites: el contenido lo debe revisar el equipo educativo de Eco Urban; no se ha probado con niñas y niños ni en iPad real; el avance vive en un solo aparato; la voz es sintética; el tráiler conserva la voz anterior; la primera visita necesita internet (~28 MB); precios del vestidor y frase de Mixtle por confirmar",
+      "type": "repo",
+      "ref": "mixtle: README.md sección «Límites conocidos» y «Siguiente paso recomendado»",
+      "values": [
+        28
+      ]
+    },
+    "mx.live": {
+      "claim": "Juego en vivo en https://mixtle.org (título «Mixtle al rescate»)",
+      "type": "live",
+      "ref": "Comprobado el 2026-12-10 (HTTP 200)",
+      "values": []
+    },
+    "mx.press-milenio": {
+      "claim": "Milenio, sección Comunidad, nota de Alondra Ávila del 24-11-2026 («Eco Urban pide corredores ambientales para proteger fauna endémica en Toluca»), con el subtítulo «Presentan juego Mixtle al Rescate; buscan promover educación ambiental»; describe el juego como gratuito y aplicación web que no necesita descargarse, dice que lo desarrollaron alumnos del Tecnológico de Monterrey y nombra a René Cano como creador. No usa la expresión «rueda de prensa»",
+      "type": "live",
+      "ref": "Leída el 2026-12-10: https://www.milenio.com/comunidad/toluca-piden-crear-corredores-ambientales-para-proteger-fauna",
+      "values": [
+        24,
+        6,
+        9,
+        3,
+        1
+      ]
+    },
+    "mx.trailer": {
+      "claim": "Tráiler de 39 s, con la voz anterior de Mixtle y sin subtítulos; Eco Urban autorizó su uso en el portafolio",
+      "type": "confirmed",
+      "ref": "Declarado por el autor el 2026-12-10; mixtle: docs/trailer/mixtle-al-rescate.mp4 (39.08 s, 1920×1080)",
+      "values": [
+        39,
+        1920,
+        1080
+      ]
+    },
+    "uos.context": {
+      "claim": "Urban OS: aplicación de consola en C++17 con 8 algoritmos de los módulos 2, 3, 4 y 5 para el reto «Urban OS – Motor Algorítmico para una Smart City» del curso TC2038 del Tec de Monterrey (opción A); el módulo 1 no se implementó",
+      "type": "repo",
+      "ref": "urban-os: README.md:1-12, 40-62",
+      "values": [
+        17,
+        2038,
+        2,
+        3,
+        4,
+        5,
+        8,
+        1,
+        0
+      ]
+    },
+    "uos.team": {
+      "claim": "Equipo de 4: René Cano (Integration Architect: repositorio, revisión y fusión de PRs, integración, arquitectura y CI), Vanessa Hermosillo (módulos 2 y 3), Yael (módulos 4 y 5) y Alberto Guillen (Data & QA)",
+      "type": "repo",
+      "ref": "urban-os: README.md sección «Equipo y roles»; docs/architecture.md (Responsables por algoritmo)",
+      "values": [
+        4,
+        2,
+        3,
+        5
+      ]
+    },
+    "uos.role": {
+      "claim": "De 19 PRs del repositorio original, 11 son de René, 5 de Vanessa y 3 de Alberto, y René fusionó 18; los PRs de René incluyen la base (CLI, contratos de datos y CI), las pruebas del menú, el job de CI con Clang, el tope de memoria, el reporte técnico y la sincronización con el repo público; en git, el núcleo (src/core), el CLI, los módulos que envuelven los algoritmos, el CI y la matriz del TSP y las colonias del DENUE de la demo son commits de René; los algoritmos son de Vanessa y Yael; el repositorio se migró a renecano/T3repository el 1 de diciembre de 2026",
+      "type": "git-analysis",
+      "ref": "urban-os-orig: gh pr list (19 PRs); urban-os: git log --format=%an -- src/core src/cli src/modules .github data; README.md:15-23",
+      "values": [
+        19,
+        11,
+        5,
+        3,
+        18,
+        1,
+        17
+      ]
+    },
+    "uos.grade": {
+      "claim": "El equipo obtuvo una calificación de 100 al integrar los 4 módulos",
+      "type": "confirmed",
+      "ref": "Declarado por el autor el 2026-12-10",
+      "values": [
+        100,
+        4
+      ]
+    },
+    "uos.results": {
+      "claim": "Campaña de estrés con datos reales del 2026-12-03, Apple M1 de 16 GB, Clang 21, Release, 10 repeticiones y 2 de calentamiento, corrida por Alberto: Dijkstra 1.711 ms (9,543 nodos, 12,713 calles) y 13.447 ms (75,105 y 91,756); Kruskal 25.559 ms; Edmonds-Karp 21.560 ms (168,924 arcos); camino crítico en DAG 0.276 ms (2,840 actividades); ABB óptimo 188.343 ms (937 colonias); TSP 47.789 ms (13 puntos); Dijkstra con heap 17.355 ms contra 3,260.630 ms sin heap. Captura de la corrida de Dijkstra en la red de demo: mediana de 1.5988 ms (10 repeticiones, 2 de calentamiento)",
+      "type": "repo",
+      "ref": "urban-os: docs/reporte-tecnico.md sección 9.3; docs/stress-tests.md",
+      "values": [
+        1.711,
+        9543,
+        12713,
+        13.447,
+        75105,
+        91756,
+        25.559,
+        21.56,
+        168924,
+        0.276,
+        2840,
+        188.343,
+        937,
+        47.789,
+        13,
+        17.355,
+        3260.63,
+        10,
+        2,
+        16,
+        21,
+        3,
+        1.5988
+      ]
+    },
+    "uos.tests": {
+      "claim": "313 pruebas de ctest, todas pasan; el CI compila con GCC y Clang en Linux y MSVC en Windows, con ASan y UBSan",
+      "type": "repo",
+      "ref": "urban-os: README.md:8-12, 82-130 (CI)",
+      "values": [
+        313
+      ]
+    },
+    "uos.limits": {
+      "claim": "Límites: aplicación de consola; Es_Un_Sentido confirmado con el profesor y datum WGS84 supuesto; Voronoi con proyección equirectangular local; todo en memoria; sin tope de memoria en macOS ni con sanitizers; DSLIB no se versiona; la calificación no está en el repositorio",
+      "type": "repo",
+      "ref": "urban-os: README.md sección «Límites»; sección «Demo»",
+      "values": []
     }
   }
 }

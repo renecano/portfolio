@@ -4,13 +4,13 @@ Sitio bilingüe (español / inglés) con mis proyectos, certificaciones, logros 
 
 **Para quién es:**
 - **Reclutadores** con 30 segundos: el inicio resume quién soy, mis 4 logros principales y una credencial con mi contacto; el CV se descarga con un clic.
-- **Equipos técnicos** con 10 minutos: cada uno de los 13 proyectos tiene un caso con el problema, qué construí yo (y qué hizo el equipo), arquitectura, resultados y límites conocidos.
+- **Equipos técnicos** con 10 minutos: cada uno de los 17 proyectos tiene un caso con el problema, qué construí yo (y qué hizo el equipo), arquitectura, resultados y límites conocidos.
 
 Todo el texto sale de archivos de contenido con respaldo verificable: cada dato publicado apunta a su fuente en [`CONTENT_SOURCES.md`](CONTENT_SOURCES.md), y las certificaciones están en [`CERTIFICACIONES.md`](CERTIFICACIONES.md).
 
 ## Verlo en vivo
 
-- **Producción:** pendiente. Se publica en la Fase 6, junto con las llaves del chat y el dominio.
+- **Producción:** [renecano.com](https://www.renecano.com) (en Vercel; `/es` y `/en`).
 - **Preview:** en Vercel, protegido con Vercel Authentication (hay que iniciar sesión en la cuenta del proyecto). Los previews llevan `noindex`.
 
 ## Correrlo en local
@@ -110,7 +110,7 @@ Las llaves solo existen en las funciones serverless. El navegador nunca habla di
 ```
 content/                 Todo el texto del sitio (ver content/README.md)
   profile.{es,en}.json   Hero, bio, experiencia, educación, logros, habilidades
-  projects.{es,en}.json  Tarjetas de los 13 proyectos, en orden de ranking
+  projects.{es,en}.json  Tarjetas de los 17 proyectos, en orden de ranking
   projects/{es,en}/*.mdx Casos de estudio
   ui.{es,en}.json        Textos de interfaz (menú, botones, chat, credencial)
   certifications.json    Inventario de certificaciones
@@ -229,7 +229,7 @@ Medido el 2026-10-08 sobre el build de producción (`npm run quality:bundle-size
 
 ### Accesibilidad (WCAG 2.2 AA)
 
-- **axe-core** (reglas WCAG 2.0/2.1/2.2 A y AA): 0 violaciones de cualquier severidad en las 30 páginas (inicio, 13 casos y «Cómo funciona el chat», en los 2 idiomas), en tema claro y oscuro, escritorio y móvil. También se auditan el chat con una conversación activa y las dos caras de la credencial.
+- **axe-core** (reglas WCAG 2.0/2.1/2.2 A y AA): 0 violaciones de cualquier severidad en las 38 páginas (inicio, 17 casos y «Cómo funciona el chat», en los 2 idiomas), en tema claro y oscuro, escritorio y móvil. También se auditan el chat con una conversación activa y las dos caras de la credencial.
 - **Teclado:** el primer Tab enfoca «Saltar al contenido», el foco es visible en todos los controles, el menú móvil se cierra con Escape y devuelve el foco, y la credencial se gira con Enter.
 - **Estructura:** landmarks únicos, un solo `h1` por página y `alt` en todas las imágenes. Objetivos táctiles de al menos 44 × 44 px en móvil.
 - **Responsive:** sin scroll horizontal a 360, 768, 1280 y 1920 px en todas las páginas. Capturas en [`docs/screenshots/`](docs/screenshots).
@@ -240,7 +240,7 @@ Medido el 2026-10-08 sobre el build de producción (`npm run quality:bundle-size
 |---|---|---|
 | Contenido y herramientas (`node:test`) | 83 | Paridad ES/EN, números respaldados, privacidad, imágenes, foto sin metadatos, documentos y base de conocimiento al día, página del chat, detectores de secretos y del bundle; calibración de CPU de Lighthouse (rango medido contra PageSpeed, filtros del ajuste), páginas afectadas por un cambio, unión de resultados y manejo de la llave de PageSpeed |
 | Unitarias e integración (Vitest) | 96 | Utilidades, contenido, i18n (toda clave usada existe en ambos idiomas); proveedores mock; `AI_MOCK` prohibido en producción; 503 sin llaves; solo texto sin ElevenLabs; límite por IP (Upstash, caído o lento, y memoria); mensajes por sesión; largo de entrada; tope diario que apaga la voz; respuesta vacía y API caída |
-| E2E (Playwright + axe) | 324 | En escritorio y móvil, /es y /en: navegación completa, marca y favicon, egreso e inglés en el hero, galerías de capturas, idioma y tema recordados, los 13 casos con imágenes, diagramas y links, certificaciones, descarga del CV, links internos y anclas, credencial, chat sin llaves y con `AI_MOCK` (streaming, voz con micrófono simulado, audio, Web Speech de respaldo, fallos con mensaje claro), axe en todas las páginas, SEO y encabezados de seguridad |
+| E2E (Playwright + axe) | 378 | En escritorio y móvil, /es y /en: navegación completa, marca y favicon, egreso e inglés en el hero, galerías de capturas, idioma y tema recordados, los 17 casos con imágenes, diagramas y links, certificaciones, descarga del CV, links internos y anclas, credencial, chat sin llaves y con `AI_MOCK` (streaming, voz con micrófono simulado, audio, Web Speech de respaldo, fallos con mensaje claro), axe en todas las páginas, SEO y encabezados de seguridad |
 
 ### CI (GitHub Actions)
 
@@ -251,7 +251,7 @@ En cada push a `main` y en cada PR a `main`, sin llaves reales (el chat se prueb
 3. Build con llaves «canario» falsas y revisión de que ninguna llegue al cliente; luego las e2e.
 4. Links externos (también cada lunes, aunque el código no cambie).
 5. Lighthouse, repartido en un trabajo por grupo de páginas (inicio, cada proyecto y la página del chat, cada uno con sus dos idiomas), cada trabajo en su propia máquina y sobre el mismo build:
-   - **Qué páginas:** las 30 en los PR a `main`, cada lunes y a mano; en un push, solo las que el cambio puede afectar. Para eso, `scripts/quality/lighthouse-pages.mjs` sigue los imports desde cada ruta; la documentación y las pruebas no disparan nada, y lo que no sabe clasificar mide todo.
+   - **Qué páginas:** las 38 en los PR a `main`, cada lunes y a mano; en un push, solo las que el cambio puede afectar. Para eso, `scripts/quality/lighthouse-pages.mjs` sigue los imports desde cada ruta; la documentación y las pruebas no disparan nada, y lo que no sabe clasificar mide todo.
    - **Cómo:** mediana de 5 corridas en móvil y 3 en escritorio por página; el umbral de 95 se aplica a la mediana.
    - **CPU calibrada contra PageSpeed Insights:** cada trabajo mide el BenchmarkIndex de su máquina (3 muestras) y usa `multiplicador = k × BenchmarkIndex`, con k elegido dentro del rango de multiplicadores en que el CI queda a ±3 puntos de PageSpeed (ver «Calibración contra PageSpeed Insights»). El multiplicador que Lighthouse aplicó queda registrado en cada medición.
    - Un último trabajo une los resultados en el artefacto `lighthouse`; `npm run quality:report` lo vuelca en este README.

@@ -52,7 +52,7 @@ test.describe("navegación completa", () => {
       }
     });
 
-    test(`${l}: se recorren los 13 casos con «siguiente» y se vuelve a la lista`, async ({ page }) => {
+    test(`${l}: se recorren todos los casos con «siguiente» y se vuelve a la lista`, async ({ page }) => {
       test.setTimeout(120_000);
       const list = projects[l];
       await page.goto(projectPath(l, list[0].slug));
@@ -193,6 +193,22 @@ test.describe("marca, datos del perfil y capturas", () => {
           expect((await request.get(m.src)).status()).toBe(200);
         }
       }
+    });
+  }
+
+  for (const l of locales) {
+    test(`${l}: el tráiler de Mixtle no se carga hasta dar play`, async ({ page }) => {
+      const requests: string[] = [];
+      page.on("request", (r) => requests.push(r.url()));
+      await page.goto(projectPath(l, "mixtle-al-rescate"));
+      await expect(page.locator("video")).toHaveCount(0);
+      await page.waitForLoadState("networkidle");
+      expect(requests.filter((u) => u.endsWith("trailer.mp4"))).toEqual([]);
+      await page.getByRole("button", { name: new RegExp(ui[l].projects.playVideo.replace("{title}", "Mixtle al rescate")) }).click();
+      const video = page.locator("video");
+      await expect(video).toHaveCount(1);
+      await expect(video).toHaveAttribute("controls", "");
+      await expect.poll(() => requests.some((u) => u.endsWith("trailer.mp4"))).toBe(true);
     });
   }
 

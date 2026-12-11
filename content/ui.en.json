@@ -73,7 +73,8 @@
     "title": "Projects",
     "countNote": "{count} projects · ordered by relevance",
     "rank": "No. {rank}",
-    "gallery": "More screenshots"
+    "gallery": "More screenshots",
+    "playVideo": "Play the trailer of {title}"
   },
   "chat": {
     "title": "Talk to René",

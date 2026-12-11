@@ -73,7 +73,8 @@
     "title": "Proyectos",
     "countNote": "{count} proyectos · ordenados por relevancia",
     "rank": "Núm. {rank}",
-    "gallery": "Más capturas"
+    "gallery": "Más capturas",
+    "playVideo": "Reproducir el tráiler de {title}"
   },
   "chat": {
     "title": "Habla con René",

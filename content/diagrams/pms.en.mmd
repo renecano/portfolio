@@ -1,0 +1,17 @@
+flowchart LR
+  subgraph sim["Simulation"]
+    D["Sample wave file<br/>dirmarea.txt"] --> L["File reader and<br/>validator"]
+    L --> M["Brownian particle model<br/>wave Stokes drift + random motion"]
+    K["Model coastline<br/>derived from OpenStreetMap"] --> M
+    M --> A["FastAPI API"]
+  end
+  A --> U["Web interface with map<br/>guided tour and arrivals table"]
+  U --> X(["Map image and summary<br/>to print"])
+  subgraph val["Validation against satellite"]
+    S["Sargassum seen by satellite<br/>USF AFAI on NOAA AOML"] --> F["Compares at 3, 5 and 7 days<br/>FSS at 25 km"]
+    W["Real waves and currents<br/>from Copernicus Marine"] --> P["Same model and variants<br/>with current and wind"]
+    P --> F
+    B["Reference: assume the<br/>sargassum does not move"] --> F
+    F --> V(["/validacion page<br/>with confidence intervals"])
+  end
+  M -.-> P

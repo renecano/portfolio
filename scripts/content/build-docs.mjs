@@ -12,7 +12,7 @@ const TYPE_LABEL = {
   profile: "Perfil de GitHub",
   pages: "Sitio GitHub Pages",
   certificate: "Certificado",
-  confirmed: "Confirmado por René",
+  confirmed: "Declarado por el autor",
   live: "URL comprobada",
 };
 
@@ -63,7 +63,7 @@ export function renderContentSources(C) {
     "|---|---|",
     ...Object.entries(TYPE_LABEL).map(([t, label]) => `| ${label} | ${claims.filter(([, c]) => c.type === t).length} |`),
     "",
-    "## Datos confirmados por René (sin otro respaldo documental)",
+    "## Datos declarados por el autor (sin otro respaldo documental)",
     "",
     ...claims.filter(([, c]) => c.type === "confirmed").map(([id, c]) => `- **${id}**: ${c.claim}. *${c.ref}*`),
     "",
@@ -90,7 +90,7 @@ export function renderCertifications(C) {
     "",
     "> Archivo generado por `npm run content:sources` desde `content/certifications.json`. No se edita a mano.",
     "",
-    `Revisión de links: ${checkedAt}. Fuente: PDFs originales en la carpeta local de René (no se suben al repo). Imágenes web: \`public/certs/<id>.webp\` y \`<id>-thumb.webp\`, generadas con \`npm run certs:build\`.`,
+    `Revisión de links: ${checkedAt}. Fuente: PDFs originales en la carpeta local del autor (no se suben al repo). Imágenes web: \`public/certs/<id>.webp\` y \`<id>-thumb.webp\`, generadas con \`npm run certs:build\`.`,
     "",
     "## Resumen",
     "",
@@ -122,7 +122,7 @@ export function renderCertifications(C) {
   if (!Object.keys(reasons).length) lines.push("- Ninguna.");
   lines.push(
     "",
-    "Revisados a mano y sin datos personales (CURP, dirección, teléfono, documentos): el resto de certificados. El nombre de archivo del certificado CCNA contiene la matrícula del Tec; no se publica (las imágenes usan el id).",
+    "Revisados a mano y sin datos personales (CURP, dirección, teléfono, documentos): el resto de certificados. Las imágenes usan el id del certificado como nombre de archivo.",
     "",
   );
   return lines.join("\n");
