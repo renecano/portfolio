@@ -14,6 +14,7 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Generados: builds de medición, reportes y artefactos de pruebas.
     ".next-lighthouse/**",
+    ".next-chat/**",
     "test-results/**",
     "playwright-report/**",
     "docs/**",

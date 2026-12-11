@@ -39,7 +39,9 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts",
     ".next-lighthouse/types/**/*.ts",
-    ".next-lighthouse/dev/types/**/*.ts"
+    ".next-lighthouse/dev/types/**/*.ts",
+    ".next-chat/types/**/*.ts",
+    ".next-chat/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",

@@ -1,6 +1,7 @@
 # Lo que no necesita el build de Vercel.
 .next
 .next-lighthouse
+.next-chat
 test-results
 playwright-report
 docs/screenshots

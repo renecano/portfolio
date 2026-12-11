@@ -17,13 +17,16 @@ import { pathToFileURL } from "node:url";
 const ROOT = resolve(import.meta.dirname, "..", "..");
 const ALL = "all";
 
-/** Grupos de páginas a partir del contenido: cada uno con sus dos idiomas. */
-export function pageGroups(root = ROOT) {
+/**
+ * Grupos de páginas a partir del contenido: cada uno con sus dos idiomas. La página del chat solo existe con el chat
+ * prendido (NEXT_PUBLIC_CHAT_ENABLED=true): apagado responde 404 y no se mide.
+ */
+export function pageGroups(root = ROOT, { chat = process.env.NEXT_PUBLIC_CHAT_ENABLED === "true" } = {}) {
   const slugs = JSON.parse(readFileSync(join(root, "content", "projects.es.json"), "utf8")).projects.map((p) => p.slug);
   return [
     { id: "home", pages: ["/es", "/en"] },
     ...slugs.map((s) => ({ id: s, pages: [`/es/proyectos/${s}`, `/en/projects/${s}`] })),
-    { id: "chat", pages: ["/es/como-funciona-el-chat", "/en/how-the-chat-works"] },
+    ...(chat ? [{ id: "chat", pages: ["/es/como-funciona-el-chat", "/en/how-the-chat-works"] }] : []),
   ];
 }
 

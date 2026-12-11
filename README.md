@@ -74,7 +74,25 @@ flowchart LR
   Navegador -->|chat| API
 ```
 
+### Prender o apagar el chat
+
+El chat «Habla con René» está **apagado por defecto**. Su código, sus pruebas y su documentación siguen en el repositorio, pero sin la variable de entorno `NEXT_PUBLIC_CHAT_ENABLED=true` el sitio no lo muestra en ningún lado:
+
+- No hay sección, botón del hero, menú ni links del chat, en ES y EN.
+- «Cómo funciona el chat» (`/es/como-funciona-el-chat`, `/en/how-the-chat-works`) y su imagen Open Graph responden 404 y salen del sitemap.
+- `/api/chat`, `/api/chat/status`, `/api/chat/speech/[id]` y `/api/chat/transcribe` responden 404 sin cuerpo.
+- El micrófono queda bloqueado en `Permissions-Policy` y Lighthouse no mide la página del chat.
+
+Para prenderlo:
+
+1. Define `NEXT_PUBLIC_CHAT_ENABLED=true` **antes de compilar** (las páginas son estáticas, así que el valor se fija en el build). En local, en `.env.local`; en Vercel, en Project → Settings → Environment Variables, y vuelve a desplegar.
+2. Pon las llaves del chat (ver `.env.example`). Sin `ANTHROPIC_API_KEY`, el chat prendido muestra «Próximamente»; sin llaves de ElevenLabs, funciona solo con texto.
+
+Las pruebas cubren los dos estados. `npm run build` compila el sitio con el chat apagado y lo usan casi todas las e2e; `npm run build:chat` compila otra copia en `.next-chat` con el chat prendido, y contra ella corren `e2e/chat.spec.ts` y `e2e/chat-voice.spec.ts` (el servidor principal prueba el estado apagado en `e2e/chat-off.spec.ts`). Las pruebas unitarias de las rutas y del sitemap están en `src/lib/__tests__/chat-flag.test.ts`.
+
 ### Flujo del chat
+
+El flujo de esta sección describe el chat prendido.
 
 ```mermaid
 sequenceDiagram

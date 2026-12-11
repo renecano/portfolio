@@ -2,7 +2,7 @@
 // build de producción: HTML (con CSS inline) y el JavaScript que referencia, en bruto, gzip y brotli.
 // También mide los chunks que se cargan después (el panel del chat, al acercarse a la pantalla).
 // Escribe docs/bundle/bundle.json. Uso: npm run build && node scripts/quality/bundle-report.mjs
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { brotliCompressSync, gzipSync } from "node:zlib";
 
@@ -25,7 +25,8 @@ function scriptsOf(html) {
   return [...srcs];
 }
 
-const pages = PAGES.map(({ label, file }) => {
+// Con el chat apagado (build normal) la página del chat no existe: se mide solo con el build de .next-chat.
+const pages = PAGES.filter(({ file }) => existsSync(join(DIST, "server", "app", file))).map(({ label, file }) => {
   const html = readFileSync(join(DIST, "server", "app", file));
   const js = scriptsOf(html.toString("utf8"))
     // Los polyfills son nomodule: los navegadores modernos no los descargan.

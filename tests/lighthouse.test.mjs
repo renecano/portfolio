@@ -131,7 +131,7 @@ describe("PageSpeed Insights", () => {
 });
 
 describe("páginas afectadas por un cambio", () => {
-  const groups = pageGroups();
+  const groups = pageGroups(undefined, { chat: true });
   const reverse = importedBy();
   const ids = (files) => affectedGroups(files, { groups, reverse }).map((g) => g.id);
   const slugs = groups.map((g) => g.id).filter((id) => id !== "home" && id !== "chat");
@@ -139,6 +139,15 @@ describe("páginas afectadas por un cambio", () => {
   it("hay un grupo por proyecto más inicio y el chat, cada uno con sus dos idiomas", () => {
     assert.equal(groups.length, slugs.length + 2);
     for (const g of groups) assert.deepEqual(g.pages.map((p) => p.slice(0, 4)), ["/es", "/en"].map((l) => (g.id === "home" ? l : `${l}/`)));
+  });
+
+  it("con el chat apagado (por defecto) la página del chat no se mide", () => {
+    const off = pageGroups(undefined, { chat: false });
+    assert.equal(off.some((g) => g.id === "chat"), false);
+    assert.equal(off.length, slugs.length + 1);
+    const offIds = (files) => affectedGroups(files, { groups: off, reverse }).map((g) => g.id);
+    assert.equal(offIds(["src/lib/ai/public-info.ts"]).includes("chat"), false);
+    assert.equal(pageGroups().some((g) => g.id === "chat"), process.env.NEXT_PUBLIC_CHAT_ENABLED === "true");
   });
 
   it("documentación y pruebas no disparan Lighthouse", () => {

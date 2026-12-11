@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
+import { CHAT_ENABLED } from "@/lib/chat-flag";
 import { getProfile } from "@/lib/content";
 import { ProfileBadge } from "./profile-badge";
 
@@ -43,10 +44,12 @@ export async function Hero({ locale }: { locale: Locale }) {
             <a href="#contact" className="inline-flex min-h-11 items-center rounded-lg border border-line bg-surface px-4.5 text-[15px] font-semibold no-underline hover:border-ink/40">
               {t("ctaContact")}
             </a>
-            <a href="#chat" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line bg-surface px-4.5 text-[15px] font-semibold no-underline hover:border-ink/40">
-              {t("ctaChat")}
-              <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent-text">{t("chatBadge")}</span>
-            </a>
+            {CHAT_ENABLED ? (
+              <a href="#chat" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line bg-surface px-4.5 text-[15px] font-semibold no-underline hover:border-ink/40">
+                {t("ctaChat")}
+                <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent-text">{t("chatBadge")}</span>
+              </a>
+            ) : null}
           </div>
           {/* Logros junto a la credencial: llenan la columna izquierda y en móvil aparecen antes que ella. */}
           <dl aria-label={t("highlightsLabel")} className="rise rise-3 hero-panel mt-12 grid grid-cols-2 overflow-hidden rounded-2xl border border-line bg-surface">

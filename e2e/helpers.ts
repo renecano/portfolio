@@ -11,5 +11,5 @@ export const projectPath = (locale: "es" | "en", slug: string) => `/${locale}/${
 
 export const chatInfoPath = (locale: "es" | "en") => (locale === "es" ? "/es/como-funciona-el-chat" : "/en/how-the-chat-works");
 
-/** Todas las páginas del sitio, en ambos idiomas. */
-export const allPages = locales.flatMap((l) => [`/${l}`, ...featuredSlugs.map((s) => projectPath(l, s)), chatInfoPath(l)]);
+/** Todas las páginas del sitio con el chat apagado (el build normal), en ambos idiomas. */
+export const allPages = locales.flatMap((l) => [`/${l}`, ...featuredSlugs.map((s) => projectPath(l, s))]);

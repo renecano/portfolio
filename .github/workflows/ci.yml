@@ -93,7 +93,26 @@ jobs:
           UPSTASH_REDIS_REST_URL: ${{ env.CANARY_UPSTASH_URL }}
           UPSTASH_REDIS_REST_TOKEN: ${{ env.CANARY_UPSTASH_TOKEN }}
           CHAT_SIGNING_SECRET: ${{ env.CANARY_SIGNING_SECRET }}
-      # Los servidores de las e2e arrancan sin llaves (y uno con AI_MOCK): ver playwright.config.ts.
+      # Segundo build, con el chat prendido (.next-chat): las e2e del chat corren contra él; el build normal lo deja apagado.
+      - name: Build con el chat prendido
+        run: npm run build:chat
+        env:
+          ANTHROPIC_API_KEY: ${{ env.CANARY_ANTHROPIC_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ env.CANARY_ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ env.CANARY_ELEVENLABS_VOICE_ID }}
+          UPSTASH_REDIS_REST_URL: ${{ env.CANARY_UPSTASH_URL }}
+          UPSTASH_REDIS_REST_TOKEN: ${{ env.CANARY_UPSTASH_TOKEN }}
+          CHAT_SIGNING_SECRET: ${{ env.CANARY_SIGNING_SECRET }}
+      - name: Ninguna llave en el bundle del cliente (chat prendido)
+        run: npm run quality:bundle -- .next-chat
+        env:
+          ANTHROPIC_API_KEY: ${{ env.CANARY_ANTHROPIC_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ env.CANARY_ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ env.CANARY_ELEVENLABS_VOICE_ID }}
+          UPSTASH_REDIS_REST_URL: ${{ env.CANARY_UPSTASH_URL }}
+          UPSTASH_REDIS_REST_TOKEN: ${{ env.CANARY_UPSTASH_TOKEN }}
+          CHAT_SIGNING_SECRET: ${{ env.CANARY_SIGNING_SECRET }}
+      # Los servidores de las e2e arrancan sin llaves (uno con AI_MOCK, dos con el chat prendido): ver playwright.config.ts.
       - run: npm run test:e2e
       - uses: actions/upload-artifact@v4
         if: failure()
