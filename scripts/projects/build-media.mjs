@@ -29,6 +29,10 @@ export const MEDIA = [
   { src: "mixtle-aventura-u2-rescate.png", slug: "mixtle-al-rescate", name: "aventura" },
   // Foto de la presentación (la persona es René; sin niñas ni niños). Los originales no se commitean.
   { src: "mixtle-presentacion.jpeg", slug: "mixtle-al-rescate", name: "presentacion" },
+  // PMS: capturas de la app (con la muestra de oleaje que dio el profesor, quien autorizó mostrarlas) y la figura de validación del repo.
+  { src: "pms/pms-resultado.png", slug: "pms", name: "resultado" },
+  { src: "pms/pms-arribos.png", slug: "pms", name: "arribos" },
+  { src: "pms/pms-fss.png", slug: "pms", name: "validacion" },
   // Póster del tráiler (un cuadro del juego, no un cuadro del video).
   { src: "mixtle-v3-1-inicio.png", slug: "mixtle-al-rescate", name: "trailer-poster", width: 1280 },
 ];

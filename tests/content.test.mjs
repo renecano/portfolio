@@ -35,7 +35,7 @@ describe("registro de fuentes", () => {
 
   test("los respaldos 'confirmed' llevan fecha de confirmación", () => {
     for (const [id, c] of Object.entries(C.sources.claims)) {
-      if (c.type === "confirmed") assert.match(c.ref, /20\d\d-\d\d-\d\d/, `${id}: falta la fecha en que René lo confirmó`);
+      if (c.type === "confirmed") assert.match(c.ref, /20\d\d-\d\d-\d\d/, `${id}: falta la fecha en que el autor lo declaró`);
     }
   });
 

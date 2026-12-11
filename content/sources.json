@@ -18,7 +18,7 @@
     "iot": "https://github.com/renecano/IoT-Plant-Monitoring-System-ESP8266-MQTT-Flask-SQLite",
     "profile": "https://github.com/renecano/renecano",
     "pages": "repositorio privado (sitio anterior en GitHub Pages)",
-    "croquis": "repositorio actual (se publicará en uno nuevo)",
+    "croquis": "https://github.com/renecano/croquis (repositorio público; el historial del repositorio original, privado, no se trasladó)",
     "pms": "https://github.com/renecano/sargazo_prototipo",
     "mixtle": "https://github.com/ecourbanac-max/mixtle-al-rescate",
     "urban-os": "https://github.com/renecano/T3repository",
@@ -1209,7 +1209,7 @@
     "cq.context": {
       "claim": "Croquis reconstruye choques vehiculares para los peritos de CESVI México: el perito narra el hecho y Croquis lo analiza y lo muestra en 3D; puede cargar un reporte en PDF y maneja carambolas. La IA ordena lo narrado, la física decide los números y el 3D solo reproduce",
       "type": "confirmed",
-      "ref": "Declarado por el autor el 2026-12-10; croquis: README.md:1-15, 35-41",
+      "ref": "Declarado por el autor el 2026-12-10; README: «El problema» y «Qué hace»",
       "values": [
         3
       ]
@@ -1217,13 +1217,13 @@
     "cq.terms": {
       "claim": "Terminología: el reporte es lo que tiene CESVI; el dictamen es lo que produce Croquis",
       "type": "confirmed",
-      "ref": "Declarado por el autor el 2026-12-10; croquis: README.md:3, 17-19",
+      "ref": "Declarado por el autor el 2026-12-10; README: encabezado, «El problema» y «Qué hace»",
       "values": []
     },
     "cq.problem": {
       "claim": "El perito recibe el siniestro, revisa daños, posiciones y huellas, calcula velocidades y escribe un reporte a mano, con hojas de cálculo y un croquis; CESVI entregó 671 reportes para el proyecto",
       "type": "repo",
-      "ref": "croquis: README.md:19, eval/results/cesvi_corpus_extraccion.json",
+      "ref": "README: «El problema»; eval/results/cesvi_corpus_extraccion.json",
       "values": [
         671
       ]
@@ -1231,7 +1231,7 @@
     "cq.flow": {
       "claim": "Flujo de Croquis: narrar (se quitan datos personales en el navegador; Claude ordena el texto en datos con su cita literal y un verificador descarta toda cita que no esté en el texto), colocar en el mapa, reconstruir con el solver (rango, evidencia, supuestos, dos hipótesis si no caben juntas), ver en 3D (edición que vuelve a correr el solver), comparar con el reporte y dictaminar en PDF y Word (5 pasos: narrar, colocar, reconstruir, ver, comparar y dictaminar)",
       "type": "repo",
-      "ref": "croquis: README.md:23-33",
+      "ref": "README: «Qué hace»",
       "values": [
         3,
         2,
@@ -1242,7 +1242,7 @@
     "cq.split": {
       "claim": "Web (Next.js): narración, mapa, croquis 2D, solver de producción en TypeScript con referencia en Python, comparación y dictamen. Unity: visor 3D (build WebGL incrustado en la web y build de escritorio), no calcula nada. Visor three.js congelado como respaldo",
       "type": "repo",
-      "ref": "croquis: README.md:35-41, 370-390 (Mapa del repo); docs/ESTADO.md",
+      "ref": "README: «Qué hace», «Qué no hace» y «Mapa del repo»",
       "values": [
         3,
         2
@@ -1251,7 +1251,7 @@
     "cq.authorship": {
       "claim": "Commits de origin/main al 2026-12-10, sin bots: 1,171 de René (cuentas Rene y René) y 195 de Alberto (elbicho707 y Alberto), de 1,368. René: solver-ts, solver Python, packages/cesvi y eval; Alberto: apps/web y parte del visor Unity (apps/visor-unity)",
       "type": "git-analysis",
-      "ref": "croquis: git shortlog -sn origin/main; git log --numstat -- packages/solver-ts packages/cesvi eval apps/web apps/visor-unity (commit 6c3ae927)",
+      "ref": "git shortlog -sn de origin/main del repositorio original (privado) al 2026-12-10, commit 6c3ae927; git log --numstat por carpeta. README: «Reconocimientos»",
       "values": [
         1171,
         195,
@@ -1261,13 +1261,13 @@
     "cq.collab": {
       "claim": "elbicho707 / aguillenray es Alberto Guillen; se acredita como colaborador por su parte real (apps/web y Unity)",
       "type": "confirmed",
-      "ref": "Declarado por el autor el 2026-12-10",
+      "ref": "Declarado por el autor el 2026-12-10; README: «Reconocimientos»",
       "values": []
     },
     "cq.eval": {
       "claim": "Prueba E-R4 v4: 205 reportes de CESVI apartados antes de ajustar nada; solo se da la narración. Modalidad contra el título 91 de 156 (58.3 %) contra línea base 58 de 156 (37.2 %); zonas de contacto 222 de 312 (71.2 %); primer impacto 92 de 135 (68.1 %); secuencia completa 69 de 135 (51.1 %); 205 de 205 se reconstruyen y se ven en 3D; velocidades por deformación 0 de 5",
       "type": "repo",
-      "ref": "croquis: README.md:300-322; eval/results/cesvi_r4_v4_reproduccion_prueba.json; eval/results/cifras.json",
+      "ref": "README: «Resultados medidos» (E-R4 v4); eval/results/cesvi_r4_v4_reproduccion_prueba.json; eval/results/cifras.json",
       "values": [
         205,
         91,
@@ -1290,7 +1290,7 @@
     "cq.axa": {
       "claim": "Caso AXA (A2010930), autorizado como público: método de CESVI por separación de restos 60.27 km/h (igual); por deformación 63.90 contra 63.15 (+0.75); reconstrucción física del vehículo 2 a 57 km/h (55–79), -9.94 % contra 63.15; vehículo 1 a 15 km/h (0–22); 2 hipótesis",
       "type": "repo",
-      "ref": "croquis: README.md:336-352; eval/results/axa_diagnostico.json; eval/results/axa_rango_estable.json; caso declarado público por el autor el 2026-12-10",
+      "ref": "README: «AXA A2010930, con sus dos lecturas»; eval/results/axa_diagnostico.json; eval/results/axa_rango_estable.json; caso declarado público por el autor el 2026-12-10",
       "values": [
         60.27,
         63.9,
@@ -1311,7 +1311,7 @@
     "cq.coverage": {
       "claim": "Cobertura del rango: en casos fabricados con velocidad verdadera conocida, el p10–p90 la contuvo 404 de 579 veces (69.8 %), contra ~80 % esperado; en choques laterales tiende a quedarse corto por arriba: 28 de los 34 casos fuera del rango son laterales",
       "type": "repo",
-      "ref": "croquis: README.md:346-347; eval/results/t3_cobertura.json",
+      "ref": "README: «Resultados medidos»; eval/results/t3_cobertura.json",
       "values": [
         404,
         579,
@@ -1324,7 +1324,7 @@
     "cq.checks": {
       "claim": "Paridad del solver TS con la referencia Python: 89,710 números en 14 escenas, diferencia máxima 0; mismo resultado en Chromium, Firefox y WebKit en 14 de 14 escenas; AXA completo en el navegador, mediana de 5.1 s en tres corridas en una laptop de 8 GB",
       "type": "repo",
-      "ref": "croquis: README.md:353-362; eval/results/e7_parity.json, e8_determinism.json, axa_tiempo_navegador.json",
+      "ref": "README: «Solver y visor»; eval/results/e7_parity.json, e8_determinism.json, axa_tiempo_navegador.json",
       "values": [
         89710,
         14,
@@ -1337,7 +1337,7 @@
     "cq.unity": {
       "claim": "Visor Unity web, nivel medio, laptop con Intel UHD a 1080p: 64.7 y 62.1 fps en la escena de referencia y 59.6 y 56.3 en carambola (build anterior al daño); el build actual, con el daño en la carrocería, pesa 69.4 MB y arranca en 12.7 s; sus fps no se han vuelto a medir",
       "type": "repo",
-      "ref": "croquis: README.md:358-364; eval/results/e6_unity_media.json; eval/results/unity_build.json",
+      "ref": "README: «Solver y visor»; eval/results/e6_unity_media.json; eval/results/unity_build.json",
       "values": [
         64.7,
         62.1,
@@ -1351,7 +1351,7 @@
     "cq.ci": {
       "claim": "CI con cinco comprobaciones obligatorias (lint, tipos y pruebas de TS; Python en dos partes; Croquis.Core; e2e en Chromium) y la regla de que el CI completo tarde menos de 10 minutos; los builds de Unity no corren en CI",
       "type": "repo",
-      "ref": "croquis: docs/ESTADO.md (Medido); README.md:70-73",
+      "ref": "croquis: .github/workflows/ci.yml; docs/adr/0047-ci-para-cesvi.md",
       "values": [
         5,
         10,
@@ -1361,13 +1361,13 @@
     "cq.ai": {
       "claim": "La IA solo ordena: no genera geometría, trayectorias ni números físicos; los datos personales se quitan en el navegador antes de enviar el texto a Claude; leyenda ilustrativa en cada vista; no asigna culpa ni estima lesiones",
       "type": "repo",
-      "ref": "croquis: README.md:35-41, 410-419",
+      "ref": "README: «Qué hace», «Qué no hace» e «IA responsable»",
       "values": []
     },
     "cq.limits": {
       "claim": "Límites declarados: el rango contuvo la velocidad verdadera menos veces de lo esperado; la narración manda (sin ancho dañado no hay velocidad por deformación); rigidez de pruebas de vehículos de EE. UU.; el reposo de la animación no siempre coincide con el del perito y la app avisa si pasa de 3 m; el daño en 3D es un hundimiento uniforme si el perito no captura las medidas; sin cuentas en /cesvi; la demo con CESVI sigue pendiente",
       "type": "repo",
-      "ref": "croquis: README.md:421-438; docs/ESTADO.md",
+      "ref": "README: «Límites»; «Siguiente paso»; «Reconocimientos»",
       "values": [
         3,
         404,

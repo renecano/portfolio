@@ -66,7 +66,7 @@ I hold 12 Oracle University certifications, 3 of them at Professional level (gen
 - Summary: The expert narrates the crash and Croquis reconstructs it with its own solver, shows it in 3D and builds the dictamen. Every figure comes from an evaluation against 205 CESVI reports.
 - Test against CESVI: 205 reports set aside
 - Technologies: TypeScript, Next.js, Python, Unity (C#), Three.js, Claude API, JSON Schema, Playwright, Vercel
-- Links: demo: https://croquis-sage.vercel.app/cesvi
+- Links: demo: https://croquis-sage.vercel.app/cesvi · repo: https://github.com/renecano/croquis
 - Case study page: /en/projects/croquis
 
 #### The problem
@@ -77,7 +77,7 @@ Croquis is a prototype for those experts: the expert narrates the event, Croquis
 
 #### What I built
 
-Alberto Guillen and I built it. According to the repository's git history I have 1,171 commits and Alberto 195, out of 1,368 not counting bots. My part is the solver (in TypeScript, which is the production one, and its Python reference), the `cesvi` package (from the case file to the scene, the reconstruction, the hypotheses, the comparison with the report and the dictamen) and the evaluation. Alberto worked on the web app and on part of the Unity viewer.
+Alberto Guillen and I built it. According to the git history of the original repository, which was not carried over to the public one, I have 1,171 commits and Alberto 195, out of 1,368 not counting bots. My part is the solver (in TypeScript, which is the production one, and its Python reference), the `cesvi` package (from the case file to the scene, the reconstruction, the hypotheses, the comparison with the report and the dictamen) and the evaluation. Alberto worked on the web app and on part of the Unity viewer.
 
 The flow, end to end:
 
@@ -131,7 +131,7 @@ Every figure comes from evaluation scripts in the repository whose output is ver
 #### Links
 
 - [Live site (AXA case and examples)](https://croquis-sage.vercel.app/cesvi)
-- Repository: pending publication in a new repository.
+- [Repository on GitHub](https://github.com/renecano/croquis)
 
 ### 2. Mixtle al rescate
 - Description: Educational video game about animal care and recycling, for Eco Urban A.C.
@@ -243,7 +243,7 @@ In the repository, all 76 commits come from my account: the application code, th
 #### Known limits
 
 - **Validation against real sargassum data has been done and it is negative.** The model does not beat persistence, and currents, as tested, make it worse. The repository's next step is to diagnose why.
-- **Sample data, not official.** The wave file is a sample the professor gave us, not official SEMAR data; its distribution is pending authorization. Its 41 hourly blocks are identical, so the waves do not change over the 120 h.
+- **Sample data, not official.** The wave file is a sample the professor gave us, not official SEMAR data; the professor authorized showing screenshots made with it. Its 41 hourly blocks are identical, so the waves do not change over the 120 h.
 - **The satellite "truth" is noisy.** AFAI has noise of the order of the literature's threshold and many clouds; not even persistence reaches a useful FSS.
 - **A coastline of about 100 m and waves at about 17 km.** The wave comes from a 0.16° grid, with no refraction or breaking.
 - **The arrivals table inherits all of the above.** The first arrival depends on the number of particles and the seed, and the stretches of coast are a PMS convention.
