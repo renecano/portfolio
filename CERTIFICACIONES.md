@@ -2,7 +2,7 @@
 
 > Archivo generado por `npm run content:sources` desde `content/certifications.json`. No se edita a mano.
 
-Revisión de links: 2026-10-06. Fuente: PDFs originales en la carpeta local de René (no se suben al repo). Imágenes web: `public/certs/<id>.webp` y `<id>-thumb.webp`, generadas con `npm run certs:build`.
+Revisión de links: 2026-10-06. Fuente: PDFs originales en la carpeta local del autor (no se suben al repo). Imágenes web: `public/certs/<id>.webp` y `<id>-thumb.webp`, generadas con `npm run certs:build`.
 
 ## Resumen
 
@@ -81,7 +81,7 @@ Revisión de links: 2026-10-06. Fuente: PDFs originales en la carpeta local de R
 | 1er lugar, Prototipo digital, proyecto PD08 Croquis, Expo Ingenierías agosto-diciembre 2026 | Escuela de Ingeniería y Ciencias, Tecnológico de Monterrey, Campus Toluca | 2026-12-10 | Sí |
 | NextWave Hackathon 2026, certificado de participación | Yuno × Nauta | 2026-08-30 | Sí |
 | Reconocimiento del grupo estudiantil The Warriors | Grupo estudiantil The Warriors, Tecnológico de Monterrey, Campus Toluca | 2025-04-03 | Sí |
-| Participación destacada, proyecto PD02 UrbanMind X, Expo Ingenierías febrero-junio 2026 | Escuela de Ingeniería y Ciencias, Tecnológico de Monterrey, Campus Toluca | 2026-06-18 | No: Pendiente: René confirmó el 1er lugar; se mostrará la constancia de 1er lugar cuando la comparta. |
+| Participación destacada, proyecto PD02 UrbanMind X, Expo Ingenierías febrero-junio 2026 | Escuela de Ingeniería y Ciencias, Tecnológico de Monterrey, Campus Toluca | 2026-06-18 | No: Constancia de participación; el 1er lugar se declara aparte, en logros. |
 | Participación, proyecto PD03, Expo Ingenierías agosto-diciembre 2025 | Escuela de Ingeniería y Ciencias, Tecnológico de Monterrey, Campus Toluca | 2025-12-12 | No: Duplica el reconocimiento de 3er lugar del mismo proyecto. |
 
 ## Redacciones aplicadas a las imágenes web
@@ -90,4 +90,4 @@ Los originales no se tocan. En las versiones web se cubrió con el color de fond
 
 - **Número de candidato de Oracle impreso al pie (identificador personal de Oracle Testing)**: 12 certificados (oci-2025-generative-ai-professional, oci-2025-data-science-professional, oci-2025-ai-foundations-associate, oracle-fusion-ai-agent-studio-foundations, oci-2025-foundations-associate, oracle-autonomous-database-2025-professional, oracle-data-platform-2025-foundations, oci-sunbird-ed-specialty, oracle-fusion-hcm-process-essentials, oracle-fusion-erp-process-essentials, oracle-fusion-scm-process-essentials, oracle-fusion-cx-process-essentials).
 
-Revisados a mano y sin datos personales (CURP, dirección, teléfono, documentos): el resto de certificados. El nombre de archivo del certificado CCNA contiene la matrícula del Tec; no se publica (las imágenes usan el id).
+Revisados a mano y sin datos personales (CURP, dirección, teléfono, documentos): el resto de certificados. Las imágenes usan el id del certificado como nombre de archivo.

@@ -7,22 +7,22 @@
     "agentbuyer-team": "https://github.com/anapaolaoviedo/AgentBuyer",
     "cesvi": "https://github.com/IsoleucineDev/CESVI-PROYECTO",
     "helada": "https://github.com/frogzdany/helada-app",
-    "helada-team": "frogzdany/helada (privado)",
+    "helada-team": "repositorio privado",
     "packflow": "https://github.com/renecano/packflow",
     "forkjoin": "https://github.com/renecano/grafos-fork-join-visualizer",
     "home-inventory": "https://github.com/renecano/home-inventory-system",
     "fakenews": "https://github.com/renecano/FakeNewsDetectorAI",
     "neurofocus": "https://github.com/renecano/NeuroFocusAI",
-    "anfitrion": "renecano/anfitrion-crm, renecano/sitiosweb, SebasPlata/LandingPagesAnfitrion (privados)",
+    "anfitrion": "repositorios privados",
     "ventas": "https://github.com/renecano/ventas-inventario-streamlit",
     "iot": "https://github.com/renecano/IoT-Plant-Monitoring-System-ESP8266-MQTT-Flask-SQLite",
     "profile": "https://github.com/renecano/renecano",
     "pages": "https://github.com/renecano/renecano.github.io",
-    "croquis": "renecano/Crash_reconstruction_visualization_system (repositorio actual, con material interno: no se enlaza; la mudanza a un repositorio nuevo está pendiente)",
+    "croquis": "repositorio actual (se publicará en uno nuevo)",
     "pms": "https://github.com/renecano/sargazo_prototipo",
     "mixtle": "https://github.com/ecourbanac-max/mixtle-al-rescate",
     "urban-os": "https://github.com/renecano/T3repository",
-    "urban-os-orig": "retotc20382026/T3repository (privado, repositorio original hasta el 1 de diciembre de 2026)"
+    "urban-os-orig": "repositorio privado (repositorio original hasta el 1 de diciembre de 2026)"
   },
   "claims": {
     "profile.name": {
@@ -34,7 +34,7 @@
     "profile.degree": {
       "claim": "Estudiante de Ingeniería en Tecnologías Computacionales (ITC) en el Tecnológico de Monterrey",
       "type": "profile",
-      "ref": "profile: README.md línea 3; pages: about.md; confirmado por René el 2026-10-06",
+      "ref": "profile: README.md línea 3; pages: about.md; declarado por el autor el 2026-10-06",
       "values": []
     },
     "profile.campus": {
@@ -46,7 +46,7 @@
     "profile.graduation": {
       "claim": "Egreso previsto de ITC en junio de 2028",
       "type": "confirmed",
-      "ref": "Confirmado por René el 2026-10-07",
+      "ref": "Declarado por el autor el 2026-10-07",
       "values": [
         2028
       ]
@@ -54,7 +54,7 @@
     "profile.english": {
       "claim": "Nivel de inglés B2 (marco común europeo)",
       "type": "confirmed",
-      "ref": "Confirmado por René el 2026-10-07",
+      "ref": "Declarado por el autor el 2026-10-07",
       "values": []
     },
     "profile.contact": {
@@ -72,7 +72,7 @@
     "ach.urbanmindx-1st": {
       "claim": "1er lugar en la Expo Ingenierías (periodo febrero-junio 2026), Tec de Monterrey Campus Toluca, con UrbanMind X",
       "type": "confirmed",
-      "ref": "Confirmado por René el 2026-10-06; urbanmindx: README.md:6; periodo según constancia PD02 (18 jun 2026). Constancia de 1er lugar pendiente de compartir.",
+      "ref": "Declarado por el autor el 2026-10-06; urbanmindx: README.md:6; periodo según constancia PD02 (18 jun 2026).",
       "values": [
         1,
         2026
@@ -90,7 +90,7 @@
     "ach.helada-4th": {
       "claim": "4º lugar en el hub de México del reto World Bank 'Small AI for Development' (Hack-Nation, 3-4 oct 2026)",
       "type": "confirmed",
-      "ref": "Confirmado por René el 2026-10-06; fechas: helada: README.md:28",
+      "ref": "Declarado por el autor el 2026-10-06; fechas: helada: README.md:28",
       "values": [
         4,
         3,
@@ -111,7 +111,7 @@
     "ach.liverhack-3rd": {
       "claim": "3er lugar en LiverHack 2026, reto de atracción de talento de El Puerto de Liverpool, con LivHire",
       "type": "confirmed",
-      "ref": "Confirmado por René el 2026-10-06 (sin constancia en la carpeta de certificados todavía)",
+      "ref": "Declarado por el autor el 2026-10-06",
       "values": [
         3,
         2026
@@ -156,7 +156,7 @@
     "exp.cesvi-role": {
       "claim": "Coordinador de base de datos en el proyecto CESVI RAT para CESVI México",
       "type": "pages",
-      "ref": "pages: about.md (Highlights), _posts/2026-04-20-cesvi-rat.md; René confirmó ser colaborador el 2026-10-06",
+      "ref": "pages: about.md (Highlights), _posts/2026-04-20-cesvi-rat.md; colaboración declarada por el autor el 2026-10-06",
       "values": []
     },
     "exp.cesvi-dates": {
@@ -655,7 +655,7 @@
     "cs.public": {
       "claim": "René es colaborador del proyecto; el responsable hará público el repositorio",
       "type": "confirmed",
-      "ref": "Confirmado por René el 2026-10-06",
+      "ref": "Declarado por el autor el 2026-10-06",
       "values": []
     },
     "cs.limits": {
@@ -1029,13 +1029,13 @@
     "an.what": {
       "claim": "Herramientas de Anfitrión, estudio de sitios web para hoteles con un socio: CRM (Next.js, Supabase con RLS, Kanban), generador de sitios desde JSON con Google Places y landings ES/EN",
       "type": "repo",
-      "ref": "anfitrion: anfitrion-crm/README.md, sitiosweb/build.js, LandingPagesAnfitrion",
+      "ref": "anfitrion: README y código de los tres repositorios privados (CRM, generador de sitios y landings)",
       "values": []
     },
     "an.crm": {
       "claim": "CRM: tabla de tratos con 5 etapas (de prospecto a cerrado ganado o perdido) y 4 planes, RLS que solo permite leer y escribir a usuarios autenticados, cuentas creadas a mano sin registro público, Kanban con dnd-kit, gráficas con Recharts y despliegue preparado para Netlify",
       "type": "repo",
-      "ref": "anfitrion: anfitrion-crm/supabase/schema.sql; anfitrion-crm/src/types/deal.ts; anfitrion-crm/README.md",
+      "ref": "anfitrion: esquema SQL, tipos y README del repositorio privado del CRM",
       "values": [
         5,
         4
@@ -1044,7 +1044,7 @@
     "an.kit": {
       "claim": "Generador: una plantilla HTML y un JSON por hotel; fetch-place.js trae ubicación, rating y reseñas de Google Places (la API da hasta 5 y toma las 3 mejores, sin editarlas); 5 prompts de IA para contenido, SEO, traducción y FAQ; build.js produce un sitio estático por hotel",
       "type": "repo",
-      "ref": "anfitrion: sitiosweb/README.md; sitiosweb/build.js; sitiosweb/fetch-place.js; sitiosweb/prompts.md",
+      "ref": "anfitrion: README, script de construcción, script de Google Places y prompts del repositorio privado del generador",
       "values": [
         5,
         3
@@ -1053,7 +1053,7 @@
     "an.landings": {
       "claim": "Landings en Next.js con exportación estática, cambio ES/EN y solicitud por WhatsApp sin backend, desplegadas en Netlify; en ese repo René hizo 6 de 21 commits (el demo genérico con placeholders y una landing) y el socio el resto",
       "type": "git-analysis",
-      "ref": "anfitrion: LandingPagesAnfitrion git log --all --no-merges (2026-10-06); README.md; next.config.mjs",
+      "ref": "anfitrion: historial git completo sin merges del repositorio privado de las landings (2026-10-06); README; configuración de Next.js",
       "values": [
         6,
         21
@@ -1062,7 +1062,7 @@
     "an.dates": {
       "claim": "Los tres repos son de agosto de 2026 (del 11 al 18 de agosto)",
       "type": "git-analysis",
-      "ref": "anfitrion: git log de anfitrion-crm, sitiosweb y LandingPagesAnfitrion (2026-10-06)",
+      "ref": "anfitrion: historial git de los tres repositorios privados (2026-10-06)",
       "values": [
         11,
         18,
@@ -1072,7 +1072,7 @@
     "an.limits": {
       "claim": "Repos privados; sin tests; la RLS da acceso completo a cualquier usuario autenticado, sin distinguir entre usuarios; sin métricas de negocio publicadas",
       "type": "repo",
-      "ref": "anfitrion: anfitrion-crm/supabase/schema.sql (políticas 'to authenticated using (true)'); sin carpetas de tests",
+      "ref": "anfitrion: esquema SQL del repositorio privado del CRM (políticas 'to authenticated using (true)'); sin carpetas de tests",
       "values": []
     },
     "vs.what": {
@@ -1201,7 +1201,7 @@
     "ach.croquis-1st-entrepreneurship": {
       "claim": "1er lugar, categoría Emprendimiento, con Croquis, en la misma Expo Ingenierías agosto-diciembre 2026",
       "type": "confirmed",
-      "ref": "Confirmado por René el 2026-12-10. Constancia pendiente de compartir.",
+      "ref": "Declarado por el autor el 2026-12-10.",
       "values": [
         1
       ]
@@ -1209,7 +1209,7 @@
     "cq.context": {
       "claim": "Croquis reconstruye choques vehiculares para los peritos de CESVI México: el perito narra el hecho y Croquis lo analiza y lo muestra en 3D; puede cargar un reporte en PDF y maneja carambolas. La IA ordena lo narrado, la física decide los números y el 3D solo reproduce",
       "type": "confirmed",
-      "ref": "Confirmado por René el 2026-12-10; croquis: README.md:1-15, 35-41",
+      "ref": "Declarado por el autor el 2026-12-10; croquis: README.md:1-15, 35-41",
       "values": [
         3
       ]
@@ -1217,7 +1217,7 @@
     "cq.terms": {
       "claim": "Terminología: el reporte es lo que tiene CESVI; el dictamen es lo que produce Croquis",
       "type": "confirmed",
-      "ref": "Confirmado por René el 2026-12-10; croquis: README.md:3, 17-19",
+      "ref": "Declarado por el autor el 2026-12-10; croquis: README.md:3, 17-19",
       "values": []
     },
     "cq.problem": {
@@ -1259,9 +1259,9 @@
       ]
     },
     "cq.collab": {
-      "claim": "elbicho707 / aguillenray es Alberto Guillen; se acredita como colaborador por su parte real (apps/web y Unity). Croquis es del repositorio actual, que se mudará a uno nuevo; hasta entonces no se enlaza",
+      "claim": "elbicho707 / aguillenray es Alberto Guillen; se acredita como colaborador por su parte real (apps/web y Unity)",
       "type": "confirmed",
-      "ref": "Confirmado por René el 2026-12-10",
+      "ref": "Declarado por el autor el 2026-12-10",
       "values": []
     },
     "cq.eval": {
@@ -1290,7 +1290,7 @@
     "cq.axa": {
       "claim": "Caso AXA (A2010930), autorizado como público: método de CESVI por separación de restos 60.27 km/h (igual); por deformación 63.90 contra 63.15 (+0.75); reconstrucción física del vehículo 2 a 57 km/h (55–79), -9.94 % contra 63.15; vehículo 1 a 15 km/h (0–22); 2 hipótesis",
       "type": "repo",
-      "ref": "croquis: README.md:336-352; eval/results/axa_diagnostico.json; eval/results/axa_rango_estable.json; caso autorizado como público según René el 2026-12-10",
+      "ref": "croquis: README.md:336-352; eval/results/axa_diagnostico.json; eval/results/axa_rango_estable.json; caso declarado público por el autor el 2026-12-10",
       "values": [
         60.27,
         63.9,
@@ -1389,16 +1389,16 @@
     "pms.context": {
       "claim": "PMS estima hacia dónde podría derivar un conglomerado de sargazo frente a la Península de Yucatán durante 5 días (120 h) y a qué tramos de costa llegaría primero, con un modelo de partículas brownianas (deriva de Stokes de la ola más movimiento aleatorio); el resultado es una probabilidad. Hecho para la SEMAR",
       "type": "repo",
-      "ref": "pms: README.md:1-14; confirmado por René el 2026-12-10",
+      "ref": "pms: README.md:1-14; declarado por el autor el 2026-12-10",
       "values": [
         5,
         120
       ]
     },
     "pms.team": {
-      "claim": "Proyecto del Equipo 2, de 6 integrantes (el README los acredita por nombre); René no detalla roles",
+      "claim": "Proyecto del Equipo 2, de 6 integrantes (el README los acredita por nombre); no se detallan los roles",
       "type": "repo",
-      "ref": "pms: README.md sección «Créditos y atribuciones»; confirmado por René el 2026-12-10",
+      "ref": "pms: README.md sección «Créditos y atribuciones»; declarado por el autor el 2026-12-10",
       "values": [
         2,
         6
@@ -1489,9 +1489,9 @@
       ]
     },
     "pms.limits": {
-      "claim": "Límites: no supera a la persistencia; las corrientes, tal como se probaron, empeoran; el archivo de oleaje es una muestra con 41 bloques idénticos; la verdad satelital es ruidosa; costa de ~100 m y oleaje de ~17 km (malla de 0.16°); la tabla de arribos depende del número de partículas y la semilla; sin usuarios. Los datos de entrada son muestras que dio el profesor, no datos oficiales de la SEMAR, y su difusión está pendiente de autorización",
+      "claim": "Límites: no supera a la persistencia; las corrientes, tal como se probaron, empeoran; el archivo de oleaje es una muestra con 41 bloques idénticos; la verdad satelital es ruidosa; costa de ~100 m y oleaje de ~17 km (malla de 0.16°); la tabla de arribos depende del número de partículas y la semilla; sin usuarios. Los datos de entrada son muestras que dio el profesor, no datos oficiales de la SEMAR",
       "type": "repo",
-      "ref": "pms: README.md:834-870, 897-899; confirmado por René el 2026-12-10",
+      "ref": "pms: README.md:834-870, 897-899; declarado por el autor el 2026-12-10",
       "values": [
         41,
         120,
@@ -1512,7 +1512,7 @@
     "mx.context": {
       "claim": "Juego educativo para niñas y niños de 1º a 3º de primaria (6 a 8 años) sobre cuidado de animales y reciclaje, con el cacomixtle Mixtle como mascota, hecho en equipo para Eco Urban A.C. (Toluca), para su programa Escuelas Comprometidas con el Medio Ambiente",
       "type": "repo",
-      "ref": "mixtle: README.md:1-10; confirmado por René el 2026-12-10",
+      "ref": "mixtle: README.md:1-10; declarado por el autor el 2026-12-10",
       "values": [
         1,
         3,
@@ -1523,7 +1523,7 @@
     "mx.role": {
       "claim": "René hizo todo el desarrollo de la app; los 118 commits del repositorio son de su cuenta; el equipo es de estudiantes del Tec de Monterrey y la licencia nombra a 5 autoras y autores",
       "type": "confirmed",
-      "ref": "Confirmado por René el 2026-12-10; mixtle: git shortlog (118 commits, 1 autor); LICENSE",
+      "ref": "Declarado por el autor el 2026-12-10; mixtle: git shortlog (118 commits, 1 autor); LICENSE",
       "values": [
         118,
         5
@@ -1532,7 +1532,7 @@
     "mx.credit": {
       "claim": "Eco Urban A.C. adoptó el juego y es dueña del repositorio y del dominio mixtle.org; es un prototipo para su validación, no un producto robusto",
       "type": "confirmed",
-      "ref": "Confirmado por René el 2026-12-10; mixtle: README.md:9-12, docs/traspaso.md; el repositorio está en la cuenta ecourbanac-max",
+      "ref": "Declarado por el autor el 2026-12-10; mixtle: README.md:9-12, docs/traspaso.md; el repositorio está en la cuenta ecourbanac-max",
       "values": []
     },
     "mx.content": {
@@ -1614,7 +1614,7 @@
     "mx.trailer": {
       "claim": "Tráiler de 39 s, con la voz anterior de Mixtle y sin subtítulos; Eco Urban autorizó su uso en el portafolio",
       "type": "confirmed",
-      "ref": "Confirmado por René el 2026-12-10; mixtle: docs/trailer/mixtle-al-rescate.mp4 (39.08 s, 1920×1080)",
+      "ref": "Declarado por el autor el 2026-12-10; mixtle: docs/trailer/mixtle-al-rescate.mp4 (39.08 s, 1920×1080)",
       "values": [
         39,
         1920,
@@ -1665,7 +1665,7 @@
     "uos.grade": {
       "claim": "El equipo obtuvo una calificación de 100 al integrar los 4 módulos",
       "type": "confirmed",
-      "ref": "Confirmado por René el 2026-12-10 (no está documentado en el repositorio)",
+      "ref": "Declarado por el autor el 2026-12-10",
       "values": [
         100,
         4
