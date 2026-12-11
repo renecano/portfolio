@@ -200,7 +200,7 @@ El 24 de noviembre de 2026, Milenio (sección Comunidad) publicó una nota de Al
 - Descripción: Simulador web del movimiento del sargazo frente a la Península de Yucatán, para la SEMAR
 - Distinción: Validado contra satélite, con resultado negativo
 - Periodo: Oct – nov 2026
-- Mi rol: Código del repositorio (76 commits) · Equipo 2, de 6 integrantes
+- Mi rol: Desarrollador principal (76 commits) · Equipo 2, de 6 integrantes
 - Resumen: Modelo de partículas brownianas con recorrido guiado y tabla de arribos por tramo de costa. La validación contra satélite muestra que todavía no supera a suponer que el sargazo no se mueve, y se publica tal cual.
 - Validación: 11 casos de satélite, sin superar la persistencia
 - Tecnologías: Python, FastAPI, NumPy, JavaScript, Leaflet, OpenStreetMap, pytest, GitHub Actions, Vercel
@@ -215,7 +215,7 @@ El resultado es una probabilidad, no una certeza, y los datos de entrada son una
 
 #### Qué construí
 
-En el repositorio, los 76 commits salen de mi cuenta: el código de la aplicación, el modelo, las pruebas y el despliegue. El repositorio no muestra qué hizo cada integrante del equipo, así que no detallo roles; el README acredita a los 6 por nombre.
+Fui el desarrollador principal: los 76 commits del repositorio salen de mi cuenta (el código de la aplicación, el modelo, las pruebas y el despliegue). El README acredita a los 6 integrantes por nombre; no detallo el trabajo de cada uno.
 
 - **El modelo.** Partículas brownianas: cada una se mueve con la deriva de Stokes de la ola de viento del archivo de oleaje más un movimiento aleatorio. No incluye viento ni corrientes.
 - **La costa.** Una máscara de unos 105 m derivada de la línea de costa de OpenStreetMap, la misma que dibuja el mapa: «varado» es tocar esa línea y ninguna partícula se dibuja sobre tierra.

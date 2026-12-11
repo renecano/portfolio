@@ -29,6 +29,8 @@ export const MEDIA = [
   { src: "mixtle-aventura-u2-rescate.png", slug: "mixtle-al-rescate", name: "aventura" },
   // Foto de la presentación (la persona es René; sin niñas ni niños). Los originales no se commitean.
   { src: "mixtle-presentacion.jpeg", slug: "mixtle-al-rescate", name: "presentacion" },
+  // Croquis: pantalla «La escena» de la app con el logo en la barra; el caso es un ejemplo propio en Toluca (no un reporte de CESVI).
+  { src: "croquis/escena.webp", slug: "croquis", name: "escena" },
   // PMS: capturas de la app (con la muestra de oleaje que dio el profesor, quien autorizó mostrarlas) y la figura de validación del repo.
   { src: "pms/pms-resultado.png", slug: "pms", name: "resultado" },
   { src: "pms/pms-arribos.png", slug: "pms", name: "arribos" },

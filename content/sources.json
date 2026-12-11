@@ -1396,18 +1396,18 @@
       ]
     },
     "pms.team": {
-      "claim": "Proyecto del Equipo 2, de 6 integrantes (el README los acredita por nombre); no se detallan los roles",
+      "claim": "Proyecto del Equipo 2, de 6 integrantes (el README los acredita por nombre); el autor fue el desarrollador principal y no se detalla el trabajo de cada integrante",
       "type": "repo",
-      "ref": "pms: README.md sección «Créditos y atribuciones»; declarado por el autor el 2026-12-10",
+      "ref": "pms: README.md sección «Créditos y atribuciones»; git shortlog (76 commits, todos de su cuenta); declarado por el autor el 2026-12-11",
       "values": [
         2,
         6
       ]
     },
     "pms.authorship": {
-      "claim": "El historial del repositorio tiene 76 commits, todos de la cuenta de René (73 Rene y 3 René, merges de PR); no muestra qué hizo cada integrante del equipo",
+      "claim": "El historial del repositorio tiene 76 commits, todos de la cuenta del autor (73 Rene y 3 René, merges de PR); el autor fue el desarrollador principal, según su declaración",
       "type": "git-analysis",
-      "ref": "pms: git shortlog -sne origin/main (2026-10-07 a 2026-11-13)",
+      "ref": "pms: git shortlog -sne origin/main (2026-10-07 a 2026-11-13); declarado por el autor el 2026-12-11",
       "values": [
         76
       ]
