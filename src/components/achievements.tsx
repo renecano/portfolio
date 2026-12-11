@@ -26,7 +26,7 @@ export async function Achievements({ locale }: { locale: Locale }) {
                     <p className="font-semibold">{a.title}</p>
                     <p className="text-muted">{a.detail}</p>
                     {evidence ? (
-                      <a href={evidence.full.src} target="_blank" rel="noopener" className="mt-1 inline-block text-sm font-medium text-accent-text">
+                      <a href={evidence.full.src} target="_blank" rel="noopener" className="mt-2 inline-block py-1.5 text-sm font-medium text-accent-text">
                         {t("evidence")} <span aria-hidden="true">↗</span>
                       </a>
                     ) : null}

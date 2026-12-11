@@ -28,7 +28,7 @@ Cada dato publicado en `content/` cita uno o más respaldos de esta lista (campo
 | `ventas` | https://github.com/renecano/ventas-inventario-streamlit |
 | `iot` | https://github.com/renecano/IoT-Plant-Monitoring-System-ESP8266-MQTT-Flask-SQLite |
 | `profile` | https://github.com/renecano/renecano |
-| `pages` | https://github.com/renecano/renecano.github.io |
+| `pages` | repositorio privado (sitio anterior en GitHub Pages) |
 | `croquis` | repositorio actual (se publicará en uno nuevo) |
 | `pms` | https://github.com/renecano/sargazo_prototipo |
 | `mixtle` | https://github.com/ecourbanac-max/mixtle-al-rescate |

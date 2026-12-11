@@ -14,7 +14,7 @@ export type ProjectVideoLabels = { play: string };
 export function ProjectVideo({ video, labels }: { video: ProjectVideoData; labels: ProjectVideoLabels }) {
   const [playing, setPlaying] = useState(false);
   return (
-    <figure className="mt-8 overflow-hidden rounded-2xl border border-line bg-paper shadow-card">
+    <figure className="mt-8 overflow-hidden rounded-2xl border border-line bg-surface shadow-card">
       <div className="relative bg-black" style={{ aspectRatio: `${video.width} / ${video.height}` }}>
         {playing ? (
           <video
@@ -31,7 +31,7 @@ export function ProjectVideo({ video, labels }: { video: ProjectVideoData; label
           </video>
         ) : (
           <>
-            <Image src={video.poster} alt="" width={video.width} height={video.height} sizes="(min-width: 1200px) 1136px, 100vw" unoptimized loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+            <Image src={video.poster} alt="" aria-hidden="true" width={video.width} height={video.height} sizes="(min-width: 1200px) 1136px, 100vw" unoptimized loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
             <button
               type="button"
               onClick={() => setPlaying(true)}
