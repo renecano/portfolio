@@ -29,10 +29,10 @@
       "media": [
         {
           "type": "image",
-          "src": "/projects/croquis/escena.webp",
-          "width": 1600,
-          "height": 1000,
-          "alt": "The «Scene» screen of the app, with the Croquis logo at the top left: on the left the list of facts of the event to review and correct, and on the right the map of the intersection with the two vehicles and the point of impact."
+          "src": "/projects/croquis/visor-3d.webp",
+          "width": 1246,
+          "height": 538,
+          "alt": "Croquis 3D viewer: an illustrative reconstruction of a collision at a roundabout, with a blue vehicle and a grey car stopped after the impact and the damage visible on the bodywork. At the bottom, the notice (in Spanish) «Reconstrucción ilustrativa generada a partir de un relato. No es un peritaje», that is, an illustrative reconstruction, not an expert report."
         }
       ],
       "links": {

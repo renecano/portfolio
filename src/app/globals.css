@@ -369,3 +369,48 @@ body {
 .prose-case td:not(:first-child) {
   font-family: var(--font-mono);
 }
+
+/* ── Diagramas recorribles (src/components/diagram-figure.tsx) ─────────────────────────── */
+.dg-wrap svg.dg {
+  font-family: var(--font-sans);
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.dg-wrap .dg-node {
+  cursor: pointer;
+  outline: none;
+}
+.dg-wrap .dg-node,
+.dg-wrap .dg-edge,
+.dg-wrap .dg-edge-label {
+  transition: opacity 0.15s ease;
+}
+.dg-wrap[data-trace] .dg-node,
+.dg-wrap[data-trace] .dg-edge,
+.dg-wrap[data-trace] .dg-edge-label {
+  opacity: 0.22;
+}
+.dg-wrap[data-trace] [data-on] {
+  opacity: 1;
+}
+.dg-wrap .dg-edge[data-on] path {
+  stroke: #1d4ed8;
+  stroke-width: 2.4;
+}
+.dg-wrap .dg-node[data-active] .dg-box,
+.dg-wrap .dg-node:focus-visible .dg-box {
+  stroke: #1d4ed8;
+  stroke-width: 2.6;
+}
+.dg-wrap .dg-node:focus-visible .dg-box {
+  stroke-width: 3.2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dg-wrap .dg-node,
+  .dg-wrap .dg-edge,
+  .dg-wrap .dg-edge-label {
+    transition: none;
+  }
+}

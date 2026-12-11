@@ -33,7 +33,7 @@ test.describe("contenido", () => {
     test.setTimeout(180_000);
     for (const slug of featuredSlugs) {
       await page.goto(projectPath("es", slug));
-      await expect(page.locator(`figure img[src="/diagrams/${slug}.es.svg"]`)).toBeVisible();
+      await expect(page.locator(`figure[data-diagram="${slug}.es"] svg.dg`)).toBeVisible();
       await expect(page.getByRole("heading", { level: 2, name: "Resultados" })).toBeVisible();
       await expect(page.getByRole("heading", { level: 2, name: "Límites conocidos" })).toBeVisible();
     }

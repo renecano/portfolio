@@ -45,7 +45,7 @@ Con el chat real, copia [`.env.example`](.env.example) a `.env.local` y llena la
 | `npm run quality:bundle-size` · `npm run quality:report` | Mide el bundle y vuelca las mediciones (Lighthouse, tiempos, bundle) en este README |
 | `npm run content:links` | Comprueba en red cada link externo publicado (repos, demos, certificaciones) |
 | `npm run content:sources` · `npm run content:knowledge` | Regeneran `CONTENT_SOURCES.md`/`CERTIFICACIONES.md` y la base de conocimiento del chat |
-| `npm run content:diagrams` | Renderiza los diagramas Mermaid a SVG |
+| `npm run content:diagrams` | Dibuja los diagramas de `content/diagrams/*.mmd` (sintaxis Mermaid) como SVG con el motor propio (`scripts/content/diagram-engine.mjs`, colocación con ELK; sin navegador). En cada caso se insertan en la página y se pueden recorrer con cursor, toque o teclado |
 | `npm run certs:build -- "<carpeta>"` · `npm run cv:build` · `npm run profile:photo` · `npm run projects:media` | Imágenes de certificados (redacta datos personales), CV en PDF, foto de la credencial y capturas de proyectos (WebP sin metadatos; los originales viven en `private/`, fuera de git) |
 
 ## Arquitectura
@@ -398,7 +398,7 @@ Con el tope diario por defecto (3 USD para la voz y 6 USD en total), un día alc
   - IBM Plex Sans y Mono en el CV en PDF, SIL Open Font License ([`assets/fonts/OFL.txt`](assets/fonts/OFL.txt)).
 - **Íconos:** SVG propios, dibujados en línea en los componentes.
 - **Imágenes:**
-  - Capturas de mis propios proyectos y diagramas generados desde `content/diagrams/` con Mermaid.
+  - Capturas de mis propios proyectos y diagramas generados desde `content/diagrams/` (fuente en sintaxis Mermaid, dibujados con el motor propio sobre ELK).
   - Las imágenes de certificados son documentos emitidos a mi nombre (con datos personales redactados); las marcas pertenecen a sus emisores.
   - La foto de perfil es mía.
 - **Librerías principales:**
