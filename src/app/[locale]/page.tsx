@@ -9,6 +9,7 @@ import { Hero } from "@/components/hero";
 import { PersonJsonLd } from "@/components/json-ld";
 import { ProjectsSection } from "@/components/projects-section";
 import type { Locale } from "@/i18n/routing";
+import { CHAT_ENABLED } from "@/lib/chat-flag";
 import { getProfile } from "@/lib/content";
 import { getSiteUrl, languageAlternates, localizedPath } from "@/lib/site";
 
@@ -33,7 +34,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <PersonJsonLd locale={locale} />
       <Hero locale={locale} />
       <ProjectsSection locale={locale} />
-      <ChatSection locale={locale} />
+      {CHAT_ENABLED ? <ChatSection locale={locale} /> : null}
       <Certifications locale={locale} />
       <Achievements locale={locale} />
       <Experience locale={locale} />

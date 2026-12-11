@@ -2,7 +2,9 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { chatInfoPath, locales, ui } from "./helpers";
 
-// Dos servidores: el principal sin llaves (estado "Próximamente") y otro con AI_MOCK=true.
+// Estos tests corren contra el build con el chat PRENDIDO (npm run build:chat): uno sin llaves (estado
+// "Próximamente") y otro con AI_MOCK=true. El servidor principal tiene el chat apagado: ver chat-off.spec.ts.
+const CHAT = process.env.E2E_CHAT_BASE_URL ?? `http://localhost:${process.env.E2E_CHAT_PORT ?? 3202}`;
 const MOCK = process.env.E2E_MOCK_BASE_URL ?? `http://localhost:${process.env.E2E_MOCK_PORT ?? 3201}`;
 const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
@@ -18,6 +20,8 @@ async function openChat(page: Page, path: string) {
 }
 
 test.describe("chat sin llaves", () => {
+  test.use({ baseURL: CHAT });
+
   for (const l of locales) {
     test(`${l}: muestra «${ui[l].chat.comingSoon}» y el aviso de transparencia`, async ({ page }) => {
       const section = await openChat(page, `/${l}`);
@@ -69,6 +73,14 @@ test.describe("chat sin llaves", () => {
       expect(text).toContain("ElevenLabs");
       expect(text).not.toMatch(/\{\w+\}/);
       await expect(page.getByRole("link", { name: ui[l].chat.backToChat })).toHaveAttribute("href", `/${l}#chat`);
+    });
+  }
+
+  for (const l of locales) {
+    test(`${l}: la página «${ui[l].chat.howItWorks}» no tiene violaciones de axe WCAG AA`, async ({ page }) => {
+      await page.goto(chatInfoPath(l));
+      const results = await new AxeBuilder({ page }).withTags(WCAG).analyze();
+      expect(results.violations.map((v) => v.id)).toEqual([]);
     });
   }
 });

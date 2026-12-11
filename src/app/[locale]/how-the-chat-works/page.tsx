@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CaseMarkdown } from "@/components/case-markdown";
 import type { Locale } from "@/i18n/routing";
+import { CHAT_ENABLED } from "@/lib/chat-flag";
 import { loadChatPage } from "@/lib/ai/public-info";
 import { getSiteUrl, languageAlternates, localizedPath } from "@/lib/site";
 
 const HREF = { pathname: "/how-the-chat-works", params: {} } as const;
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/how-the-chat-works">): Promise<Metadata> {
+  if (!CHAT_ENABLED) return {};
   const { locale } = (await params) as { locale: Locale };
   const page = loadChatPage(locale);
   return {
@@ -19,6 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/how-the-
 }
 
 export default async function HowTheChatWorksPage({ params }: PageProps<"/[locale]/how-the-chat-works">) {
+  if (!CHAT_ENABLED) notFound();
   const { locale } = (await params) as { locale: Locale };
   setRequestLocale(locale);
   const page = loadChatPage(locale);
