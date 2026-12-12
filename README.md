@@ -257,7 +257,7 @@ Medido el 2026-10-08 sobre el build de producción (`npm run quality:bundle-size
 
 | Suite | Pruebas | Qué cubre |
 |---|---|---|
-| Contenido y herramientas (`node:test`) | 83 | Paridad ES/EN, números respaldados, privacidad, imágenes, foto sin metadatos, documentos y base de conocimiento al día, página del chat, detectores de secretos y del bundle; calibración de CPU de Lighthouse (rango medido contra PageSpeed, filtros del ajuste), páginas afectadas por un cambio, unión de resultados y manejo de la llave de PageSpeed |
+| Contenido y herramientas (`node:test`) | 89 | Paridad ES/EN, números respaldados, privacidad, imágenes, foto sin metadatos, documentos y base de conocimiento al día, página del chat, detectores de secretos y del bundle; política del verificador de links (muros anti-bots, reintentos); calibración de CPU de Lighthouse (rango medido contra PageSpeed, filtros del ajuste), páginas afectadas por un cambio, unión de resultados y manejo de la llave de PageSpeed |
 | Unitarias e integración (Vitest) | 96 | Utilidades, contenido, i18n (toda clave usada existe en ambos idiomas); proveedores mock; `AI_MOCK` prohibido en producción; 503 sin llaves; solo texto sin ElevenLabs; límite por IP (Upstash, caído o lento, y memoria); mensajes por sesión; largo de entrada; tope diario que apaga la voz; respuesta vacía y API caída |
 | E2E (Playwright + axe) | 396 | En escritorio y móvil, /es y /en: navegación completa, marca y favicon, el hero (nombre, escuela, foto y enlaces), galerías de capturas, idioma y tema recordados, los 17 casos con imágenes, diagramas y links, certificaciones, descarga del CV, links internos y anclas, chat sin llaves y con `AI_MOCK` (streaming, voz con micrófono simulado, audio, Web Speech de respaldo, fallos con mensaje claro), axe en todas las páginas, SEO y encabezados de seguridad |
 
@@ -268,7 +268,7 @@ En cada push a `main` y en cada PR a `main`, sin llaves reales (el chat se prueb
 1. Lint, tipos, contenido y unitarias.
 2. gitleaks sobre todo el historial, más el escáner propio de secretos.
 3. Build con llaves «canario» falsas y revisión de que ninguna llegue al cliente; luego las e2e.
-4. Links externos (también cada lunes, aunque el código no cambie).
+4. Links externos (también cada lunes, aunque el código no cambie). Reintenta los fallos pasajeros (red, 429, 5xx) con la espera que pida el servidor. En LinkedIn, Udemy y Milenio, un bloqueo anti-bots (401, 403, 429, 999) se reporta sin romper el CI; un 404 o 410 ahí sí lo rompe.
 5. Lighthouse, repartido en un trabajo por grupo de páginas (inicio, cada proyecto y la página del chat, cada uno con sus dos idiomas), cada trabajo en su propia máquina y sobre el mismo build:
    - **Qué páginas:** las 38 en los PR a `main`, cada lunes y a mano; en un push, solo las que el cambio puede afectar. Para eso, `scripts/quality/lighthouse-pages.mjs` sigue los imports desde cada ruta; la documentación y las pruebas no disparan nada, y lo que no sabe clasificar mide todo.
    - **Cómo:** mediana de 5 corridas en móvil y 3 en escritorio por página; el umbral de 95 se aplica a la mediana.
@@ -384,6 +384,7 @@ Con el tope diario por defecto (3 USD para la voz y 6 USD en total), un día alc
   - Los resultados de UrbanMind X vienen de una sola corrida y hay un error de índice de fase pendiente; la página lo dice.
   - AgentBuyer no tiene demo en vivo (muestra capturas) y CESVI RAT muestra su diagrama.
   - Faltan datos que confirmaré: links de verificación de certificados y algunas fechas.
+- **Links detrás de muros anti-bots:** en LinkedIn, Udemy y Milenio el CI no puede distinguir un bloqueo de una página que pide sesión, así que esos links se revisan a mano. Milenio respondió 403 a los runners de GitHub en 2 de 4 corridas del 11-12 dic 2026 y 200 en las otras dos.
 
 **Siguiente paso (Fase 6):**
 1. Conectar las llaves y la voz.
