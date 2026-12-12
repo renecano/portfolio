@@ -29,10 +29,10 @@
       "media": [
         {
           "type": "image",
-          "src": "/projects/croquis/visor-3d.webp",
-          "width": 1246,
-          "height": 538,
-          "alt": "Croquis 3D viewer: an illustrative reconstruction of a collision at a roundabout, with a blue vehicle and a grey car stopped after the impact and the damage visible on the bodywork. At the bottom, the notice (in Spanish) «Reconstrucción ilustrativa generada a partir de un relato. No es un peritaje», that is, an illustrative reconstruction, not an expert report."
+          "src": "/projects/croquis/portada.webp",
+          "width": 1600,
+          "height": 816,
+          "alt": "Croquis cover: the logo, a black «C» with an orange point of impact, next to the name CROQUIS and the tagline «Reconstrucción de hechos de tránsito para peritos» (traffic-event reconstruction for expert witnesses), on graph-paper background."
         }
       ],
       "links": {
