@@ -29,8 +29,8 @@ export const MEDIA = [
   { src: "mixtle-aventura-u2-rescate.png", slug: "mixtle-al-rescate", name: "aventura" },
   // Foto de la presentación (la persona es René; sin niñas ni niños). Los originales no se commitean.
   { src: "mixtle-presentacion.jpeg", slug: "mixtle-al-rescate", name: "presentacion" },
-  // Croquis: captura del visor 3D (escena de prueba del propio repo, no un reporte de CESVI); trae el aviso «Reconstrucción ilustrativa… No es un peritaje».
-  { src: "croquis/visor-3d.png", slug: "croquis", name: "visor-3d" },
+  // Croquis: portada con el logo y el lema (imagen que René aportó); la franja oscura de 4 px del borde inferior no es parte de la imagen.
+  { src: "croquis/portada.png", slug: "croquis", name: "portada", crop: { bottom: 4 } },
   // PMS: capturas de la app (con la muestra de oleaje que dio el profesor, quien autorizó mostrarlas) y la figura de validación del repo.
   { src: "pms/pms-resultado.png", slug: "pms", name: "resultado" },
   { src: "pms/pms-arribos.png", slug: "pms", name: "arribos" },

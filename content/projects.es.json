@@ -29,10 +29,10 @@
       "media": [
         {
           "type": "image",
-          "src": "/projects/croquis/visor-3d.webp",
-          "width": 1246,
-          "height": 538,
-          "alt": "Visor 3D de Croquis: reconstrucción ilustrativa de una colisión en una glorieta, con un vehículo azul y un auto gris detenidos tras el impacto, con el daño visible en la carrocería. Al pie, el aviso «Reconstrucción ilustrativa generada a partir de un relato. No es un peritaje»."
+          "src": "/projects/croquis/portada.webp",
+          "width": 1600,
+          "height": 816,
+          "alt": "Portada de Croquis: el logo, una «C» negra con un punto de impacto naranja, junto al nombre CROQUIS y el lema «Reconstrucción de hechos de tránsito para peritos», sobre un fondo de papel cuadriculado."
         }
       ],
       "links": {
