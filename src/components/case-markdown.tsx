@@ -2,6 +2,8 @@ import Image from "next/image";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { svgSize } from "@/lib/svg";
+import { DiagramFigure } from "./diagram-figure";
+import type { DiagramTraceLabels } from "./diagram-trace";
 
 /**
  * Renderiza el cuerpo de un caso (content/projects/<locale>/<slug>.mdx). El contenido es
@@ -11,10 +13,13 @@ export function CaseMarkdown({
   body,
   diagramAlt,
   openDiagramLabel,
+  diagramLabels,
 }: {
   body: string;
   diagramAlt: string;
   openDiagramLabel: string;
+  /** Con textos, el diagrama se inserta en la página y se puede recorrer; sin ellos, es una imagen. */
+  diagramLabels?: DiagramTraceLabels;
 }) {
   const components: Components = {
     h2: ({ children }) => <h2>{children}</h2>,
@@ -38,6 +43,7 @@ export function CaseMarkdown({
     },
     img: ({ src }) => {
       if (typeof src !== "string" || !src.startsWith("/diagrams/")) return null;
+      if (diagramLabels) return <DiagramFigure src={src} alt={diagramAlt} openLabel={openDiagramLabel} labels={diagramLabels} />;
       const { width, height } = svgSize(src);
       return (
         <figure className="mt-6 overflow-hidden rounded-2xl border border-line bg-paper p-4 shadow-card sm:p-6">

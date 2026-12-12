@@ -29,10 +29,10 @@
       "media": [
         {
           "type": "image",
-          "src": "/projects/croquis/escena.webp",
-          "width": 1600,
-          "height": 1000,
-          "alt": "Pantalla «La escena» de la app, con el logo de Croquis arriba a la izquierda: a la izquierda la lista de datos del hecho por revisar y corregir, y a la derecha el mapa del cruce con los dos vehículos y el punto del choque."
+          "src": "/projects/croquis/visor-3d.webp",
+          "width": 1246,
+          "height": 538,
+          "alt": "Visor 3D de Croquis: reconstrucción ilustrativa de una colisión en una glorieta, con un vehículo azul y un auto gris detenidos tras el impacto, con el daño visible en la carrocería. Al pie, el aviso «Reconstrucción ilustrativa generada a partir de un relato. No es un peritaje»."
         }
       ],
       "links": {

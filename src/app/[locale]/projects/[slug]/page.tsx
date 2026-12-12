@@ -105,7 +105,12 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
 
           <div className="mt-4 grid gap-10 lg:grid-cols-[1fr_17rem]">
             <div className="min-w-0">
-              <CaseMarkdown body={page.body} diagramAlt={page.diagram.alt} openDiagramLabel={t("openDiagram")} />
+              <CaseMarkdown
+                body={page.body}
+                diagramAlt={page.diagram.alt}
+                openDiagramLabel={t("openDiagram")}
+                diagramLabels={{ hint: t("diagramHint"), from: t("diagramFrom"), to: t("diagramTo"), none: t("diagramNone") }}
+              />
               {card.media.length > 1 ? (
                 <ul aria-label={t("gallery")} className="mt-10 grid gap-4 sm:grid-cols-2">
                   {card.media.slice(1).map((m) => (

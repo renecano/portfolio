@@ -74,8 +74,11 @@ test.describe("páginas de proyecto", () => {
         test.setTimeout(90_000);
         await page.goto(projectPath(l, p.slug));
         await expect(page.locator("h1")).toHaveText(p.title);
-        const diagram = page.locator(`img[src*="/diagrams/${p.slug}.${l}.svg"]`);
+        // El diagrama va dentro de la página (SVG recorrible), con todos sus pasos y flechas.
+        const diagram = page.locator(`figure[data-diagram="${p.slug}.${l}"]`);
         await expect(diagram).toHaveCount(1);
+        expect(await diagram.locator("svg.dg [data-node]").count()).toBeGreaterThan(2);
+        expect(await diagram.locator("svg.dg .dg-edge").count()).toBeGreaterThan(1);
         expect(await brokenImages(page)).toEqual([]);
         const hrefs = await page.locator("main a[href]").evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
         for (const href of hrefs) {

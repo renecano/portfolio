@@ -74,7 +74,11 @@
     "countNote": "{count} proyectos · ordenados por relevancia",
     "rank": "Núm. {rank}",
     "gallery": "Más capturas",
-    "playVideo": "Reproducir el tráiler de {title}"
+    "playVideo": "Reproducir el tráiler de {title}",
+    "diagramHint": "Pasa el cursor, toca o enfoca un paso para seguir de dónde viene y a dónde va.",
+    "diagramFrom": "Recibe de",
+    "diagramTo": "Alimenta a",
+    "diagramNone": "nada"
   },
   "chat": {
     "title": "Habla con René",

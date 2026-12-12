@@ -74,7 +74,11 @@
     "countNote": "{count} projects · ordered by relevance",
     "rank": "No. {rank}",
     "gallery": "More screenshots",
-    "playVideo": "Play the trailer of {title}"
+    "playVideo": "Play the trailer of {title}",
+    "diagramHint": "Hover, tap or focus a step to follow where it comes from and where it goes.",
+    "diagramFrom": "Receives from",
+    "diagramTo": "Feeds",
+    "diagramNone": "nothing"
   },
   "chat": {
     "title": "Talk to René",
