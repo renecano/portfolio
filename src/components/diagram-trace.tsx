@@ -126,7 +126,7 @@ export function DiagramTrace({ labels }: { labels: DiagramTraceLabels }) {
     <span ref={anchor} className="min-w-0 flex-1" aria-live="polite">
       {info ? (
         <span>
-          <strong className="font-semibold text-[#1d2735]">{info.name}</strong>
+          <strong className="font-semibold" style={{ color: "#1d2735" }}>{info.name}</strong>
           <span aria-hidden="true"> · </span>
           <span className="sr-only">. </span>
           {labels.from}: {info.from.length ? info.from.join(", ") : labels.none}

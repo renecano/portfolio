@@ -15,13 +15,13 @@ export function DiagramFigure({ src, alt, openLabel, labels }: { src: string; al
   // En pantallas angostas el diagrama no se encoge más allá de lo legible: se desplaza de lado.
   const minWidth = Math.min(Number(w) || 640, 720);
   return (
-    <figure data-diagram={id} data-w={w} data-h={h} className="dg-wrap mt-6 overflow-hidden rounded-2xl border border-line bg-paper shadow-card">
+    <figure data-diagram={id} data-w={w} data-h={h} className="dg-wrap mt-6 overflow-hidden rounded-2xl border border-[#d5dce6] bg-white shadow-card">
       <div className="dg-scroll overflow-x-auto p-4 sm:p-6" tabIndex={0} role="region" aria-label={alt}>
         <div className="dg-canvas mx-auto" style={{ minWidth, maxWidth: Number(w) || undefined }} dangerouslySetInnerHTML={{ __html: svg }} />
       </div>
-      <figcaption className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-line px-4 py-2.5 text-[13px] text-[#4b5767] sm:px-6">
+      <figcaption className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-[#e3e8ef] bg-[#f8fafc] px-4 py-2.5 text-[13px] sm:px-6" style={{ color: "#4b5767" }}>
         <DiagramTrace labels={labels} />
-        <a href={src} target="_blank" rel="noopener" className="py-1 font-medium text-[#1d4ed8]">
+        <a href={src} target="_blank" rel="noopener" className="py-1 font-medium" style={{ color: "#1d4ed8" }}>
           {openLabel}
         </a>
       </figcaption>
