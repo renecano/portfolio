@@ -101,7 +101,7 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
             </figure>
           ) : null}
 
-          {page.video ? <ProjectVideo video={page.video} labels={{ play: t("playVideo", { title: page.title }) }} /> : null}
+          {page.video ? <ProjectVideo video={page.video} labels={{ play: t("playVideo", { title: page.title }), watchOnYouTube: t("watchOnYouTube"), youtubeNote: t("youtubeNote") }} /> : null}
 
           <div className="mt-4 grid gap-10 lg:grid-cols-[1fr_17rem]">
             <div className="min-w-0">

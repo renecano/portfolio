@@ -215,6 +215,24 @@ test.describe("marca, datos del perfil y capturas", () => {
     });
   }
 
+  for (const l of locales) {
+    test(`${l}: el tráiler de Croquis no pide nada a YouTube hasta dar play`, async ({ page }) => {
+      const requests: string[] = [];
+      page.on("request", (r) => requests.push(r.url()));
+      const youtube = () => requests.filter((u) => /youtube|youtu\.be|ytimg|googlevideo/.test(u));
+      // Sin red externa en la prueba; la política de contenido se aplica antes de que la petición salga.
+      await page.route("https://www.youtube-nocookie.com/**", (r) => r.fulfill({ contentType: "text/html", body: "<!doctype html>" }));
+      await page.goto(projectPath(l, "croquis"));
+      await page.waitForLoadState("networkidle");
+      await expect(page.locator("iframe")).toHaveCount(0);
+      expect(youtube()).toEqual([]);
+      await expect(page.getByRole("link", { name: ui[l].projects.watchOnYouTube })).toHaveAttribute("href", "https://youtu.be/mUWk-sZgdjM");
+      await page.getByRole("button", { name: ui[l].projects.playVideo.replace("{title}", "Croquis") }).click();
+      await expect(page.locator("iframe")).toHaveAttribute("src", /^https:\/\/www\.youtube-nocookie\.com\/embed\/mUWk-sZgdjM/);
+      await expect.poll(() => youtube().some((u) => u.includes("/embed/mUWk-sZgdjM"))).toBe(true);
+    });
+  }
+
   test("ningún curso sin fecha dice «sin vencimiento»", async ({ page }) => {
     await page.goto("/es");
     const section = page.locator("section[aria-labelledby=certifications]");

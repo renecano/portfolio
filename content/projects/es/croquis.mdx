@@ -10,12 +10,19 @@ stack: ["TypeScript", "Next.js", "Python", "Unity (C#)", "Three.js", "Claude API
 links:
   demo: "https://croquis-sage.vercel.app/cesvi"
   repo: "https://github.com/renecano/croquis"
+video:
+  youtube: "mUWk-sZgdjM"
+  poster: "/projects/croquis/trailer-poster.webp"
+  width: 1280
+  height: 720
+  alt: "Tráiler de Croquis: reconstrucción de hechos de tránsito con física y 3D."
 diagram:
   src: "/diagrams/croquis.es.svg"
   source: "content/diagrams/croquis.es.mmd"
   alt: "Diagrama del flujo de Croquis: el perito narra el hecho en texto o con un reporte en PDF; el navegador quita los datos personales; Claude ordena el texto en datos con su cita literal y un verificador descarta toda cita que no esté en el texto; el perito coloca impactos, puntos de paso, objetos y terreno en el mapa; un solver propio en TypeScript calcula las velocidades con su rango y, si dos hipótesis no caben juntas, el perito elige; el visor 3D de Unity solo reproduce el resultado y su edición en 3D vuelve a correr el solver; el resultado se compara con el reporte de CESVI y sale como dictamen en PDF y Word. La leyenda distingue la web y el visor Unity, hechos con Alberto Guillen, de mi parte: solver, paquete cesvi y evaluación."
 claims:
   - ach.croquis-1st-prototype
+  - cq.trailer
   - ach.croquis-1st-entrepreneurship
   - cq.context
   - cq.terms

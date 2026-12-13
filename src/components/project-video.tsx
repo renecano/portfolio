@@ -4,19 +4,31 @@ import Image from "next/image";
 import { useState } from "react";
 import type { ProjectVideo as ProjectVideoData } from "@/lib/types";
 
-export type ProjectVideoLabels = { play: string };
+export type ProjectVideoLabels = { play: string; watchOnYouTube: string; youtubeNote: string };
 
 /**
  * Video del proyecto con póster. No hay `<video>` en la página hasta que el visitante da play, así que el archivo
  * no se descarga antes (ni siquiera sus metadatos) y no afecta la carga. Al montarse, el clic ya cuenta como
  * interacción: arranca con sonido, con controles y sin repetirse.
+ *
+ * Con `youtube` (ID del video) pasa lo mismo con el reproductor de YouTube: antes del clic no se pide nada a
+ * YouTube (el póster es una imagen del sitio) y se usa el dominio youtube-nocookie.com.
  */
 export function ProjectVideo({ video, labels }: { video: ProjectVideoData; labels: ProjectVideoLabels }) {
   const [playing, setPlaying] = useState(false);
   return (
     <figure className="mt-8 overflow-hidden rounded-2xl border border-line bg-surface shadow-card">
       <div className="relative bg-black" style={{ aspectRatio: `${video.width} / ${video.height}` }}>
-        {playing ? (
+        {playing && video.youtube ? (
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${video.youtube}?autoplay=1&rel=0`}
+            title={video.alt}
+            allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+            className="absolute inset-0 h-full w-full border-0"
+          />
+        ) : playing ? (
           <video
             src={video.src}
             poster={video.poster}
@@ -47,7 +59,18 @@ export function ProjectVideo({ video, labels }: { video: ProjectVideoData; label
           </>
         )}
       </div>
-      <figcaption className="border-t border-line px-4 py-2 text-sm text-muted">{video.alt}</figcaption>
+      <figcaption className="border-t border-line px-4 py-2 text-sm text-muted">
+        {video.alt}
+        {video.youtube ? (
+          <>
+            {" "}
+            {labels.youtubeNote}{" "}
+            <a href={`https://youtu.be/${video.youtube}`} target="_blank" rel="noopener" className="font-medium text-ink underline underline-offset-2">
+              {labels.watchOnYouTube}
+            </a>
+          </>
+        ) : null}
+      </figcaption>
     </figure>
   );
 }
