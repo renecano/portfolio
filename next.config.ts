@@ -19,6 +19,8 @@ const csp = [
   "font-src 'self'",
   "connect-src 'self'",
   "media-src 'self' blob:",
+  // Reproductor de YouTube de los tráilers: solo se carga cuando el visitante da play.
+  "frame-src 'self' https://www.youtube-nocookie.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

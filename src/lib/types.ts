@@ -2,8 +2,7 @@ export type Bilingual<T = string> = { es: T; en: T };
 
 export type Media = { type: "image"; src: string; width: number; height: number; alt: string };
 
-export type ProjectVideo = {
-  src: string;
+export type ProjectVideo = ({ src: string; youtube?: never } | { youtube: string; src?: never }) & {
   poster: string;
   width: number;
   height: number;

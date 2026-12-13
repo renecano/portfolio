@@ -406,7 +406,7 @@ Con el tope diario por defecto (3 USD para la voz y 6 USD en total), un día alc
   - Apache-2.0: sharp, Playwright, Lighthouse.
   - MPL-2.0: axe-core.
   - El resto, en `package-lock.json`.
-- **Servicios:** Vercel (hosting y Web Analytics sin cookies), Anthropic (modelo de lenguaje), ElevenLabs (voz y transcripción), Upstash (límites).
+- **Servicios:** YouTube (tráiler de Croquis: reproductor `youtube-nocookie.com`, que no se carga hasta dar play; el póster es del sitio), Vercel (hosting y Web Analytics sin cookies), Anthropic (modelo de lenguaje), ElevenLabs (voz y transcripción), Upstash (límites).
 
 ## Documentos relacionados
 

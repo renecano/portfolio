@@ -75,6 +75,8 @@
     "rank": "No. {rank}",
     "gallery": "More screenshots",
     "playVideo": "Play the trailer of {title}",
+    "youtubeNote": "When you press play, the video loads from YouTube.",
+    "watchOnYouTube": "Watch on YouTube",
     "diagramHint": "Hover, tap or focus a step to follow where it comes from and where it goes.",
     "diagramFrom": "Receives from",
     "diagramTo": "Feeds",

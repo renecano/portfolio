@@ -75,6 +75,8 @@
     "rank": "Núm. {rank}",
     "gallery": "Más capturas",
     "playVideo": "Reproducir el tráiler de {title}",
+    "youtubeNote": "Al dar play, el video se carga desde YouTube.",
+    "watchOnYouTube": "Ver en YouTube",
     "diagramHint": "Pasa el cursor, toca o enfoca un paso para seguir de dónde viene y a dónde va.",
     "diagramFrom": "Recibe de",
     "diagramTo": "Alimenta a",

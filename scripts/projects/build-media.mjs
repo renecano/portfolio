@@ -31,6 +31,8 @@ export const MEDIA = [
   { src: "mixtle-presentacion.jpeg", slug: "mixtle-al-rescate", name: "presentacion" },
   // Croquis: portada con el logo y el lema (imagen que René aportó); la franja oscura de 4 px del borde inferior no es parte de la imagen.
   { src: "croquis/portada.png", slug: "croquis", name: "portada", crop: { bottom: 4 } },
+  // Tráiler de Croquis: póster tomado de la miniatura del video en YouTube (cuenta del autor).
+  { src: "croquis/trailer-poster.jpg", slug: "croquis", name: "trailer-poster", width: 1280 },
   // PMS: capturas de la app (con la muestra de oleaje que dio el profesor, quien autorizó mostrarlas) y la figura de validación del repo.
   { src: "pms/pms-resultado.png", slug: "pms", name: "resultado" },
   { src: "pms/pms-arribos.png", slug: "pms", name: "arribos" },

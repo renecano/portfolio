@@ -1264,6 +1264,12 @@
       "ref": "Declarado por el autor el 2026-12-10; README: «Reconocimientos»",
       "values": []
     },
+    "cq.trailer": {
+      "claim": "Tráiler de Croquis publicado por el autor en YouTube; el portafolio lo inserta en el caso y solo lo carga al dar play",
+      "type": "confirmed",
+      "ref": "Declarado por el autor el 2026-12-13; https://youtu.be/mUWk-sZgdjM",
+      "values": [1280, 720]
+    },
     "cq.eval": {
       "claim": "Prueba E-R4 v4: 205 reportes de CESVI apartados antes de ajustar nada; solo se da la narración. Modalidad contra el título 91 de 156 (58.3 %) contra línea base 58 de 156 (37.2 %); zonas de contacto 222 de 312 (71.2 %); primer impacto 92 de 135 (68.1 %); secuencia completa 69 de 135 (51.1 %); 205 de 205 se reconstruyen y se ven en 3D; velocidades por deformación 0 de 5",
       "type": "repo",
