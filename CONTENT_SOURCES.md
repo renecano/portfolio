@@ -45,12 +45,13 @@ Cada dato publicado en `content/` cita uno o más respaldos de esta lista (campo
 | Perfil de GitHub | 2 |
 | Sitio GitHub Pages | 3 |
 | Certificado | 8 |
-| Declarado por el autor | 15 |
+| Declarado por el autor | 16 |
 | URL comprobada | 7 |
 
 ## Datos declarados por el autor (sin otro respaldo documental)
 
 - **profile.graduation**: Egreso previsto de ITC en junio de 2028. *Declarado por el autor el 2026-10-07*
+- **profile.languages**: Español como lengua nativa, alemán A1 y francés A1. *Declarado por el autor el 2026-12-20*
 - **profile.english**: Nivel de inglés B2 (marco común europeo). *Declarado por el autor el 2026-10-07*
 - **ach.urbanmindx-1st**: 1er lugar en la Expo Ingenierías (periodo febrero-junio 2026), Tec de Monterrey Campus Toluca, con UrbanMind X. *Declarado por el autor el 2026-10-06; urbanmindx: README.md:6; periodo según constancia PD02 (18 jun 2026).*
 - **ach.helada-4th**: 4º lugar en el hub de México del reto World Bank 'Small AI for Development' (Hack-Nation, 3-4 oct 2026). *Declarado por el autor el 2026-10-06; fechas: helada: README.md:28*
@@ -74,6 +75,7 @@ Cada dato publicado en `content/` cita uno o más respaldos de esta lista (campo
 | `profile.degree` | Estudiante de Ingeniería en Tecnologías Computacionales (ITC) en el Tecnológico de Monterrey | Perfil de GitHub | profile: README.md línea 3; pages: about.md; declarado por el autor el 2026-10-06 | — | profile.en.json → René Cano · Computer Technologies Engineering<br>profile.en.json → Tecnológico de Monterrey<br>profile.en.json → hero<br>profile.en.json → paragraphs[0]<br>profile.es.json → René Cano · Ingeniería en Tecnologías Computacionales<br>profile.es.json → Tecnológico de Monterrey<br>profile.es.json → hero<br>profile.es.json → paragraphs[0] |
 | `profile.campus` | Campus Toluca | Certificado | Certificados CCNA ITN (Tec Campus Toluca) y Expo Ingenierías PD02/PD03 | — | profile.en.json → Tecnológico de Monterrey<br>profile.en.json → hero<br>profile.en.json → paragraphs[0]<br>profile.es.json → Tecnológico de Monterrey<br>profile.es.json → hero<br>profile.es.json → paragraphs[0] |
 | `profile.graduation` | Egreso previsto de ITC en junio de 2028 | Declarado por el autor | Declarado por el autor el 2026-10-07 | 2028 | profile.en.json → Tecnológico de Monterrey<br>profile.en.json → hero<br>profile.es.json → Tecnológico de Monterrey<br>profile.es.json → hero |
+| `profile.languages` | Español como lengua nativa, alemán A1 y francés A1 | Declarado por el autor | Declarado por el autor el 2026-12-20 | — | profile.en.json → Spoken languages<br>profile.es.json → Idiomas |
 | `profile.english` | Nivel de inglés B2 (marco común europeo) | Declarado por el autor | Declarado por el autor el 2026-10-07 | — | profile.en.json → Spoken languages<br>profile.en.json → hero<br>profile.es.json → Idiomas<br>profile.es.json → hero |
 | `profile.contact` | Correo renecano.f@gmail.com, LinkedIn rene-emiliano-cano-fuentes, GitHub renecano | Sitio GitHub Pages | pages: index.md (sección Contact), _includes/footer.html | — | profile.en.json → contact<br>profile.es.json → contact |
 | `profile.interests` | Áreas de interés: aprendizaje por refuerzo, IA aplicada, desarrollo full-stack, arquitectura de bases de datos | Perfil de GitHub | profile: README.md (Focus Areas); pages: about.md (Current Focus) | — | profile.en.json → René Cano · Computer Technologies Engineering<br>profile.en.json → hero<br>profile.en.json → paragraphs[0]<br>profile.es.json → René Cano · Ingeniería en Tecnologías Computacionales<br>profile.es.json → hero<br>profile.es.json → paragraphs[0] |

@@ -55,7 +55,7 @@ Tengo 12 certificaciones de Oracle University, 3 de nivel Professional (IA gener
 - Datos: PostgreSQL, MySQL, SQLite, Supabase (RLS), Modelado relacional
 - Infraestructura y calidad: Git y GitHub, GitHub Actions, Docker, Vercel, Netlify, pytest
 - Seguridad: OTP y JWT, Firmas Ed25519, Control de acceso por roles y por dueño
-- Idiomas: Inglés (B2)
+- Idiomas: Español (nativo), Inglés (B2), Alemán (A1), Francés (A1)
 
 ## Proyectos (ordenados por relevancia)
 ### 1. Croquis

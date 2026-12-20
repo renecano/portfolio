@@ -377,10 +377,14 @@
     {
       "group": "Spoken languages",
       "items": [
-        "English (B2)"
+        "Spanish (native)",
+        "English (B2)",
+        "German (A1)",
+        "French (A1)"
       ],
       "src": [
-        "profile.english"
+        "profile.english",
+        "profile.languages"
       ]
     }
   ],

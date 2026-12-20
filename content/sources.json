@@ -51,6 +51,12 @@
         2028
       ]
     },
+    "profile.languages": {
+      "claim": "Español como lengua nativa, alemán A1 y francés A1",
+      "type": "confirmed",
+      "ref": "Declarado por el autor el 2026-12-20",
+      "values": []
+    },
     "profile.english": {
       "claim": "Nivel de inglés B2 (marco común europeo)",
       "type": "confirmed",

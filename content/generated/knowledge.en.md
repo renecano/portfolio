@@ -55,7 +55,7 @@ I hold 12 Oracle University certifications, 3 of them at Professional level (gen
 - Data: PostgreSQL, MySQL, SQLite, Supabase (RLS), Relational modeling
 - Infrastructure & quality: Git & GitHub, GitHub Actions, Docker, Vercel, Netlify, pytest
 - Security: OTP & JWT, Ed25519 signatures, Role- and owner-based access control
-- Spoken languages: English (B2)
+- Spoken languages: Spanish (native), English (B2), German (A1), French (A1)
 
 ## Projects (ordered by relevance)
 ### 1. Croquis
