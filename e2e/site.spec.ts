@@ -21,7 +21,9 @@ test.describe("contenido", () => {
     const cards = page.locator("#projects-grid [data-areas]:visible");
     await expect(cards).toHaveCount(projectSlugs.length);
     const labels = await page.locator("#projects-grid [data-areas] a[aria-label]").evaluateAll((els) => els.map((e) => e.getAttribute("aria-label")));
-    expect(labels).toEqual(projectsEs.projects.map((p) => ui.es.projects.readCaseLabel.replace("{title}", p.title)));
+    // En la portada se usa el título corto (o el de portada, sin nombres que el visitante no conoce).
+    const short = (p: (typeof projectsEs.projects)[number]) => ("card" in p && p.card && "title" in p.card ? p.card.title : p.title.split(/ [·:—] /)[0]);
+    expect(labels).toEqual(projectsEs.projects.map((p) => ui.es.projects.readCaseLabel.replace("{title}", short(p) as string)));
     const group = page.getByRole("group", { name: ui.es.projects.filterLabel });
     await group.getByRole("button", { name: ui.es.projects.areas["ia-ml"], exact: true }).click();
     await expect(group.getByRole("button", { name: ui.es.projects.areas["ia-ml"], exact: true })).toHaveAttribute("aria-pressed", "true");

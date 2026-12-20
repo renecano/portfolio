@@ -12,6 +12,8 @@
     "name": "René Cano",
     "role": "Computer Technologies Engineering student · Tec de Monterrey, Toluca campus",
     "tagline": "I build reinforcement learning, applied AI and full-stack systems you can actually check: a demo, the code and the results.",
+    "school": "I study computer engineering at Tec de Monterrey, in Toluca. I graduate in June 2028.",
+    "work": "I work on **AI systems**, **full-stack development** and **reinforcement learning**.",
     "src": [
       "profile.name",
       "profile.degree",
@@ -97,6 +99,7 @@
     {
       "title": "Database coordinator",
       "org": "CESVI RAT · built for CESVI México",
+      "context": "Database for a road-safety research center",
       "period": "Feb – Apr 2026",
       "projectSlug": "cesvi-rat",
       "bullets": [
@@ -123,6 +126,7 @@
     {
       "title": "Backend developer, process domain",
       "org": "LiverHack 2026 · El Puerto de Liverpool",
+      "context": "El Puerto de Liverpool hackathon",
       "period": "Sep 2026",
       "projectSlug": "livhire",
       "bullets": [
@@ -153,6 +157,7 @@
     {
       "title": "Co-developer and security hardening",
       "org": "AgentBuyer · NextWave Hackathon 2026",
+      "context": "AI agents hackathon, Mexico City",
       "period": "Aug – Sep 2026",
       "projectSlug": "agentbuyer",
       "bullets": [
@@ -180,6 +185,7 @@
     {
       "title": "Problem statement, storytelling and field testing",
       "org": "Helada · World Bank Small AI for Development (Hack-Nation)",
+      "context": "World Bank AI challenge",
       "period": "Oct 2026",
       "projectSlug": null,
       "bullets": [
@@ -204,7 +210,7 @@
   "achievements": [
     {
       "title": "1st place, Digital Prototype, Expo Ingenierías (August–December 2026)",
-      "detail": "Croquis, crash reconstruction for CESVI México's experts. Tec de Monterrey Toluca campus.",
+      "detail": "Croquis, crash reconstruction for the experts of a road-safety research center. Tec de Monterrey Toluca campus.",
       "date": "2026-12",
       "evidence": "expo-ingenierias-2026-pd08-1st-place",
       "src": [
@@ -223,7 +229,7 @@
     },
     {
       "title": "Mixtle al rescate in the press: Milenio",
-      "detail": "Milenio note of November 24, 2026 about the presentation of the game, made for Eco Urban A.C.",
+      "detail": "Milenio note of November 24, 2026 about the presentation of the game, made for a nonprofit in Toluca.",
       "date": "2026-11",
       "evidence": null,
       "src": [
@@ -388,6 +394,38 @@
       ]
     }
   ],
+  "languages": {
+    "items": [
+      {
+        "name": "Spanish",
+        "level": "Native",
+        "hello": "Hola",
+        "bar": 100
+      },
+      {
+        "name": "English",
+        "level": "B2",
+        "hello": "Hello",
+        "bar": 66
+      },
+      {
+        "name": "German",
+        "level": "A1",
+        "hello": "Hallo",
+        "bar": 17
+      },
+      {
+        "name": "French",
+        "level": "A1",
+        "hello": "Salut",
+        "bar": 17
+      }
+    ],
+    "src": [
+      "profile.english",
+      "profile.languages"
+    ]
+  },
   "certificationsIntro": {
     "text": "Certifications and courses with their issuer and date. Those with a verification link include it.",
     "src": []
@@ -403,9 +441,10 @@
   "highlights": [
     {
       "big": "1st",
-      "title": "Expo Ingenierías Aug–Dec 2026",
-      "meta": "Croquis · digital prototype and entrepreneurship",
-      "tone": "coral",
+      "title": "Croquis",
+      "meta": "1st place in two categories, digital prototype and entrepreneurship, at Tec de Monterrey's engineering project fair.",
+      "when": "Aug–Dec 2026",
+      "projectSlug": "croquis",
       "src": [
         "ach.croquis-1st-prototype",
         "ach.croquis-1st-entrepreneurship"
@@ -413,36 +452,40 @@
     },
     {
       "big": "1st",
-      "title": "Expo Ingenierías Feb–Jun 2026",
-      "meta": "UrbanMind X · Tec Toluca Campus",
-      "tone": "sun",
+      "title": "UrbanMind X",
+      "meta": "1st place at the same fair, one semester earlier.",
+      "when": "Feb–Jun 2026",
+      "projectSlug": "urbanmindx",
       "src": [
         "ach.urbanmindx-1st"
       ]
     },
     {
+      "big": "3rd",
+      "title": "LivHire",
+      "meta": "3rd place at El Puerto de Liverpool's recruiting hackathon.",
+      "when": "Sep 2026",
+      "projectSlug": "livhire",
+      "src": [
+        "ach.liverhack-3rd"
+      ]
+    },
+    {
       "big": "4th",
-      "title": "Mexico hub · World Bank",
-      "meta": "Helada · Hack-Nation 2026",
-      "tone": "mint",
+      "title": "Helada",
+      "meta": "4th place in Mexico, in a World Bank AI challenge.",
+      "when": "Oct 2026",
+      "projectSlug": "helada",
       "src": [
         "ach.helada-4th"
       ]
     },
     {
       "big": "3rd",
-      "title": "LiverHack 2026",
-      "meta": "LivHire · El Puerto de Liverpool",
-      "tone": "violet",
-      "src": [
-        "ach.liverhack-3rd"
-      ]
-    },
-    {
-      "big": "3rd",
-      "title": "Expo Ingenierías Aug–Dec 2025",
-      "meta": "Digital prototype · graphs",
-      "tone": "coral",
+      "title": "Fork/Join visualizer",
+      "meta": "3rd place at Tec's engineering fair, with a parallel-programming visualizer.",
+      "when": "Aug–Dec 2025",
+      "projectSlug": "fork-join-visualizer",
       "src": [
         "ach.forkjoin-3rd"
       ]
@@ -450,8 +493,9 @@
     {
       "big": "12",
       "title": "Oracle certifications",
-      "meta": "3 at Professional level",
-      "tone": "sun",
+      "meta": "3 at Professional level.",
+      "when": "2025",
+      "projectSlug": null,
       "src": [
         "ach.oracle-count"
       ]

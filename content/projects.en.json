@@ -46,7 +46,11 @@
         "cq.problem",
         "cq.eval",
         "cq.authorship"
-      ]
+      ],
+      "card": {
+        "summary": "Rebuilds a crash in 3D from the expert's account. Made for a road-safety research center.",
+        "badge": "1st place in two categories at Tec's engineering fair"
+      }
     },
     {
       "slug": "mixtle-al-rescate",
@@ -113,7 +117,11 @@
         "mx.content",
         "mx.results",
         "mx.press-milenio"
-      ]
+      ],
+      "card": {
+        "summary": "A game that teaches elementary-school kids to care for animals and recycle. Made for a nonprofit in Toluca.",
+        "badge": "Live at mixtle.org"
+      }
     },
     {
       "slug": "pms",
@@ -174,7 +182,10 @@
         "pms.semar",
         "pms.validation",
         "pms.tests"
-      ]
+      ],
+      "card": {
+        "summary": "Simulates where sargassum may drift off the Yucatán Peninsula. Made for Mexico's Navy."
+      }
     },
     {
       "slug": "urban-os",
@@ -226,7 +237,10 @@
         "uos.grade",
         "uos.results",
         "uos.tests"
-      ]
+      ],
+      "card": {
+        "summary": "A C++ engine that runs a smart city from the command line. We built it as a team."
+      }
     },
     {
       "slug": "urbanmindx",
@@ -274,7 +288,11 @@
         "umx.dates",
         "umx.stack",
         "umx.eval"
-      ]
+      ],
+      "card": {
+        "summary": "Traffic lights that learn when to switch, trained in a traffic simulator on a real Toluca intersection.",
+        "badge": "1st place at Tec's engineering fair"
+      }
     },
     {
       "slug": "livhire",
@@ -324,7 +342,11 @@
         "lh.stack",
         "lh.demo",
         "ach.liverhack-3rd"
-      ]
+      ],
+      "card": {
+        "summary": "Helps a recruiting team move each opening from request to offer.",
+        "badge": "3rd place at El Puerto de Liverpool's hackathon"
+      }
     },
     {
       "slug": "helada",
@@ -385,7 +407,11 @@
         "hl.demo",
         "hl.results"
       ],
-      "teamNote": "We built it as a team (SysCallOx4, 4 people). I focused on the problem statement, the video script and phone testing with farmers."
+      "teamNote": "We built it as a team (SysCallOx4, 4 people). I focused on the problem statement, the video script and phone testing with farmers.",
+      "card": {
+        "summary": "Warns corn farmers on WhatsApp when frost may hit their plot.",
+        "badge": "4th place in Mexico, World Bank AI challenge"
+      }
     },
     {
       "slug": "agentbuyer",
@@ -487,7 +513,12 @@
         "cs.team",
         "cs.stack",
         "cs.public"
-      ]
+      ],
+      "card": {
+        "title": "Crash-assessment database",
+        "summary": "A 54-table relational schema, with migrations and a data dictionary, for a road-safety research center.",
+        "badge": "For a road-safety research center"
+      }
     },
     {
       "slug": "packflow",
@@ -596,7 +627,10 @@
         "fj.what",
         "fj.pseudocode",
         "fj.dates"
-      ]
+      ],
+      "card": {
+        "badge": "3rd place at Tec's engineering fair"
+      }
     },
     {
       "slug": "fakenews-detector",

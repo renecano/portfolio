@@ -109,7 +109,8 @@ test.describe("tema", () => {
     const page = await ctx.newPage();
     await page.goto("/es");
     await openMenuIfMobile(page);
-    await page.getByRole("radio", { name: ui.es.nav.themeLight }).check({ force: true });
+    // El cambio de tema va en una View Transition: el radio queda marcado en el cuadro siguiente, no al instante.
+    await page.getByRole("radio", { name: ui.es.nav.themeLight }).click({ force: true });
     await expect(page.locator("html")).not.toHaveClass(/dark/);
     await page.reload();
     await expect(page.locator("html")).not.toHaveClass(/dark/);
