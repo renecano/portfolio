@@ -29,6 +29,8 @@ export type Project = {
   tags: string[];
   media: Media[];
   links: Links;
+  /** Texto de la portada, sin nombres que el visitante no conoce; la página del proyecto usa los campos normales. */
+  card?: { title?: string; summary?: string; badge?: string };
   teamNote?: string;
   status?: string;
   src: string[];
@@ -40,6 +42,8 @@ export type Achievement = { title: string; detail: string; date: string; evidenc
 export type ExperienceItem = {
   title: string;
   org: string;
+  /** Para quién fue, en palabras llanas (portada); org sigue en el CV. */
+  context: string;
   period: string;
   projectSlug: string | null;
   bullets: { text: string; src: string[] }[];
@@ -58,13 +62,17 @@ export type Education = {
 export type Profile = {
   locale: string;
   meta: { title: string; description: string };
-  hero: { name: string; role: string; tagline: string; headline: string; facts: { label: string; value: string }[] };
-  highlights: { big: string; title: string; meta: string; tone: "coral" | "sun" | "mint" | "violet" }[];
+  /** school y work son las dos líneas de la portada; role y tagline siguen en el CV, el chat y la imagen OG. */
+  hero: { name: string; role: string; tagline: string; school: string; work: string; headline: string; facts: { label: string; value: string }[] };
+  /** Premios de la portada; projectSlug enlaza la tarjeta con su proyecto (y su imagen). */
+  highlights: { big: string; title: string; meta: string; when: string; projectSlug: string | null }[];
   about: { paragraphs: { text: string }[] };
   education: Education[];
   experience: ExperienceItem[];
   achievements: Achievement[];
-  skills: { group: string; items: string[] }[];
+  skills: { group: string; items: string[]; src?: string[] }[];
+  /** bar: ancho de la barra de nivel, en %. */
+  languages: { items: { name: string; level: string; hello: string; bar: number }[] };
   certificationsIntro: { text: string };
   contact: { email: string; linkedin: string; github: string };
 };

@@ -3,51 +3,57 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Dirección "Ejecutivo": fondo frío y limpio, tipografía Geist, un solo acento azul marino.
- * El color se reserva para acciones y pequeños indicadores por área.
- * Contrastes verificados con axe en los tests e2e (ambos temas).
+ * Rediseño 2026-12: fondo casi negro (o blanco en modo claro), tipografía Geist y un solo azul.
+ * El movimiento vive en la portada (oleaje, nombre, entradas de sección) y respeta prefers-reduced-motion.
+ * Contrastes de texto verificados (AA en ambos temas): muted 6.2–7.0 : 1, accent-text ≥ 6.3 : 1,
+ * blanco sobre el azul de los botones 5.0 : 1 (oscuro) y 6.9 : 1 (claro). axe los vuelve a revisar en e2e.
  */
 :root {
-  --bg: #f8fafc;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --subtle: #f1f5f9;
-  --ink: #0f172a;
-  --muted: #475569;
-  --line: #e2e8f0;
-  --accent: #1d4ed8;
-  --accent-hover: #1e40af;
-  --accent-text: #1e40af;
-  --accent-soft: #eaf0ff;
+  --subtle: #f3f5fa;
+  --ink: #0b0e16;
+  --muted: #586174;
+  --line: #e3e6ee;
+  --accent: #2b49d6;
+  --accent-hover: #2340c0;
+  --accent-text: #2b49d6;
+  --accent-soft: #eaeefe;
   --on-accent: #ffffff;
   --paper: #ffffff;
-  --header: rgba(248, 250, 252, 0.88);
-  /* Sombras en capas con un filo de luz arriba; al pasar el mouse, un halo del azul de la marca. */
-  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(15, 23, 42, 0.06), 0 10px 28px -16px rgba(15, 23, 42, 0.16);
-  --shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(15, 23, 42, 0.06), 0 22px 44px -18px rgba(29, 78, 216, 0.32), 0 0 0 1px rgba(29, 78, 216, 0.12);
-  --glow-accent: 0 10px 24px -10px rgba(29, 78, 216, 0.6);
+  --header: rgba(255, 255, 255, 0.82);
+  --dot: #2b49d6;
+  --dot2: #7f95f0;
+  --grid: rgba(11, 14, 22, 0.07);
+  --shadow-card: 0 1px 2px rgba(11, 14, 22, 0.05), 0 10px 28px -18px rgba(11, 14, 22, 0.18);
+  --shadow-hover: 0 1px 2px rgba(11, 14, 22, 0.05), 0 22px 44px -18px rgba(43, 73, 214, 0.32), 0 0 0 1px rgba(43, 73, 214, 0.14);
+  --glow-accent: 0 10px 24px -10px rgba(43, 73, 214, 0.6);
   --glare: rgba(255, 255, 255, 0.55);
   color-scheme: light;
 }
 
 .dark {
-  --bg: #0b1220;
-  --surface: #111a2e;
-  --subtle: #16213a;
-  --ink: #e7ecf5;
-  --muted: #9aa6bc;
-  --line: #22304b;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --accent-text: #93b4ff;
-  --accent-soft: #172554;
+  --bg: #07090f;
+  --surface: #0e121d;
+  --subtle: #121826;
+  --ink: #eef1f8;
+  --muted: #8f99b0;
+  --line: #222a3b;
+  --accent: #4361ee;
+  --accent-hover: #3b55d8;
+  --accent-text: #8ea6ff;
+  --accent-soft: #16204a;
   --on-accent: #ffffff;
   /* Los diagramas son claros: se montan sobre papel claro también en modo oscuro. */
   --paper: #eef2f8;
-  --header: rgba(11, 18, 32, 0.88);
-  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 30px -16px rgba(0, 0, 0, 0.7);
-  --shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 1px 2px rgba(0, 0, 0, 0.35), 0 22px 48px -18px rgba(37, 99, 235, 0.45), 0 0 0 1px rgba(147, 180, 255, 0.16);
-  --glow-accent: 0 10px 28px -10px rgba(37, 99, 235, 0.75);
-  --glare: rgba(147, 180, 255, 0.22);
+  --header: rgba(7, 9, 15, 0.78);
+  --dot: #8ea6ff;
+  --dot2: #4f6ef7;
+  --grid: rgba(255, 255, 255, 0.06);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 30px -16px rgba(0, 0, 0, 0.7);
+  --shadow-hover: 0 1px 2px rgba(0, 0, 0, 0.4), 0 22px 48px -18px rgba(67, 97, 238, 0.5), 0 0 0 1px rgba(142, 166, 255, 0.2);
+  --glow-accent: 0 10px 28px -10px rgba(67, 97, 238, 0.75);
+  --glare: rgba(142, 166, 255, 0.2);
   color-scheme: dark;
 }
 
@@ -88,16 +94,24 @@ body {
   color: var(--ink);
   font-feature-settings: "kern", "liga";
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-text);
   outline-offset: 3px;
 }
 
 ::selection {
   background: var(--accent);
   color: var(--on-accent);
+}
+
+/* El cambio de tema se abre en círculo desde el botón (View Transitions; ver theme-switcher). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 .skip-link {
@@ -115,7 +129,7 @@ body {
   top: 1rem;
 }
 
-/* Tarjetas: la sombra crece al pasar el mouse (sin desplazamiento) y un brillo las cruza. */
+/* Tarjetas de las páginas de proyecto: la sombra crece al pasar el mouse y un brillo las cruza. */
 .card {
   position: relative;
   transition:
@@ -142,7 +156,6 @@ body {
   transform: translateX(120%);
 }
 
-/* Botones principales: halo del acento y el mismo brillo al pasar el mouse. */
 .btn-glow {
   position: relative;
   overflow: hidden;
@@ -150,121 +163,23 @@ body {
   transition: box-shadow 0.25s ease;
 }
 .btn-glow:hover {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 14px 32px -10px rgba(29, 78, 216, 0.7);
-}
-
-/* Paneles del hero: misma sombra en capas, un poco más profunda. */
-.hero-panel {
-  box-shadow: var(--shadow-card), 0 24px 48px -32px rgba(29, 78, 216, 0.25);
-}
-
-/* Credencial: resplandor detrás y un reflejo que la cruza cuando se mueve la pantalla. */
-.badge-aura {
-  background: radial-gradient(closest-side, rgba(29, 78, 216, 0.22), transparent);
-}
-.dark .badge-aura {
-  background: radial-gradient(closest-side, rgba(37, 99, 235, 0.3), transparent);
-}
-.badge-glare {
-  background: linear-gradient(105deg, transparent 38%, var(--glare) 50%, transparent 62%);
-  transform: translateX(-70%);
-}
-/* Se activa cuando la página terminó de cargar (data-glare="on" desde badge-card): no compite con la carga. */
-@supports (animation-timeline: scroll()) {
-  [data-glare="on"] .badge-glare {
-    animation: badge-glare linear both;
-    animation-timeline: scroll(root);
-    animation-range: 0 90vh;
-  }
-}
-@keyframes badge-glare {
-  from {
-    transform: translateX(-70%);
-  }
-  to {
-    transform: translateX(70%);
-  }
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 14px 32px -10px rgba(67, 97, 238, 0.7);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .rise {
-    animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
   .rise-1 { animation-delay: 0.06s; }
   .rise-2 { animation-delay: 0.12s; }
   .rise-3 { animation-delay: 0.18s; }
-}
-
-/*
- * Credencial del hero. Tres capas de transformación independientes:
- *  .badge-swing  balanceo de entrada desde el gancho (una sola vez, solo transform);
- *  .badge-tilt   inclinación 3D que sigue al mouse (variables --rx/--ry desde JS);
- *  .badge-card   giro de 180° para ver el reverso (contacto).
- * Con prefers-reduced-motion las animaciones y transiciones quedan instantáneas (regla global).
- */
-.badge-swing {
-  perspective: 1100px;
-  transform-origin: 50% 0;
-  animation: badge-swing 1.9s cubic-bezier(0.25, 0.8, 0.3, 1) 0.15s both;
-}
-@keyframes badge-swing {
-  0% {
-    transform: translateY(-28px) rotate(-8deg);
-  }
-  30% {
-    transform: translateY(0) rotate(5deg);
-  }
-  50% {
-    transform: rotate(-2.6deg);
-  }
-  68% {
-    transform: rotate(1.3deg);
-  }
-  84% {
-    transform: rotate(-0.5deg);
-  }
-  100% {
-    transform: none;
-  }
-}
-.badge-tilt {
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
-  transform-style: preserve-3d;
-}
-.badge-tilt[data-tracking="true"] {
-  transition-duration: 0.08s;
-}
-.badge-card {
-  display: grid;
-  transform-style: preserve-3d;
-  transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1);
-}
-.badge-card[data-flipped="true"] {
-  transform: rotateY(180deg);
-}
-.badge-face {
-  grid-area: 1 / 1;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-.badge-face-back {
-  transform: rotateY(180deg);
-}
-/* Brillo sutil que sigue al mouse sobre la tarjeta. */
-.badge-sheen {
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.22), transparent 45%);
-  opacity: var(--sheen, 0);
-  transition: opacity 0.3s ease;
-}
-.dark .badge-sheen {
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(147, 180, 255, 0.12), transparent 45%);
+  .rise-4 { animation-delay: 0.24s; }
 }
 
 /* Solo desplaza (sin opacidad 0) para no retrasar el LCP. */
 @keyframes rise {
   from {
-    transform: translateY(8px);
+    transform: translateY(10px);
   }
   to {
     transform: none;
@@ -272,9 +187,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .badge-glare {
-    animation: none !important;
-  }
   .card::before,
   .btn-glow::before {
     display: none;
@@ -285,6 +197,7 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
     scroll-behavior: auto !important;
   }
 }
@@ -396,12 +309,12 @@ body {
   opacity: 1;
 }
 .dg-wrap .dg-edge[data-on] path {
-  stroke: #1d4ed8;
+  stroke: #2b49d6;
   stroke-width: 2.4;
 }
 .dg-wrap .dg-node[data-active] .dg-box,
 .dg-wrap .dg-node:focus-visible .dg-box {
-  stroke: #1d4ed8;
+  stroke: #2b49d6;
   stroke-width: 2.6;
 }
 .dg-wrap .dg-node:focus-visible .dg-box {
@@ -412,5 +325,401 @@ body {
   .dg-wrap .dg-edge,
   .dg-wrap .dg-edge-label {
     transition: none;
+  }
+}
+
+/* ── Portada (rediseño) ─────────────────────────────────────────────────────────────────────
+ * Las entradas de sección solo se esconden cuando hay JavaScript (html.fx, lo pone page-effects):
+ * sin JS, o antes de que cargue, todo el contenido se ve.
+ */
+
+/* Luz tenue que sigue al cursor y barra de avance de lectura. */
+.fx-light {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(560px circle at var(--x, -999px) var(--y, -999px), color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%);
+}
+.fx-progress {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  height: 3px;
+  width: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(var(--p, 0));
+}
+
+/* Hero: brillo que respira detrás de la foto; el oleaje es un canvas al pie. */
+.hero-glow {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 86%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 42%, transparent), transparent 68%);
+  filter: blur(10px);
+  animation: breathe 6s ease-in-out infinite;
+}
+@keyframes breathe {
+  50% {
+    transform: translate(-50%, -50%) scale(1.08);
+    opacity: 0.75;
+  }
+}
+.hero-photo {
+  -webkit-mask-image: linear-gradient(#000 62%, transparent 98%);
+  mask-image: linear-gradient(#000 62%, transparent 98%);
+}
+.kinetic i {
+  font-style: normal;
+  display: inline-block;
+  transition:
+    font-weight 0.18s ease-out,
+    color 0.18s;
+}
+
+/* Encabezados: las letras suben una por una y una línea se dibuja debajo. */
+.sh-line {
+  transform-origin: left;
+  transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+}
+.sh-c {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.06em;
+}
+.sh-c > span {
+  display: inline-block;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 28ms);
+}
+.sh-aside {
+  transition: opacity 0.6s 0.5s;
+}
+html.fx [data-reveal]:not(.in) .sh-c > span {
+  transform: translateY(105%);
+}
+html.fx [data-reveal]:not(.in) .sh-line {
+  transform: scaleX(0);
+}
+html.fx [data-reveal]:not(.in) .sh-aside {
+  opacity: 0;
+}
+
+/* Bandas con cuadrícula que separan secciones. */
+.band {
+  position: relative;
+  background: var(--subtle);
+  border-block: 1px solid var(--line);
+}
+.band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000, transparent 75%);
+  mask-image: radial-gradient(ellipse at 50% 40%, #000, transparent 75%);
+}
+
+/* Borde que se ilumina donde está el cursor (--mx/--my desde page-effects). */
+.glow {
+  position: relative;
+}
+.glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), var(--accent-text), transparent 65%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.glow:hover::after,
+.glow:focus-within::after {
+  opacity: 1;
+}
+
+/* Concursos: tarjetas que caen en cascada y un número que rueda hasta el lugar. */
+.award {
+  transform-origin: 50% 100%;
+  transition:
+    opacity 0.7s calc(var(--i) * 0.12s),
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 0.12s);
+}
+.award img {
+  filter: saturate(0.9) brightness(0.6);
+  transition:
+    transform 1.6s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 0.12s),
+    filter 0.4s;
+}
+.award:hover img,
+.award:focus-within img {
+  transform: scale(1.08);
+  filter: saturate(1.1) brightness(0.72);
+  transition-delay: 0s;
+  transition-duration: 0.6s;
+}
+.award-shade {
+  background: linear-gradient(180deg, rgba(7, 9, 15, 0.55), transparent 32%, rgba(7, 9, 15, 0.35) 46%, rgba(7, 9, 15, 0.9) 62%, rgba(7, 9, 15, 0.97));
+}
+.roll {
+  display: block;
+  height: 1em;
+  overflow: hidden;
+}
+.roll > span {
+  display: block;
+  transform: translateY(calc(var(--d) * -1em));
+  transition: transform 1.6s cubic-bezier(0.16, 1, 0.3, 1) calc(0.3s + var(--i) * 0.12s);
+}
+.roll b {
+  display: block;
+  height: 1em;
+  text-align: right;
+  font-weight: inherit;
+}
+html.fx [data-reveal]:not(.in) .award {
+  opacity: 0;
+  transform: perspective(1200px) translateY(70px) rotateX(24deg);
+}
+html.fx [data-reveal]:not(.in) .award img {
+  transform: scale(1.25);
+}
+html.fx [data-reveal]:not(.in) .roll > span {
+  transform: none;
+}
+
+/* Árbol de tecnologías. */
+.dots {
+  background-image: radial-gradient(var(--grid) 1.3px, transparent 1.3px);
+  background-size: 20px 20px;
+}
+.tt-chip {
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s,
+    color 0.2s,
+    opacity 0.5s var(--d),
+    transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d);
+}
+.tt-chip[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent),
+    0 10px 30px -8px var(--accent);
+}
+.tt-item {
+  transition:
+    color 0.3s,
+    border-color 0.3s,
+    opacity 0.5s var(--d),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--d);
+}
+[data-on] .tt-item {
+  opacity: 0.42;
+  transition-delay: 0s;
+}
+[data-on] .tt-item[data-hit] {
+  opacity: 1;
+  color: var(--ink);
+  border-color: var(--accent);
+  transform: translateX(4px);
+}
+.tt-lines path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  opacity: 0.55;
+  stroke-dasharray: var(--len);
+  stroke-dashoffset: var(--len);
+  animation: tt-draw 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.tt-lines path.flow {
+  stroke: var(--accent-text);
+  stroke-width: 2.4;
+  opacity: 1;
+  stroke-linecap: round;
+  stroke-dasharray: 1 26;
+  stroke-dashoffset: 0;
+  animation: tt-flow 1.1s linear infinite;
+}
+@keyframes tt-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes tt-flow {
+  to {
+    stroke-dashoffset: -27;
+  }
+}
+html.fx [data-reveal]:not(.in) .tt-chip {
+  opacity: 0;
+  transform: translateY(18px) scale(0.9);
+}
+html.fx [data-reveal]:not(.in) .tt-item {
+  opacity: 0;
+  transform: translateX(30px);
+}
+
+/* Proyectos: mosaico que se destapa en cascada. */
+.bento-card {
+  clip-path: inset(0 0 0 0 round 20px);
+  transition:
+    clip-path 1.1s cubic-bezier(0.77, 0, 0.18, 1) calc(var(--i) * 0.09s),
+    border-color 0.25s,
+    transform 0.25s ease-out;
+}
+.bento-card img {
+  transition: transform 1.6s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 0.09s);
+}
+.bento-card:hover img,
+.bento-card:focus-within img {
+  transform: scale(1.07);
+  transition-delay: 0s;
+  transition-duration: 0.7s;
+}
+.bento-text {
+  transition:
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(0.4s + var(--i) * 0.09s),
+    opacity 0.6s calc(0.4s + var(--i) * 0.09s);
+}
+.bento-go {
+  transform: scale(0) rotate(-45deg);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.bento-card:hover .bento-go,
+.bento-card:focus-within .bento-go {
+  transform: none;
+}
+html.fx [data-reveal]:not(.in) .bento-card {
+  clip-path: inset(100% 0 0 0 round 20px);
+}
+html.fx [data-reveal]:not(.in) .bento-card img {
+  transform: scale(1.35);
+}
+html.fx [data-reveal]:not(.in) .bento-text {
+  opacity: 0;
+  transform: translateY(24px);
+}
+@media (min-width: 1024px) {
+  .bento {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .bento > :nth-child(1) {
+    grid-column: span 4;
+  }
+  .bento > :nth-child(2),
+  .bento > :nth-child(3),
+  .bento > :nth-child(4),
+  .bento > :nth-child(5) {
+    grid-column: span 2;
+  }
+  .bento > :nth-child(6),
+  .bento > :nth-child(7) {
+    grid-column: span 3;
+  }
+  .bento > :nth-child(-n + 2) .bento-im {
+    min-height: 330px;
+  }
+  /* Con un filtro activo el mosaico pasa a rejilla pareja (las tarjetas ocultas romperían los tamaños). */
+  [data-filtered] .bento > * {
+    grid-column: span 2;
+  }
+  [data-filtered] .bento .bento-im {
+    min-height: 200px;
+  }
+}
+
+/* Experiencia: la línea de tiempo se dibuja al llegar. */
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: linear-gradient(var(--accent), color-mix(in srgb, var(--accent) 10%, transparent));
+  transform-origin: top;
+  transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.tl-item {
+  transition:
+    opacity 0.6s calc(0.15s + var(--i) * 0.12s),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) calc(0.15s + var(--i) * 0.12s);
+}
+html.fx [data-reveal]:not(.in) .timeline::before {
+  transform: scaleY(0);
+}
+html.fx [data-reveal]:not(.in) .tl-item {
+  opacity: 0;
+  transform: translateX(-24px);
+}
+
+/* Entrada genérica en cascada (certificaciones, idiomas). */
+.stagger {
+  transition:
+    opacity 0.6s calc(var(--i) * 0.07s),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 0.07s);
+}
+html.fx [data-reveal]:not(.in) .stagger {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* Idiomas: el nombre cambia a un saludo y la barra se llena al llegar. */
+.lang-flip > span {
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.lang:hover .lang-flip > span,
+.lang:focus-visible .lang-flip > span {
+  transform: translateY(-100%);
+}
+.lang-bar {
+  transform-origin: left;
+  transition: transform 1.3s cubic-bezier(0.16, 1, 0.3, 1) calc(0.3s + var(--i) * 0.12s);
+}
+html.fx [data-reveal]:not(.in) .lang-bar {
+  transform: scaleX(0);
+}
+
+/* Contacto: la palabra se pinta de azul de izquierda a derecha. */
+.big-link {
+  background: linear-gradient(90deg, var(--accent-text) 0 50%, var(--ink) 50% 100%);
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: background-position 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.big-link:hover,
+.big-link:focus-visible {
+  background-position: 0 0;
+}
+@media (forced-colors: active) {
+  .big-link {
+    color: LinkText;
+    background: none;
   }
 }

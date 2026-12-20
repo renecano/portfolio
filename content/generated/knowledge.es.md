@@ -38,9 +38,9 @@ Tengo 12 certificaciones de Oracle University, 3 de nivel Professional (IA gener
   - 4º lugar en el hub de México.
 
 ### Logros
-- 1er lugar, Prototipo digital, Expo Ingenierías (agosto–diciembre 2026). Croquis, reconstrucción de choques para los peritos de CESVI México. Tec de Monterrey Campus Toluca.
+- 1er lugar, Prototipo digital, Expo Ingenierías (agosto–diciembre 2026). Croquis, reconstrucción de choques para los peritos de un centro de investigación en seguridad vial. Tec de Monterrey Campus Toluca.
 - 1er lugar, Emprendimiento, Expo Ingenierías (agosto–diciembre 2026). Croquis, en la misma Expo Ingenierías del Tec de Monterrey Campus Toluca.
-- Mixtle al rescate en la prensa: Milenio. Nota de Milenio del 24 de noviembre de 2026 sobre la presentación del juego, hecho para Eco Urban A.C.
+- Mixtle al rescate en la prensa: Milenio. Nota de Milenio del 24 de noviembre de 2026 sobre la presentación del juego, hecho para una asociación civil de Toluca.
 - 4º lugar, hub de México, World Bank Small AI for Development. Helada, con el equipo SysCallOx4 (Hack-Nation, 3–4 de octubre de 2026).
 - 3er lugar, LiverHack 2026. LivHire, reto de atracción de talento de El Puerto de Liverpool (septiembre 2026).
 - NextWave Hackathon 2026. 24 horas construyendo agentes de IA, Ciudad de México (29–30 de agosto de 2026).

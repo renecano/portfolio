@@ -7,8 +7,9 @@ import { ThemeSwitcher } from "./theme-switcher";
 import { BrandSymbolSmall } from "./brand-mark";
 
 export const SECTION_IDS = {
+  awards: "awards",
+  tech: "tech",
   projects: "projects",
-  certifications: "certifications",
   experience: "experience",
   contact: "contact",
 } as const;

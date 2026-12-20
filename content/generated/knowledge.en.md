@@ -38,9 +38,9 @@ I hold 12 Oracle University certifications, 3 of them at Professional level (gen
   - 4th place in the Mexico hub.
 
 ### Achievements
-- 1st place, Digital Prototype, Expo Ingenierías (August–December 2026). Croquis, crash reconstruction for CESVI México's experts. Tec de Monterrey Toluca campus.
+- 1st place, Digital Prototype, Expo Ingenierías (August–December 2026). Croquis, crash reconstruction for the experts of a road-safety research center. Tec de Monterrey Toluca campus.
 - 1st place, Entrepreneurship, Expo Ingenierías (August–December 2026). Croquis, at the same Expo Ingenierías at Tec de Monterrey Toluca campus.
-- Mixtle al rescate in the press: Milenio. Milenio note of November 24, 2026 about the presentation of the game, made for Eco Urban A.C.
+- Mixtle al rescate in the press: Milenio. Milenio note of November 24, 2026 about the presentation of the game, made for a nonprofit in Toluca.
 - 4th place, Mexico hub, World Bank Small AI for Development. Helada, with team SysCallOx4 (Hack-Nation, October 3–4, 2026).
 - 3rd place, LiverHack 2026. LivHire, El Puerto de Liverpool's talent acquisition challenge (September 2026).
 - NextWave Hackathon 2026. 24 hours building AI agents, Mexico City (August 29–30, 2026).

@@ -3,7 +3,7 @@
 Sitio bilingüe (español / inglés) con mis proyectos, certificaciones, logros y experiencia, y un chat con una versión IA de mí que responde por texto o con voz. Soy estudiante de Ingeniería en Tecnologías Computacionales en el Tec de Monterrey, Campus Toluca.
 
 **Para quién es:**
-- **Reclutadores** con 30 segundos: el inicio resume quién soy, mis 4 logros principales y una credencial con mi contacto; el CV se descarga con un clic.
+- **Reclutadores** con 30 segundos: el inicio dice quién soy y a qué me dedico, y enseña los concursos, las tecnologías y los proyectos; el CV se descarga con un clic y el contacto está al final.
 - **Equipos técnicos** con 10 minutos: cada uno de los 17 proyectos tiene un caso con el problema, qué construí yo (y qué hizo el equipo), arquitectura, resultados y límites conocidos.
 
 Todo el texto sale de archivos de contenido con respaldo verificable: cada dato publicado apunta a su fuente en [`CONTENT_SOURCES.md`](CONTENT_SOURCES.md), y las certificaciones están en [`CERTIFICACIONES.md`](CERTIFICACIONES.md).
@@ -46,7 +46,7 @@ Con el chat real, copia [`.env.example`](.env.example) a `.env.local` y llena la
 | `npm run content:links` | Comprueba en red cada link externo publicado (repos, demos, certificaciones) |
 | `npm run content:sources` · `npm run content:knowledge` | Regeneran `CONTENT_SOURCES.md`/`CERTIFICACIONES.md` y la base de conocimiento del chat |
 | `npm run content:diagrams` | Dibuja los diagramas de `content/diagrams/*.mmd` (sintaxis Mermaid) como SVG con el motor propio (`scripts/content/diagram-engine.mjs`, colocación con ELK; sin navegador). En cada caso se insertan en la página y se pueden recorrer con cursor, toque o teclado |
-| `npm run certs:build -- "<carpeta>"` · `npm run cv:build` · `npm run profile:photo` · `npm run projects:media` | Imágenes de certificados (redacta datos personales), CV en PDF, foto de la credencial y capturas de proyectos (WebP sin metadatos; los originales viven en `private/`, fuera de git) |
+| `npm run certs:build -- "<carpeta>"` · `npm run cv:build` · `npm run profile:photo` · `npm run projects:media` | Imágenes de certificados (redacta datos personales), CV en PDF, foto del inicio (recorte con fondo transparente) y capturas de proyectos (WebP sin metadatos; los originales viven en `private/`, fuera de git) |
 
 ## Arquitectura
 
@@ -130,7 +130,7 @@ content/                 Todo el texto del sitio (ver content/README.md)
   profile.{es,en}.json   Hero, bio, experiencia, educación, logros, habilidades
   projects.{es,en}.json  Tarjetas de los 17 proyectos, en orden de ranking
   projects/{es,en}/*.mdx Casos de estudio
-  ui.{es,en}.json        Textos de interfaz (menú, botones, chat, credencial)
+  ui.{es,en}.json        Textos de interfaz (menú, botones, chat, secciones del inicio)
   certifications.json    Inventario de certificaciones
   sources.json           Respaldo de cada dato
   pages/                 Página «Cómo funciona el chat» (con marcadores de límites)
@@ -145,7 +145,7 @@ src/
   lib/ai/                Chat: configuración, proveedores (reales y mock), límites, gasto, prompt
   instrumentation.ts     Impide arrancar con AI_MOCK en producción
   proxy.ts               Detección de idioma y redirecciones (next-intl)
-e2e/                     Playwright: navegación, casos, certificaciones, CV, chat, credencial, a11y, SEO
+e2e/                     Playwright: navegación, inicio, casos, certificaciones, CV, chat, a11y, SEO
 tests/                   node:test: contenido, base de conocimiento, secretos, foto, método de Lighthouse
 scripts/                 Contenido, certificados, CV, foto, Lighthouse, bundle, links, secretos
 public/                  Certificados WebP, diagramas SVG, capturas, CV, foto de perfil, marca (public/brand)
@@ -158,20 +158,21 @@ docs/brand/              Guía de uso de la marca personal
 - **Contenido separado del código.** Todo el texto vive en `content/` con un respaldo por dato (`sources.json`). Los tests fallan si un número no tiene respaldo, si los idiomas no tienen la misma estructura o si un componente escribe texto a mano. Así ningún dato llega al sitio sin fuente.
 - **Páginas estáticas y next-intl solo en el servidor.** Los componentes de cliente reciben sus textos ya resueltos (incluidos los plurales), así que ni next-intl ni su formateador llegan al navegador. Las rutas localizadas salen de una tabla pura que comparten el router y el selector de idioma.
 - **Idioma:** en la primera visita, `/` redirige según `Accept-Language` (por defecto, español). El selector lleva a la página equivalente con el slug traducido y la elección se guarda un año en la cookie funcional `NEXT_LOCALE`.
-- **Tema:** respeta `prefers-color-scheme`; el selector (sistema, claro, oscuro) se guarda en `localStorage`.
+- **Tema:** oscuro por defecto; el selector (sistema, claro, oscuro) se guarda en `localStorage` y el tema nuevo se abre en círculo desde el selector (View Transitions; sin soporte o con `prefers-reduced-motion`, cambia directo).
 - **Correo:** no aparece en el HTML ni en el payload de React; se arma en el navegador al pulsar «Mostrar correo». Así los bots que leen el HTML no lo encuentran. No hay formulario.
 - **Rendimiento en móvil:**
   - Sin CSS inline: se probó `experimental.inlineCss`, pero duplica el CSS dentro del payload RSC (el HTML de un caso pasaba de 54 a 127 KB) y en CI subió el bloqueo del hilo principal. Se descartó.
-  - Las imágenes que no se ven al cargar no compiten con la principal: las tarjetas no se precargan, la galería de capturas va al final del caso y la foto de la credencial usa `srcset` (320/640 px) con prioridad baja.
+  - Las imágenes que no se ven al cargar no compiten con la principal: las tarjetas no se precargan, la galería de capturas va al final del caso y la foto del inicio usa `srcset` (400/800 px) y prioridad alta, porque en móvil es lo primero que se ve.
   - La captura principal de cada caso se sirve con calidad 60, para que llegue rápido en redes móviles lentas.
   - Solo se precarga la fuente principal (Geist); Geist Mono, usada en etiquetas, no compite con el texto.
   - El panel del chat (3.8 KB brotli) se carga cuando la sección se acerca a la pantalla.
   - Las secciones bajo el pliegue usan `content-visibility: auto`.
-  - Las animaciones solo desplazan (sin opacidad 0), para no retrasar el LCP.
+  - Las animaciones del primer pantallazo solo desplazan (sin opacidad 0), para no retrasar el LCP. Las entradas de las demás secciones solo esconden contenido si hay JavaScript (`html.fx`): sin JS todo se ve.
+  - El oleaje del inicio dibuja un primer cuadro quieto y empieza a moverse cuando el navegador queda libre (`requestIdleCallback` tras `load`); se detiene fuera de pantalla o con la pestaña oculta.
   - Las imágenes van en WebP, no en AVIF: en móviles lentos, decodificar AVIF sube el tiempo de bloqueo.
-- **Marca personal:** una R trazada como el camino de un agente (del nodo de inicio a la meta), alusión al aprendizaje por refuerzo. Se usa en el encabezado, el favicon, el ícono de iOS, la credencial y las imágenes OG. Construcción, colores y reglas de uso en [`docs/brand/`](docs/brand/README.md).
-- **Profundidad y brillo, sin JavaScript:** sombras en capas con un filo de luz, halo del azul de la marca al pasar el mouse por tarjetas y botones principales, un barrido de brillo, un resplandor detrás de la credencial y un reflejo que la cruza al hacer scroll (`animation-timeline: scroll()`, compuesto en la GPU). Sin animaciones ligadas al scroll, el reflejo simplemente no aparece; con `prefers-reduced-motion` no hay brillos ni reflejos.
-- **Credencial del hero:** HTML del servidor; el JavaScript solo maneja la inclinación con el mouse y el giro. La cara oculta queda `inert`. Con `prefers-reduced-motion` no hay balanceo, giro animado ni inclinación, y en pantallas táctiles tampoco hay inclinación. El QR a LinkedIn se genera en el servidor.
+- **Marca personal:** una R trazada como el camino de un agente (del nodo de inicio a la meta), alusión al aprendizaje por refuerzo. Se usa en el encabezado, el favicon, el ícono de iOS y las imágenes OG. Construcción, colores y reglas de uso en [`docs/brand/`](docs/brand/README.md).
+- **Inicio animado:** un oleaje de puntos en `<canvas>` al pie del hero (el cursor lo levanta y un clic lanza una onda), el nombre que engrosa sus letras cerca del cursor, encabezados que entran letra por letra, concursos con el lugar que rueda hasta su número, un árbol tecnología → proyectos calculado de los `stack` de cada caso, un mosaico de proyectos que se destapa en cascada, una línea de tiempo que se dibuja y una luz que sigue al cursor. Todo es decorativo (`aria-hidden`) o tiene su texto completo para lectores de pantalla; con `prefers-reduced-motion` no hay movimiento y el oleaje queda en un cuadro quieto.
+- **Nombres que el visitante conoce:** en el inicio se dice para quién fue cada trabajo («un centro de investigación en seguridad vial») en lugar de siglas; los nombres formales siguen en cada caso y en el CV (campos `card`, `context` y `highlights` de `content/`).
 - **Chat con proveedores intercambiables:** `LLMProvider`, `TTSProvider` y `STTProvider` tienen implementación real y mock. El mock solo se activa con `AI_MOCK=true` y nunca en producción: el build (`next.config.ts`) y el arranque del servidor (`src/instrumentation.ts`) fallan si está activo.
 - **Modelo:** Claude Opus 5.5 con razonamiento adaptativo en esfuerzo `low` (respuestas cortas y rápidas) y `fallbacks: "default"`, para que una negativa de los clasificadores se reintente en un modelo de respaldo. La base de conocimiento va en caché de prompts, así que no se paga completa en cada mensaje. Se puede cambiar con `ANTHROPIC_MODEL`.
 - **Historial firmado, sin guardar conversaciones:** el navegador reenvía el historial y cada respuesta del asistente lleva una firma HMAC atada a la sesión. Nadie puede inventar turnos del asistente, y el servidor no necesita guardar conversaciones.
@@ -247,8 +248,8 @@ Medido el 2026-10-08 sobre el build de producción (`npm run quality:bundle-size
 
 ### Accesibilidad (WCAG 2.2 AA)
 
-- **axe-core** (reglas WCAG 2.0/2.1/2.2 A y AA): 0 violaciones de cualquier severidad en las 38 páginas (inicio, 17 casos y «Cómo funciona el chat», en los 2 idiomas), en tema claro y oscuro, escritorio y móvil. También se auditan el chat con una conversación activa y las dos caras de la credencial.
-- **Teclado:** el primer Tab enfoca «Saltar al contenido», el foco es visible en todos los controles, el menú móvil se cierra con Escape y devuelve el foco, y la credencial se gira con Enter.
+- **axe-core** (reglas WCAG 2.0/2.1/2.2 A y AA): 0 violaciones de cualquier severidad en las 38 páginas (inicio, 17 casos y «Cómo funciona el chat», en los 2 idiomas), en tema claro y oscuro, escritorio y móvil. También se audita el chat con una conversación activa.
+- **Teclado:** el primer Tab enfoca «Saltar al contenido», el foco es visible en todos los controles, el menú móvil se cierra con Escape y devuelve el foco, y el árbol de tecnologías se recorre con Tab y Enter.
 - **Estructura:** landmarks únicos, un solo `h1` por página y `alt` en todas las imágenes. Objetivos táctiles de al menos 44 × 44 px en móvil.
 - **Responsive:** sin scroll horizontal a 360, 768, 1280 y 1920 px en todas las páginas. Capturas en [`docs/screenshots/`](docs/screenshots).
 
@@ -258,7 +259,7 @@ Medido el 2026-10-08 sobre el build de producción (`npm run quality:bundle-size
 |---|---|---|
 | Contenido y herramientas (`node:test`) | 83 | Paridad ES/EN, números respaldados, privacidad, imágenes, foto sin metadatos, documentos y base de conocimiento al día, página del chat, detectores de secretos y del bundle; calibración de CPU de Lighthouse (rango medido contra PageSpeed, filtros del ajuste), páginas afectadas por un cambio, unión de resultados y manejo de la llave de PageSpeed |
 | Unitarias e integración (Vitest) | 96 | Utilidades, contenido, i18n (toda clave usada existe en ambos idiomas); proveedores mock; `AI_MOCK` prohibido en producción; 503 sin llaves; solo texto sin ElevenLabs; límite por IP (Upstash, caído o lento, y memoria); mensajes por sesión; largo de entrada; tope diario que apaga la voz; respuesta vacía y API caída |
-| E2E (Playwright + axe) | 378 | En escritorio y móvil, /es y /en: navegación completa, marca y favicon, egreso e inglés en el hero, galerías de capturas, idioma y tema recordados, los 17 casos con imágenes, diagramas y links, certificaciones, descarga del CV, links internos y anclas, credencial, chat sin llaves y con `AI_MOCK` (streaming, voz con micrófono simulado, audio, Web Speech de respaldo, fallos con mensaje claro), axe en todas las páginas, SEO y encabezados de seguridad |
+| E2E (Playwright + axe) | 396 | En escritorio y móvil, /es y /en: navegación completa, marca y favicon, el hero (nombre, escuela, foto y enlaces), galerías de capturas, idioma y tema recordados, los 17 casos con imágenes, diagramas y links, certificaciones, descarga del CV, links internos y anclas, chat sin llaves y con `AI_MOCK` (streaming, voz con micrófono simulado, audio, Web Speech de respaldo, fallos con mensaje claro), axe en todas las páginas, SEO y encabezados de seguridad |
 
 ### CI (GitHub Actions)
 

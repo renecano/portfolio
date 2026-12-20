@@ -13,8 +13,9 @@
     "brand": "rene.cano",
     "brandSuffix": "portfolio",
     "home": "Home",
+    "awards": "Awards",
+    "tech": "Technologies",
     "projects": "Projects",
-    "certifications": "Certifications",
     "experience": "Experience",
     "contact": "Contact",
     "language": "Language",
@@ -31,10 +32,12 @@
   "hero": {
     "ctaCv": "Download CV",
     "ctaCvLabel": "Download CV as PDF (English)",
-    "ctaContact": "Contact",
     "ctaChat": "Talk to René",
-    "highlightsLabel": "Highlights",
-    "chatBadge": "AI"
+    "chatBadge": "AI",
+    "ctaProjects": "See projects",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "photoAlt": "Photo of René Cano in a navy blazer, white shirt and tie."
   },
   "projects": {
     "featuredTitle": "Featured projects",
@@ -80,7 +83,8 @@
     "diagramHint": "Hover, tap or focus a step to follow where it comes from and where it goes.",
     "diagramFrom": "Receives from",
     "diagramTo": "Feeds",
-    "diagramNone": "nothing"
+    "diagramNone": "nothing",
+    "bentoAside": "{shown} featured of {total}"
   },
   "chat": {
     "title": "Talk to René",
@@ -159,13 +163,36 @@
     "noVerify": "No verification link",
     "viewFull": "View the full certificate",
     "viewFullLabel": "View the full certificate for {name}",
-    "hours": "{hours} h"
+    "hours": "{hours} h",
+    "count": "{count, plural, one {# certification} other {# certifications}}"
   },
   "achievements": {
-    "title": "Achievements & skills",
-    "awardsHeading": "Achievements",
-    "skillsHeading": "Skills",
-    "evidence": "View certificate"
+    "title": "Awards",
+    "evidence": "View certificate",
+    "count": "{count, plural, one {# award} other {# awards}}",
+    "seeProject": "See the {title} project",
+    "allTitle": "All recognitions ({count})",
+    "certifications": "See the certifications"
+  },
+  "tech": {
+    "title": "Technologies",
+    "aside": "{tech} technologies across {projects} projects",
+    "hint": "Pick one to see which projects use it.",
+    "status": "{name}: {count, plural, one {# project} other {# projects}}",
+    "listLabel": "Projects; the ones using the selected technology are highlighted",
+    "groups": {
+      "languages": "Languages",
+      "ai": "AI and simulation",
+      "web": "Web and data",
+      "quality": "Quality and deployment"
+    },
+    "more": "I also work with"
+  },
+  "languages": {
+    "title": "Languages",
+    "aside": "Hover to say hi",
+    "level": "Level",
+    "native": "Native language"
   },
   "experience": {
     "title": "Experience & education",
@@ -174,14 +201,15 @@
     "seeProject": "See the project"
   },
   "contact": {
-    "title": "Let's talk",
-    "body": "Email me or find me on LinkedIn and GitHub.",
+    "title": "Get in touch",
+    "body": "Have a project or an opening? Email me or find me on LinkedIn and GitHub.",
     "email": "Email",
     "revealEmail": "Show email",
     "copyEmail": "Copy email",
     "copied": "Email copied",
     "linkedin": "LinkedIn",
-    "github": "GitHub"
+    "github": "GitHub",
+    "cv": "Download CV"
   },
   "footer": {
     "rights": "René Cano",
@@ -200,17 +228,5 @@
     "certifications": "Certifications",
     "contact": "Contact",
     "generated": "Generated from the content of"
-  },
-  "badge": {
-    "label": "René Cano's badge",
-    "kind": "Student",
-    "photoAlt": "Photo of René Cano: portrait in a navy blazer, white shirt and tie.",
-    "focus": "Focus",
-    "showBack": "Show contact",
-    "showFront": "Show badge",
-    "contactTitle": "Contact",
-    "cv": "Download CV",
-    "qrAlt": "QR code that opens my LinkedIn profile",
-    "qrCaption": "Scan it to open my LinkedIn"
   }
 }

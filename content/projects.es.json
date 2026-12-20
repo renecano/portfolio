@@ -46,7 +46,11 @@
         "cq.problem",
         "cq.eval",
         "cq.authorship"
-      ]
+      ],
+      "card": {
+        "summary": "Reconstruye un choque en 3D a partir de lo que cuenta el perito. Hecho para un centro de investigación en seguridad vial.",
+        "badge": "1er lugar en dos categorías de la feria de ingeniería del Tec"
+      }
     },
     {
       "slug": "mixtle-al-rescate",
@@ -113,7 +117,11 @@
         "mx.content",
         "mx.results",
         "mx.press-milenio"
-      ]
+      ],
+      "card": {
+        "summary": "Juego para que niñas y niños de primaria aprendan a cuidar animales y a reciclar. Hecho para una asociación civil de Toluca.",
+        "badge": "En línea en mixtle.org"
+      }
     },
     {
       "slug": "pms",
@@ -174,7 +182,10 @@
         "pms.semar",
         "pms.validation",
         "pms.tests"
-      ]
+      ],
+      "card": {
+        "summary": "Simula hacia dónde puede moverse el sargazo frente a la Península de Yucatán. Hecho para la Secretaría de Marina."
+      }
     },
     {
       "slug": "urban-os",
@@ -226,7 +237,10 @@
         "uos.grade",
         "uos.results",
         "uos.tests"
-      ]
+      ],
+      "card": {
+        "summary": "Motor en C++ que administra una ciudad inteligente desde la consola. Lo hicimos en equipo."
+      }
     },
     {
       "slug": "urbanmindx",
@@ -274,7 +288,11 @@
         "umx.dates",
         "umx.stack",
         "umx.eval"
-      ]
+      ],
+      "card": {
+        "summary": "Semáforos que aprenden solos cuándo cambiar, entrenados en un simulador de tráfico sobre un cruce real de Toluca.",
+        "badge": "1er lugar en la feria de ingeniería del Tec"
+      }
     },
     {
       "slug": "livhire",
@@ -324,7 +342,11 @@
         "lh.stack",
         "lh.demo",
         "ach.liverhack-3rd"
-      ]
+      ],
+      "card": {
+        "summary": "Ayuda a un equipo de reclutamiento a llevar cada vacante de la solicitud a la oferta.",
+        "badge": "3er lugar en el hackatón de El Puerto de Liverpool"
+      }
     },
     {
       "slug": "helada",
@@ -385,7 +407,11 @@
         "hl.demo",
         "hl.results"
       ],
-      "teamNote": "Lo construimos en equipo (SysCallOx4, 4 personas). Yo me enfoqué en el problem statement, el guion del video y las pruebas en teléfono con productores."
+      "teamNote": "Lo construimos en equipo (SysCallOx4, 4 personas). Yo me enfoqué en el problem statement, el guion del video y las pruebas en teléfono con productores.",
+      "card": {
+        "summary": "Avisa por WhatsApp a productores de maíz cuando puede helar en su parcela.",
+        "badge": "4º lugar en México, reto de IA del Banco Mundial"
+      }
     },
     {
       "slug": "agentbuyer",
@@ -487,7 +513,12 @@
         "cs.team",
         "cs.stack",
         "cs.public"
-      ]
+      ],
+      "card": {
+        "title": "Base de datos de peritajes",
+        "summary": "Esquema relacional de 54 tablas, con migraciones y diccionario de datos, para un centro de investigación en seguridad vial.",
+        "badge": "Para un centro de investigación en seguridad vial"
+      }
     },
     {
       "slug": "packflow",
@@ -596,7 +627,10 @@
         "fj.what",
         "fj.pseudocode",
         "fj.dates"
-      ]
+      ],
+      "card": {
+        "badge": "3er lugar en la feria de ingeniería del Tec"
+      }
     },
     {
       "slug": "fakenews-detector",

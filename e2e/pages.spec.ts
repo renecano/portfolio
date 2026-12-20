@@ -32,8 +32,9 @@ test.describe("navegación completa", () => {
     test(`${l}: el menú lleva a cada sección del inicio`, async ({ page, isMobile }) => {
       await page.goto(`/${l}`);
       const sections = [
+        [ui[l].nav.awards, "awards"],
+        [ui[l].nav.tech, "tech"],
         [ui[l].nav.projects, "projects"],
-        [ui[l].nav.certifications, "certifications"],
         [ui[l].nav.experience, "experience"],
         [ui[l].nav.contact, "contact"],
       ] as const;
@@ -161,14 +162,18 @@ test("ningún link interno del sitio está roto (incluidas las anclas)", async (
 
 test.describe("marca, datos del perfil y capturas", () => {
   for (const l of locales) {
-    test(`${l}: el hero muestra egreso e inglés, y la credencial también`, async ({ page }) => {
+    test(`${l}: el hero muestra nombre, escuela, a qué me dedico, foto y enlaces`, async ({ page }) => {
       await page.goto(`/${l}`);
-      const profile = (await import(`../content/profile.${l}.json`, { with: { type: "json" } })).default as { hero: { facts: { label: string; value: string }[] } };
+      const profile = (await import(`../content/profile.${l}.json`, { with: { type: "json" } })).default as { hero: { name: string; school: string; work: string } };
       const hero = page.locator("section[aria-labelledby=hero-title]");
-      for (const f of profile.hero.facts) {
-        await expect(hero.getByText(f.label, { exact: true }).first()).toBeVisible();
-        await expect(hero.getByText(f.value, { exact: true }).first()).toBeVisible();
-      }
+      await expect(page.getByRole("heading", { level: 1, name: profile.hero.name })).toBeVisible();
+      await expect(hero.getByText(profile.hero.school, { exact: true })).toBeVisible();
+      // "Trabajo con **IA**…": el texto visible es el mismo sin los asteriscos.
+      await expect(hero.locator("p", { hasText: profile.hero.work.replaceAll("**", "").slice(0, 20) })).toHaveText(profile.hero.work.replaceAll("**", ""));
+      await expect(hero.getByRole("img", { name: ui[l].hero.photoAlt })).toBeVisible();
+      for (const name of [ui[l].hero.ctaProjects, ui[l].hero.github, ui[l].hero.linkedin]) await expect(hero.getByRole("link", { name, exact: true })).toBeVisible();
+      // El oleaje es decorativo: no se anuncia.
+      await expect(hero.locator("canvas")).toHaveAttribute("aria-hidden", "true");
     });
   }
 

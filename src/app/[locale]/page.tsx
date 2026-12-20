@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
-import { Achievements } from "@/components/achievements";
+import { Awards } from "@/components/awards";
 import { Certifications } from "@/components/certifications";
 import { ChatSection } from "@/components/chat/chat-section";
 import { Contact } from "@/components/contact";
 import { Experience } from "@/components/experience";
 import { Hero } from "@/components/hero";
 import { PersonJsonLd } from "@/components/json-ld";
+import { Languages } from "@/components/languages";
+import { PageEffects } from "@/components/page-effects";
 import { ProjectsSection } from "@/components/projects-section";
+import { TechSection } from "@/components/tech-section";
 import type { Locale } from "@/i18n/routing";
 import { CHAT_ENABLED } from "@/lib/chat-flag";
 import { getProfile } from "@/lib/content";
@@ -30,14 +33,17 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   setRequestLocale(locale);
 
   return (
-    <main id="main" tabIndex={-1} className="outline-none">
+    <main id="main" tabIndex={-1} className="relative outline-none">
       <PersonJsonLd locale={locale} />
+      <PageEffects />
       <Hero locale={locale} />
+      <Awards locale={locale} />
+      <TechSection locale={locale} />
       <ProjectsSection locale={locale} />
       {CHAT_ENABLED ? <ChatSection locale={locale} /> : null}
-      <Certifications locale={locale} />
-      <Achievements locale={locale} />
       <Experience locale={locale} />
+      <Certifications locale={locale} />
+      <Languages locale={locale} />
       <Contact locale={locale} />
     </main>
   );
