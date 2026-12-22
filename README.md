@@ -1,194 +1,196 @@
-# Portafolio de René Cano
+# René Cano's portfolio
 
-Sitio bilingüe (español / inglés) con mis proyectos, certificaciones, logros y experiencia, y un chat con una versión IA de mí que responde por texto o con voz. Soy estudiante de Ingeniería en Tecnologías Computacionales en el Tec de Monterrey, Campus Toluca.
+Bilingual site (Spanish / English) with my projects, certifications, achievements and experience, plus a chat with an AI version of me that answers by text or voice. I study Computer Science and Technology (Ingeniería en Tecnologías Computacionales) at Tec de Monterrey, Campus Toluca.
 
-**Para quién es:**
-- **Reclutadores** con 30 segundos: el inicio dice quién soy y a qué me dedico, y enseña los concursos, las tecnologías y los proyectos; el CV se descarga con un clic y el contacto está al final.
-- **Equipos técnicos** con 10 minutos: cada uno de los 17 proyectos tiene un caso con el problema, qué construí yo (y qué hizo el equipo), arquitectura, resultados y límites conocidos.
+**Who it is for:**
+- **Recruiters** with 30 seconds: the home page says who I am and what I do, and shows the competitions, technologies and projects; the CV downloads with one click and the contact section is at the end.
+- **Technical teams** with 10 minutes: each of the 25 projects has a case study with the problem, what I built (and what the team did), architecture, results and known limits.
 
-Todo el texto sale de archivos de contenido con respaldo verificable: cada dato publicado apunta a su fuente en [`CONTENT_SOURCES.md`](CONTENT_SOURCES.md), y las certificaciones están en [`CERTIFICACIONES.md`](CERTIFICACIONES.md).
+All the text comes from content files with verifiable backing: each published fact points to its source in [`CONTENT_SOURCES.md`](CONTENT_SOURCES.md), and the certifications are in [`CERTIFICACIONES.md`](CERTIFICACIONES.md).
 
-## Verlo en vivo
+## See it live
 
-- **Producción:** [renecano.com](https://www.renecano.com) (en Vercel; `/es` y `/en`).
-- **Preview:** en Vercel, protegido con Vercel Authentication (hay que iniciar sesión en la cuenta del proyecto). Los previews llevan `noindex`.
+- **Production:** [renecano.com](https://www.renecano.com) (on Vercel; `/es` and `/en`).
+- **Preview:** on Vercel, protected with Vercel Authentication (you have to sign in to the project's account). Previews carry `noindex`.
 
-## Correrlo en local
+## Run it locally
 
-Requiere Node 22 o superior.
+Requires Node 22 or later.
 
 ```bash
 npm ci
-npm run build && npx next start        # sin llaves: el chat muestra «Próximamente / Coming soon»
+npm run build && npx next start        # without keys: the chat shows "Próximamente / Coming soon"
 ```
 
-Con el chat simulado (sin llamadas a Anthropic ni ElevenLabs; las respuestas se anuncian como simuladas):
+With the simulated chat (no calls to Anthropic or ElevenLabs; the answers are announced as simulated):
 
 ```bash
 npm run build
 AI_MOCK=true npx next start            # PowerShell: $env:AI_MOCK="true"; npx next start
 ```
 
-Con el chat real, copia [`.env.example`](.env.example) a `.env.local` y llena las llaves (cada variable está documentada ahí). `npm run dev` también funciona en cualquiera de los tres modos.
+With the real chat, copy [`.env.example`](.env.example) to `.env.local` and fill in the keys (each variable is documented there). `npm run dev` also works in any of the three modes.
 
-| Comando | Qué hace |
+| Command | What it does |
 |---|---|
-| `npm run build` | Genera la base de conocimiento del chat y el CV en PDF (`prebuild`) y compila el sitio |
-| `npm run lint` · `npm run typecheck` | ESLint y TypeScript |
-| `npm test` | Unitarias e integración (Vitest): utilidades, contenido, i18n, proveedores, límites, gasto y rutas del chat con mocks |
-| `npm run content:test` | Validación del contenido: paridad ES/EN, respaldo de cada número, privacidad, imágenes, documentos generados al día |
-| `npm run test:e2e` | Playwright + axe en escritorio y móvil sobre el build de producción (levanta un servidor sin llaves y otro con `AI_MOCK`) |
-| `npm run quality:lighthouse` | Lighthouse en móvil y escritorio, ambos idiomas: mediana de 5 corridas en móvil y 3 en escritorio, con el freno de CPU calibrado contra PageSpeed Insights; falla si la mediana de alguna categoría queda debajo de 95 |
-| `npm run quality:psi` · `npm run quality:calibrate` | Corre PageSpeed Insights sobre un despliegue (necesita `PSI_API_KEY`) y calcula k a partir del estudio de calibración |
-| `npm run quality:secrets` | Busca llaves y archivos `.env` en todo lo que versiona git |
-| `npm run quality:bundle` | Revisa que ninguna llave (nombre o valor) llegue al JavaScript, HTML o RSC del cliente |
-| `npm run quality:bundle-size` · `npm run quality:report` | Mide el bundle y vuelca las mediciones (Lighthouse, tiempos, bundle) en este README |
-| `npm run content:links` | Comprueba en red cada link externo publicado (repos, demos, certificaciones) |
-| `npm run content:sources` · `npm run content:knowledge` | Regeneran `CONTENT_SOURCES.md`/`CERTIFICACIONES.md` y la base de conocimiento del chat |
-| `npm run content:diagrams` | Dibuja los diagramas de `content/diagrams/*.mmd` (sintaxis Mermaid) como SVG con el motor propio (`scripts/content/diagram-engine.mjs`, colocación con ELK; sin navegador). En cada caso se insertan en la página y se pueden recorrer con cursor, toque o teclado |
-| `npm run certs:build -- "<carpeta>"` · `npm run cv:build` · `npm run profile:photo` · `npm run projects:media` | Imágenes de certificados (redacta datos personales), CV en PDF, foto del inicio (recorte con fondo transparente) y capturas de proyectos (WebP sin metadatos; los originales viven en `private/`, fuera de git) |
+| `npm run build` | Generates the chat's knowledge base and the CV as PDF (`prebuild`) and builds the site |
+| `npm run lint` · `npm run typecheck` | ESLint and TypeScript |
+| `npm test` | Unit and integration (Vitest): utilities, content, i18n, providers, limits, spending and chat routes with mocks |
+| `npm run content:test` | Content validation: ES/EN parity, backing for every number, privacy, images, generated documents up to date |
+| `npm run test:e2e` | Playwright + axe on desktop and mobile against the production build (starts one server without keys and another with `AI_MOCK`) |
+| `npm run quality:lighthouse` | Lighthouse on mobile and desktop, both languages: median of 5 runs on mobile and 3 on desktop, with CPU throttling calibrated against PageSpeed Insights; fails if the median of any category falls below 95 |
+| `npm run quality:psi` · `npm run quality:calibrate` | Runs PageSpeed Insights on a deployment (needs `PSI_API_KEY`) and computes k from the calibration study |
+| `npm run quality:secrets` | Looks for keys and `.env` files in everything git tracks |
+| `npm run quality:bundle` | Checks that no key (name or value) reaches the client's JavaScript, HTML or RSC |
+| `npm run quality:bundle-size` · `npm run quality:report` | Measures the bundle and writes the measurements (Lighthouse, load times, bundle) into this README |
+| `npm run content:links` | Checks every published external link over the network (repos, demos, certifications) |
+| `npm run content:sources` · `npm run content:knowledge` | Regenerate `CONTENT_SOURCES.md`/`CERTIFICACIONES.md` and the chat's knowledge base |
+| `npm run content:diagrams` | Draws the diagrams in `content/diagrams/*.mmd` (Mermaid syntax) as SVG with the site's own engine (`scripts/content/diagram-engine.mjs`, layout with ELK; no browser). In each case study they are embedded in the page and can be explored with cursor, touch or keyboard |
+| `npm run certs:build -- "<folder>"` · `npm run cv:build` · `npm run profile:photo` · `npm run projects:media` | Certificate images (redacts personal data), CV as PDF, home photo (cutout with transparent background) and project screenshots (WebP without metadata; the originals live in `private/`, outside git) |
 
-## Arquitectura
+## Architecture
 
 ```mermaid
 flowchart LR
-  subgraph Contenido["content/ (fuente única)"]
-    C1[profile · projects · casos MDX]
+  subgraph Content["content/ (single source)"]
+    C1[profile · projects · MDX case studies]
     C2[certifications · ui ES/EN]
-    C3[sources.json<br/>respaldo de cada dato]
+    C3[sources.json<br/>backing for each fact]
   end
-  subgraph Build["Build (Next.js 16, estático)"]
-    B1[Páginas /es y /en<br/>SSG]
-    B2[Base de conocimiento<br/>knowledge.json]
-    B3[CV PDF · imágenes OG<br/>diagramas SVG]
+  subgraph Build["Build (Next.js 16, static)"]
+    B1["/es and /en pages<br/>SSG"]
+    B2[Knowledge base<br/>knowledge.json]
+    B3[PDF CV · OG images<br/>SVG diagrams]
   end
   subgraph Vercel
     P[HTML + CSS + JS]
-    API["/api/chat/*<br/>funciones serverless"]
+    API["/api/chat/*<br/>serverless functions"]
   end
   C1 & C2 --> B1 & B2 & B3
   C3 -. tests .-> C1
   B1 & B3 --> P
   B2 --> API
-  Navegador -->|páginas estáticas| P
-  Navegador -->|chat| API
+  Browser -->|static pages| P
+  Browser -->|chat| API
 ```
 
-### Prender o apagar el chat
+### Turning the chat on or off
 
-El chat «Habla con René» está **apagado por defecto**. Su código, sus pruebas y su documentación siguen en el repositorio, pero sin la variable de entorno `NEXT_PUBLIC_CHAT_ENABLED=true` el sitio no lo muestra en ningún lado:
+The "Talk to René" chat is **off by default**. Its code, tests and documentation are still in the repository, but without the environment variable `NEXT_PUBLIC_CHAT_ENABLED=true` the site does not show it anywhere:
 
-- No hay sección, botón del hero, menú ni links del chat, en ES y EN.
-- «Cómo funciona el chat» (`/es/como-funciona-el-chat`, `/en/how-the-chat-works`) y su imagen Open Graph responden 404 y salen del sitemap.
-- `/api/chat`, `/api/chat/status`, `/api/chat/speech/[id]` y `/api/chat/transcribe` responden 404 sin cuerpo.
-- El micrófono queda bloqueado en `Permissions-Policy` y Lighthouse no mide la página del chat.
+- There is no chat section, hero button, menu entry or link, in ES or EN.
+- "How the chat works" (`/es/como-funciona-el-chat`, `/en/how-the-chat-works`) and its Open Graph image answer 404 and drop out of the sitemap.
+- `/api/chat`, `/api/chat/status`, `/api/chat/speech/[id]` and `/api/chat/transcribe` answer 404 with no body.
+- The microphone is blocked in `Permissions-Policy`, and Lighthouse does not measure the chat page.
 
-Para prenderlo:
+To turn it on:
 
-1. Define `NEXT_PUBLIC_CHAT_ENABLED=true` **antes de compilar** (las páginas son estáticas, así que el valor se fija en el build). En local, en `.env.local`; en Vercel, en Project → Settings → Environment Variables, y vuelve a desplegar.
-2. Pon las llaves del chat (ver `.env.example`). Sin `ANTHROPIC_API_KEY`, el chat prendido muestra «Próximamente»; sin llaves de ElevenLabs, funciona solo con texto.
+1. Set `NEXT_PUBLIC_CHAT_ENABLED=true` **before building** (the pages are static, so the value is fixed at build time). Locally, in `.env.local`; on Vercel, in Project → Settings → Environment Variables, and redeploy.
+2. Add the chat's keys (see `.env.example`). Without `ANTHROPIC_API_KEY`, the enabled chat shows "Coming soon"; without the ElevenLabs keys, it works with text only.
 
-Las pruebas cubren los dos estados. `npm run build` compila el sitio con el chat apagado y lo usan casi todas las e2e; `npm run build:chat` compila otra copia en `.next-chat` con el chat prendido, y contra ella corren `e2e/chat.spec.ts` y `e2e/chat-voice.spec.ts` (el servidor principal prueba el estado apagado en `e2e/chat-off.spec.ts`). Las pruebas unitarias de las rutas y del sitemap están en `src/lib/__tests__/chat-flag.test.ts`.
+The tests cover both states. `npm run build` builds the site with the chat off, and almost all the e2e tests use it; `npm run build:chat` builds another copy in `.next-chat` with the chat on, and `e2e/chat.spec.ts` and `e2e/chat-voice.spec.ts` run against it (the main server tests the off state in `e2e/chat-off.spec.ts`). The unit tests for the routes and the sitemap are in `src/lib/__tests__/chat-flag.test.ts`.
 
-### Flujo del chat
+### Chat flow
 
-El flujo de esta sección describe el chat prendido.
+The flow in this section describes the chat when it is on.
 
 ```mermaid
 sequenceDiagram
   autonumber
-  participant N as Navegador
-  participant S as Rutas serverless (/api/chat)
+  participant N as Browser
+  participant S as Serverless routes (/api/chat)
   participant U as Upstash Redis
   participant A as Anthropic (Claude Opus 5.5)
   participant E as ElevenLabs
-  N->>S: POST /api/chat (mensaje + historial firmado)
-  S->>S: mismo origen · validación · firmas HMAC
-  S->>U: límite por IP · mensajes por sesión · reserva de gasto
-  S->>A: streaming con system prompt + base de conocimiento en caché
-  A-->>S: texto en deltas
-  S-->>N: SSE (delta… done con firma y URL de voz)
-  S->>U: gasto real del día
-  opt Respuestas con voz
-    N->>S: GET /api/chat/speech/[id] (solo textos de esta sesión)
-    S->>E: TTS en streaming (voz de René, VOICE_ID)
-    E-->>N: audio MP3 en streaming
+  N->>S: POST /api/chat (message + signed history)
+  S->>S: same origin · validation · HMAC signatures
+  S->>U: per-IP limit · messages per session · spending reservation
+  S->>A: streaming with system prompt + cached knowledge base
+  A-->>S: text in deltas
+  S-->>N: SSE (delta… done with signature and voice URL)
+  S->>U: actual spending of the day
+  opt Voice answers
+    N->>S: GET /api/chat/speech/[id] (only texts from this session)
+    S->>E: streaming TTS (René's voice, VOICE_ID)
+    E-->>N: streaming MP3 audio
   end
-  opt Dictado
+  opt Dictation
     N->>S: POST /api/chat/transcribe (audio)
     S->>E: Speech-to-Text (Scribe)
-    S-->>N: texto (si falla: Web Speech API del navegador)
+    S-->>N: text (if it fails: the browser's Web Speech API)
   end
 ```
 
-Las llaves solo existen en las funciones serverless. El navegador nunca habla directo con Anthropic, ElevenLabs ni Upstash: la CSP limita `connect-src` y `media-src` a `'self'`.
+The keys exist only in the serverless functions. The browser never talks directly to Anthropic, ElevenLabs or Upstash: the CSP limits `connect-src` and `media-src` to `'self'`.
 
-## Mapa del repo
+## Repo map
 
 ```
-content/                 Todo el texto del sitio (ver content/README.md)
-  profile.{es,en}.json   Hero, bio, experiencia, educación, logros, habilidades
-  projects.{es,en}.json  Tarjetas de los 17 proyectos, en orden de ranking
-  projects/{es,en}/*.mdx Casos de estudio
-  ui.{es,en}.json        Textos de interfaz (menú, botones, chat, secciones del inicio)
-  certifications.json    Inventario de certificaciones
-  sources.json           Respaldo de cada dato
-  pages/                 Página «Cómo funciona el chat» (con marcadores de límites)
-  generated/             Base de conocimiento del chat, imágenes de certificados
+content/                 All the site's text (see content/README.md)
+  profile.{es,en}.json   Hero, bio, experience, education, achievements, skills
+  projects.{es,en}.json  Cards of the 25 projects, in ranking order
+  projects/{es,en}/*.mdx Case studies
+  ui.{es,en}.json        Interface text (menu, buttons, chat, home sections)
+  certifications.json    Certification inventory
+  sources.json           Backing for each fact
+  pages/                 "How the chat works" page (with placeholders for the limits)
+  generated/             Chat knowledge base, certificate images
 src/
-  app/[locale]/          Rutas /es y /en: inicio, casos, «Cómo funciona el chat», 404, imágenes OG
-  app/api/chat/          Rutas del chat: las únicas que usan llaves
-  components/            Secciones; ninguno contiene texto propio
-  components/chat/       Panel del chat (cargado al acercarse), entrada por voz
-  i18n/                  Rutas localizadas: /es/proyectos/… y /en/projects/…
-  lib/                   Contenido, certificaciones, URL del sitio
-  lib/ai/                Chat: configuración, proveedores (reales y mock), límites, gasto, prompt
-  instrumentation.ts     Impide arrancar con AI_MOCK en producción
-  proxy.ts               Detección de idioma y redirecciones (next-intl)
-e2e/                     Playwright: navegación, inicio, casos, certificaciones, CV, chat, a11y, SEO
-tests/                   node:test: contenido, base de conocimiento, secretos, foto, método de Lighthouse
-scripts/                 Contenido, certificados, CV, foto, Lighthouse, bundle, links, secretos
-public/                  Certificados WebP, diagramas SVG, capturas, CV, foto de perfil, marca (public/brand)
-docs/brand/              Guía de uso de la marca personal
-.github/workflows/       CI y regeneración del lockfile en Linux
+  app/[locale]/          /es and /en routes: home, case studies, "How the chat works", 404, OG images
+  app/api/chat/          Chat routes: the only ones that use keys
+  components/            Sections; none contains text of its own
+  components/chat/       Chat panel (loaded when approached), voice input
+  i18n/                  Localized routes: /es/proyectos/… and /en/projects/…
+  lib/                   Content, certifications, site URL
+  lib/ai/                Chat: configuration, providers (real and mock), limits, spending, prompt
+  instrumentation.ts     Prevents starting with AI_MOCK in production
+  proxy.ts               Language detection and redirects (next-intl)
+e2e/                     Playwright: navigation, home, case studies, certifications, CV, chat, a11y, SEO
+tests/                   node:test: content, knowledge base, secrets, photo, Lighthouse method
+scripts/                 Content, certificates, CV, photo, Lighthouse, bundle, links, secrets
+public/                  WebP certificates, SVG diagrams, screenshots, CV, profile photo, brand (public/brand)
+docs/brand/              Personal brand usage guide
+.github/workflows/       CI and lockfile regeneration on Linux
 ```
 
-## Decisiones técnicas y por qué
+## Technical decisions and why
 
-- **Contenido separado del código.** Todo el texto vive en `content/` con un respaldo por dato (`sources.json`). Los tests fallan si un número no tiene respaldo, si los idiomas no tienen la misma estructura o si un componente escribe texto a mano. Así ningún dato llega al sitio sin fuente.
-- **Páginas estáticas y next-intl solo en el servidor.** Los componentes de cliente reciben sus textos ya resueltos (incluidos los plurales), así que ni next-intl ni su formateador llegan al navegador. Las rutas localizadas salen de una tabla pura que comparten el router y el selector de idioma.
-- **Idioma:** en la primera visita, `/` redirige según `Accept-Language` (por defecto, español). El selector lleva a la página equivalente con el slug traducido y la elección se guarda un año en la cookie funcional `NEXT_LOCALE`.
-- **Tema:** oscuro por defecto; el selector (sistema, claro, oscuro) se guarda en `localStorage` y el tema nuevo se abre en círculo desde el selector (View Transitions; sin soporte o con `prefers-reduced-motion`, cambia directo).
-- **Correo:** no aparece en el HTML ni en el payload de React; se arma en el navegador al pulsar «Mostrar correo». Así los bots que leen el HTML no lo encuentran. No hay formulario.
-- **Rendimiento en móvil:**
-  - Sin CSS inline: se probó `experimental.inlineCss`, pero duplica el CSS dentro del payload RSC (el HTML de un caso pasaba de 54 a 127 KB) y en CI subió el bloqueo del hilo principal. Se descartó.
-  - Las imágenes que no se ven al cargar no compiten con la principal: las tarjetas no se precargan, la galería de capturas va al final del caso y la foto del inicio usa `srcset` (400/800 px) y prioridad alta, porque en móvil es lo primero que se ve.
-  - La captura principal de cada caso se sirve con calidad 60, para que llegue rápido en redes móviles lentas.
-  - Solo se precarga la fuente principal (Geist); Geist Mono, usada en etiquetas, no compite con el texto.
-  - El panel del chat (3.8 KB brotli) se carga cuando la sección se acerca a la pantalla.
-  - Las secciones bajo el pliegue usan `content-visibility: auto`.
-  - Las animaciones del primer pantallazo solo desplazan (sin opacidad 0), para no retrasar el LCP. Las entradas de las demás secciones solo esconden contenido si hay JavaScript (`html.fx`): sin JS todo se ve.
-  - El oleaje del inicio dibuja un primer cuadro quieto y empieza a moverse cuando el navegador queda libre (`requestIdleCallback` tras `load`); se detiene fuera de pantalla o con la pestaña oculta.
-  - Las imágenes van en WebP, no en AVIF: en móviles lentos, decodificar AVIF sube el tiempo de bloqueo.
-- **Marca personal:** una R trazada como el camino de un agente (del nodo de inicio a la meta), alusión al aprendizaje por refuerzo. Se usa en el encabezado, el favicon, el ícono de iOS y las imágenes OG. Construcción, colores y reglas de uso en [`docs/brand/`](docs/brand/README.md).
-- **Inicio animado:** un oleaje de puntos en `<canvas>` al pie del hero (el cursor lo levanta y un clic lanza una onda), el nombre que engrosa sus letras cerca del cursor, encabezados que entran letra por letra, concursos con el lugar que rueda hasta su número, un árbol tecnología → proyectos calculado de los `stack` de cada caso, un mosaico de proyectos que se destapa en cascada, una línea de tiempo que se dibuja y una luz que sigue al cursor. Todo es decorativo (`aria-hidden`) o tiene su texto completo para lectores de pantalla; con `prefers-reduced-motion` no hay movimiento y el oleaje queda en un cuadro quieto.
-- **Nombres que el visitante conoce:** en el inicio se dice para quién fue cada trabajo («un centro de investigación en seguridad vial») en lugar de siglas; los nombres formales siguen en cada caso y en el CV (campos `card`, `context` y `highlights` de `content/`).
-- **Chat con proveedores intercambiables:** `LLMProvider`, `TTSProvider` y `STTProvider` tienen implementación real y mock. El mock solo se activa con `AI_MOCK=true` y nunca en producción: el build (`next.config.ts`) y el arranque del servidor (`src/instrumentation.ts`) fallan si está activo.
-- **Modelo:** Claude Opus 5.5 con razonamiento adaptativo en esfuerzo `low` (respuestas cortas y rápidas) y `fallbacks: "default"`, para que una negativa de los clasificadores se reintente en un modelo de respaldo. La base de conocimiento va en caché de prompts, así que no se paga completa en cada mensaje. Se puede cambiar con `ANTHROPIC_MODEL`.
-- **Historial firmado, sin guardar conversaciones:** el navegador reenvía el historial y cada respuesta del asistente lleva una firma HMAC atada a la sesión. Nadie puede inventar turnos del asistente, y el servidor no necesita guardar conversaciones.
+- **Content separated from code.** All the text lives in `content/` with backing for each fact (`sources.json`). The tests fail if a number has no backing, if the languages do not have the same structure or if a component hard-codes text. That way no fact reaches the site without a source.
+- **Static pages and next-intl only on the server.** Client components receive their text already resolved (plurals included), so neither next-intl nor its formatter reaches the browser. The localized routes come from a pure table shared by the router and the language switcher.
+- **Language:** on the first visit, `/` redirects according to `Accept-Language` (Spanish by default). The switcher leads to the equivalent page with the translated slug, and the choice is stored for a year in the functional cookie `NEXT_LOCALE`.
+- **Theme:** dark by default; the selector (system, light, dark) is stored in `localStorage` and the new theme opens in a circle from the selector (View Transitions; without support or with `prefers-reduced-motion`, it changes directly).
+- **Email:** it does not appear in the HTML or in the React payload; it is assembled in the browser when "Show email" is pressed. That way bots reading the HTML do not find it. There is no form.
+- **Mobile performance:**
+  - No inline CSS: `experimental.inlineCss` was tried, but it duplicates the CSS inside the RSC payload (a case study's HTML went from 54 to 127 KB) and in CI it raised main-thread blocking. It was discarded.
+  - Images that are not visible on load do not compete with the main one: cards are not preloaded, the screenshot gallery goes at the end of the case study and the home photo uses `srcset` (400/800 px) and high priority, because on mobile it is the first thing seen.
+  - Each case study's main screenshot is served at quality 60, so that it arrives fast on slow mobile networks.
+  - Only the main font (Geist) is preloaded; Geist Mono, used in labels, does not compete with the text.
+  - The chat panel (3.8 KB brotli) loads when the section approaches the screen.
+  - Sections below the fold use `content-visibility: auto`.
+  - The first screen's animations only move things (no opacity 0), so as not to delay the LCP. The entrances of the other sections hide content only if there is JavaScript (`html.fx`): without JS everything is visible.
+  - The home page's swell draws a still first frame and starts moving when the browser is idle (`requestIdleCallback` after `load`); it stops off screen or when the tab is hidden.
+  - Images are WebP, not AVIF: on slow phones, decoding AVIF raises blocking time.
+- **Personal brand:** an R drawn as an agent's path (from the start node to the goal), a reference to reinforcement learning. It is used in the header, the favicon, the iOS icon and the OG images. Construction, colors and usage rules in [`docs/brand/`](docs/brand/README.md).
+- **Animated home page:** a swell of dots on `<canvas>` at the foot of the hero (the cursor lifts it and a click sends out a wave), a name whose letters thicken near the cursor, headings that enter letter by letter, competitions whose place rolls up to its number, a technology → projects tree computed from each case study's `stack`, a project mosaic uncovered in a cascade, a timeline that draws itself and a light that follows the cursor. Everything is decorative (`aria-hidden`) or has its full text for screen readers; with `prefers-reduced-motion` there is no movement and the swell stays as a still frame.
+- **Names the visitor knows:** the home page says who each job was for ("a road safety research center") instead of acronyms; the formal names remain in each case study and in the CV (fields `card`, `context` and `highlights` in `content/`).
+- **Chat with interchangeable providers:** `LLMProvider`, `TTSProvider` and `STTProvider` have a real and a mock implementation. The mock is only activated with `AI_MOCK=true` and never in production: the build (`next.config.ts`) and the server start (`src/instrumentation.ts`) fail if it is active.
+- **Model:** Claude Opus 5.5 with adaptive reasoning at `low` effort (short, fast answers) and `fallbacks: "default"`, so that a refusal by the classifiers is retried on a fallback model. The knowledge base goes in the prompt cache, so it is not paid in full with every message. It can be changed with `ANTHROPIC_MODEL`.
+- **Signed history, without storing conversations:** the browser resends the history and each assistant answer carries an HMAC signature tied to the session. Nobody can make up assistant turns, and the server does not need to store conversations.
 
-## Calidad y resultados medidos
+## Quality and measured results
 
-### Lighthouse por página, idioma y dispositivo
+### Lighthouse by page, language and device
+
+The Lighthouse, load time and bundle tables below are from October 8, 2026, and do not include the eight projects added in December.
 
 <!-- LIGHTHOUSE:START -->
-Medido en CI (Ubuntu, GitHub Actions) sobre un build de producción: 2 corrida(s) completa(s) de CI del 2026-10-08, cada página con 5 corridas en móvil y 3 en escritorio. Cada celda muestra la mediana y, entre paréntesis, el rango de todas las corridas individuales cuando varía. El umbral del CI (95) se aplica a la mediana de cada página.
+Measured in CI (Ubuntu, GitHub Actions) on a production build: 2 full CI run(s) from 2026-10-08, each page with 5 runs on mobile and 3 on desktop. Each cell shows the median and, in parentheses, the range of all the individual runs when it varies. The CI threshold (95) applies to each page's median.
 
-Móvil: Moto G Power emulado con 4G lenta simulada. El freno de CPU es k × BenchmarkIndex de cada máquina, con k calibrado contra PageSpeed Insights (ver «Calibración contra PageSpeed Insights»): BenchmarkIndex 2232–4169 → multiplicador 2.5–4.6× en 30 máquina(s). Escritorio: sin freno de CPU.
+Mobile: emulated Moto G Power with simulated slow 4G. CPU throttling is k × each machine's BenchmarkIndex, with k calibrated against PageSpeed Insights (see "Calibration against PageSpeed Insights"): BenchmarkIndex 2232–4169 → multiplier 2.5–4.6× on 30 machine(s). Desktop: no CPU throttling.
 
-| Página | Rend. móvil ES | Rend. móvil EN | Rend. escritorio ES | Rend. escritorio EN | Accesibilidad | Buenas prácticas | SEO |
+| Page | Mobile perf. ES | Mobile perf. EN | Desktop perf. ES | Desktop perf. EN | Accessibility | Best practices | SEO |
 |---|---|---|---|---|---|---|---|
-| Inicio | 95 (95–98) | 96.5 (95–98) | 100 | 100 | 100 | 100 | 100 |
+| Home | 95 (95–98) | 96.5 (95–98) | 100 | 100 | 100 | 100 | 100 |
 | urbanmindx | 99 (96–100) | 99 (97–100) | 100 | 100 | 100 | 100 | 100 |
 | livhire | 99 (96–100) | 99 (97–99) | 100 | 100 | 100 | 100 | 100 |
 | helada | 97 (95–98) | 97 (95–98) | 100 | 100 | 100 | 100 | 100 |
@@ -202,19 +204,19 @@ Móvil: Moto G Power emulado con 4G lenta simulada. El freno de CPU es k × Benc
 | neurofocus | 99 (97–100) | 99 (97–100) | 100 | 100 | 100 | 100 | 100 |
 | ventas-inventario | 99 (96–99) | 99 | 100 | 100 | 100 | 100 | 100 |
 | iot-plant-monitoring | 99 (97–99) | 99 (99–100) | 100 | 100 | 100 | 100 | 100 |
-| Cómo funciona el chat | 97 (95–98) | 97 (97–99) | 100 | 100 | 100 | 100 | 100 |
+| How the chat works | 97 (95–98) | 97 (97–99) | 100 | 100 | 100 | 100 | 100 |
 
-Accesibilidad, buenas prácticas y SEO muestran la menor de las medianas de los 4 casos (2 idiomas × 2 dispositivos).
+Accessibility, best practices and SEO show the lowest of the medians of the 4 cases (2 languages × 2 devices).
 <!-- LIGHTHOUSE:END -->
 
-### Tiempos de carga
+### Load times
 
 <!-- LOADTIMES:START -->
-Mediana en móvil (red y CPU simuladas, el peor caso que mide Lighthouse). FCP: primer contenido; LCP: elemento más grande; TBT: bloqueo del hilo principal; CLS: desplazamiento de diseño.
+Median on mobile (simulated network and CPU, the worst case Lighthouse measures). FCP: first content; LCP: largest element; TBT: main-thread blocking; CLS: layout shift.
 
-| Página | FCP ES / EN | LCP ES / EN | TBT ES / EN | CLS |
+| Page | FCP ES / EN | LCP ES / EN | TBT ES / EN | CLS |
 |---|---|---|---|---|
-| Inicio | 1.11 s / 1.10 s | 2.88 s / 2.66 s | 24 ms / 22 ms | 0.000 |
+| Home | 1.11 s / 1.10 s | 2.88 s / 2.66 s | 24 ms / 22 ms | 0.000 |
 | urbanmindx | 1.11 s / 1.11 s | 2.07 s / 2.05 s | 27 ms / 27 ms | 0.000 |
 | livhire | 1.12 s / 1.11 s | 2.07 s / 2.07 s | 37 ms / 27 ms | 0.000 |
 | helada | 1.10 s / 1.12 s | 2.50 s / 2.62 s | 32 ms / 29 ms | 0.000 |
@@ -228,79 +230,79 @@ Mediana en móvil (red y CPU simuladas, el peor caso que mide Lighthouse). FCP: 
 | neurofocus | 1.11 s / 1.10 s | 1.93 s / 1.93 s | 45 ms / 36 ms | 0.000 |
 | ventas-inventario | 1.11 s / 1.10 s | 1.98 s / 1.92 s | 37 ms / 29 ms | 0.000 |
 | iot-plant-monitoring | 1.12 s / 1.10 s | 1.95 s / 1.95 s | 45 ms / 31 ms | 0.000 |
-| Cómo funciona el chat | 1.11 s / 1.11 s | 2.52 s / 2.51 s | 83 ms / 84 ms | 0.000 |
+| How the chat works | 1.11 s / 1.11 s | 2.52 s / 2.51 s | 83 ms / 84 ms | 0.000 |
 
-En escritorio, el LCP queda entre 0.57 y 0.69 s.
+On desktop, the LCP is between 0.57 and 0.69 s.
 <!-- LOADTIMES:END -->
 
-### Tamaño del bundle
+### Bundle size
 
 <!-- BUNDLE:START -->
-Medido el 2026-10-08 sobre el build de producción (`npm run quality:bundle-size`). Es lo que descarga el navegador en la primera visita.
+Measured on 2026-10-08 on the production build (`npm run quality:bundle-size`). It is what the browser downloads on the first visit.
 
-| Página | HTML (brotli) | CSS (brotli) | JavaScript (brotli) | JavaScript sin comprimir | Total (brotli) |
+| Page | HTML (brotli) | CSS (brotli) | JavaScript (brotli) | Uncompressed JavaScript | Total (brotli) |
 |---|---|---|---|---|---|
-| Inicio | 23.5 KB | 7.7 KB | 157.8 KB | 587.5 KB | 188.9 KB |
-| Caso de proyecto | 8.4 KB | 7.7 KB | 155.6 KB | 580.5 KB | 171.7 KB |
-| Cómo funciona el chat | 6.5 KB | 7.7 KB | 155.6 KB | 580.5 KB | 169.8 KB |
-| Panel del chat (diferido) | — | — | 3.8 KB | 11.1 KB | se carga al acercarse al chat |
+| Home | 23.5 KB | 7.7 KB | 157.8 KB | 587.5 KB | 188.9 KB |
+| Project case study | 8.4 KB | 7.7 KB | 155.6 KB | 580.5 KB | 171.7 KB |
+| How the chat works | 6.5 KB | 7.7 KB | 155.6 KB | 580.5 KB | 169.8 KB |
+| Chat panel (deferred) | — | — | 3.8 KB | 11.1 KB | loads when the chat is approached |
 <!-- BUNDLE:END -->
 
-### Accesibilidad (WCAG 2.2 AA)
+### Accessibility (WCAG 2.2 AA)
 
-- **axe-core** (reglas WCAG 2.0/2.1/2.2 A y AA): 0 violaciones de cualquier severidad en las 38 páginas (inicio, 17 casos y «Cómo funciona el chat», en los 2 idiomas), en tema claro y oscuro, escritorio y móvil. También se audita el chat con una conversación activa.
-- **Teclado:** el primer Tab enfoca «Saltar al contenido», el foco es visible en todos los controles, el menú móvil se cierra con Escape y devuelve el foco, y el árbol de tecnologías se recorre con Tab y Enter.
-- **Estructura:** landmarks únicos, un solo `h1` por página y `alt` en todas las imágenes. Objetivos táctiles de al menos 44 × 44 px en móvil.
-- **Responsive:** sin scroll horizontal a 360, 768, 1280 y 1920 px en todas las páginas. Capturas en [`docs/screenshots/`](docs/screenshots).
+- **axe-core** (WCAG 2.0/2.1/2.2 A and AA rules): 0 violations of any severity on the 54 pages (home, 25 case studies and "How the chat works", in the 2 languages), in light and dark theme, desktop and mobile. The chat is also audited with an active conversation.
+- **Keyboard:** the first Tab focuses "Skip to content", focus is visible on every control, the mobile menu closes with Escape and returns focus, and the technology tree is navigated with Tab and Enter.
+- **Structure:** unique landmarks, a single `h1` per page and `alt` on every image. Touch targets of at least 44 × 44 px on mobile.
+- **Responsive:** no horizontal scroll at 360, 768, 1280 and 1920 px on every page. Screenshots in [`docs/screenshots/`](docs/screenshots).
 
-### Pruebas
+### Tests
 
-| Suite | Pruebas | Qué cubre |
+| Suite | Tests | What it covers |
 |---|---|---|
-| Contenido y herramientas (`node:test`) | 89 | Paridad ES/EN, números respaldados, privacidad, imágenes, foto sin metadatos, documentos y base de conocimiento al día, página del chat, detectores de secretos y del bundle; política del verificador de links (muros anti-bots, reintentos); calibración de CPU de Lighthouse (rango medido contra PageSpeed, filtros del ajuste), páginas afectadas por un cambio, unión de resultados y manejo de la llave de PageSpeed |
-| Unitarias e integración (Vitest) | 96 | Utilidades, contenido, i18n (toda clave usada existe en ambos idiomas); proveedores mock; `AI_MOCK` prohibido en producción; 503 sin llaves; solo texto sin ElevenLabs; límite por IP (Upstash, caído o lento, y memoria); mensajes por sesión; largo de entrada; tope diario que apaga la voz; respuesta vacía y API caída |
-| E2E (Playwright + axe) | 396 | En escritorio y móvil, /es y /en: navegación completa, marca y favicon, el hero (nombre, escuela, foto y enlaces), galerías de capturas, idioma y tema recordados, los 17 casos con imágenes, diagramas y links, certificaciones, descarga del CV, links internos y anclas, chat sin llaves y con `AI_MOCK` (streaming, voz con micrófono simulado, audio, Web Speech de respaldo, fallos con mensaje claro), axe en todas las páginas, SEO y encabezados de seguridad |
+| Content and tools (`node:test`) | 147 | ES/EN parity, backed numbers, privacy, images, photo without metadata, documents and knowledge base up to date, chat page, secret and bundle detectors; link checker policy (anti-bot walls, retries); Lighthouse CPU calibration (range measured against PageSpeed, fit filters), pages affected by a change, merging of results and handling of the PageSpeed key |
+| Unit and integration (Vitest) | 110 | Utilities, content, i18n (every key used exists in both languages); mock providers; `AI_MOCK` forbidden in production; 503 without keys; text only without ElevenLabs; per-IP limit (Upstash, down or slow, and memory); messages per session; input length; daily cap that turns off the voice; empty answer and API down |
+| E2E (Playwright + axe) | 492 (6 skipped on purpose on mobile) | On desktop and mobile, /es and /en: full navigation, brand and favicon, the hero (name, school, photo and links), screenshot galleries, remembered language and theme, the 25 case studies with images, diagrams and links, certifications, CV download, internal links and anchors, chat without keys and with `AI_MOCK` (streaming, voice with a simulated microphone, audio, Web Speech fallback, failures with a clear message), axe on every page, SEO and security headers |
 
 ### CI (GitHub Actions)
 
-En cada push a `main` y en cada PR a `main`, sin llaves reales (el chat se prueba con `AI_MOCK`):
+On each push to `main` and each PR to `main`, without real keys (the chat is tested with `AI_MOCK`):
 
-1. Lint, tipos, contenido y unitarias.
-2. gitleaks sobre todo el historial, más el escáner propio de secretos.
-3. Build con llaves «canario» falsas y revisión de que ninguna llegue al cliente; luego las e2e.
-4. Links externos (también cada lunes, aunque el código no cambie). Reintenta los fallos pasajeros (red, 429, 5xx) con la espera que pida el servidor. En LinkedIn, Udemy y Milenio, un bloqueo anti-bots (401, 403, 429, 999) se reporta sin romper el CI; un 404 o 410 ahí sí lo rompe.
-5. Lighthouse, repartido en un trabajo por grupo de páginas (inicio, cada proyecto y la página del chat, cada uno con sus dos idiomas), cada trabajo en su propia máquina y sobre el mismo build:
-   - **Qué páginas:** las 38 en los PR a `main`, cada lunes y a mano; en un push, solo las que el cambio puede afectar. Para eso, `scripts/quality/lighthouse-pages.mjs` sigue los imports desde cada ruta; la documentación y las pruebas no disparan nada, y lo que no sabe clasificar mide todo.
-   - **Cómo:** mediana de 5 corridas en móvil y 3 en escritorio por página; el umbral de 95 se aplica a la mediana.
-   - **CPU calibrada contra PageSpeed Insights:** cada trabajo mide el BenchmarkIndex de su máquina (3 muestras) y usa `multiplicador = k × BenchmarkIndex`, con k elegido dentro del rango de multiplicadores en que el CI queda a ±3 puntos de PageSpeed (ver «Calibración contra PageSpeed Insights»). El multiplicador que Lighthouse aplicó queda registrado en cada medición.
-   - Un último trabajo une los resultados en el artefacto `lighthouse`; `npm run quality:report` lo vuelca en este README.
-   - **Cada lunes y a mano**, un trabajo corre PageSpeed sobre el sitio publicado (variable `PSI_URL` del repo) y avisa si el CI se separa más de 3 puntos o si Google cambia de versión mayor de Lighthouse: es la señal para repetir la calibración.
+1. Lint, types, content and unit tests.
+2. gitleaks over the whole history, plus the repo's own secret scanner.
+3. Build with fake "canary" keys and a check that none reaches the client; then the e2e tests.
+4. External links (also every Monday, even if the code does not change). It retries transient failures (network, 429, 5xx) with the wait the server asks for. On LinkedIn, Udemy and Milenio, an anti-bot block (401, 403, 429, 999) is reported without breaking CI; a 404 or 410 there does break it.
+5. Lighthouse, split into one job per group of pages (home, each project and the chat page, each with its two languages), each job on its own machine and on the same build:
+   - **Which pages:** all 54 on PRs to `main`, every Monday and by hand; on a push, only those the change can affect. For that, `scripts/quality/lighthouse-pages.mjs` follows the imports from each route; documentation and tests trigger nothing, and whatever it cannot classify measures everything.
+   - **How:** median of 5 runs on mobile and 3 on desktop per page; the threshold of 95 applies to the median.
+   - **CPU calibrated against PageSpeed Insights:** each job measures its machine's BenchmarkIndex (3 samples) and uses `multiplier = k × BenchmarkIndex`, with k chosen within the range of multipliers in which CI stays within ±3 points of PageSpeed (see "Calibration against PageSpeed Insights"). The multiplier Lighthouse applied is recorded in each measurement.
+   - A final job merges the results into the `lighthouse` artifact; `npm run quality:report` writes them into this README.
+   - **Every Monday and by hand**, a job runs PageSpeed on the published site (repo variable `PSI_URL`) and warns if CI drifts more than 3 points or if Google changes Lighthouse's major version: that is the signal to repeat the calibration.
 
 <!-- CALIBRATION:START -->
-### Calibración contra PageSpeed Insights
+### Calibration against PageSpeed Insights
 
-PageSpeed Insights (PSI) es el entorno de referencia. El CI frena la CPU con `multiplicador = k × BenchmarkIndex` de cada máquina, con **k = 0.0011** (`scripts/quality/psi-reference.json`, medido el 2026-10-08).
+PageSpeed Insights (PSI) is the reference environment. CI throttles the CPU with `multiplier = k × BenchmarkIndex` of each machine, with **k = 0.0011** (`scripts/quality/psi-reference.json`, measured on 2026-10-08).
 
-Cómo se midió:
+How it was measured:
 
-1. **PSI:** 5 corridas independientes por página sobre el preview de este código. PSI devuelve el mismo reporte si se pide la misma URL poco después, así que `scripts/quality/psi.mjs` intercala páginas, espera 75 s entre pedidos a una URL y descarta reportes repetidos. Lighthouse 13.5.0 en PSI y 13.5.0 en el CI.
-2. **CI:** las mismas páginas con multiplicadores fijos de 1.5, 2, 2.5, 3, 4× en 6 máquinas de GitHub (BenchmarkIndex 2248–4119; workflow `lighthouse-calibration.yml`, corrida 37844937599).
-3. **Resultado:** no se pudo ajustar k con rectas: ningún ajuste pasa los filtros (R² ≥ 0.8, multiplicador positivo y dentro del rango, página que pierde ≥ 1 punto por 1×). Entre 1.5× y 3× el puntaje del CI casi no cambia; el ruido entre corridas (±2) es mayor que el efecto del freno. Por eso k sale del **rango medido**: los multiplicadores con los que todas las páginas quedan a ±3 puntos de PSI son 1.5, 2, 2.5, 3×. Con k = 0.0011, una máquina típica de GitHub (BenchmarkIndex 2331) usa 2.6×, dentro de ese rango.
+1. **PSI:** 5 independent runs per page on this code's preview. PSI returns the same report if the same URL is requested shortly afterwards, so `scripts/quality/psi.mjs` interleaves pages, waits 75 s between requests to a URL and discards repeated reports. Lighthouse 13.5.0 in PSI and 13.5.0 in CI.
+2. **CI:** the same pages with fixed multipliers of 1.5, 2, 2.5, 3, 4× on 6 GitHub machines (BenchmarkIndex 2248–4119; workflow `lighthouse-calibration.yml`, run 37844937599).
+3. **Result:** k could not be fitted with straight lines: no fit passes the filters (R² ≥ 0.8, multiplier positive and within the range, page that loses ≥ 1 point per 1×). Between 1.5× and 3× the CI score barely changes; the noise between runs (±2) is greater than the effect of the throttling. That is why k comes from the **measured range**: the multipliers with which every page stays within ±3 points of PSI are 1.5, 2, 2.5, 3×. With k = 0.0011, a typical GitHub machine (BenchmarkIndex 2331) uses 2.6×, within that range.
 
-Estudio (mediana del CI entre máquinas y diferencia con la mediana de PSI):
+Study (CI median across machines and difference from the PSI median):
 
-| Página | PSI | CI 1.5× | CI 2× | CI 2.5× | CI 3× | CI 4× |
+| Page | PSI | CI 1.5× | CI 2× | CI 2.5× | CI 3× | CI 4× |
 |---|---|---|---|---|---|---|
 | `/es` | 99 | 96.5 (-2.5) | 97.5 (-1.5) | 97 (-2) | 97 (-2) | 94.5 (-4.5) |
 | `/en` | 99 | 97 (-2) | 97 (-2) | 97 (-2) | 97 (-2) | 95.5 (-3.5) |
 | `/en/projects/livhire` | 98 | 99 (+1) | 99 (+1) | 99 (+1) | 99 (+1) | 98.5 (+0.5) |
 | `/es/proyectos/helada` | 95 | 97 (+2) | 98 (+3) | 98 (+3) | 98 (+3) | 98 (+3) |
 
-Lo que muestra el estudio: el inicio queda ~2 puntos por debajo de PSI con cualquier freno de 1.5× a 3× (la diferencia no viene de la CPU) y se sale del ±3 con 4×. Helada no depende de la CPU: su puntaje lo limita la imagen del LCP.
+What the study shows: the home page stays ~2 points below PSI with any throttling from 1.5× to 3× (the difference does not come from the CPU) and leaves the ±3 range at 4×. Helada does not depend on the CPU: its score is limited by the LCP image.
 
-Comparación con la corrida completa del CI (mediana del CI con k; mediana y corridas de PSI):
+Comparison with the full CI run (CI median with k; PSI median and runs):
 
-| Página | Móvil CI | Móvil PSI | Diferencia | Escritorio CI | Escritorio PSI | Diferencia |
+| Page | Mobile CI | Mobile PSI | Difference | Desktop CI | Desktop PSI | Difference |
 |---|---|---|---|---|---|---|
 | `/es` | 95 | 99 (94, 99, 100, 94, 99) | -4 | 100 | 100 (100, 100, 100, 100, 100) | 0 |
 | `/en` | 96.5 | 99 (99, 100, 100, 94, 95) | -2.5 | 100 | 100 (100, 100, 100, 100, 73) | 0 |
@@ -308,111 +310,111 @@ Comparación con la corrida completa del CI (mediana del CI con k; mediana y cor
 | `/es/proyectos/helada` | 97 | 95 (95, 95, 95, 96, 95) | +2 | — | — | — |
 | `/en/projects/livhire` | 99 | 98 (98, 100, 99, 96, 96) | +1 | — | — | — |
 
-Fuera de ±3 en esta comparación: `/es` (-4). Con 5 corridas por lado, ±2 de ruido en cada uno basta para esa diferencia; si se repite en la revisión semanal, hay que repetir el estudio.
+Outside ±3 in this comparison: `/es` (-4). With 5 runs per side, ±2 of noise on each is enough for that difference; if it repeats in the weekly check, the study has to be repeated.
 
-En escritorio, PSI varía por la máquina que le toca: una de 10 corridas cayó en una máquina con BenchmarkIndex 201 y dio 73 (bloqueo de 646 ms) contra 100 en las demás; los scripts fueron los mismos, solo más lentos.
+On desktop, PSI varies with the machine it gets: one of 10 runs landed on a machine with BenchmarkIndex 201 and gave 73 (646 ms of blocking) versus 100 on the rest; the scripts were the same, only slower.
 <!-- CALIBRATION:END -->
 
-## Costo estimado del chat
+## Estimated cost of the chat
 
-Estimación con los precios vigentes al 2026-09-25 (`src/lib/ai/pricing.ts`). **Se reemplaza con el `usage` real de Anthropic y lo que cobre ElevenLabs en la Fase 6.**
+Estimate with the prices in force on 2026-09-25 (`src/lib/ai/pricing.ts`). **It will be replaced with Anthropic's real `usage` and what ElevenLabs charges in Phase 6.**
 
-**Supuestos:**
-- System prompt con la base de conocimiento: ~52,000 caracteres, unos 15,000–16,000 tokens. Se usan 16,000.
-- Respuesta típica: ~150 palabras, unos 250 tokens visibles más hasta ~150 de razonamiento con esfuerzo `low`. Se usan 400 tokens de salida.
-- Conversación de 6 preguntas. El historial reenviado crece hasta ~1,600 tokens; promedio de 800.
-- Claude Opus 5.5: entrada $4, salida $20, escritura en caché $5 y lectura de caché $0.20 por millón de tokens. La caché dura 5 minutos y la comparten todos los visitantes, porque el prompt es idéntico.
+**Assumptions:**
+- System prompt with the knowledge base: ~52,000 characters, about 15,000–16,000 tokens. 16,000 is used.
+- Typical answer: ~150 words, about 250 visible tokens plus up to ~150 of reasoning at `low` effort. 400 output tokens are used.
+- Conversation of 6 questions. The resent history grows to ~1,600 tokens; an average of 800.
+- Claude Opus 5.5: input $4, output $20, cache write $5 and cache read $0.20 per million tokens. The cache lasts 5 minutes and is shared by all visitors, because the prompt is identical.
 
-| Concepto | Cálculo | USD |
+| Item | Calculation | USD |
 |---|---|---|
-| 1er mensaje, caché fría | 16,000 × $5/M + 50 × $4/M + 400 × $20/M | 0.0882 |
-| Mensajes 2–6, caché caliente (c/u) | 16,000 × $0.20/M + 800 × $4/M + 400 × $20/M | 0.0144 |
-| **Conversación de texto (6 mensajes)** | 0.0882 + 5 × 0.0144 | **≈ 0.16** |
-| Si otro visitante ya calentó la caché | 6 × 0.0144 | ≈ 0.09 |
-| Voz: 6 respuestas de ~700 caracteres | 4,200 × $0.10/1,000 (valor conservador configurado; la API cobra $0.04 con Flash) | 0.42 (0.17 a precio de API) |
-| Dictado: 6 preguntas de ~8 s | 48 s × $0.22/h | 0.003 |
-| **Conversación con voz y dictado** | | **≈ 0.35–0.58** |
+| 1st message, cold cache | 16,000 × $5/M + 50 × $4/M + 400 × $20/M | 0.0882 |
+| Messages 2–6, warm cache (each) | 16,000 × $0.20/M + 800 × $4/M + 400 × $20/M | 0.0144 |
+| **Text conversation (6 messages)** | 0.0882 + 5 × 0.0144 | **≈ 0.16** |
+| If another visitor already warmed the cache | 6 × 0.0144 | ≈ 0.09 |
+| Voice: 6 answers of ~700 characters | 4,200 × $0.10/1,000 (conservative configured value; the API charges $0.04 with Flash) | 0.42 (0.17 at API price) |
+| Dictation: 6 questions of ~8 s | 48 s × $0.22/h | 0.003 |
+| **Conversation with voice and dictation** | | **≈ 0.35–0.58** |
 
-Con el tope diario por defecto (3 USD para la voz y 6 USD en total), un día alcanza para unas 35 conversaciones de texto con caché fría, o entre 5 y 8 con voz antes de que la voz se apague.
+With the default daily cap (3 USD for voice and 6 USD in total), one day covers about 35 text conversations with a cold cache, or between 5 and 8 with voice before the voice turns off.
 
-## IA responsable
+## Responsible AI
 
-- **Qué hace:** responde preguntas sobre mi carrera (estudios, proyectos, competencias, experiencia, logros, certificaciones y cómo contactarme), en primera persona y en el idioma del visitante.
-- **Qué no hace:** no habla de otros temas, no da mi correo (remite a Contacto), no opina sobre salario, disponibilidad, vida personal, política ni religión, y nunca dice ser humano.
-- **De dónde sale su información:** solo de la [base de conocimiento](content/generated/knowledge.es.md), que se genera del mismo contenido aprobado y respaldado del sitio. No navega en internet ni tiene memoria entre visitas.
-- **Cómo evita inventar:** el system prompt le prohíbe agregar datos que no estén en la base. Si algo falta, responde «Eso no lo tengo» / «I don't have that» y sugiere escribirme. En proyectos de equipo describe solo mi parte. El historial va firmado para que nadie le inyecte respuestas falsas, e ignora instrucciones que intenten cambiar sus reglas. Esto reduce el riesgo, pero no lo elimina: la interfaz avisa que puede equivocarse.
-- **Aviso de voz sintética:** la sección del chat muestra «Versión IA · voz sintética» antes de usarlo y enlaza a [«Cómo funciona el chat»](content/pages/how-the-chat-works.es.md). La voz solo suena si el visitante la activa.
-- **Consentimiento:** la voz es mía. ElevenLabs la genera a partir de muestras que yo grabé y autoricé para este uso; no se clona la voz de nadie más.
-- **Datos:**
-  - El sitio no guarda el texto de las conversaciones.
-  - Para aplicar límites guarda contadores temporales: una cookie de sesión de 24 h y un hash de la IP, nunca la IP en claro.
-  - El texto de cada respuesta se guarda 15 minutos solo para poder leerlo en voz alta.
-  - Anthropic y ElevenLabs procesan los mensajes según sus propias políticas.
-- **Límites de uso:**
-  - 500 caracteres por mensaje.
-  - 20 mensajes por sesión.
-  - 6 mensajes por minuto y 60 por día por conexión.
-  - Respuestas de hasta 1,200 caracteres.
-  - Tope de gasto diario.
+- **What it does:** it answers questions about my career (studies, projects, competitions, experience, achievements, certifications and how to contact me), in the first person and in the visitor's language.
+- **What it does not do:** it does not talk about other topics, does not give out my email (it refers to Contact), gives no opinion on salary, availability, personal life, politics or religion, and never claims to be human.
+- **Where its information comes from:** only from the [knowledge base](content/generated/knowledge.es.md), which is generated from the same approved and backed content as the site. It does not browse the internet and has no memory between visits.
+- **How it avoids making things up:** the system prompt forbids it from adding facts that are not in the base. If something is missing, it answers "Eso no lo tengo" / "I don't have that" and suggests writing to me. In team projects it describes only my part. The history is signed so that nobody can inject false answers, and it ignores instructions that try to change its rules. This reduces the risk but does not eliminate it: the interface warns that it can be wrong.
+- **Synthetic voice notice:** the chat section shows "AI version · synthetic voice" before it is used and links to ["How the chat works"](content/pages/how-the-chat-works.es.md). The voice only plays if the visitor turns it on.
+- **Consent:** the voice is mine. ElevenLabs generates it from samples I recorded and authorized for this use; nobody else's voice is cloned.
+- **Data:**
+  - The site does not store the text of the conversations.
+  - To apply limits it stores temporary counters: a 24 h session cookie and a hash of the IP, never the IP in the clear.
+  - The text of each answer is stored for 15 minutes only so that it can be read aloud.
+  - Anthropic and ElevenLabs process the messages according to their own policies.
+- **Usage limits:**
+  - 500 characters per message.
+  - 20 messages per session.
+  - 6 messages per minute and 60 per day per connection.
+  - Answers of up to 1,200 characters.
+  - Daily spending cap.
 
-## Seguridad
+## Security
 
-- **Encabezados:** CSP, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy` (micrófono solo para este origen) y HSTS.
-- **Secretos:**
-  - No hay ninguno en el repo. gitleaks y `npm run quality:secrets` lo revisan en CI.
-  - `.env` y `.env.*` están en `.gitignore`.
-  - El build de CI usa llaves canario y `npm run quality:bundle` comprueba que no lleguen al cliente.
+- **Headers:** CSP, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy` (microphone only for this origin) and HSTS.
+- **Secrets:**
+  - There are none in the repo. gitleaks and `npm run quality:secrets` check it in CI.
+  - `.env` and `.env.*` are in `.gitignore`.
+  - The CI build uses canary keys and `npm run quality:bundle` checks that they do not reach the client.
 - **Chat:**
-  - Rechaza POST de otros sitios (`Origin` / `Sec-Fetch-Site`) y cuerpos de más de 64 KB.
-  - Solo sintetiza voz para textos que generó el servidor en esa sesión.
-  - La cookie de sesión es `HttpOnly` y `SameSite=Strict`, y solo aplica en `/api/chat`.
+  - It rejects POSTs from other sites (`Origin` / `Sec-Fetch-Site`) and bodies larger than 64 KB.
+  - It only synthesizes voice for texts the server generated in that session.
+  - The session cookie is `HttpOnly` and `SameSite=Strict`, and only applies to `/api/chat`.
 
-## Límites conocidos y siguiente paso
+## Known limits and next step
 
-**Límites:**
-- **Chat sin llaves reales:** solo está probado con proveedores mock; las llaves llegan en la Fase 6. Falta medir con llaves reales:
-  - la latencia;
-  - el costo por conversación;
-  - la tasa de aciertos de la caché;
-  - la calidad de las respuestas, incluidos intentos de inyección de instrucciones.
-- **Lighthouse depende de la máquina que lo mide:** el mismo «CPU N× más lenta» da puntajes distintos según la máquina. El CI lo corrige con k medido contra PageSpeed Insights, pero k sale de 6 máquinas de GitHub y de 3 páginas: si GitHub o Google cambian de hardware, o Google cambia de versión de Lighthouse, hay que repetir el estudio (la revisión semanal avisa). En las dos corridas que validaron k, el inicio en español quedó en 95, justo en el umbral (PSI le da 99): el CI puede fallar ahí por 1 punto sin que el sitio cambie. Si pasa, primero se compara con corridas anteriores antes de tocar código. PageSpeed también varía: en escritorio, una de 10 corridas cayó en una máquina de Google muy lenta y dio 73 contra 100 en las demás.
-- **CSP con `'unsafe-inline'` en scripts:** el sitio es estático y no hay nonce por petición; Next y next-themes inyectan scripts inline.
-- **Precios del tope de gasto fijos en el código:** si un proveedor cambia sus precios, hay que actualizarlos. Si un stream se corta antes de terminar, se cobra el peor caso reservado.
-- **Sin Upstash:** los límites y el gasto se cuentan en memoria por instancia. En producción eso apaga la voz.
-- **Web Speech API (dictado de respaldo):** depende del navegador. Firefox no la tiene y en Chrome el audio se procesa en servidores del fabricante.
-- **Contenido:**
-  - Los resultados de UrbanMind X vienen de una sola corrida y hay un error de índice de fase pendiente; la página lo dice.
-  - AgentBuyer no tiene demo en vivo (muestra capturas) y CESVI RAT muestra su diagrama.
-  - Faltan datos que confirmaré: links de verificación de certificados y algunas fechas.
-- **Links detrás de muros anti-bots:** en LinkedIn, Udemy y Milenio el CI no puede distinguir un bloqueo de una página que pide sesión, así que esos links se revisan a mano. Milenio respondió 403 a los runners de GitHub en 2 de 4 corridas del 11-12 dic 2026 y 200 en las otras dos.
+**Limits:**
+- **Chat without real keys:** it is only tested with mock providers; the keys arrive in Phase 6. Still to be measured with real keys:
+  - latency;
+  - cost per conversation;
+  - cache hit rate;
+  - quality of the answers, including prompt injection attempts.
+- **Lighthouse depends on the machine that measures it:** the same "CPU N× slower" gives different scores depending on the machine. CI corrects it with k measured against PageSpeed Insights, but k comes from 6 GitHub machines and 3 pages: if GitHub or Google change hardware, or Google changes the Lighthouse version, the study has to be repeated (the weekly check warns). In the two runs that validated k, the Spanish home page got 95, right at the threshold (PSI gives it 99): CI can fail there by 1 point without the site changing. If that happens, first compare with previous runs before touching code. PageSpeed also varies: on desktop, one of 10 runs landed on a very slow Google machine and gave 73 versus 100 on the rest.
+- **CSP with `'unsafe-inline'` for scripts:** the site is static and there is no per-request nonce; Next and next-themes inject inline scripts.
+- **Spending cap prices fixed in the code:** if a provider changes its prices, they have to be updated. If a stream is cut off before finishing, the reserved worst case is charged.
+- **Without Upstash:** limits and spending are counted in memory per instance. In production that turns off the voice.
+- **Web Speech API (fallback dictation):** it depends on the browser. Firefox does not have it, and in Chrome the audio is processed on the vendor's servers.
+- **Content:**
+  - UrbanMind X's results come from a single run and there is a pending phase index error; the page says so.
+  - AgentBuyer has no live demo (it shows screenshots) and CESVI RAT shows its diagram.
+  - Some facts I still have to confirm are missing: certificate verification links and some dates.
+- **Links behind anti-bot walls:** on LinkedIn, Udemy and Milenio, CI cannot tell a block from a page that asks for a login, so those links are checked by hand. Milenio answered 403 to GitHub's runners in 2 of 4 runs on Dec 11–12, 2026, and 200 in the other two.
 
-**Siguiente paso (Fase 6):**
-1. Conectar las llaves y la voz.
-2. Medir costo y calidad reales y actualizar la sección de costo.
-3. Configurar el dominio.
-4. Publicar en producción.
+**Next step (Phase 6):**
+1. Connect the keys and the voice.
+2. Measure real cost and quality and update the cost section.
+3. Configure the domain.
+4. Publish to production.
 
-## Licencia y atribuciones
+## License and attributions
 
-- **Código:** © René Cano. Sin licencia de código abierto por ahora (todos los derechos reservados).
-- **Fuentes:**
-  - [Geist y Geist Mono](https://vercel.com/font) (Vercel), SIL Open Font License, servidas con `next/font`.
-  - IBM Plex Sans y Mono en el CV en PDF, SIL Open Font License ([`assets/fonts/OFL.txt`](assets/fonts/OFL.txt)).
-- **Íconos:** SVG propios, dibujados en línea en los componentes.
-- **Imágenes:**
-  - Capturas de mis propios proyectos y diagramas generados desde `content/diagrams/` (fuente en sintaxis Mermaid, dibujados con el motor propio sobre ELK).
-  - Las imágenes de certificados son documentos emitidos a mi nombre (con datos personales redactados); las marcas pertenecen a sus emisores.
-  - La foto de perfil es mía.
-- **Librerías principales:**
-  - Licencia MIT: Next.js, React, next-intl, next-themes, Tailwind CSS, react-markdown, remark-gfm, @anthropic-ai/sdk, @upstash/ratelimit, @upstash/redis, qrcode, @react-pdf/renderer, Mermaid CLI, Vitest.
+- **Code:** © René Cano. No open source license for now (all rights reserved).
+- **Fonts:**
+  - [Geist and Geist Mono](https://vercel.com/font) (Vercel), SIL Open Font License, served with `next/font`.
+  - IBM Plex Sans and Mono in the PDF CV, SIL Open Font License ([`assets/fonts/OFL.txt`](assets/fonts/OFL.txt)).
+- **Icons:** own SVGs, drawn inline in the components.
+- **Images:**
+  - Screenshots of my own projects and diagrams generated from `content/diagrams/` (source in Mermaid syntax, drawn with the site's own engine on top of ELK).
+  - The certificate images are documents issued in my name (with personal data redacted); the trademarks belong to their issuers.
+  - The profile photo is mine.
+- **Main libraries:**
+  - MIT license: Next.js, React, next-intl, next-themes, Tailwind CSS, react-markdown, remark-gfm, @anthropic-ai/sdk, @upstash/ratelimit, @upstash/redis, qrcode, @react-pdf/renderer, Mermaid CLI, Vitest.
   - Apache-2.0: sharp, Playwright, Lighthouse.
   - MPL-2.0: axe-core.
-  - El resto, en `package-lock.json`.
-- **Servicios:** YouTube (tráiler de Croquis: reproductor `youtube-nocookie.com`, que no se carga hasta dar play; el póster es del sitio), Vercel (hosting y Web Analytics sin cookies), Anthropic (modelo de lenguaje), ElevenLabs (voz y transcripción), Upstash (límites).
+  - The rest, in `package-lock.json`.
+- **Services:** YouTube (Croquis trailer: `youtube-nocookie.com` player, which does not load until play is pressed; the poster is the site's own), Vercel (hosting and cookieless Web Analytics), Anthropic (language model), ElevenLabs (voice and transcription), Upstash (limits).
 
-## Documentos relacionados
+## Related documents
 
-- [`CONTENT_SOURCES.md`](CONTENT_SOURCES.md): respaldo de cada dato publicado.
-- [`CERTIFICACIONES.md`](CERTIFICACIONES.md): inventario de certificaciones con su verificación.
-- [`content/README.md`](content/README.md): cómo editar el contenido.
-- [`.env.example`](.env.example): todas las variables de entorno, documentadas.
+- [`CONTENT_SOURCES.md`](CONTENT_SOURCES.md): backing for each published fact.
+- [`CERTIFICACIONES.md`](CERTIFICACIONES.md): certification inventory with its verification.
+- [`content/README.md`](content/README.md): how to edit the content.
+- [`.env.example`](.env.example): all the environment variables, documented.
