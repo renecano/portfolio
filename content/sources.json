@@ -22,7 +22,15 @@
     "pms": "https://github.com/renecano/sargazo_prototipo",
     "mixtle": "https://github.com/ecourbanac-max/mixtle-al-rescate",
     "urban-os": "https://github.com/renecano/T3repository",
-    "urban-os-orig": "repositorio privado (repositorio original hasta el 1 de diciembre de 2026)"
+    "urban-os-orig": "repositorio privado (repositorio original hasta el 1 de diciembre de 2026)",
+    "flujos-dag": "https://github.com/renecano/flujos-dag",
+    "catalogos-para-agentes": "https://github.com/renecano/catalogos-para-agentes",
+    "pueblo-de-agentes": "https://github.com/renecano/pueblo-de-agentes",
+    "grabador-de-habilidades": "https://github.com/renecano/grabador-de-habilidades",
+    "preguntale-a-tolvanera": "https://github.com/renecano/preguntale-a-tolvanera",
+    "skills-mexicanas": "https://github.com/renecano/skills-mexicanas",
+    "agente-que-te-llama": "https://github.com/renecano/agente-que-te-llama",
+    "agente-grupo-amigos": "https://github.com/renecano/agente-grupo-amigos"
   },
   "claims": {
     "profile.name": {
@@ -1274,7 +1282,10 @@
       "claim": "Tráiler de Croquis publicado por el autor en YouTube; el portafolio lo inserta en el caso y solo lo carga al dar play",
       "type": "confirmed",
       "ref": "Declarado por el autor el 2026-12-13; https://youtu.be/mUWk-sZgdjM",
-      "values": [1280, 720]
+      "values": [
+        1280,
+        720
+      ]
     },
     "cq.eval": {
       "claim": "Prueba E-R4 v4: 205 reportes de CESVI apartados antes de ajustar nada; solo se da la narración. Modalidad contra el título 91 de 156 (58.3 %) contra línea base 58 de 156 (37.2 %); zonas de contacto 222 de 312 (71.2 %); primer impacto 92 de 135 (68.1 %); secuencia completa 69 de 135 (51.1 %); 205 de 205 se reconstruyen y se ven en 3D; velocidades por deformación 0 de 5",
@@ -1725,6 +1736,270 @@
       "claim": "Límites: aplicación de consola; Es_Un_Sentido confirmado con el profesor y datum WGS84 supuesto; Voronoi con proyección equirectangular local; todo en memoria; sin tope de memoria en macOS ni con sanitizers; DSLIB no se versiona; la calificación no está en el repositorio",
       "type": "repo",
       "ref": "urban-os: README.md sección «Límites»; sección «Demo»",
+      "values": []
+    },
+    "fd.what": {
+      "claim": "Convierte un proceso en español en un DAG editable; motor con paralelismo (máximo cuatro agentes), reintentos y aprobaciones; planificador de reglas y agentes simulados en la demo",
+      "type": "repo",
+      "ref": "flujos-dag: README.md (commit 3746f53)",
+      "values": []
+    },
+    "fd.tests": {
+      "claim": "51 pruebas con npm test, todas pasan",
+      "type": "repo",
+      "ref": "flujos-dag: npm test en el commit 3746f53 (2026-12-22)",
+      "values": [
+        51
+      ]
+    },
+    "fd.limits": {
+      "claim": "Sin modelo en la demo; modo Claude probado solo con respuestas falsas; las entregas no envían nada; la ejecución vive en la pestaña",
+      "type": "repo",
+      "ref": "flujos-dag: README.md, límites y estado (commit 3746f53)",
+      "values": []
+    },
+    "fd.role": {
+      "claim": "Proyecto de René, hecho en diciembre de 2026; el código lo escribió Claude bajo su dirección",
+      "type": "git-analysis",
+      "ref": "flujos-dag: git log --format='%an %ad' (2026-12-22)",
+      "values": []
+    },
+    "fd.demo": {
+      "claim": "Demo en vivo en flujos-dag.vercel.app",
+      "type": "live",
+      "ref": "https://flujos-dag.vercel.app (HTTP 200, comprobado 2026-12-22)",
+      "values": []
+    },
+    "ca.what": {
+      "claim": "Convierte Excel, CSV, Google Sheets o catálogo de WhatsApp en un servidor MCP con seis herramientas; apartados con vencimiento; tres negocios inventados",
+      "type": "repo",
+      "ref": "catalogos-para-agentes: README.md (commit f57739e)",
+      "values": []
+    },
+    "ca.tests": {
+      "claim": "92 pruebas con npm test, todas pasan",
+      "type": "repo",
+      "ref": "catalogos-para-agentes: npm test en el commit f57739e (2026-12-22)",
+      "values": [
+        92
+      ]
+    },
+    "ca.limits": {
+      "claim": "Negocios inventados; apartados en memoria sin Redis; WhatsApp probado con respuestas simuladas; la página no usa modelo",
+      "type": "repo",
+      "ref": "catalogos-para-agentes: README.md, límites y estado (commit f57739e)",
+      "values": []
+    },
+    "ca.role": {
+      "claim": "Proyecto de René, hecho en diciembre de 2026; el código lo escribió Claude bajo su dirección",
+      "type": "git-analysis",
+      "ref": "catalogos-para-agentes: git log --format='%an %ad' (2026-12-22)",
+      "values": []
+    },
+    "ca.demo": {
+      "claim": "Demo en vivo en catalogos-para-agentes.vercel.app",
+      "type": "live",
+      "ref": "https://catalogos-para-agentes.vercel.app (HTTP 200, comprobado 2026-12-22)",
+      "values": []
+    },
+    "pa.what": {
+      "claim": "Simulación de dieciocho agentes con memoria, reflexión y plan por reglas, calculada en el navegador a partir de la temporada y la hora; inspirada en Generative Agents (Park et al.)",
+      "type": "repo",
+      "ref": "pueblo-de-agentes: README.md (commit b6230b1)",
+      "values": []
+    },
+    "pa.tests": {
+      "claim": "55 pruebas con npm test, todas pasan",
+      "type": "repo",
+      "ref": "pueblo-de-agentes: npm test en el commit b6230b1 (2026-12-22)",
+      "values": [
+        55
+      ]
+    },
+    "pa.limits": {
+      "claim": "Sin modelo de lenguaje en vivo; frases y chispas escritas a mano; el pueblo olvida al terminar la temporada; sin datos de audiencia todavía",
+      "type": "repo",
+      "ref": "pueblo-de-agentes: README.md, límites y estado (commit b6230b1)",
+      "values": []
+    },
+    "pa.role": {
+      "claim": "Proyecto de René, hecho en diciembre de 2026; el código lo escribió Claude bajo su dirección",
+      "type": "git-analysis",
+      "ref": "pueblo-de-agentes: git log --format='%an %ad' (2026-12-22)",
+      "values": []
+    },
+    "pa.demo": {
+      "claim": "Demo en vivo en pueblo-de-agentes.vercel.app",
+      "type": "live",
+      "ref": "https://pueblo-de-agentes.vercel.app (HTTP 200, comprobado 2026-12-22)",
+      "values": []
+    },
+    "gh.what": {
+      "claim": "Graba acciones y narración en el navegador y las compila por reglas en SKILL.md y pasos que repite un ejecutor de Playwright; web con portal de práctica y extensión de Chrome",
+      "type": "repo",
+      "ref": "grabador-de-habilidades: README.md (commit 9740ec8)",
+      "values": []
+    },
+    "gh.tests": {
+      "claim": "41 pruebas con npm test, todas pasan",
+      "type": "repo",
+      "ref": "grabador-de-habilidades: npm test en el commit 9740ec8 (2026-12-22)",
+      "values": [
+        41
+      ]
+    },
+    "gh.limits": {
+      "claim": "Micrófono real, permisos de Chrome y API de Anthropic sin prueba automática; sin iframes ni arrastrar y soltar; extensión fuera de Chrome Web Store",
+      "type": "repo",
+      "ref": "grabador-de-habilidades: README.md, límites y estado (commit 9740ec8)",
+      "values": []
+    },
+    "gh.role": {
+      "claim": "Proyecto de René, hecho en diciembre de 2026; el código lo escribió Claude bajo su dirección",
+      "type": "git-analysis",
+      "ref": "grabador-de-habilidades: git log --format='%an %ad' (2026-12-22)",
+      "values": []
+    },
+    "gh.demo": {
+      "claim": "Demo en vivo en grabador-de-habilidades.vercel.app",
+      "type": "live",
+      "ref": "https://grabador-de-habilidades.vercel.app (HTTP 200, comprobado 2026-12-22)",
+      "values": []
+    },
+    "tv.what": {
+      "claim": "Asistente con BM25 y un grafo de temas escrito a mano que cita artículos exactos o se abstiene; 7 documentos inventados con 106 artículos; evaluación de reserva: 21 de 25 con el artículo correcto, 20 de 25 en la primera cita, 6 de 7 abstenciones; desarrollo: 58 de 58",
+      "type": "repo",
+      "ref": "preguntale-a-tolvanera: README: «Cómo busca» y «Calidad»; npm run evaluar (repetido el 2026-12-22) (commit 655fed8)",
+      "values": [
+        7,
+        106,
+        21,
+        25,
+        20,
+        6,
+        58
+      ]
+    },
+    "tv.tests": {
+      "claim": "27 pruebas con npm test, todas pasan",
+      "type": "repo",
+      "ref": "preguntale-a-tolvanera: npm test en el commit 655fed8 (2026-12-22)",
+      "values": [
+        27
+      ]
+    },
+    "tv.limits": {
+      "claim": "Universidad inventada; un ajuste después de ver la reserva; sin modelo en la demo; Claude probado con cliente simulado",
+      "type": "repo",
+      "ref": "preguntale-a-tolvanera: README.md, límites y estado (commit 655fed8)",
+      "values": []
+    },
+    "tv.role": {
+      "claim": "Proyecto de René, hecho en diciembre de 2026; el código lo escribió Claude bajo su dirección",
+      "type": "git-analysis",
+      "ref": "preguntale-a-tolvanera: git log --format='%an %ad' (2026-12-22)",
+      "values": []
+    },
+    "tv.demo": {
+      "claim": "Demo en vivo en preguntale-a-tolvanera.vercel.app",
+      "type": "live",
+      "ref": "https://preguntale-a-tolvanera.vercel.app (HTTP 200, comprobado 2026-12-22)",
+      "values": []
+    },
+    "sm.what": {
+      "claim": "Cinco skills en formato Agent Skills, sin dependencias: CFDI, tipo de cambio de Banxico, CURP y RFC, paquetes y días inhábiles; demo web con los mismos módulos",
+      "type": "repo",
+      "ref": "skills-mexicanas: README.md (commit 1a245a6)",
+      "values": []
+    },
+    "sm.tests": {
+      "claim": "70 pruebas con npm test, todas pasan",
+      "type": "repo",
+      "ref": "skills-mexicanas: npm test en el commit 1a245a6 (2026-12-22)",
+      "values": [
+        70
+      ]
+    },
+    "sm.limits": {
+      "claim": "Validación sin consulta a RENAPO; Banxico, DHL y FedEx sin credenciales reales; no verifica sellos; calendario fiscal 2027 incompleto; consulta al SAT probada con un folio ficticio",
+      "type": "repo",
+      "ref": "skills-mexicanas: README.md, límites y estado (commit 1a245a6)",
+      "values": []
+    },
+    "sm.role": {
+      "claim": "Proyecto de René, hecho en diciembre de 2026; el código lo escribió Claude bajo su dirección",
+      "type": "git-analysis",
+      "ref": "skills-mexicanas: git log --format='%an %ad' (2026-12-22)",
+      "values": []
+    },
+    "sm.demo": {
+      "claim": "Demo en vivo en skills-mexicanas.vercel.app",
+      "type": "live",
+      "ref": "https://skills-mexicanas.vercel.app (HTTP 200, comprobado 2026-12-22)",
+      "values": []
+    },
+    "al.what": {
+      "claim": "Llamada por voz en el navegador que lee la agenda y ejecuta encargos con reglas; medición de voz contra texto; Twilio y Claude escritos y apagados",
+      "type": "repo",
+      "ref": "agente-que-te-llama: README.md (commit ac4aef0)",
+      "values": []
+    },
+    "al.tests": {
+      "claim": "60 pruebas con npm test, todas pasan",
+      "type": "repo",
+      "ref": "agente-que-te-llama: npm test en el commit ac4aef0 (2026-12-22)",
+      "values": [
+        60
+      ]
+    },
+    "al.limits": {
+      "claim": "Sin llamadas reales; la demo usa reglas; reconocimiento de voz del navegador; la comparación mide solo tiempo",
+      "type": "repo",
+      "ref": "agente-que-te-llama: README.md, límites y estado (commit ac4aef0)",
+      "values": []
+    },
+    "al.role": {
+      "claim": "Proyecto de René, hecho en diciembre de 2026; el código lo escribió Claude bajo su dirección",
+      "type": "git-analysis",
+      "ref": "agente-que-te-llama: git log --format='%an %ad' (2026-12-22)",
+      "values": []
+    },
+    "al.demo": {
+      "claim": "Demo en vivo en agente-que-te-llama.vercel.app",
+      "type": "live",
+      "ref": "https://agente-que-te-llama.vercel.app (HTTP 200, comprobado 2026-12-22)",
+      "values": []
+    },
+    "gc.what": {
+      "claim": "Agente de grupo con memoria compartida (cuentas, fechas, planes y acuerdos) y permisos revisados por el código; demo web con chat simulado e intérprete de reglas; bot de Telegram con el mismo núcleo",
+      "type": "repo",
+      "ref": "agente-grupo-amigos: README.md (commit 04ac0f8)",
+      "values": []
+    },
+    "gc.tests": {
+      "claim": "35 pruebas con npm test, todas pasan",
+      "type": "repo",
+      "ref": "agente-grupo-amigos: npm test en el commit 04ac0f8 (2026-12-22)",
+      "values": [
+        35
+      ]
+    },
+    "gc.limits": {
+      "claim": "Bot sin conectar a Telegram; demo sin modelo y con personas inventadas; solo pesos mexicanos; sacar al bot no borra la memoria",
+      "type": "repo",
+      "ref": "agente-grupo-amigos: README.md, límites y estado (commit 04ac0f8)",
+      "values": []
+    },
+    "gc.role": {
+      "claim": "Proyecto de René, hecho en diciembre de 2026; el código lo escribió Claude bajo su dirección",
+      "type": "git-analysis",
+      "ref": "agente-grupo-amigos: git log --format='%an %ad' (2026-12-22)",
+      "values": []
+    },
+    "gc.demo": {
+      "claim": "Demo en vivo en agente-grupo-amigos.vercel.app",
+      "type": "live",
+      "ref": "https://agente-grupo-amigos.vercel.app (HTTP 200, comprobado 2026-12-22)",
       "values": []
     }
   }

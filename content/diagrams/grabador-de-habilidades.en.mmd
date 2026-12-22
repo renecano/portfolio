@@ -1,0 +1,11 @@
+flowchart TB
+  A["Browser<br/>actions"] --> C["Rule-based<br/>compiler"]
+  N["Narration<br/>voice or text"] --> C
+  C --> E["Review which<br/>values change"]
+  C --> F["Review what<br/>needs permission"]
+  E --> S["Skill<br/>SKILL.md + steps"]
+  F --> S
+  S --> R["Runner<br/>Playwright"]
+  R --> P["Asks permission if<br/>the action is sensitive"]
+  R --> T(["Task repeated"])
+  P --> T

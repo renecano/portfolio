@@ -1,0 +1,57 @@
+---
+title: "Agent workflows as a DAG"
+slug: "flujos-dag"
+locale: "en"
+subtitle: "From a sentence in Spanish to a graph of steps you can edit and run"
+badge: null
+period: "Dec 2026"
+role: "Project direction · code written with Claude"
+stack: ["TypeScript", "Next.js", "React", "React Flow", "Zod", "Vitest", "Playwright", "GitHub Actions", "Vercel"]
+links:
+  demo: "https://flujos-dag.vercel.app"
+  repo: "https://github.com/renecano/flujos-dag"
+diagram:
+  src: "/diagrams/flujos-dag.en.svg"
+  source: "content/diagrams/flujos-dag.en.mmd"
+  alt: "Flujos diagram: a sentence in Spanish goes through a rule-based planner that builds the graph; a person edits it; the engine runs steps in parallel, retries failures and stops at approvals; agents are simulated in the demo and Claude is optional; the output is the result and a timeline."
+claims:
+  - fd.what
+  - fd.role
+  - fd.tests
+  - fd.limits
+  - fd.demo
+---
+
+## The problem
+
+A process like “every Monday, collect my to-dos, research each one and send me a summary” has steps that depend on each other and steps that can run at the same time. This experiment turns it into a directed acyclic graph (DAG) you can see, fix by hand and run.
+
+## What I built
+
+I set and directed this experiment; Claude wrote the code.
+
+- A planner that builds the graph from the text, including its schedule if you mention one.
+- A visual editor to add, delete, move and connect steps, which won't let you create cycles.
+- An engine that runs independent steps at the same time, with up to four agents, and retries failures with longer and longer waits. If an agent is working through a list, it repeats only the item that failed.
+- Approval nodes that stop until a person decides, and the option to resume a run without repeating finished work.
+- A terminal command that uses the same engine, to run a flow from an external scheduler.
+
+## Architecture
+
+![Architecture of Agent workflows as a DAG](/diagrams/flujos-dag.en.svg)
+
+## Results
+
+The demo covers the full cycle: build the graph, edit it, run it, approve and see every attempt on the timeline. The ordering, parallelism, retries and approvals are real; the agents' work is not. The repository has 51 tests for the engine, graph, rules and server, plus browser tests.
+
+## Known limits
+
+- There is no AI model in the demo: the graph comes from rules written for Spanish, and the agents return text labeled as simulated.
+- The Claude mode is written, but it has only been tested with fake API responses.
+- Delivery steps show the result; they don't send email or post to other services.
+- A run lives in the browser tab: close it and the run stops.
+
+## Links
+
+- [Live demo](https://flujos-dag.vercel.app)
+- [Code on GitHub](https://github.com/renecano/flujos-dag)

@@ -1,0 +1,56 @@
+---
+title: "The agent that calls you"
+slug: "agente-que-te-llama"
+locale: "en"
+subtitle: "A voice agent that tells you about your day and updates your schedule when you ask"
+badge: null
+period: "Dec 2026"
+role: "Project direction · code written with Claude"
+stack: ["TypeScript", "Next.js", "React", "Web Speech API", "Twilio", "Zod", "Vitest", "Playwright", "GitHub Actions", "Vercel"]
+links:
+  demo: "https://agente-que-te-llama.vercel.app"
+  repo: "https://github.com/renecano/agente-que-te-llama"
+diagram:
+  src: "/diagrams/agente-que-te-llama.en.svg"
+  source: "content/diagrams/agente-que-te-llama.en.mmd"
+  alt: "The agent that calls you diagram: in the demo, speech becomes text in the browser, or is typed, and a rule-based interpreter understands it; validated actions change the schedule and the reply is spoken aloud; the phone path with Twilio and Claude is written but turned off."
+claims:
+  - al.what
+  - al.role
+  - al.tests
+  - al.limits
+  - al.demo
+---
+
+## The problem
+
+For some tasks, opening an app and typing feels like too much, such as moving a lunch while you're heading out. This experiment asks whether talking is a better interface than typing for that kind of request.
+
+## What I built
+
+I set and directed this experiment; Claude wrote the code.
+
+- A simulated call in the browser that reads out your day and warns you when two appointments overlap.
+- Requests by voice or text: schedule, move and cancel appointments, add to-dos and check them off.
+- A timer that compares how long each request takes by talking and by typing.
+- The path for real calls with Twilio and conversation with Claude, with signatures, a PIN and a limit of one call a day. It's written and turned off.
+
+## Architecture
+
+![Architecture of The agent that calls you](/diagrams/agente-que-te-llama.en.svg)
+
+## Results
+
+The browser call works from start to finish with a sample schedule. There are 60 tests, plus browser tests with a simulated microphone and voice. There aren't enough measurements yet to say whether voice wins.
+
+## Known limits
+
+- It has never placed a real phone call: that would need a paid Twilio account.
+- The demo answers with rules, not a model, so it only understands requests like the ones the page suggests, in Spanish.
+- Voice depends on the browser's speech recognition; in Chrome, the audio goes through Google.
+- The comparison between voice and text only measures time.
+
+## Links
+
+- [Live demo](https://agente-que-te-llama.vercel.app)
+- [Code on GitHub](https://github.com/renecano/agente-que-te-llama)

@@ -898,6 +898,337 @@ It's a local-network prototype. There are no metrics and no log of readings in t
 
 - [Code on GitHub](https://github.com/renecano/IoT-Plant-Monitoring-System-ESP8266-MQTT-Flask-SQLite)
 
+### 18. Agent workflows as a DAG
+- Description: From a sentence in Spanish to a graph of steps you can edit and run
+- Period: Dec 2026
+- My role: Project direction · code written with Claude
+- Summary: Describe a process and it becomes a graph that runs steps in parallel, retries failures and waits for your approval. In the demo, the agents are simulated.
+- Engine: Parallelism, retries and approvals
+- Technologies: TypeScript, Next.js, React, React Flow, Zod, Vitest, Playwright, GitHub Actions, Vercel
+- Links: demo: https://flujos-dag.vercel.app · repo: https://github.com/renecano/flujos-dag
+- Case study page: /en/projects/flujos-dag
+
+#### The problem
+
+A process like “every Monday, collect my to-dos, research each one and send me a summary” has steps that depend on each other and steps that can run at the same time. This experiment turns it into a directed acyclic graph (DAG) you can see, fix by hand and run.
+
+#### What I built
+
+I set and directed this experiment; Claude wrote the code.
+
+- A planner that builds the graph from the text, including its schedule if you mention one.
+- A visual editor to add, delete, move and connect steps, which won't let you create cycles.
+- An engine that runs independent steps at the same time, with up to four agents, and retries failures with longer and longer waits. If an agent is working through a list, it repeats only the item that failed.
+- Approval nodes that stop until a person decides, and the option to resume a run without repeating finished work.
+- A terminal command that uses the same engine, to run a flow from an external scheduler.
+
+#### Architecture
+
+#### Results
+
+The demo covers the full cycle: build the graph, edit it, run it, approve and see every attempt on the timeline. The ordering, parallelism, retries and approvals are real; the agents' work is not. The repository has 51 tests for the engine, graph, rules and server, plus browser tests.
+
+#### Known limits
+
+- There is no AI model in the demo: the graph comes from rules written for Spanish, and the agents return text labeled as simulated.
+- The Claude mode is written, but it has only been tested with fake API responses.
+- Delivery steps show the result; they don't send email or post to other services.
+- A run lives in the browser tab: close it and the run stops.
+
+#### Links
+
+- [Live demo](https://flujos-dag.vercel.app)
+- [Code on GitHub](https://github.com/renecano/flujos-dag)
+
+### 19. Catalogs for agents
+- Description: A shop's price list, turned into an MCP server
+- Period: Dec 2026
+- My role: Project direction · code written with Claude
+- Summary: Turns an Excel file, a CSV or a WhatsApp catalog into a server that AI agents query to check prices and reserve products. The demo shops are made up.
+- Input: Excel, CSV, Google Sheets or WhatsApp
+- Technologies: TypeScript, Next.js, React, MCP, Zod, Upstash Redis, Vitest, GitHub Actions, Vercel
+- Links: demo: https://catalogos-para-agentes.vercel.app · repo: https://github.com/renecano/catalogos-para-agentes
+- Case study page: /en/projects/catalogos-para-agentes
+
+#### The problem
+
+Many small shops keep their prices in a spreadsheet or on WhatsApp, where an AI agent can't look them up. This experiment publishes that list over MCP, the open protocol agents use to connect to tools and data.
+
+#### What I built
+
+I set and directed this experiment; Claude wrote the code.
+
+- A reader that recognizes the sheet's columns. Anything it doesn't recognize, such as cost or supplier, is not published.
+- One MCP server per shop with six tools: info, search, details, and making, checking and canceling a reservation.
+- Reservations that expire on their own. With Redis, checking stock and reserving is a single step, so two agents can't get the same last item.
+- A page to check a sheet in the browser without uploading it, and a panel where the shop sees its reservations.
+
+#### Architecture
+
+#### Results
+
+The demo has three made-up shops, each with its own MCP address: a bakery, a hardware store and a clothing store. The repository has 92 unit tests, plus end-to-end tests with the official MCP client.
+
+#### Known limits
+
+- No real shop uses it yet; the three in the demo don't exist.
+- In the demo, reservations live in memory and can be lost. A real shop would need Redis.
+- The WhatsApp Business import has only been tested with simulated responses.
+- The demo page doesn't use a model: each question already carries the call an agent would make. The answer does come from the server.
+
+#### Links
+
+- [Live demo](https://catalogos-para-agentes.vercel.app)
+- [Code on GitHub](https://github.com/renecano/catalogos-para-agentes)
+
+### 20. A live town of agents
+- Description: San Nunca: eighteen simulated neighbors with memories, jobs and feuds
+- Period: Dec 2026
+- My role: Project direction · code written with Claude
+- Summary: Eighteen agents with memories and relationships live in a simulated Mexican town anyone can watch in real time. They decide with rules, not a language model.
+- Server: None: the town is computed from the clock
+- Technologies: TypeScript, Vite, SVG, Vitest, Playwright, GitHub Actions, Vercel
+- Links: demo: https://pueblo-de-agentes.vercel.app · repo: https://github.com/renecano/pueblo-de-agentes
+- Case study page: /en/projects/pueblo-de-agentes
+
+#### The problem
+
+Do people enjoy watching agents without controlling anything? To find out, you need a place where things happen all the time and that anyone can open.
+
+#### What I built
+
+I set and directed this experiment; Claude wrote the code.
+
+- Eighteen made-up characters, each with traits, a job, money, a schedule and relationships.
+- One memory per agent: it only knows what it saw or was told, and sometimes it was told wrong. That is where the feuds, romances and truces come from. The design borrows memory, reflection and planning from Generative Agents, with rules instead of a model.
+- A simulation that depends only on the season and the time: every browser computes it and they all reach the same story, with no server running it.
+- An SVG map, a log, a profile for each neighbor, and the option to replay a scene and share it with a link.
+
+#### Architecture
+
+#### Results
+
+The town is online. The tests simulate five full seasons and check that nobody walks through walls, talks from afar or complains about something that wasn't theirs; there are 55 in total, plus browser tests. There is no data yet on whether people stay to watch.
+
+#### Known limits
+
+- No language model speaks live: the lines come from a hand-written repertoire and repeat if you watch for hours.
+- Each morning's sparks are hand-written too; the agents decide what follows.
+- When a season ends, the town forgets and starts over.
+- Changing a rule changes the story of the season in progress.
+
+#### Links
+
+- [Live demo](https://pueblo-de-agentes.vercel.app)
+- [Code on GitHub](https://github.com/renecano/pueblo-de-agentes)
+
+### 21. Skill recorder
+- Description: Do a browser task once and get a skill an agent can repeat
+- Period: Dec 2026
+- My role: Project direction · code written with Claude
+- Summary: Records a browser task while you explain it and turns it into a skill another agent can run with different values.
+- Output: SKILL.md and a Playwright script
+- Technologies: TypeScript, React, Vite, Chrome Extension, Agent Skills, Vitest, Playwright, GitHub Actions, Vercel
+- Links: demo: https://grabador-de-habilidades.vercel.app · repo: https://github.com/renecano/grabador-de-habilidades
+- Case study page: /en/projects/grabador-de-habilidades
+
+#### The problem
+
+Teaching an agent a repetitive task usually means writing long instructions. This experiment tries another way: do it once and explain it as you go.
+
+#### What I built
+
+I set and directed this experiment; Claude wrote the code.
+
+- A website with a practice portal where you can record, edit, replay and download a skill.
+- A Chrome extension that records on other sites, because one page can't see what happens on another.
+- A compiler that matches each sentence to its step, detects which values change, and finds each element by its accessible name before its position.
+- A runner that repeats the task with other values and stops to ask permission before paying, sending, deleting, confirming or publishing.
+
+#### Architecture
+
+#### Results
+
+The end-to-end tests record a task, download the skill and run it with different values. They also check that the password doesn't appear anywhere. There are also 41 unit and component tests.
+
+#### Known limits
+
+- The real microphone and Chrome's permission prompt aren't covered by the automated tests.
+- The compiler works with rules. Polishing the text with Claude is optional, uses the visitor's own key and hasn't been tested with the real API.
+- It doesn't record inside iframes or drag and drop.
+- The extension isn't published on the Chrome Web Store.
+
+#### Links
+
+- [Live demo](https://grabador-de-habilidades.vercel.app)
+- [Code on GitHub](https://github.com/renecano/grabador-de-habilidades)
+
+### 22. Ask Tolvanera
+- Description: Student questions answered with the exact rule from a made-up university
+- Period: Dec 2026
+- My role: Project direction · code written with Claude
+- Summary: Answers student questions with the exact article from the rulebook and admits when it can't find the answer. The university and its documents are made up.
+- Held-out test: 21 of 25 with the right article
+- Technologies: TypeScript, Next.js, React, BM25, Zod, Vitest, GitHub Actions, Vercel
+- Links: demo: https://preguntale-a-tolvanera.vercel.app · repo: https://github.com/renecano/preguntale-a-tolvanera
+- Case study page: /en/projects/preguntale-a-tolvanera
+
+#### The problem
+
+Questions about scholarships, absences or graduation are usually answered in a rulebook almost nobody reads. An assistant only helps if it shows where the answer came from and doesn't make one up when it has none.
+
+#### What I built
+
+I set and directed this experiment; Claude wrote the code.
+
+- Seven made-up documents with 106 articles, so no real institution's are used.
+- A BM25 search that understands student slang in Spanish and adds the rulebook's wording.
+- A graph of topics and articles that cite each other, for questions the first search doesn't cover. It's a small version of GraphRAG, with hand-written topics and synonyms.
+- A view of how each answer was found, and an evaluation you can repeat with one command.
+
+#### Architecture
+
+#### Results
+
+On the held-out list, the right article was among the quotes for 21 of 25 questions and was the first quote for 20. Of 7 questions the documents don't answer, it declined 6. On the development list, used to tune the search, the right article appeared for 58 of 58, which is optimistic. There are also 27 automated tests.
+
+#### Known limits
+
+- Tolvanera University doesn't exist: its rules and dates don't describe any institution.
+- There was one general adjustment after first seeing the held-out list, so it isn't a fully clean test either.
+- Failures almost always come from words the graph doesn't know.
+- The demo doesn't use a language model. The Claude mode is optional and has only been tested with a simulated client.
+
+#### Links
+
+- [Live demo](https://preguntale-a-tolvanera.vercel.app)
+- [Code on GitHub](https://github.com/renecano/preguntale-a-tolvanera)
+
+### 23. Skills mexicanas
+- Description: Five open-source skills that help an agent handle Mexican paperwork and data
+- Period: Dec 2026
+- My role: Project direction · code written with Claude
+- Summary: Five skills for AI agents: read Mexican CFDI invoices, validate CURP and RFC IDs, convert to pesos, recognize tracking numbers and count business days.
+- Dependencies: None, just Node.js
+- Technologies: JavaScript, Node.js, Agent Skills, GitHub Actions, Vercel
+- Links: demo: https://skills-mexicanas.vercel.app · repo: https://github.com/renecano/skills-mexicanas
+- Case study page: /en/projects/skills-mexicanas
+
+#### The problem
+
+An AI agent can get very Mexican details wrong: a CURP check digit, the rules of an invoice, or which days don't count toward a tax deadline. This collection gives it code that works them out.
+
+#### What I built
+
+I set and directed this experiment; Claude wrote the code.
+
+- `leer-cfdi`: reads and validates invoices, and checks with the SAT whether they are still valid.
+- `validar-curp-rfc`: checks structure, date and check digit, and explains what is wrong.
+- `tipo-de-cambio-banxico`: gets the official exchange rate with a free Banxico token.
+- `rastrear-paquetes`: recognizes a tracking number's carrier and gives the official link.
+- `dias-inhabiles-mexico`: works out deadlines with the labor, banking or SAT calendar.
+- A web demo that uses the same modules as the skills.
+
+#### Architecture
+
+#### Results
+
+All five skills follow the open Agent Skills format and are installed by copying their folder. The SAT lookup was tested against the real service with a fictitious invoice ID. There are 70 tests using fictitious data.
+
+#### Known limits
+
+- A well-formed ID may not exist: CURP and RFC validation doesn't check with RENAPO or the SAT.
+- Banxico, DHL and FedEx haven't been tested with real credentials. In the demo, you type the exchange rate by hand.
+- It doesn't verify an invoice's digital seals.
+- The 2027 tax calendar is incomplete until the SAT publishes its days.
+
+#### Links
+
+- [Live demo](https://skills-mexicanas.vercel.app)
+- [Code on GitHub](https://github.com/renecano/skills-mexicanas)
+
+### 24. The agent that calls you
+- Description: A voice agent that tells you about your day and updates your schedule when you ask
+- Period: Dec 2026
+- My role: Project direction · code written with Claude
+- Summary: A call in your browser with a summary of your day, where you can move appointments and add to-dos by talking. The demo answers with rules and places no phone calls.
+- Experiment: Voice versus text, timed in seconds
+- Technologies: TypeScript, Next.js, React, Web Speech API, Twilio, Zod, Vitest, Playwright, GitHub Actions, Vercel
+- Links: demo: https://agente-que-te-llama.vercel.app · repo: https://github.com/renecano/agente-que-te-llama
+- Case study page: /en/projects/agente-que-te-llama
+
+#### The problem
+
+For some tasks, opening an app and typing feels like too much, such as moving a lunch while you're heading out. This experiment asks whether talking is a better interface than typing for that kind of request.
+
+#### What I built
+
+I set and directed this experiment; Claude wrote the code.
+
+- A simulated call in the browser that reads out your day and warns you when two appointments overlap.
+- Requests by voice or text: schedule, move and cancel appointments, add to-dos and check them off.
+- A timer that compares how long each request takes by talking and by typing.
+- The path for real calls with Twilio and conversation with Claude, with signatures, a PIN and a limit of one call a day. It's written and turned off.
+
+#### Architecture
+
+#### Results
+
+The browser call works from start to finish with a sample schedule. There are 60 tests, plus browser tests with a simulated microphone and voice. There aren't enough measurements yet to say whether voice wins.
+
+#### Known limits
+
+- It has never placed a real phone call: that would need a paid Twilio account.
+- The demo answers with rules, not a model, so it only understands requests like the ones the page suggests, in Spanish.
+- Voice depends on the browser's speech recognition; in Chrome, the audio goes through Google.
+- The comparison between voice and text only measures time.
+
+#### Links
+
+- [Live demo](https://agente-que-te-llama.vercel.app)
+- [Code on GitHub](https://github.com/renecano/agente-que-te-llama)
+
+### 25. Compa, your group's agent
+- Description: An agent with shared memory that belongs to several friends at once
+- Period: Dec 2026
+- My role: Project direction · code written with Claude
+- Summary: Tracks who owes what in a group of friends, finds a date that works for everyone and remembers agreements. The demo is a simulated chat that answers with rules.
+- Idea: One agent, several owners
+- Technologies: TypeScript, Next.js, React, Telegram Bot API, Upstash Redis, Zod, Vitest, GitHub Actions, Vercel
+- Links: demo: https://agente-grupo-amigos.vercel.app · repo: https://github.com/renecano/agente-grupo-amigos
+- Case study page: /en/projects/agente-grupo-amigos
+
+#### The problem
+
+Almost every agent works for a single person. A group of friends adds a difficulty: the agent belongs to everyone, and nobody should be able to speak for someone else.
+
+#### What I built
+
+I set and directed this experiment; Claude wrote the code.
+
+- A shared memory with balances, dates, plans and agreements that anyone in the group can see.
+- Permission rules in the code, not in the model: only you can say which days work for you or accept an agreement, and a payment lowers the debt once the person receiving it confirms.
+- Expense splitting in cents that never loses money when dividing.
+- A web demo with a simulated chat and a Telegram bot that shares the same code for balances and permissions.
+
+#### Architecture
+
+#### Results
+
+The demo tells a full story: expenses, a vote on the date, a plan and an agreement. There are 35 tests for balances, dates and permissions, and for the bot with simulated Telegram and Claude.
+
+#### Known limits
+
+- The Telegram bot is written but not connected: it has never been used in a real group.
+- The demo answers with a rule-based interpreter, with no AI model, and the people in the chat are made up.
+- It only handles Mexican pesos.
+- Removing the bot from a group doesn't erase its memory; there is a command for that.
+
+#### Links
+
+- [Live demo](https://agente-grupo-amigos.vercel.app)
+- [Code on GitHub](https://github.com/renecano/agente-grupo-amigos)
+
 ## Certifications and courses
 - Recognition: 1er lugar, Prototipo digital, proyecto PD08 Croquis, Expo Ingenierías agosto-diciembre 2026
   - Issuer: Escuela de Ingeniería y Ciencias, Tecnológico de Monterrey, Campus Toluca. Issued: 2026-12-10.

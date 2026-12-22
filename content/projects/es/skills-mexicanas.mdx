@@ -1,0 +1,58 @@
+---
+title: "Skills mexicanas"
+slug: "skills-mexicanas"
+locale: "es"
+subtitle: "Cinco habilidades de código abierto para que un agente entienda trámites y datos de México"
+badge: null
+period: "Dic 2026"
+role: "Dirección del proyecto · código escrito con Claude"
+stack: ["JavaScript", "Node.js", "Agent Skills", "GitHub Actions", "Vercel"]
+links:
+  demo: "https://skills-mexicanas.vercel.app"
+  repo: "https://github.com/renecano/skills-mexicanas"
+diagram:
+  src: "/diagrams/skills-mexicanas.es.svg"
+  source: "content/diagrams/skills-mexicanas.es.mmd"
+  alt: "Diagrama de Skills mexicanas: una pregunta a un agente activa una de cinco habilidades independientes: factura CFDI, CURP y RFC, tipo de cambio, paquetes y días inhábiles; las dos de validación y calendario se calculan sin red; la vigencia de una factura consulta al SAT y el tipo de cambio a Banxico con el token de quien la usa."
+claims:
+  - sm.what
+  - sm.role
+  - sm.tests
+  - sm.limits
+  - sm.demo
+---
+
+## El problema
+
+Un agente de IA puede equivocarse con detalles muy mexicanos: el dígito verificador de una CURP, las reglas de una factura o qué días no cuentan para un plazo del SAT. Esta colección le da código que lo calcula.
+
+## Qué construí
+
+Definí y dirigí este experimento; el código lo escribió Claude.
+
+- `leer-cfdi`: lee y valida facturas, y consulta en el SAT si siguen vigentes.
+- `validar-curp-rfc`: revisa estructura, fecha y dígito verificador, y explica qué está mal.
+- `tipo-de-cambio-banxico`: consulta el tipo de cambio oficial con un token gratuito de Banxico.
+- `rastrear-paquetes`: reconoce la paquetería de una guía y da el enlace oficial.
+- `dias-inhabiles-mexico`: calcula plazos con el calendario laboral, el bancario o el del SAT.
+- Una demo web que usa los mismos módulos que las habilidades.
+
+## Arquitectura
+
+![Arquitectura de Skills mexicanas](/diagrams/skills-mexicanas.es.svg)
+
+## Resultados
+
+Las cinco habilidades siguen el formato abierto Agent Skills y se instalan copiando su carpeta. La consulta al SAT se probó con el servicio real y un folio ficticio. Hay 70 pruebas con datos ficticios.
+
+## Límites conocidos
+
+- Un dato bien formado puede no existir: la validación de CURP y RFC no consulta a RENAPO ni al SAT.
+- Banxico, DHL y FedEx no se han probado con credenciales reales. En la demo, el tipo de cambio se escribe a mano.
+- No verifica los sellos digitales de una factura.
+- El calendario fiscal de 2027 está incompleto hasta que el SAT publique sus días.
+
+## Links
+
+- [Demo en vivo](https://skills-mexicanas.vercel.app)
+- [Código en GitHub](https://github.com/renecano/skills-mexicanas)

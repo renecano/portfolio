@@ -1,0 +1,56 @@
+---
+title: "Catalogs for agents"
+slug: "catalogos-para-agentes"
+locale: "en"
+subtitle: "A shop's price list, turned into an MCP server"
+badge: null
+period: "Dec 2026"
+role: "Project direction · code written with Claude"
+stack: ["TypeScript", "Next.js", "React", "MCP", "Zod", "Upstash Redis", "Vitest", "GitHub Actions", "Vercel"]
+links:
+  demo: "https://catalogos-para-agentes.vercel.app"
+  repo: "https://github.com/renecano/catalogos-para-agentes"
+diagram:
+  src: "/diagrams/catalogos-para-agentes.en.svg"
+  source: "content/diagrams/catalogos-para-agentes.en.mmd"
+  alt: "Catalogs for agents diagram: an Excel, CSV or Google Sheets file or a WhatsApp catalog goes through a reader that recognizes columns and leaves out unknown ones; the catalog is served by an MCP server with six tools; an agent searches, checks and reserves; reservations live in memory in the demo or in Redis."
+claims:
+  - ca.what
+  - ca.role
+  - ca.tests
+  - ca.limits
+  - ca.demo
+---
+
+## The problem
+
+Many small shops keep their prices in a spreadsheet or on WhatsApp, where an AI agent can't look them up. This experiment publishes that list over MCP, the open protocol agents use to connect to tools and data.
+
+## What I built
+
+I set and directed this experiment; Claude wrote the code.
+
+- A reader that recognizes the sheet's columns. Anything it doesn't recognize, such as cost or supplier, is not published.
+- One MCP server per shop with six tools: info, search, details, and making, checking and canceling a reservation.
+- Reservations that expire on their own. With Redis, checking stock and reserving is a single step, so two agents can't get the same last item.
+- A page to check a sheet in the browser without uploading it, and a panel where the shop sees its reservations.
+
+## Architecture
+
+![Architecture of Catalogs for agents](/diagrams/catalogos-para-agentes.en.svg)
+
+## Results
+
+The demo has three made-up shops, each with its own MCP address: a bakery, a hardware store and a clothing store. The repository has 92 unit tests, plus end-to-end tests with the official MCP client.
+
+## Known limits
+
+- No real shop uses it yet; the three in the demo don't exist.
+- In the demo, reservations live in memory and can be lost. A real shop would need Redis.
+- The WhatsApp Business import has only been tested with simulated responses.
+- The demo page doesn't use a model: each question already carries the call an agent would make. The answer does come from the server.
+
+## Links
+
+- [Live demo](https://catalogos-para-agentes.vercel.app)
+- [Code on GitHub](https://github.com/renecano/catalogos-para-agentes)

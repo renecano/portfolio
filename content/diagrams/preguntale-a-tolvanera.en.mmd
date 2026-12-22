@@ -1,0 +1,9 @@
+flowchart LR
+  Q(["Question"]) --> P["Split questions"]
+  P --> B["Search with BM25<br/>106 articles · 7 documents"]
+  B --> C{"Does an article<br/>cover it?"}
+  C -- "no" --> G["Follow the graph<br/>topics and cited articles"]
+  G --> D["Decide"]
+  C -- "yes" --> D
+  D --> R(["Exact quote"])
+  D --> N(["“I couldn't find it”"])

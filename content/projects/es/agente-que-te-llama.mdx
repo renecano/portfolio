@@ -1,0 +1,56 @@
+---
+title: "El agente que te llama"
+slug: "agente-que-te-llama"
+locale: "es"
+subtitle: "Un agente de voz que te cuenta tu día y mueve la agenda cuando se lo pides"
+badge: null
+period: "Dic 2026"
+role: "Dirección del proyecto · código escrito con Claude"
+stack: ["TypeScript", "Next.js", "React", "Web Speech API", "Twilio", "Zod", "Vitest", "Playwright", "GitHub Actions", "Vercel"]
+links:
+  demo: "https://agente-que-te-llama.vercel.app"
+  repo: "https://github.com/renecano/agente-que-te-llama"
+diagram:
+  src: "/diagrams/agente-que-te-llama.es.svg"
+  source: "content/diagrams/agente-que-te-llama.es.mmd"
+  alt: "Diagrama de El agente que te llama: en la demo, la voz se convierte en texto en el navegador, o se escribe, y un intérprete de reglas la entiende; las acciones validadas cambian la agenda y la respuesta se dice en voz alta; el camino por teléfono con Twilio y Claude está escrito, pero apagado."
+claims:
+  - al.what
+  - al.role
+  - al.tests
+  - al.limits
+  - al.demo
+---
+
+## El problema
+
+Hay tareas para las que abrir una app y escribir parece demasiado, como mover una comida mientras vas de salida. Este experimento pregunta si hablar es mejor interfaz que escribir para ese tipo de encargos.
+
+## Qué construí
+
+Definí y dirigí este experimento; el código lo escribió Claude.
+
+- Una llamada simulada en el navegador, que lee el día y avisa si dos compromisos se enciman.
+- Encargos por voz o por escrito: agendar, mover y cancelar compromisos, anotar pendientes y tacharlos.
+- Un cronómetro que compara cuánto tarda cada encargo hablando y escribiendo.
+- El camino para llamadas reales con Twilio y conversación con Claude, con firma, PIN y límite de una llamada al día. Está escrito y apagado.
+
+## Arquitectura
+
+![Arquitectura de El agente que te llama](/diagrams/agente-que-te-llama.es.svg)
+
+## Resultados
+
+La llamada en el navegador funciona de principio a fin con una agenda de ejemplo. Hay 60 pruebas, además de las de navegador con micrófono y voz simulados. Todavía no hay mediciones suficientes para decir si la voz gana.
+
+## Límites conocidos
+
+- Nunca ha hecho una llamada telefónica real: haría falta una cuenta de Twilio, que es de pago.
+- La demo contesta con reglas, no con un modelo, así que solo entiende encargos como los que sugiere la página.
+- La voz depende del reconocimiento del navegador; en Chrome, el audio pasa por Google.
+- La comparación entre voz y texto mide solo el tiempo.
+
+## Links
+
+- [Demo en vivo](https://agente-que-te-llama.vercel.app)
+- [Código en GitHub](https://github.com/renecano/agente-que-te-llama)

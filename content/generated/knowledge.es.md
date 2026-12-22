@@ -898,6 +898,337 @@ Es un prototipo para red local. No hay métricas ni un registro de lecturas en e
 
 - [Código en GitHub](https://github.com/renecano/IoT-Plant-Monitoring-System-ESP8266-MQTT-Flask-SQLite)
 
+### 18. Flujos de agentes como DAG
+- Descripción: De una frase en español a un grafo de pasos que se edita y se ejecuta
+- Periodo: Dic 2026
+- Mi rol: Dirección del proyecto · código escrito con Claude
+- Resumen: Describes un proceso y se convierte en un grafo que corre en paralelo, reintenta lo que falla y espera tu aprobación. En la demo los agentes son simulados.
+- Motor: Paralelismo, reintentos y aprobaciones
+- Tecnologías: TypeScript, Next.js, React, React Flow, Zod, Vitest, Playwright, GitHub Actions, Vercel
+- Links: demo: https://flujos-dag.vercel.app · repo: https://github.com/renecano/flujos-dag
+- Página del caso: /es/proyectos/flujos-dag
+
+#### El problema
+
+Un proceso como «cada lunes junta mis pendientes, investiga cada uno y mándame un resumen» tiene pasos que dependen unos de otros y otros que pueden ir a la vez. Este experimento lo convierte en un grafo dirigido sin ciclos (DAG) que se ve, se corrige a mano y se ejecuta.
+
+#### Qué construí
+
+Definí y dirigí este experimento; el código lo escribió Claude.
+
+- Un planificador que arma el grafo a partir del texto, con su horario si se menciona.
+- Un editor visual para añadir, borrar, mover y conectar pasos, que no deja formar ciclos.
+- Un motor que corre a la vez los pasos independientes, con un máximo de cuatro agentes, y reintenta los que fallan con esperas cada vez más largas. Si un agente trabaja sobre una lista, repite solo el elemento que falló.
+- Nodos de aprobación que se detienen hasta que una persona decide, y la opción de retomar una ejecución sin repetir lo terminado.
+- Un comando de terminal que usa el mismo motor, para correr un flujo con un programador externo.
+
+#### Arquitectura
+
+#### Resultados
+
+La demo recorre el ciclo completo: crear el grafo, editarlo, ejecutarlo, aprobar y ver cada intento en la línea de tiempo. El orden, el paralelismo, los reintentos y las aprobaciones son reales; el trabajo de los agentes, no. El repositorio tiene 51 pruebas del motor, el grafo, las reglas y el servidor, además de pruebas en navegador.
+
+#### Límites conocidos
+
+- En la demo no hay un modelo de IA: el grafo sale de reglas escritas para español y los agentes devuelven textos marcados como simulados.
+- El modo con Claude está programado, pero solo se ha probado con respuestas falsas de la API.
+- Los pasos de entrega muestran el resultado; no envían correos ni publican en otros servicios.
+- La ejecución vive en la pestaña del navegador: si se cierra, se detiene.
+
+#### Links
+
+- [Demo en vivo](https://flujos-dag.vercel.app)
+- [Código en GitHub](https://github.com/renecano/flujos-dag)
+
+### 19. Catálogos para agentes
+- Descripción: La lista de precios de un negocio, convertida en un servidor MCP
+- Periodo: Dic 2026
+- Mi rol: Dirección del proyecto · código escrito con Claude
+- Resumen: Convierte un Excel, un CSV o un catálogo de WhatsApp en un servidor que los agentes de IA consultan para ver precios y apartar productos. Los negocios de la demo son inventados.
+- Entrada: Excel, CSV, Google Sheets o WhatsApp
+- Tecnologías: TypeScript, Next.js, React, MCP, Zod, Upstash Redis, Vitest, GitHub Actions, Vercel
+- Links: demo: https://catalogos-para-agentes.vercel.app · repo: https://github.com/renecano/catalogos-para-agentes
+- Página del caso: /es/proyectos/catalogos-para-agentes
+
+#### El problema
+
+Muchos negocios pequeños llevan sus precios en una hoja de cálculo o en WhatsApp, y un agente de IA no puede consultarlos ahí. Este experimento publica esa lista con MCP, el protocolo abierto con el que los agentes se conectan a herramientas y datos.
+
+#### Qué construí
+
+Definí y dirigí este experimento; el código lo escribió Claude.
+
+- Un lector que reconoce las columnas de la hoja. Lo que no reconoce, como el costo o el proveedor, no se publica.
+- Un servidor MCP por negocio con seis herramientas: información, búsqueda, detalle, apartar, consultar y cancelar un apartado.
+- Apartados que se vencen solos. Con Redis, revisar existencias y apartar es un solo paso, así que dos agentes no se quedan con la misma última pieza.
+- Una página para revisar una hoja en el navegador, sin subirla, y un panel para que el negocio vea sus apartados.
+
+#### Arquitectura
+
+#### Resultados
+
+La demo tiene tres negocios inventados, cada uno con su propia dirección MCP: una panadería, una ferretería y una tienda de ropa. El repositorio tiene 92 pruebas unitarias y otras de punta a punta con el cliente oficial de MCP.
+
+#### Límites conocidos
+
+- Ningún negocio real lo usa todavía; los tres de la demo no existen.
+- En la demo los apartados viven en memoria y pueden perderse. Para un negocio hace falta conectar Redis.
+- La importación desde WhatsApp Business solo se ha probado con respuestas simuladas.
+- La página de la demo no usa un modelo: cada pregunta ya trae la llamada que haría un agente. La respuesta sí viene del servidor.
+
+#### Links
+
+- [Demo en vivo](https://catalogos-para-agentes.vercel.app)
+- [Código en GitHub](https://github.com/renecano/catalogos-para-agentes)
+
+### 20. Un pueblo de agentes en vivo
+- Descripción: San Nunca: dieciocho vecinos simulados con memoria, oficio y pleitos
+- Periodo: Dic 2026
+- Mi rol: Dirección del proyecto · código escrito con Claude
+- Resumen: Dieciocho agentes con memoria y relaciones viven en un pueblo mexicano simulado que cualquiera puede mirar en tiempo real. Deciden con reglas, sin modelo de lenguaje.
+- Servidor: Ninguno: el pueblo se calcula con la hora
+- Tecnologías: TypeScript, Vite, SVG, Vitest, Playwright, GitHub Actions, Vercel
+- Links: demo: https://pueblo-de-agentes.vercel.app · repo: https://github.com/renecano/pueblo-de-agentes
+- Página del caso: /es/proyectos/pueblo-de-agentes
+
+#### El problema
+
+¿A la gente le engancha observar agentes, sin controlar nada? Para averiguarlo hace falta un lugar donde pasen cosas todo el tiempo y que cualquiera pueda abrir.
+
+#### Qué construí
+
+Definí y dirigí este experimento; el código lo escribió Claude.
+
+- Dieciocho personajes inventados, cada uno con rasgos, oficio, dinero, agenda y relaciones.
+- Una memoria por agente: solo sabe lo que vio o lo que le contaron, y a veces se lo contaron mal. De ahí salen los pleitos, los noviazgos y las paces. El diseño toma la idea de memoria, reflexión y plan de Generative Agents, con reglas en lugar de un modelo.
+- Una simulación que depende solo de la temporada y la hora: cada navegador la calcula y todos llegan a la misma historia, sin un servidor que la corra.
+- Un mapa en SVG, una bitácora, la ficha de cada vecino y la opción de repetir una escena y compartirla con un enlace.
+
+#### Arquitectura
+
+#### Resultados
+
+El pueblo está en línea. Las pruebas simulan cinco temporadas completas y revisan que nadie atraviese paredes, hable a distancia ni reclame algo que no le tocaba; son 55 en total, más las de navegador. Todavía no hay datos para responder si la gente se queda a mirar.
+
+#### Límites conocidos
+
+- Ningún modelo de lenguaje habla en vivo: las frases salen de un repertorio escrito a mano y se repiten si se mira durante horas.
+- Las chispas de cada mañana también están escritas a mano; lo que sigue lo deciden los agentes.
+- Al terminar la temporada, el pueblo olvida y vuelve a empezar.
+- Cambiar una regla cambia la historia de la temporada en curso.
+
+#### Links
+
+- [Demo en vivo](https://pueblo-de-agentes.vercel.app)
+- [Código en GitHub](https://github.com/renecano/pueblo-de-agentes)
+
+### 21. Grabador de habilidades
+- Descripción: Haces una tarea en el navegador una vez y queda lista para que la repita un agente
+- Periodo: Dic 2026
+- Mi rol: Dirección del proyecto · código escrito con Claude
+- Resumen: Graba una tarea en el navegador mientras la explicas y la convierte en una habilidad que otro agente puede ejecutar con otros valores.
+- Salida: SKILL.md y un script de Playwright
+- Tecnologías: TypeScript, React, Vite, Chrome Extension, Agent Skills, Vitest, Playwright, GitHub Actions, Vercel
+- Links: demo: https://grabador-de-habilidades.vercel.app · repo: https://github.com/renecano/grabador-de-habilidades
+- Página del caso: /es/proyectos/grabador-de-habilidades
+
+#### El problema
+
+Enseñarle una tarea repetitiva a un agente suele pedir escribir instrucciones largas. Este experimento prueba otra vía: hacerla una vez y explicarla mientras se hace.
+
+#### Qué construí
+
+Definí y dirigí este experimento; el código lo escribió Claude.
+
+- Una web con un portal de práctica, donde se puede grabar, editar, repetir y descargar una habilidad.
+- Una extensión de Chrome que graba en otros sitios, porque una página no puede ver lo que pasa en otra.
+- Un compilador que une cada frase con su paso, detecta qué valores cambian y busca cada elemento por su nombre accesible antes que por su posición.
+- Un ejecutor que repite la tarea con otros valores y se detiene a pedir permiso antes de pagar, enviar, borrar, confirmar o publicar.
+
+#### Arquitectura
+
+#### Resultados
+
+Las pruebas de punta a punta graban una tarea, descargan la habilidad y la ejecutan con otros valores. También comprueban que la contraseña no aparezca en ningún lado. Además hay 41 pruebas unitarias y de componentes.
+
+#### Límites conocidos
+
+- El micrófono real y el aviso de permisos de Chrome no están cubiertos por las pruebas automáticas.
+- El compilador funciona con reglas. Pulir el texto con Claude es opcional, usa la clave de quien visita la página y no se ha probado con la API real.
+- No graba dentro de iframes ni la acción de arrastrar y soltar.
+- La extensión no está publicada en Chrome Web Store.
+
+#### Links
+
+- [Demo en vivo](https://grabador-de-habilidades.vercel.app)
+- [Código en GitHub](https://github.com/renecano/grabador-de-habilidades)
+
+### 22. Pregúntale a Tolvanera
+- Descripción: Dudas de estudiantes con la cita exacta del reglamento de una universidad inventada
+- Periodo: Dic 2026
+- Mi rol: Dirección del proyecto · código escrito con Claude
+- Resumen: Responde dudas de estudiantes con el artículo exacto del reglamento y admite cuando no encuentra la respuesta. La universidad y sus documentos son inventados.
+- Prueba de reserva: 21 de 25 con el artículo correcto
+- Tecnologías: TypeScript, Next.js, React, BM25, Zod, Vitest, GitHub Actions, Vercel
+- Links: demo: https://preguntale-a-tolvanera.vercel.app · repo: https://github.com/renecano/preguntale-a-tolvanera
+- Página del caso: /es/proyectos/preguntale-a-tolvanera
+
+#### El problema
+
+Las dudas sobre becas, faltas o titulación suelen estar resueltas en un reglamento que casi nadie lee. Un asistente ayuda solo si muestra de dónde sacó la respuesta y no inventa cuando no la tiene.
+
+#### Qué construí
+
+Definí y dirigí este experimento; el código lo escribió Claude.
+
+- Siete documentos inventados, con 106 artículos, para no usar los de ninguna institución real.
+- Un buscador BM25 que reconoce el lenguaje de estudiante («troné», «me corren») y añade las palabras del reglamento.
+- Un grafo de temas y artículos que se citan entre sí, para las preguntas que la primera búsqueda no cubre. Es una versión pequeña de GraphRAG, con temas y sinónimos escritos a mano.
+- Una vista de cómo se buscó cada respuesta y una evaluación que se repite con un comando.
+
+#### Arquitectura
+
+#### Resultados
+
+En la lista de reserva, el artículo correcto apareció entre las citas en 21 de 25 preguntas y fue la primera cita en 20. De 7 preguntas sin respuesta en los documentos, se abstuvo en 6. En la lista de desarrollo, con la que se ajustó el buscador, el artículo correcto apareció en 58 de 58, un resultado optimista. Hay además 27 pruebas automáticas.
+
+#### Límites conocidos
+
+- La Universidad Tolvanera no existe: sus reglas y fechas no describen a ninguna institución.
+- Hubo un ajuste general después de ver la lista de reserva por primera vez, así que tampoco es una prueba completamente limpia.
+- Los fallos vienen casi siempre de palabras que el grafo no conoce.
+- La demo no usa un modelo de lenguaje. El modo con Claude es opcional y solo se ha probado con un cliente simulado.
+
+#### Links
+
+- [Demo en vivo](https://preguntale-a-tolvanera.vercel.app)
+- [Código en GitHub](https://github.com/renecano/preguntale-a-tolvanera)
+
+### 23. Skills mexicanas
+- Descripción: Cinco habilidades de código abierto para que un agente entienda trámites y datos de México
+- Periodo: Dic 2026
+- Mi rol: Dirección del proyecto · código escrito con Claude
+- Resumen: Cinco habilidades para agentes de IA: leer facturas CFDI, validar CURP y RFC, convertir a pesos, reconocer guías de paquetería y calcular días hábiles.
+- Dependencias: Ninguna, solo Node.js
+- Tecnologías: JavaScript, Node.js, Agent Skills, GitHub Actions, Vercel
+- Links: demo: https://skills-mexicanas.vercel.app · repo: https://github.com/renecano/skills-mexicanas
+- Página del caso: /es/proyectos/skills-mexicanas
+
+#### El problema
+
+Un agente de IA puede equivocarse con detalles muy mexicanos: el dígito verificador de una CURP, las reglas de una factura o qué días no cuentan para un plazo del SAT. Esta colección le da código que lo calcula.
+
+#### Qué construí
+
+Definí y dirigí este experimento; el código lo escribió Claude.
+
+- `leer-cfdi`: lee y valida facturas, y consulta en el SAT si siguen vigentes.
+- `validar-curp-rfc`: revisa estructura, fecha y dígito verificador, y explica qué está mal.
+- `tipo-de-cambio-banxico`: consulta el tipo de cambio oficial con un token gratuito de Banxico.
+- `rastrear-paquetes`: reconoce la paquetería de una guía y da el enlace oficial.
+- `dias-inhabiles-mexico`: calcula plazos con el calendario laboral, el bancario o el del SAT.
+- Una demo web que usa los mismos módulos que las habilidades.
+
+#### Arquitectura
+
+#### Resultados
+
+Las cinco habilidades siguen el formato abierto Agent Skills y se instalan copiando su carpeta. La consulta al SAT se probó con el servicio real y un folio ficticio. Hay 70 pruebas con datos ficticios.
+
+#### Límites conocidos
+
+- Un dato bien formado puede no existir: la validación de CURP y RFC no consulta a RENAPO ni al SAT.
+- Banxico, DHL y FedEx no se han probado con credenciales reales. En la demo, el tipo de cambio se escribe a mano.
+- No verifica los sellos digitales de una factura.
+- El calendario fiscal de 2027 está incompleto hasta que el SAT publique sus días.
+
+#### Links
+
+- [Demo en vivo](https://skills-mexicanas.vercel.app)
+- [Código en GitHub](https://github.com/renecano/skills-mexicanas)
+
+### 24. El agente que te llama
+- Descripción: Un agente de voz que te cuenta tu día y mueve la agenda cuando se lo pides
+- Periodo: Dic 2026
+- Mi rol: Dirección del proyecto · código escrito con Claude
+- Resumen: Una llamada en el navegador con el resumen de tu día, en la que puedes mover citas y anotar pendientes hablando. La demo contesta con reglas y no hace llamadas telefónicas.
+- Experimento: Voz contra texto, medido en segundos
+- Tecnologías: TypeScript, Next.js, React, Web Speech API, Twilio, Zod, Vitest, Playwright, GitHub Actions, Vercel
+- Links: demo: https://agente-que-te-llama.vercel.app · repo: https://github.com/renecano/agente-que-te-llama
+- Página del caso: /es/proyectos/agente-que-te-llama
+
+#### El problema
+
+Hay tareas para las que abrir una app y escribir parece demasiado, como mover una comida mientras vas de salida. Este experimento pregunta si hablar es mejor interfaz que escribir para ese tipo de encargos.
+
+#### Qué construí
+
+Definí y dirigí este experimento; el código lo escribió Claude.
+
+- Una llamada simulada en el navegador, que lee el día y avisa si dos compromisos se enciman.
+- Encargos por voz o por escrito: agendar, mover y cancelar compromisos, anotar pendientes y tacharlos.
+- Un cronómetro que compara cuánto tarda cada encargo hablando y escribiendo.
+- El camino para llamadas reales con Twilio y conversación con Claude, con firma, PIN y límite de una llamada al día. Está escrito y apagado.
+
+#### Arquitectura
+
+#### Resultados
+
+La llamada en el navegador funciona de principio a fin con una agenda de ejemplo. Hay 60 pruebas, además de las de navegador con micrófono y voz simulados. Todavía no hay mediciones suficientes para decir si la voz gana.
+
+#### Límites conocidos
+
+- Nunca ha hecho una llamada telefónica real: haría falta una cuenta de Twilio, que es de pago.
+- La demo contesta con reglas, no con un modelo, así que solo entiende encargos como los que sugiere la página.
+- La voz depende del reconocimiento del navegador; en Chrome, el audio pasa por Google.
+- La comparación entre voz y texto mide solo el tiempo.
+
+#### Links
+
+- [Demo en vivo](https://agente-que-te-llama.vercel.app)
+- [Código en GitHub](https://github.com/renecano/agente-que-te-llama)
+
+### 25. Compa, el agente de tu grupo
+- Descripción: Un agente con memoria compartida que pertenece a varios amigos a la vez
+- Periodo: Dic 2026
+- Mi rol: Dirección del proyecto · código escrito con Claude
+- Resumen: Lleva las cuentas de un grupo de amigos, encuentra la fecha en que todos pueden y recuerda los acuerdos. La demo es un chat simulado que contesta con reglas.
+- Idea: Un agente con varios dueños
+- Tecnologías: TypeScript, Next.js, React, Telegram Bot API, Upstash Redis, Zod, Vitest, GitHub Actions, Vercel
+- Links: demo: https://agente-grupo-amigos.vercel.app · repo: https://github.com/renecano/agente-grupo-amigos
+- Página del caso: /es/proyectos/agente-grupo-amigos
+
+#### El problema
+
+Casi todos los agentes trabajan para una sola persona. En un grupo de amigos hay otra dificultad: el agente es de todos, y nadie debería poder hablar por otro.
+
+#### Qué construí
+
+Definí y dirigí este experimento; el código lo escribió Claude.
+
+- Una memoria compartida con cuentas, fechas, planes y acuerdos, que cualquiera del grupo puede ver.
+- Reglas de permiso en el código, no en el modelo: solo tú dices qué días puedes o aceptas un acuerdo, y un pago baja la deuda cuando lo confirma quien lo recibe.
+- Un reparto de gastos en centavos que no pierde dinero al dividir.
+- Una demo web con un chat simulado y un bot de Telegram que usa el mismo código para las cuentas y los permisos.
+
+#### Arquitectura
+
+#### Resultados
+
+La demo cuenta una historia completa: gastos, votación de fecha, plan y acuerdo. Hay 35 pruebas de cuentas, fechas, permisos y del bot con Telegram y Claude simulados.
+
+#### Límites conocidos
+
+- El bot de Telegram está programado, pero no conectado: nunca se ha usado en un grupo real.
+- La demo contesta con un intérprete de reglas, sin modelo de IA, y las personas del chat son inventadas.
+- Solo maneja pesos mexicanos.
+- Sacar al bot de un grupo no borra su memoria; hay un comando para eso.
+
+#### Links
+
+- [Demo en vivo](https://agente-grupo-amigos.vercel.app)
+- [Código en GitHub](https://github.com/renecano/agente-grupo-amigos)
+
 ## Certificaciones y cursos
 - Reconocimiento: 1er lugar, Prototipo digital, proyecto PD08 Croquis, Expo Ingenierías agosto-diciembre 2026
   - Emisor: Escuela de Ingeniería y Ciencias, Tecnológico de Monterrey, Campus Toluca. Emitida: 2026-12-10.

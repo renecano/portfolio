@@ -1,0 +1,7 @@
+flowchart LR
+  H["Shop's sheet<br/>Excel · CSV · Google Sheets"] --> L["Reader<br/>recognizes columns"]
+  W["WhatsApp Business<br/>catalog"] --> L
+  L --> C["Catalog<br/>no cost or supplier"]
+  C --> S["MCP server<br/>search · view · reserve"]
+  A(["AI agent"]) --> S
+  S --> R[("Reservations<br/>memory or Redis")]

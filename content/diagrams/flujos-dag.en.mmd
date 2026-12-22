@@ -1,0 +1,10 @@
+flowchart LR
+  F(["Sentence in Spanish"]) --> P["Planner<br/>rules in the demo"]
+  P --> G["Editable graph<br/>no cycles"]
+  G --> M["Engine<br/>parallel · retries"]
+  M --> A["Agents<br/>simulated in the demo"]
+  A --> M
+  M --> H{"Needs<br/>approval?"}
+  H -- "yes" --> U["A person decides"]
+  U --> R
+  H -- "no" --> R(["Result and<br/>timeline"])

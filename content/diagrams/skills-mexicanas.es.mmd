@@ -1,0 +1,8 @@
+flowchart LR
+  Q(["Pregunta al agente"]) --> F["Leer CFDI"]
+  Q --> I["Validar CURP y RFC<br/>sin red"]
+  Q --> T["Tipo de cambio"]
+  Q --> P["Reconocer guía<br/>de paquetería"]
+  Q --> D["Días inhábiles<br/>sin red"]
+  F --> S["SAT<br/>vigencia"]
+  T --> B["Banxico<br/>token propio"]

@@ -1,0 +1,9 @@
+flowchart LR
+  Q(["Pregunta"]) --> P["Separar dudas"]
+  P --> B["Buscar con BM25<br/>106 artículos · 7 documentos"]
+  B --> C{"¿Algún artículo<br/>la cubre?"}
+  C -- "no" --> G["Seguir el grafo<br/>temas y artículos citados"]
+  G --> D["Decidir"]
+  C -- "sí" --> D
+  D --> R(["Cita exacta"])
+  D --> N(["«No lo encontré»"])

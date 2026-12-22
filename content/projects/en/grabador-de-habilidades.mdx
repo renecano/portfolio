@@ -1,0 +1,56 @@
+---
+title: "Skill recorder"
+slug: "grabador-de-habilidades"
+locale: "en"
+subtitle: "Do a browser task once and get a skill an agent can repeat"
+badge: null
+period: "Dec 2026"
+role: "Project direction · code written with Claude"
+stack: ["TypeScript", "React", "Vite", "Chrome Extension", "Agent Skills", "Vitest", "Playwright", "GitHub Actions", "Vercel"]
+links:
+  demo: "https://grabador-de-habilidades.vercel.app"
+  repo: "https://github.com/renecano/grabador-de-habilidades"
+diagram:
+  src: "/diagrams/grabador-de-habilidades.en.svg"
+  source: "content/diagrams/grabador-de-habilidades.en.mmd"
+  alt: "Skill recorder diagram: browser actions and a voice or text narration enter a rule-based compiler that decides which values change and which steps need permission; a person reviews it; the output is a skill with SKILL.md and steps, which a Playwright script repeats, stopping to ask permission before a sensitive action."
+claims:
+  - gh.what
+  - gh.role
+  - gh.tests
+  - gh.limits
+  - gh.demo
+---
+
+## The problem
+
+Teaching an agent a repetitive task usually means writing long instructions. This experiment tries another way: do it once and explain it as you go.
+
+## What I built
+
+I set and directed this experiment; Claude wrote the code.
+
+- A website with a practice portal where you can record, edit, replay and download a skill.
+- A Chrome extension that records on other sites, because one page can't see what happens on another.
+- A compiler that matches each sentence to its step, detects which values change, and finds each element by its accessible name before its position.
+- A runner that repeats the task with other values and stops to ask permission before paying, sending, deleting, confirming or publishing.
+
+## Architecture
+
+![Architecture of Skill recorder](/diagrams/grabador-de-habilidades.en.svg)
+
+## Results
+
+The end-to-end tests record a task, download the skill and run it with different values. They also check that the password doesn't appear anywhere. There are also 41 unit and component tests.
+
+## Known limits
+
+- The real microphone and Chrome's permission prompt aren't covered by the automated tests.
+- The compiler works with rules. Polishing the text with Claude is optional, uses the visitor's own key and hasn't been tested with the real API.
+- It doesn't record inside iframes or drag and drop.
+- The extension isn't published on the Chrome Web Store.
+
+## Links
+
+- [Live demo](https://grabador-de-habilidades.vercel.app)
+- [Code on GitHub](https://github.com/renecano/grabador-de-habilidades)

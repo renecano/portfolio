@@ -1,0 +1,56 @@
+---
+title: "A live town of agents"
+slug: "pueblo-de-agentes"
+locale: "en"
+subtitle: "San Nunca: eighteen simulated neighbors with memories, jobs and feuds"
+badge: null
+period: "Dec 2026"
+role: "Project direction · code written with Claude"
+stack: ["TypeScript", "Vite", "SVG", "Vitest", "Playwright", "GitHub Actions", "Vercel"]
+links:
+  demo: "https://pueblo-de-agentes.vercel.app"
+  repo: "https://github.com/renecano/pueblo-de-agentes"
+diagram:
+  src: "/diagrams/pueblo-de-agentes.en.svg"
+  source: "content/diagrams/pueblo-de-agentes.en.mmd"
+  alt: "Town diagram: the season and the time feed a simulation in the browser; each agent goes through memory, reflection, plan and action; its actions change relationships and conflicts, which feed back into memory; the result is drawn on the map and the log."
+claims:
+  - pa.what
+  - pa.role
+  - pa.tests
+  - pa.limits
+  - pa.demo
+---
+
+## The problem
+
+Do people enjoy watching agents without controlling anything? To find out, you need a place where things happen all the time and that anyone can open.
+
+## What I built
+
+I set and directed this experiment; Claude wrote the code.
+
+- Eighteen made-up characters, each with traits, a job, money, a schedule and relationships.
+- One memory per agent: it only knows what it saw or was told, and sometimes it was told wrong. That is where the feuds, romances and truces come from. The design borrows memory, reflection and planning from Generative Agents, with rules instead of a model.
+- A simulation that depends only on the season and the time: every browser computes it and they all reach the same story, with no server running it.
+- An SVG map, a log, a profile for each neighbor, and the option to replay a scene and share it with a link.
+
+## Architecture
+
+![Architecture of A live town of agents](/diagrams/pueblo-de-agentes.en.svg)
+
+## Results
+
+The town is online. The tests simulate five full seasons and check that nobody walks through walls, talks from afar or complains about something that wasn't theirs; there are 55 in total, plus browser tests. There is no data yet on whether people stay to watch.
+
+## Known limits
+
+- No language model speaks live: the lines come from a hand-written repertoire and repeat if you watch for hours.
+- Each morning's sparks are hand-written too; the agents decide what follows.
+- When a season ends, the town forgets and starts over.
+- Changing a rule changes the story of the season in progress.
+
+## Links
+
+- [Live demo](https://pueblo-de-agentes.vercel.app)
+- [Code on GitHub](https://github.com/renecano/pueblo-de-agentes)

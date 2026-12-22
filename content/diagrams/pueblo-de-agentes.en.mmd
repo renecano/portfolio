@@ -1,0 +1,10 @@
+flowchart LR
+  T(["Season and time"]) --> M["Memory<br/>what it saw or was told"]
+  subgraph ag["Each agent, in the browser"]
+    M --> R["Reflection<br/>changes opinions"]
+    R --> P["Plan for the day"]
+    P --> A["Action<br/>confronts · forgives · gossips"]
+  end
+  A --> C["Relationships<br/>and conflicts"]
+  C --> M
+  C --> V(["Live map<br/>and log"])

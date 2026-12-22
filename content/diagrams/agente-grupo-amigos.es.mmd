@@ -1,0 +1,7 @@
+flowchart LR
+  G(["Mensaje del grupo"]) --> I["Intérprete<br/>reglas en la demo"]
+  I --> P{"¿Quien escribe<br/>tiene permiso?"}
+  P -- "sí" --> M[("Memoria compartida<br/>cuentas · fechas · acuerdos")]
+  P -- "no" --> N["No cambia nada<br/>y explica por qué"]
+  M --> R(["Respuesta al grupo"])
+  N --> R

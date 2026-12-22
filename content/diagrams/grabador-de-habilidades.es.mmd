@@ -1,0 +1,11 @@
+flowchart TB
+  A["Acciones<br/>en el navegador"] --> C["Compilador<br/>por reglas"]
+  N["Narración<br/>por voz o texto"] --> C
+  C --> E["Revisar qué<br/>valores cambian"]
+  C --> F["Revisar qué<br/>pide permiso"]
+  E --> S["Habilidad<br/>SKILL.md + pasos"]
+  F --> S
+  S --> R["Ejecutor<br/>Playwright"]
+  R --> P["Pide permiso si la<br/>acción es delicada"]
+  R --> T(["Tarea repetida"])
+  P --> T

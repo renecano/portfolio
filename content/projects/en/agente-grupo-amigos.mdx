@@ -1,0 +1,56 @@
+---
+title: "Compa, your group's agent"
+slug: "agente-grupo-amigos"
+locale: "en"
+subtitle: "An agent with shared memory that belongs to several friends at once"
+badge: null
+period: "Dec 2026"
+role: "Project direction · code written with Claude"
+stack: ["TypeScript", "Next.js", "React", "Telegram Bot API", "Upstash Redis", "Zod", "Vitest", "GitHub Actions", "Vercel"]
+links:
+  demo: "https://agente-grupo-amigos.vercel.app"
+  repo: "https://github.com/renecano/agente-grupo-amigos"
+diagram:
+  src: "/diagrams/agente-grupo-amigos.en.svg"
+  source: "content/diagrams/agente-grupo-amigos.en.mmd"
+  alt: "Compa diagram: a group message reaches a rule-based interpreter, or Claude if configured; it proposes a change; the code checks who wrote it and whether they are allowed; if valid, it updates the shared memory of balances, dates, plans and agreements; the agent replies to the group."
+claims:
+  - gc.what
+  - gc.role
+  - gc.tests
+  - gc.limits
+  - gc.demo
+---
+
+## The problem
+
+Almost every agent works for a single person. A group of friends adds a difficulty: the agent belongs to everyone, and nobody should be able to speak for someone else.
+
+## What I built
+
+I set and directed this experiment; Claude wrote the code.
+
+- A shared memory with balances, dates, plans and agreements that anyone in the group can see.
+- Permission rules in the code, not in the model: only you can say which days work for you or accept an agreement, and a payment lowers the debt once the person receiving it confirms.
+- Expense splitting in cents that never loses money when dividing.
+- A web demo with a simulated chat and a Telegram bot that shares the same code for balances and permissions.
+
+## Architecture
+
+![Architecture of Compa, your group's agent](/diagrams/agente-grupo-amigos.en.svg)
+
+## Results
+
+The demo tells a full story: expenses, a vote on the date, a plan and an agreement. There are 35 tests for balances, dates and permissions, and for the bot with simulated Telegram and Claude.
+
+## Known limits
+
+- The Telegram bot is written but not connected: it has never been used in a real group.
+- The demo answers with a rule-based interpreter, with no AI model, and the people in the chat are made up.
+- It only handles Mexican pesos.
+- Removing the bot from a group doesn't erase its memory; there is a command for that.
+
+## Links
+
+- [Live demo](https://agente-grupo-amigos.vercel.app)
+- [Code on GitHub](https://github.com/renecano/agente-grupo-amigos)

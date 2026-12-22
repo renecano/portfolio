@@ -1,0 +1,8 @@
+flowchart LR
+  Q(["Question to the agent"]) --> F["Read CFDI invoice"]
+  Q --> I["Validate CURP and RFC<br/>offline"]
+  Q --> T["Exchange rate"]
+  Q --> P["Recognize tracking<br/>number"]
+  Q --> D["Non-business days<br/>offline"]
+  F --> S["SAT<br/>invoice status"]
+  T --> B["Banxico<br/>your own token"]

@@ -1,0 +1,58 @@
+---
+title: "Skills mexicanas"
+slug: "skills-mexicanas"
+locale: "en"
+subtitle: "Five open-source skills that help an agent handle Mexican paperwork and data"
+badge: null
+period: "Dec 2026"
+role: "Project direction · code written with Claude"
+stack: ["JavaScript", "Node.js", "Agent Skills", "GitHub Actions", "Vercel"]
+links:
+  demo: "https://skills-mexicanas.vercel.app"
+  repo: "https://github.com/renecano/skills-mexicanas"
+diagram:
+  src: "/diagrams/skills-mexicanas.en.svg"
+  source: "content/diagrams/skills-mexicanas.en.mmd"
+  alt: "Skills mexicanas diagram: a question to an agent triggers one of five independent skills: CFDI invoice, CURP and RFC, exchange rate, parcels and non-business days; ID validation and the calendar run offline; invoice status checks with the SAT tax authority and the exchange rate with Banxico, using the user's own token."
+claims:
+  - sm.what
+  - sm.role
+  - sm.tests
+  - sm.limits
+  - sm.demo
+---
+
+## The problem
+
+An AI agent can get very Mexican details wrong: a CURP check digit, the rules of an invoice, or which days don't count toward a tax deadline. This collection gives it code that works them out.
+
+## What I built
+
+I set and directed this experiment; Claude wrote the code.
+
+- `leer-cfdi`: reads and validates invoices, and checks with the SAT whether they are still valid.
+- `validar-curp-rfc`: checks structure, date and check digit, and explains what is wrong.
+- `tipo-de-cambio-banxico`: gets the official exchange rate with a free Banxico token.
+- `rastrear-paquetes`: recognizes a tracking number's carrier and gives the official link.
+- `dias-inhabiles-mexico`: works out deadlines with the labor, banking or SAT calendar.
+- A web demo that uses the same modules as the skills.
+
+## Architecture
+
+![Architecture of Skills mexicanas](/diagrams/skills-mexicanas.en.svg)
+
+## Results
+
+All five skills follow the open Agent Skills format and are installed by copying their folder. The SAT lookup was tested against the real service with a fictitious invoice ID. There are 70 tests using fictitious data.
+
+## Known limits
+
+- A well-formed ID may not exist: CURP and RFC validation doesn't check with RENAPO or the SAT.
+- Banxico, DHL and FedEx haven't been tested with real credentials. In the demo, you type the exchange rate by hand.
+- It doesn't verify an invoice's digital seals.
+- The 2027 tax calendar is incomplete until the SAT publishes its days.
+
+## Links
+
+- [Live demo](https://skills-mexicanas.vercel.app)
+- [Code on GitHub](https://github.com/renecano/skills-mexicanas)

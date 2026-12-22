@@ -1,0 +1,56 @@
+---
+title: "Ask Tolvanera"
+slug: "preguntale-a-tolvanera"
+locale: "en"
+subtitle: "Student questions answered with the exact rule from a made-up university"
+badge: null
+period: "Dec 2026"
+role: "Project direction · code written with Claude"
+stack: ["TypeScript", "Next.js", "React", "BM25", "Zod", "Vitest", "GitHub Actions", "Vercel"]
+links:
+  demo: "https://preguntale-a-tolvanera.vercel.app"
+  repo: "https://github.com/renecano/preguntale-a-tolvanera"
+diagram:
+  src: "/diagrams/preguntale-a-tolvanera.en.svg"
+  source: "content/diagrams/preguntale-a-tolvanera.en.mmd"
+  alt: "Ask Tolvanera diagram: the question is split if it holds several; BM25 search ranks the 106 articles from 7 documents; rulebook wording is added and, if nothing covers the question, the graph of related articles is followed; finally it quotes the articles or says it found no answer."
+claims:
+  - tv.what
+  - tv.role
+  - tv.tests
+  - tv.limits
+  - tv.demo
+---
+
+## The problem
+
+Questions about scholarships, absences or graduation are usually answered in a rulebook almost nobody reads. An assistant only helps if it shows where the answer came from and doesn't make one up when it has none.
+
+## What I built
+
+I set and directed this experiment; Claude wrote the code.
+
+- Seven made-up documents with 106 articles, so no real institution's are used.
+- A BM25 search that understands student slang in Spanish and adds the rulebook's wording.
+- A graph of topics and articles that cite each other, for questions the first search doesn't cover. It's a small version of GraphRAG, with hand-written topics and synonyms.
+- A view of how each answer was found, and an evaluation you can repeat with one command.
+
+## Architecture
+
+![Architecture of Ask Tolvanera](/diagrams/preguntale-a-tolvanera.en.svg)
+
+## Results
+
+On the held-out list, the right article was among the quotes for 21 of 25 questions and was the first quote for 20. Of 7 questions the documents don't answer, it declined 6. On the development list, used to tune the search, the right article appeared for 58 of 58, which is optimistic. There are also 27 automated tests.
+
+## Known limits
+
+- Tolvanera University doesn't exist: its rules and dates don't describe any institution.
+- There was one general adjustment after first seeing the held-out list, so it isn't a fully clean test either.
+- Failures almost always come from words the graph doesn't know.
+- The demo doesn't use a language model. The Claude mode is optional and has only been tested with a simulated client.
+
+## Links
+
+- [Live demo](https://preguntale-a-tolvanera.vercel.app)
+- [Code on GitHub](https://github.com/renecano/preguntale-a-tolvanera)

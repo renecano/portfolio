@@ -1,0 +1,56 @@
+---
+title: "Un pueblo de agentes en vivo"
+slug: "pueblo-de-agentes"
+locale: "es"
+subtitle: "San Nunca: dieciocho vecinos simulados con memoria, oficio y pleitos"
+badge: null
+period: "Dic 2026"
+role: "Dirección del proyecto · código escrito con Claude"
+stack: ["TypeScript", "Vite", "SVG", "Vitest", "Playwright", "GitHub Actions", "Vercel"]
+links:
+  demo: "https://pueblo-de-agentes.vercel.app"
+  repo: "https://github.com/renecano/pueblo-de-agentes"
+diagram:
+  src: "/diagrams/pueblo-de-agentes.es.svg"
+  source: "content/diagrams/pueblo-de-agentes.es.mmd"
+  alt: "Diagrama del pueblo: la temporada y la hora entran a una simulación en el navegador; cada agente pasa por memoria, reflexión, plan y acción; sus acciones cambian relaciones y conflictos, que vuelven a la memoria; el resultado se dibuja en el mapa y la bitácora."
+claims:
+  - pa.what
+  - pa.role
+  - pa.tests
+  - pa.limits
+  - pa.demo
+---
+
+## El problema
+
+¿A la gente le engancha observar agentes, sin controlar nada? Para averiguarlo hace falta un lugar donde pasen cosas todo el tiempo y que cualquiera pueda abrir.
+
+## Qué construí
+
+Definí y dirigí este experimento; el código lo escribió Claude.
+
+- Dieciocho personajes inventados, cada uno con rasgos, oficio, dinero, agenda y relaciones.
+- Una memoria por agente: solo sabe lo que vio o lo que le contaron, y a veces se lo contaron mal. De ahí salen los pleitos, los noviazgos y las paces. El diseño toma la idea de memoria, reflexión y plan de Generative Agents, con reglas en lugar de un modelo.
+- Una simulación que depende solo de la temporada y la hora: cada navegador la calcula y todos llegan a la misma historia, sin un servidor que la corra.
+- Un mapa en SVG, una bitácora, la ficha de cada vecino y la opción de repetir una escena y compartirla con un enlace.
+
+## Arquitectura
+
+![Arquitectura de Un pueblo de agentes en vivo](/diagrams/pueblo-de-agentes.es.svg)
+
+## Resultados
+
+El pueblo está en línea. Las pruebas simulan cinco temporadas completas y revisan que nadie atraviese paredes, hable a distancia ni reclame algo que no le tocaba; son 55 en total, más las de navegador. Todavía no hay datos para responder si la gente se queda a mirar.
+
+## Límites conocidos
+
+- Ningún modelo de lenguaje habla en vivo: las frases salen de un repertorio escrito a mano y se repiten si se mira durante horas.
+- Las chispas de cada mañana también están escritas a mano; lo que sigue lo deciden los agentes.
+- Al terminar la temporada, el pueblo olvida y vuelve a empezar.
+- Cambiar una regla cambia la historia de la temporada en curso.
+
+## Links
+
+- [Demo en vivo](https://pueblo-de-agentes.vercel.app)
+- [Código en GitHub](https://github.com/renecano/pueblo-de-agentes)

@@ -1,0 +1,8 @@
+flowchart TB
+  V(["Your voice<br/>in the browser"]) --> T["Speech to text"]
+  E(["Typed text"]) --> M
+  T --> M["Interpreter<br/>rules in the demo"]
+  F["Phone and Claude<br/>written, turned off"] -.-> M
+  M --> A["Validated actions<br/>move · add · check off"]
+  A --> G[("Schedule")]
+  A --> R(["Spoken<br/>reply"])

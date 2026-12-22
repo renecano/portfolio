@@ -1,0 +1,56 @@
+---
+title: "Grabador de habilidades"
+slug: "grabador-de-habilidades"
+locale: "es"
+subtitle: "Haces una tarea en el navegador una vez y queda lista para que la repita un agente"
+badge: null
+period: "Dic 2026"
+role: "Dirección del proyecto · código escrito con Claude"
+stack: ["TypeScript", "React", "Vite", "Chrome Extension", "Agent Skills", "Vitest", "Playwright", "GitHub Actions", "Vercel"]
+links:
+  demo: "https://grabador-de-habilidades.vercel.app"
+  repo: "https://github.com/renecano/grabador-de-habilidades"
+diagram:
+  src: "/diagrams/grabador-de-habilidades.es.svg"
+  source: "content/diagrams/grabador-de-habilidades.es.mmd"
+  alt: "Diagrama del Grabador de habilidades: las acciones en el navegador y la narración por voz o texto entran a un compilador por reglas que decide qué valores cambian y qué pasos piden permiso; la persona lo revisa; sale una habilidad con SKILL.md y pasos, que un script de Playwright repite y que se detiene a pedir permiso antes de una acción delicada."
+claims:
+  - gh.what
+  - gh.role
+  - gh.tests
+  - gh.limits
+  - gh.demo
+---
+
+## El problema
+
+Enseñarle una tarea repetitiva a un agente suele pedir escribir instrucciones largas. Este experimento prueba otra vía: hacerla una vez y explicarla mientras se hace.
+
+## Qué construí
+
+Definí y dirigí este experimento; el código lo escribió Claude.
+
+- Una web con un portal de práctica, donde se puede grabar, editar, repetir y descargar una habilidad.
+- Una extensión de Chrome que graba en otros sitios, porque una página no puede ver lo que pasa en otra.
+- Un compilador que une cada frase con su paso, detecta qué valores cambian y busca cada elemento por su nombre accesible antes que por su posición.
+- Un ejecutor que repite la tarea con otros valores y se detiene a pedir permiso antes de pagar, enviar, borrar, confirmar o publicar.
+
+## Arquitectura
+
+![Arquitectura de Grabador de habilidades](/diagrams/grabador-de-habilidades.es.svg)
+
+## Resultados
+
+Las pruebas de punta a punta graban una tarea, descargan la habilidad y la ejecutan con otros valores. También comprueban que la contraseña no aparezca en ningún lado. Además hay 41 pruebas unitarias y de componentes.
+
+## Límites conocidos
+
+- El micrófono real y el aviso de permisos de Chrome no están cubiertos por las pruebas automáticas.
+- El compilador funciona con reglas. Pulir el texto con Claude es opcional, usa la clave de quien visita la página y no se ha probado con la API real.
+- No graba dentro de iframes ni la acción de arrastrar y soltar.
+- La extensión no está publicada en Chrome Web Store.
+
+## Links
+
+- [Demo en vivo](https://grabador-de-habilidades.vercel.app)
+- [Código en GitHub](https://github.com/renecano/grabador-de-habilidades)

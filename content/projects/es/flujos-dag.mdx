@@ -1,0 +1,57 @@
+---
+title: "Flujos de agentes como DAG"
+slug: "flujos-dag"
+locale: "es"
+subtitle: "De una frase en español a un grafo de pasos que se edita y se ejecuta"
+badge: null
+period: "Dic 2026"
+role: "Dirección del proyecto · código escrito con Claude"
+stack: ["TypeScript", "Next.js", "React", "React Flow", "Zod", "Vitest", "Playwright", "GitHub Actions", "Vercel"]
+links:
+  demo: "https://flujos-dag.vercel.app"
+  repo: "https://github.com/renecano/flujos-dag"
+diagram:
+  src: "/diagrams/flujos-dag.es.svg"
+  source: "content/diagrams/flujos-dag.es.mmd"
+  alt: "Diagrama de Flujos: una frase en español pasa por un planificador de reglas que arma el grafo; la persona lo edita; el motor corre los pasos en paralelo, reintenta los que fallan y se detiene en las aprobaciones; los agentes son simulados en la demo y Claude es opcional; al final quedan el resultado y la línea de tiempo."
+claims:
+  - fd.what
+  - fd.role
+  - fd.tests
+  - fd.limits
+  - fd.demo
+---
+
+## El problema
+
+Un proceso como «cada lunes junta mis pendientes, investiga cada uno y mándame un resumen» tiene pasos que dependen unos de otros y otros que pueden ir a la vez. Este experimento lo convierte en un grafo dirigido sin ciclos (DAG) que se ve, se corrige a mano y se ejecuta.
+
+## Qué construí
+
+Definí y dirigí este experimento; el código lo escribió Claude.
+
+- Un planificador que arma el grafo a partir del texto, con su horario si se menciona.
+- Un editor visual para añadir, borrar, mover y conectar pasos, que no deja formar ciclos.
+- Un motor que corre a la vez los pasos independientes, con un máximo de cuatro agentes, y reintenta los que fallan con esperas cada vez más largas. Si un agente trabaja sobre una lista, repite solo el elemento que falló.
+- Nodos de aprobación que se detienen hasta que una persona decide, y la opción de retomar una ejecución sin repetir lo terminado.
+- Un comando de terminal que usa el mismo motor, para correr un flujo con un programador externo.
+
+## Arquitectura
+
+![Arquitectura de Flujos de agentes como DAG](/diagrams/flujos-dag.es.svg)
+
+## Resultados
+
+La demo recorre el ciclo completo: crear el grafo, editarlo, ejecutarlo, aprobar y ver cada intento en la línea de tiempo. El orden, el paralelismo, los reintentos y las aprobaciones son reales; el trabajo de los agentes, no. El repositorio tiene 51 pruebas del motor, el grafo, las reglas y el servidor, además de pruebas en navegador.
+
+## Límites conocidos
+
+- En la demo no hay un modelo de IA: el grafo sale de reglas escritas para español y los agentes devuelven textos marcados como simulados.
+- El modo con Claude está programado, pero solo se ha probado con respuestas falsas de la API.
+- Los pasos de entrega muestran el resultado; no envían correos ni publican en otros servicios.
+- La ejecución vive en la pestaña del navegador: si se cierra, se detiene.
+
+## Links
+
+- [Demo en vivo](https://flujos-dag.vercel.app)
+- [Código en GitHub](https://github.com/renecano/flujos-dag)

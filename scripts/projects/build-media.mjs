@@ -39,6 +39,15 @@ export const MEDIA = [
   { src: "pms/pms-fss.png", slug: "pms", name: "validacion" },
   // Póster del tráiler (un cuadro del juego, no un cuadro del video).
   { src: "mixtle-v3-1-inicio.png", slug: "mixtle-al-rescate", name: "trailer-poster", width: 1280 },
+  // Experimentos con agentes (dic 2026): capturas de cada app corriendo en local, con datos de ejemplo.
+  { src: "experimentos/flujos-dag.png", slug: "flujos-dag", name: "ejecucion" },
+  { src: "experimentos/catalogos-para-agentes.png", slug: "catalogos-para-agentes", name: "portada" },
+  { src: "experimentos/pueblo-de-agentes.png", slug: "pueblo-de-agentes", name: "pueblo" },
+  { src: "experimentos/grabador-de-habilidades.png", slug: "grabador-de-habilidades", name: "grabacion", crop: { top: 26 } },
+  { src: "experimentos/preguntale-a-tolvanera.png", slug: "preguntale-a-tolvanera", name: "respuesta" },
+  { src: "experimentos/skills-mexicanas.png", slug: "skills-mexicanas", name: "factura" },
+  { src: "experimentos/agente-que-te-llama.png", slug: "agente-que-te-llama", name: "llamada" },
+  { src: "experimentos/agente-grupo-amigos.png", slug: "agente-grupo-amigos", name: "chat" },
 ];
 
 if (import.meta.main) {

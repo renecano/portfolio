@@ -1,0 +1,56 @@
+---
+title: "Pregúntale a Tolvanera"
+slug: "preguntale-a-tolvanera"
+locale: "es"
+subtitle: "Dudas de estudiantes con la cita exacta del reglamento de una universidad inventada"
+badge: null
+period: "Dic 2026"
+role: "Dirección del proyecto · código escrito con Claude"
+stack: ["TypeScript", "Next.js", "React", "BM25", "Zod", "Vitest", "GitHub Actions", "Vercel"]
+links:
+  demo: "https://preguntale-a-tolvanera.vercel.app"
+  repo: "https://github.com/renecano/preguntale-a-tolvanera"
+diagram:
+  src: "/diagrams/preguntale-a-tolvanera.es.svg"
+  source: "content/diagrams/preguntale-a-tolvanera.es.mmd"
+  alt: "Diagrama de Pregúntale a Tolvanera: la pregunta se separa si trae varias dudas; el buscador BM25 ordena los 106 artículos de 7 documentos; se añaden palabras del reglamento y, si nada cubre la pregunta, se sigue el grafo de artículos relacionados; al final cita los artículos o dice que no encontró la respuesta."
+claims:
+  - tv.what
+  - tv.role
+  - tv.tests
+  - tv.limits
+  - tv.demo
+---
+
+## El problema
+
+Las dudas sobre becas, faltas o titulación suelen estar resueltas en un reglamento que casi nadie lee. Un asistente ayuda solo si muestra de dónde sacó la respuesta y no inventa cuando no la tiene.
+
+## Qué construí
+
+Definí y dirigí este experimento; el código lo escribió Claude.
+
+- Siete documentos inventados, con 106 artículos, para no usar los de ninguna institución real.
+- Un buscador BM25 que reconoce el lenguaje de estudiante («troné», «me corren») y añade las palabras del reglamento.
+- Un grafo de temas y artículos que se citan entre sí, para las preguntas que la primera búsqueda no cubre. Es una versión pequeña de GraphRAG, con temas y sinónimos escritos a mano.
+- Una vista de cómo se buscó cada respuesta y una evaluación que se repite con un comando.
+
+## Arquitectura
+
+![Arquitectura de Pregúntale a Tolvanera](/diagrams/preguntale-a-tolvanera.es.svg)
+
+## Resultados
+
+En la lista de reserva, el artículo correcto apareció entre las citas en 21 de 25 preguntas y fue la primera cita en 20. De 7 preguntas sin respuesta en los documentos, se abstuvo en 6. En la lista de desarrollo, con la que se ajustó el buscador, el artículo correcto apareció en 58 de 58, un resultado optimista. Hay además 27 pruebas automáticas.
+
+## Límites conocidos
+
+- La Universidad Tolvanera no existe: sus reglas y fechas no describen a ninguna institución.
+- Hubo un ajuste general después de ver la lista de reserva por primera vez, así que tampoco es una prueba completamente limpia.
+- Los fallos vienen casi siempre de palabras que el grafo no conoce.
+- La demo no usa un modelo de lenguaje. El modo con Claude es opcional y solo se ha probado con un cliente simulado.
+
+## Links
+
+- [Demo en vivo](https://preguntale-a-tolvanera.vercel.app)
+- [Código en GitHub](https://github.com/renecano/preguntale-a-tolvanera)

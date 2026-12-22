@@ -802,6 +802,365 @@
         "iot.flow",
         "iot.dates"
       ]
+    },
+    {
+      "slug": "flujos-dag",
+      "rank": 18,
+      "size": "compact",
+      "areas": [
+        "full-stack",
+        "ia-ml"
+      ],
+      "title": "Flujos de agentes como DAG",
+      "subtitle": "De una frase en español a un grafo de pasos que se edita y se ejecuta",
+      "badge": null,
+      "period": "Dic 2026",
+      "role": "Dirección del proyecto · código escrito con Claude",
+      "summary": "Describes un proceso y se convierte en un grafo que corre en paralelo, reintenta lo que falla y espera tu aprobación. En la demo los agentes son simulados.",
+      "fact": {
+        "label": "Motor",
+        "value": "Paralelismo, reintentos y aprobaciones"
+      },
+      "tags": [
+        "TypeScript",
+        "Next.js",
+        "React Flow",
+        "Playwright"
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/flujos-dag/ejecucion.webp",
+          "width": 1440,
+          "height": 900,
+          "alt": "Pantalla de Flujos: arriba la frase que describe el proceso, en medio el grafo de cinco pasos con uno en curso y abajo la línea de tiempo, con un intento fallido en rojo y su reintento en verde."
+        }
+      ],
+      "links": {
+        "demo": "https://flujos-dag.vercel.app",
+        "repo": "https://github.com/renecano/flujos-dag"
+      },
+      "src": [
+        "fd.what",
+        "fd.role",
+        "fd.tests",
+        "fd.limits",
+        "fd.demo"
+      ]
+    },
+    {
+      "slug": "catalogos-para-agentes",
+      "rank": 19,
+      "size": "compact",
+      "areas": [
+        "full-stack",
+        "data"
+      ],
+      "title": "Catálogos para agentes",
+      "subtitle": "La lista de precios de un negocio, convertida en un servidor MCP",
+      "badge": null,
+      "period": "Dic 2026",
+      "role": "Dirección del proyecto · código escrito con Claude",
+      "summary": "Convierte un Excel, un CSV o un catálogo de WhatsApp en un servidor que los agentes de IA consultan para ver precios y apartar productos. Los negocios de la demo son inventados.",
+      "fact": {
+        "label": "Entrada",
+        "value": "Excel, CSV, Google Sheets o WhatsApp"
+      },
+      "tags": [
+        "TypeScript",
+        "Next.js",
+        "MCP",
+        "Redis"
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/catalogos-para-agentes/portada.webp",
+          "width": 1440,
+          "height": 900,
+          "alt": "Portada de Catálogos para agentes: el lema «Tu lista de precios, abierta a cualquier agente» y, a la derecha, una consulta de taladros a una ferretería inventada con la llamada del agente y la respuesta del servidor."
+        }
+      ],
+      "links": {
+        "demo": "https://catalogos-para-agentes.vercel.app",
+        "repo": "https://github.com/renecano/catalogos-para-agentes"
+      },
+      "src": [
+        "ca.what",
+        "ca.role",
+        "ca.tests",
+        "ca.limits",
+        "ca.demo"
+      ]
+    },
+    {
+      "slug": "pueblo-de-agentes",
+      "rank": 20,
+      "size": "compact",
+      "areas": [
+        "ia-ml",
+        "full-stack"
+      ],
+      "title": "Un pueblo de agentes en vivo",
+      "subtitle": "San Nunca: dieciocho vecinos simulados con memoria, oficio y pleitos",
+      "badge": null,
+      "period": "Dic 2026",
+      "role": "Dirección del proyecto · código escrito con Claude",
+      "summary": "Dieciocho agentes con memoria y relaciones viven en un pueblo mexicano simulado que cualquiera puede mirar en tiempo real. Deciden con reglas, sin modelo de lenguaje.",
+      "fact": {
+        "label": "Servidor",
+        "value": "Ninguno: el pueblo se calcula con la hora"
+      },
+      "tags": [
+        "TypeScript",
+        "Simulación multiagente",
+        "SVG",
+        "Vite"
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/pueblo-de-agentes/pueblo.webp",
+          "width": 1440,
+          "height": 900,
+          "alt": "San Nunca en vivo: un pueblo mexicano ilustrado con iglesia, palacio, cantina y mercado, los vecinos en la plaza y, a la derecha, la bitácora con los chismes y pleitos del día."
+        }
+      ],
+      "links": {
+        "demo": "https://pueblo-de-agentes.vercel.app",
+        "repo": "https://github.com/renecano/pueblo-de-agentes"
+      },
+      "src": [
+        "pa.what",
+        "pa.role",
+        "pa.tests",
+        "pa.limits",
+        "pa.demo"
+      ]
+    },
+    {
+      "slug": "grabador-de-habilidades",
+      "rank": 21,
+      "size": "compact",
+      "areas": [
+        "full-stack",
+        "ia-ml"
+      ],
+      "title": "Grabador de habilidades",
+      "subtitle": "Haces una tarea en el navegador una vez y queda lista para que la repita un agente",
+      "badge": null,
+      "period": "Dic 2026",
+      "role": "Dirección del proyecto · código escrito con Claude",
+      "summary": "Graba una tarea en el navegador mientras la explicas y la convierte en una habilidad que otro agente puede ejecutar con otros valores.",
+      "fact": {
+        "label": "Salida",
+        "value": "SKILL.md y un script de Playwright"
+      },
+      "tags": [
+        "TypeScript",
+        "React",
+        "Chrome Extension",
+        "Playwright"
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/grabador-de-habilidades/grabacion.webp",
+          "width": 1440,
+          "height": 874,
+          "alt": "Grabador de habilidades durante una grabación: a la izquierda el formulario de pedidos de un portal de práctica y a la derecha el panel que cuenta las acciones y guarda las notas de quien graba."
+        }
+      ],
+      "links": {
+        "demo": "https://grabador-de-habilidades.vercel.app",
+        "repo": "https://github.com/renecano/grabador-de-habilidades"
+      },
+      "src": [
+        "gh.what",
+        "gh.role",
+        "gh.tests",
+        "gh.limits",
+        "gh.demo"
+      ]
+    },
+    {
+      "slug": "preguntale-a-tolvanera",
+      "rank": 22,
+      "size": "compact",
+      "areas": [
+        "ia-ml",
+        "full-stack"
+      ],
+      "title": "Pregúntale a Tolvanera",
+      "subtitle": "Dudas de estudiantes con la cita exacta del reglamento de una universidad inventada",
+      "badge": null,
+      "period": "Dic 2026",
+      "role": "Dirección del proyecto · código escrito con Claude",
+      "summary": "Responde dudas de estudiantes con el artículo exacto del reglamento y admite cuando no encuentra la respuesta. La universidad y sus documentos son inventados.",
+      "fact": {
+        "label": "Prueba de reserva",
+        "value": "21 de 25 con el artículo correcto"
+      },
+      "tags": [
+        "TypeScript",
+        "Next.js",
+        "RAG",
+        "BM25"
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/preguntale-a-tolvanera/respuesta.webp",
+          "width": 1440,
+          "height": 900,
+          "alt": "Respuesta de Pregúntale a Tolvanera a «¿Qué promedio necesito para conservar la beca?»: tres artículos del reglamento de becas con el texto que responde subrayado en amarillo."
+        }
+      ],
+      "links": {
+        "demo": "https://preguntale-a-tolvanera.vercel.app",
+        "repo": "https://github.com/renecano/preguntale-a-tolvanera"
+      },
+      "src": [
+        "tv.what",
+        "tv.role",
+        "tv.tests",
+        "tv.limits",
+        "tv.demo"
+      ]
+    },
+    {
+      "slug": "skills-mexicanas",
+      "rank": 23,
+      "size": "compact",
+      "areas": [
+        "full-stack",
+        "data"
+      ],
+      "title": "Skills mexicanas",
+      "subtitle": "Cinco habilidades de código abierto para que un agente entienda trámites y datos de México",
+      "badge": null,
+      "period": "Dic 2026",
+      "role": "Dirección del proyecto · código escrito con Claude",
+      "summary": "Cinco habilidades para agentes de IA: leer facturas CFDI, validar CURP y RFC, convertir a pesos, reconocer guías de paquetería y calcular días hábiles.",
+      "fact": {
+        "label": "Dependencias",
+        "value": "Ninguna, solo Node.js"
+      },
+      "tags": [
+        "JavaScript",
+        "Node.js",
+        "Agent Skills"
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/skills-mexicanas/factura.webp",
+          "width": 1440,
+          "height": 900,
+          "alt": "Demo de Skills mexicanas: el resultado de revisar una factura CFDI ficticia, con tres errores explicados y los datos del emisor, el receptor y el total."
+        }
+      ],
+      "links": {
+        "demo": "https://skills-mexicanas.vercel.app",
+        "repo": "https://github.com/renecano/skills-mexicanas"
+      },
+      "src": [
+        "sm.what",
+        "sm.role",
+        "sm.tests",
+        "sm.limits",
+        "sm.demo"
+      ]
+    },
+    {
+      "slug": "agente-que-te-llama",
+      "rank": 24,
+      "size": "compact",
+      "areas": [
+        "full-stack",
+        "ia-ml"
+      ],
+      "title": "El agente que te llama",
+      "subtitle": "Un agente de voz que te cuenta tu día y mueve la agenda cuando se lo pides",
+      "badge": null,
+      "period": "Dic 2026",
+      "role": "Dirección del proyecto · código escrito con Claude",
+      "summary": "Una llamada en el navegador con el resumen de tu día, en la que puedes mover citas y anotar pendientes hablando. La demo contesta con reglas y no hace llamadas telefónicas.",
+      "fact": {
+        "label": "Experimento",
+        "value": "Voz contra texto, medido en segundos"
+      },
+      "tags": [
+        "TypeScript",
+        "Next.js",
+        "Web Speech API",
+        "Playwright"
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/agente-que-te-llama/llamada.webp",
+          "width": 1440,
+          "height": 900,
+          "alt": "El agente que te llama durante una llamada: a la izquierda el resumen hablado del día y el botón de colgar; a la derecha la agenda de ejemplo, con dos compromisos que se enciman."
+        }
+      ],
+      "links": {
+        "demo": "https://agente-que-te-llama.vercel.app",
+        "repo": "https://github.com/renecano/agente-que-te-llama"
+      },
+      "src": [
+        "al.what",
+        "al.role",
+        "al.tests",
+        "al.limits",
+        "al.demo"
+      ]
+    },
+    {
+      "slug": "agente-grupo-amigos",
+      "rank": 25,
+      "size": "compact",
+      "areas": [
+        "full-stack",
+        "ia-ml"
+      ],
+      "title": "Compa, el agente de tu grupo",
+      "subtitle": "Un agente con memoria compartida que pertenece a varios amigos a la vez",
+      "badge": null,
+      "period": "Dic 2026",
+      "role": "Dirección del proyecto · código escrito con Claude",
+      "summary": "Lleva las cuentas de un grupo de amigos, encuentra la fecha en que todos pueden y recuerda los acuerdos. La demo es un chat simulado que contesta con reglas.",
+      "fact": {
+        "label": "Idea",
+        "value": "Un agente con varios dueños"
+      },
+      "tags": [
+        "TypeScript",
+        "Next.js",
+        "Telegram Bot API",
+        "Redis"
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/agente-grupo-amigos/chat.webp",
+          "width": 1440,
+          "height": 900,
+          "alt": "Demo de Compa: a la izquierda el chat simulado de cuatro amigos con las respuestas del agente; a la derecha lo que recuerda, con las cuentas, la fecha en que todos pueden, el plan y el acuerdo."
+        }
+      ],
+      "links": {
+        "demo": "https://agente-grupo-amigos.vercel.app",
+        "repo": "https://github.com/renecano/agente-grupo-amigos"
+      },
+      "src": [
+        "gc.what",
+        "gc.role",
+        "gc.tests",
+        "gc.limits",
+        "gc.demo"
+      ]
     }
   ]
 }

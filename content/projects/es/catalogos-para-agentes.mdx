@@ -1,0 +1,56 @@
+---
+title: "Catálogos para agentes"
+slug: "catalogos-para-agentes"
+locale: "es"
+subtitle: "La lista de precios de un negocio, convertida en un servidor MCP"
+badge: null
+period: "Dic 2026"
+role: "Dirección del proyecto · código escrito con Claude"
+stack: ["TypeScript", "Next.js", "React", "MCP", "Zod", "Upstash Redis", "Vitest", "GitHub Actions", "Vercel"]
+links:
+  demo: "https://catalogos-para-agentes.vercel.app"
+  repo: "https://github.com/renecano/catalogos-para-agentes"
+diagram:
+  src: "/diagrams/catalogos-para-agentes.es.svg"
+  source: "content/diagrams/catalogos-para-agentes.es.mmd"
+  alt: "Diagrama de Catálogos para agentes: una hoja de Excel, CSV, Google Sheets o el catálogo de WhatsApp pasa por un lector que reconoce columnas y deja fuera las que no conoce; el catálogo queda en un servidor MCP con seis herramientas; un agente busca, consulta y aparta; los apartados viven en memoria en la demo o en Redis."
+claims:
+  - ca.what
+  - ca.role
+  - ca.tests
+  - ca.limits
+  - ca.demo
+---
+
+## El problema
+
+Muchos negocios pequeños llevan sus precios en una hoja de cálculo o en WhatsApp, y un agente de IA no puede consultarlos ahí. Este experimento publica esa lista con MCP, el protocolo abierto con el que los agentes se conectan a herramientas y datos.
+
+## Qué construí
+
+Definí y dirigí este experimento; el código lo escribió Claude.
+
+- Un lector que reconoce las columnas de la hoja. Lo que no reconoce, como el costo o el proveedor, no se publica.
+- Un servidor MCP por negocio con seis herramientas: información, búsqueda, detalle, apartar, consultar y cancelar un apartado.
+- Apartados que se vencen solos. Con Redis, revisar existencias y apartar es un solo paso, así que dos agentes no se quedan con la misma última pieza.
+- Una página para revisar una hoja en el navegador, sin subirla, y un panel para que el negocio vea sus apartados.
+
+## Arquitectura
+
+![Arquitectura de Catálogos para agentes](/diagrams/catalogos-para-agentes.es.svg)
+
+## Resultados
+
+La demo tiene tres negocios inventados, cada uno con su propia dirección MCP: una panadería, una ferretería y una tienda de ropa. El repositorio tiene 92 pruebas unitarias y otras de punta a punta con el cliente oficial de MCP.
+
+## Límites conocidos
+
+- Ningún negocio real lo usa todavía; los tres de la demo no existen.
+- En la demo los apartados viven en memoria y pueden perderse. Para un negocio hace falta conectar Redis.
+- La importación desde WhatsApp Business solo se ha probado con respuestas simuladas.
+- La página de la demo no usa un modelo: cada pregunta ya trae la llamada que haría un agente. La respuesta sí viene del servidor.
+
+## Links
+
+- [Demo en vivo](https://catalogos-para-agentes.vercel.app)
+- [Código en GitHub](https://github.com/renecano/catalogos-para-agentes)

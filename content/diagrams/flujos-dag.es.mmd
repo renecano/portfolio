@@ -1,0 +1,10 @@
+flowchart LR
+  F(["Frase en español"]) --> P["Planificador<br/>reglas en la demo"]
+  P --> G["Grafo editable<br/>sin ciclos"]
+  G --> M["Motor<br/>paralelo · reintentos"]
+  M --> A["Agentes<br/>simulados en la demo"]
+  A --> M
+  M --> H{"¿Pide<br/>aprobación?"}
+  H -- "sí" --> U["Decide una persona"]
+  U --> R
+  H -- "no" --> R(["Resultado y<br/>línea de tiempo"])

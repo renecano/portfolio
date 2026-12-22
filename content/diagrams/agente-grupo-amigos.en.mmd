@@ -1,0 +1,7 @@
+flowchart LR
+  G(["Group message"]) --> I["Interpreter<br/>rules in the demo"]
+  I --> P{"Is the writer<br/>allowed?"}
+  P -- "yes" --> M[("Shared memory<br/>balances · dates · agreements")]
+  P -- "no" --> N["Changes nothing<br/>and explains why"]
+  M --> R(["Reply to the group"])
+  N --> R
