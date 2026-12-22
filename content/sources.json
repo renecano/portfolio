@@ -1759,9 +1759,9 @@
       "values": []
     },
     "fd.role": {
-      "claim": "Proyecto de René, hecho en diciembre de 2026; el código lo escribió Claude bajo su dirección",
-      "type": "git-analysis",
-      "ref": "flujos-dag: git log --format='%an %ad' (2026-12-22)",
+      "claim": "Proyecto de René, de diciembre de 2026: codesarrollado con agentes de IA",
+      "type": "confirmed",
+      "ref": "Declarado por René el 2026-12-22; flujos-dag: git log --format='%an %ad' (2026-12-22)",
       "values": []
     },
     "fd.demo": {
@@ -1791,9 +1791,9 @@
       "values": []
     },
     "ca.role": {
-      "claim": "Proyecto de René, hecho en diciembre de 2026; el código lo escribió Claude bajo su dirección",
-      "type": "git-analysis",
-      "ref": "catalogos-para-agentes: git log --format='%an %ad' (2026-12-22)",
+      "claim": "Proyecto de René, de diciembre de 2026: codesarrollado con agentes de IA",
+      "type": "confirmed",
+      "ref": "Declarado por René el 2026-12-22; catalogos-para-agentes: git log --format='%an %ad' (2026-12-22)",
       "values": []
     },
     "ca.demo": {
@@ -1823,9 +1823,9 @@
       "values": []
     },
     "pa.role": {
-      "claim": "Proyecto de René, hecho en diciembre de 2026; el código lo escribió Claude bajo su dirección",
-      "type": "git-analysis",
-      "ref": "pueblo-de-agentes: git log --format='%an %ad' (2026-12-22)",
+      "claim": "Proyecto de René, de diciembre de 2026: codesarrollado con agentes de IA",
+      "type": "confirmed",
+      "ref": "Declarado por René el 2026-12-22; pueblo-de-agentes: git log --format='%an %ad' (2026-12-22)",
       "values": []
     },
     "pa.demo": {
@@ -1855,9 +1855,9 @@
       "values": []
     },
     "gh.role": {
-      "claim": "Proyecto de René, hecho en diciembre de 2026; el código lo escribió Claude bajo su dirección",
-      "type": "git-analysis",
-      "ref": "grabador-de-habilidades: git log --format='%an %ad' (2026-12-22)",
+      "claim": "Proyecto de René, de diciembre de 2026: codesarrollado con agentes de IA",
+      "type": "confirmed",
+      "ref": "Declarado por René el 2026-12-22; grabador-de-habilidades: git log --format='%an %ad' (2026-12-22)",
       "values": []
     },
     "gh.demo": {
@@ -1895,9 +1895,9 @@
       "values": []
     },
     "tv.role": {
-      "claim": "Proyecto de René, hecho en diciembre de 2026; el código lo escribió Claude bajo su dirección",
-      "type": "git-analysis",
-      "ref": "preguntale-a-tolvanera: git log --format='%an %ad' (2026-12-22)",
+      "claim": "Proyecto de René, de diciembre de 2026: codesarrollado con agentes de IA",
+      "type": "confirmed",
+      "ref": "Declarado por René el 2026-12-22; preguntale-a-tolvanera: git log --format='%an %ad' (2026-12-22)",
       "values": []
     },
     "tv.demo": {
@@ -1927,9 +1927,9 @@
       "values": []
     },
     "sm.role": {
-      "claim": "Proyecto de René, hecho en diciembre de 2026; el código lo escribió Claude bajo su dirección",
-      "type": "git-analysis",
-      "ref": "skills-mexicanas: git log --format='%an %ad' (2026-12-22)",
+      "claim": "Proyecto de René, de diciembre de 2026: codesarrollado con agentes de IA",
+      "type": "confirmed",
+      "ref": "Declarado por René el 2026-12-22; skills-mexicanas: git log --format='%an %ad' (2026-12-22)",
       "values": []
     },
     "sm.demo": {
@@ -1959,9 +1959,9 @@
       "values": []
     },
     "al.role": {
-      "claim": "Proyecto de René, hecho en diciembre de 2026; el código lo escribió Claude bajo su dirección",
-      "type": "git-analysis",
-      "ref": "agente-que-te-llama: git log --format='%an %ad' (2026-12-22)",
+      "claim": "Proyecto de René, de diciembre de 2026: codesarrollado con agentes de IA",
+      "type": "confirmed",
+      "ref": "Declarado por René el 2026-12-22; agente-que-te-llama: git log --format='%an %ad' (2026-12-22)",
       "values": []
     },
     "al.demo": {
@@ -1991,9 +1991,9 @@
       "values": []
     },
     "gc.role": {
-      "claim": "Proyecto de René, hecho en diciembre de 2026; el código lo escribió Claude bajo su dirección",
-      "type": "git-analysis",
-      "ref": "agente-grupo-amigos: git log --format='%an %ad' (2026-12-22)",
+      "claim": "Proyecto de René, de diciembre de 2026: codesarrollado con agentes de IA",
+      "type": "confirmed",
+      "ref": "Declarado por René el 2026-12-22; agente-grupo-amigos: git log --format='%an %ad' (2026-12-22)",
       "values": []
     },
     "gc.demo": {

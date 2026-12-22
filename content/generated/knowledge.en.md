@@ -901,7 +901,7 @@ It's a local-network prototype. There are no metrics and no log of readings in t
 ### 18. Agent workflows as a DAG
 - Description: From a sentence in Spanish to a graph of steps you can edit and run
 - Period: Dec 2026
-- My role: Project direction · code written with Claude
+- My role: Co-developed with AI agents
 - Summary: Describe a process and it becomes a graph that runs steps in parallel, retries failures and waits for your approval. In the demo, the agents are simulated.
 - Engine: Parallelism, retries and approvals
 - Technologies: TypeScript, Next.js, React, React Flow, Zod, Vitest, Playwright, GitHub Actions, Vercel
@@ -914,7 +914,7 @@ A process like “every Monday, collect my to-dos, research each one and send me
 
 #### What I built
 
-I set and directed this experiment; Claude wrote the code.
+I co-developed this experiment with AI agents.
 
 - A planner that builds the graph from the text, including its schedule if you mention one.
 - A visual editor to add, delete, move and connect steps, which won't let you create cycles.
@@ -943,7 +943,7 @@ The demo covers the full cycle: build the graph, edit it, run it, approve and se
 ### 19. Catalogs for agents
 - Description: A shop's price list, turned into an MCP server
 - Period: Dec 2026
-- My role: Project direction · code written with Claude
+- My role: Co-developed with AI agents
 - Summary: Turns an Excel file, a CSV or a WhatsApp catalog into a server that AI agents query to check prices and reserve products. The demo shops are made up.
 - Input: Excel, CSV, Google Sheets or WhatsApp
 - Technologies: TypeScript, Next.js, React, MCP, Zod, Upstash Redis, Vitest, GitHub Actions, Vercel
@@ -956,7 +956,7 @@ Many small shops keep their prices in a spreadsheet or on WhatsApp, where an AI 
 
 #### What I built
 
-I set and directed this experiment; Claude wrote the code.
+I co-developed this experiment with AI agents.
 
 - A reader that recognizes the sheet's columns. Anything it doesn't recognize, such as cost or supplier, is not published.
 - One MCP server per shop with six tools: info, search, details, and making, checking and canceling a reservation.
@@ -984,7 +984,7 @@ The demo has three made-up shops, each with its own MCP address: a bakery, a har
 ### 20. A live town of agents
 - Description: San Nunca: eighteen simulated neighbors with memories, jobs and feuds
 - Period: Dec 2026
-- My role: Project direction · code written with Claude
+- My role: Co-developed with AI agents
 - Summary: Eighteen agents with memories and relationships live in a simulated Mexican town anyone can watch in real time. They decide with rules, not a language model.
 - Server: None: the town is computed from the clock
 - Technologies: TypeScript, Vite, SVG, Vitest, Playwright, GitHub Actions, Vercel
@@ -997,7 +997,7 @@ Do people enjoy watching agents without controlling anything? To find out, you n
 
 #### What I built
 
-I set and directed this experiment; Claude wrote the code.
+I co-developed this experiment with AI agents.
 
 - Eighteen made-up characters, each with traits, a job, money, a schedule and relationships.
 - One memory per agent: it only knows what it saw or was told, and sometimes it was told wrong. That is where the feuds, romances and truces come from. The design borrows memory, reflection and planning from Generative Agents, with rules instead of a model.
@@ -1025,7 +1025,7 @@ The town is online. The tests simulate five full seasons and check that nobody w
 ### 21. Skill recorder
 - Description: Do a browser task once and get a skill an agent can repeat
 - Period: Dec 2026
-- My role: Project direction · code written with Claude
+- My role: Co-developed with AI agents
 - Summary: Records a browser task while you explain it and turns it into a skill another agent can run with different values.
 - Output: SKILL.md and a Playwright script
 - Technologies: TypeScript, React, Vite, Chrome Extension, Agent Skills, Vitest, Playwright, GitHub Actions, Vercel
@@ -1038,7 +1038,7 @@ Teaching an agent a repetitive task usually means writing long instructions. Thi
 
 #### What I built
 
-I set and directed this experiment; Claude wrote the code.
+I co-developed this experiment with AI agents.
 
 - A website with a practice portal where you can record, edit, replay and download a skill.
 - A Chrome extension that records on other sites, because one page can't see what happens on another.
@@ -1066,7 +1066,7 @@ The end-to-end tests record a task, download the skill and run it with different
 ### 22. Ask Tolvanera
 - Description: Student questions answered with the exact rule from a made-up university
 - Period: Dec 2026
-- My role: Project direction · code written with Claude
+- My role: Co-developed with AI agents
 - Summary: Answers student questions with the exact article from the rulebook and admits when it can't find the answer. The university and its documents are made up.
 - Held-out test: 21 of 25 with the right article
 - Technologies: TypeScript, Next.js, React, BM25, Zod, Vitest, GitHub Actions, Vercel
@@ -1079,7 +1079,7 @@ Questions about scholarships, absences or graduation are usually answered in a r
 
 #### What I built
 
-I set and directed this experiment; Claude wrote the code.
+I co-developed this experiment with AI agents.
 
 - Seven made-up documents with 106 articles, so no real institution's are used.
 - A BM25 search that understands student slang in Spanish and adds the rulebook's wording.
@@ -1107,7 +1107,7 @@ On the held-out list, the right article was among the quotes for 21 of 25 questi
 ### 23. Skills mexicanas
 - Description: Five open-source skills that help an agent handle Mexican paperwork and data
 - Period: Dec 2026
-- My role: Project direction · code written with Claude
+- My role: Co-developed with AI agents
 - Summary: Five skills for AI agents: read Mexican CFDI invoices, validate CURP and RFC IDs, convert to pesos, recognize tracking numbers and count business days.
 - Dependencies: None, just Node.js
 - Technologies: JavaScript, Node.js, Agent Skills, GitHub Actions, Vercel
@@ -1120,7 +1120,7 @@ An AI agent can get very Mexican details wrong: a CURP check digit, the rules of
 
 #### What I built
 
-I set and directed this experiment; Claude wrote the code.
+I co-developed this experiment with AI agents.
 
 - `leer-cfdi`: reads and validates invoices, and checks with the SAT whether they are still valid.
 - `validar-curp-rfc`: checks structure, date and check digit, and explains what is wrong.
@@ -1150,7 +1150,7 @@ All five skills follow the open Agent Skills format and are installed by copying
 ### 24. The agent that calls you
 - Description: A voice agent that tells you about your day and updates your schedule when you ask
 - Period: Dec 2026
-- My role: Project direction · code written with Claude
+- My role: Co-developed with AI agents
 - Summary: A call in your browser with a summary of your day, where you can move appointments and add to-dos by talking. The demo answers with rules and places no phone calls.
 - Experiment: Voice versus text, timed in seconds
 - Technologies: TypeScript, Next.js, React, Web Speech API, Twilio, Zod, Vitest, Playwright, GitHub Actions, Vercel
@@ -1163,7 +1163,7 @@ For some tasks, opening an app and typing feels like too much, such as moving a 
 
 #### What I built
 
-I set and directed this experiment; Claude wrote the code.
+I co-developed this experiment with AI agents.
 
 - A simulated call in the browser that reads out your day and warns you when two appointments overlap.
 - Requests by voice or text: schedule, move and cancel appointments, add to-dos and check them off.
@@ -1191,7 +1191,7 @@ The browser call works from start to finish with a sample schedule. There are 60
 ### 25. Compa, your group's agent
 - Description: An agent with shared memory that belongs to several friends at once
 - Period: Dec 2026
-- My role: Project direction · code written with Claude
+- My role: Co-developed with AI agents
 - Summary: Tracks who owes what in a group of friends, finds a date that works for everyone and remembers agreements. The demo is a simulated chat that answers with rules.
 - Idea: One agent, several owners
 - Technologies: TypeScript, Next.js, React, Telegram Bot API, Upstash Redis, Zod, Vitest, GitHub Actions, Vercel
@@ -1204,7 +1204,7 @@ Almost every agent works for a single person. A group of friends adds a difficul
 
 #### What I built
 
-I set and directed this experiment; Claude wrote the code.
+I co-developed this experiment with AI agents.
 
 - A shared memory with balances, dates, plans and agreements that anyone in the group can see.
 - Permission rules in the code, not in the model: only you can say which days work for you or accept an agreement, and a payment lowers the debt once the person receiving it confirms.

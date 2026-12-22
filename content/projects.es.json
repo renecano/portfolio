@@ -815,7 +815,7 @@
       "subtitle": "De una frase en español a un grafo de pasos que se edita y se ejecuta",
       "badge": null,
       "period": "Dic 2026",
-      "role": "Dirección del proyecto · código escrito con Claude",
+      "role": "Codesarrollado con agentes de IA",
       "summary": "Describes un proceso y se convierte en un grafo que corre en paralelo, reintenta lo que falla y espera tu aprobación. En la demo los agentes son simulados.",
       "fact": {
         "label": "Motor",
@@ -860,7 +860,7 @@
       "subtitle": "La lista de precios de un negocio, convertida en un servidor MCP",
       "badge": null,
       "period": "Dic 2026",
-      "role": "Dirección del proyecto · código escrito con Claude",
+      "role": "Codesarrollado con agentes de IA",
       "summary": "Convierte un Excel, un CSV o un catálogo de WhatsApp en un servidor que los agentes de IA consultan para ver precios y apartar productos. Los negocios de la demo son inventados.",
       "fact": {
         "label": "Entrada",
@@ -905,7 +905,7 @@
       "subtitle": "San Nunca: dieciocho vecinos simulados con memoria, oficio y pleitos",
       "badge": null,
       "period": "Dic 2026",
-      "role": "Dirección del proyecto · código escrito con Claude",
+      "role": "Codesarrollado con agentes de IA",
       "summary": "Dieciocho agentes con memoria y relaciones viven en un pueblo mexicano simulado que cualquiera puede mirar en tiempo real. Deciden con reglas, sin modelo de lenguaje.",
       "fact": {
         "label": "Servidor",
@@ -950,7 +950,7 @@
       "subtitle": "Haces una tarea en el navegador una vez y queda lista para que la repita un agente",
       "badge": null,
       "period": "Dic 2026",
-      "role": "Dirección del proyecto · código escrito con Claude",
+      "role": "Codesarrollado con agentes de IA",
       "summary": "Graba una tarea en el navegador mientras la explicas y la convierte en una habilidad que otro agente puede ejecutar con otros valores.",
       "fact": {
         "label": "Salida",
@@ -995,7 +995,7 @@
       "subtitle": "Dudas de estudiantes con la cita exacta del reglamento de una universidad inventada",
       "badge": null,
       "period": "Dic 2026",
-      "role": "Dirección del proyecto · código escrito con Claude",
+      "role": "Codesarrollado con agentes de IA",
       "summary": "Responde dudas de estudiantes con el artículo exacto del reglamento y admite cuando no encuentra la respuesta. La universidad y sus documentos son inventados.",
       "fact": {
         "label": "Prueba de reserva",
@@ -1040,7 +1040,7 @@
       "subtitle": "Cinco habilidades de código abierto para que un agente entienda trámites y datos de México",
       "badge": null,
       "period": "Dic 2026",
-      "role": "Dirección del proyecto · código escrito con Claude",
+      "role": "Codesarrollado con agentes de IA",
       "summary": "Cinco habilidades para agentes de IA: leer facturas CFDI, validar CURP y RFC, convertir a pesos, reconocer guías de paquetería y calcular días hábiles.",
       "fact": {
         "label": "Dependencias",
@@ -1084,7 +1084,7 @@
       "subtitle": "Un agente de voz que te cuenta tu día y mueve la agenda cuando se lo pides",
       "badge": null,
       "period": "Dic 2026",
-      "role": "Dirección del proyecto · código escrito con Claude",
+      "role": "Codesarrollado con agentes de IA",
       "summary": "Una llamada en el navegador con el resumen de tu día, en la que puedes mover citas y anotar pendientes hablando. La demo contesta con reglas y no hace llamadas telefónicas.",
       "fact": {
         "label": "Experimento",
@@ -1129,7 +1129,7 @@
       "subtitle": "Un agente con memoria compartida que pertenece a varios amigos a la vez",
       "badge": null,
       "period": "Dic 2026",
-      "role": "Dirección del proyecto · código escrito con Claude",
+      "role": "Codesarrollado con agentes de IA",
       "summary": "Lleva las cuentas de un grupo de amigos, encuentra la fecha en que todos pueden y recuerda los acuerdos. La demo es un chat simulado que contesta con reglas.",
       "fact": {
         "label": "Idea",

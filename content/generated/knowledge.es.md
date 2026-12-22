@@ -901,7 +901,7 @@ Es un prototipo para red local. No hay métricas ni un registro de lecturas en e
 ### 18. Flujos de agentes como DAG
 - Descripción: De una frase en español a un grafo de pasos que se edita y se ejecuta
 - Periodo: Dic 2026
-- Mi rol: Dirección del proyecto · código escrito con Claude
+- Mi rol: Codesarrollado con agentes de IA
 - Resumen: Describes un proceso y se convierte en un grafo que corre en paralelo, reintenta lo que falla y espera tu aprobación. En la demo los agentes son simulados.
 - Motor: Paralelismo, reintentos y aprobaciones
 - Tecnologías: TypeScript, Next.js, React, React Flow, Zod, Vitest, Playwright, GitHub Actions, Vercel
@@ -914,7 +914,7 @@ Un proceso como «cada lunes junta mis pendientes, investiga cada uno y mándame
 
 #### Qué construí
 
-Definí y dirigí este experimento; el código lo escribió Claude.
+Codesarrollé este experimento con agentes de IA.
 
 - Un planificador que arma el grafo a partir del texto, con su horario si se menciona.
 - Un editor visual para añadir, borrar, mover y conectar pasos, que no deja formar ciclos.
@@ -943,7 +943,7 @@ La demo recorre el ciclo completo: crear el grafo, editarlo, ejecutarlo, aprobar
 ### 19. Catálogos para agentes
 - Descripción: La lista de precios de un negocio, convertida en un servidor MCP
 - Periodo: Dic 2026
-- Mi rol: Dirección del proyecto · código escrito con Claude
+- Mi rol: Codesarrollado con agentes de IA
 - Resumen: Convierte un Excel, un CSV o un catálogo de WhatsApp en un servidor que los agentes de IA consultan para ver precios y apartar productos. Los negocios de la demo son inventados.
 - Entrada: Excel, CSV, Google Sheets o WhatsApp
 - Tecnologías: TypeScript, Next.js, React, MCP, Zod, Upstash Redis, Vitest, GitHub Actions, Vercel
@@ -956,7 +956,7 @@ Muchos negocios pequeños llevan sus precios en una hoja de cálculo o en WhatsA
 
 #### Qué construí
 
-Definí y dirigí este experimento; el código lo escribió Claude.
+Codesarrollé este experimento con agentes de IA.
 
 - Un lector que reconoce las columnas de la hoja. Lo que no reconoce, como el costo o el proveedor, no se publica.
 - Un servidor MCP por negocio con seis herramientas: información, búsqueda, detalle, apartar, consultar y cancelar un apartado.
@@ -984,7 +984,7 @@ La demo tiene tres negocios inventados, cada uno con su propia dirección MCP: u
 ### 20. Un pueblo de agentes en vivo
 - Descripción: San Nunca: dieciocho vecinos simulados con memoria, oficio y pleitos
 - Periodo: Dic 2026
-- Mi rol: Dirección del proyecto · código escrito con Claude
+- Mi rol: Codesarrollado con agentes de IA
 - Resumen: Dieciocho agentes con memoria y relaciones viven en un pueblo mexicano simulado que cualquiera puede mirar en tiempo real. Deciden con reglas, sin modelo de lenguaje.
 - Servidor: Ninguno: el pueblo se calcula con la hora
 - Tecnologías: TypeScript, Vite, SVG, Vitest, Playwright, GitHub Actions, Vercel
@@ -997,7 +997,7 @@ La demo tiene tres negocios inventados, cada uno con su propia dirección MCP: u
 
 #### Qué construí
 
-Definí y dirigí este experimento; el código lo escribió Claude.
+Codesarrollé este experimento con agentes de IA.
 
 - Dieciocho personajes inventados, cada uno con rasgos, oficio, dinero, agenda y relaciones.
 - Una memoria por agente: solo sabe lo que vio o lo que le contaron, y a veces se lo contaron mal. De ahí salen los pleitos, los noviazgos y las paces. El diseño toma la idea de memoria, reflexión y plan de Generative Agents, con reglas en lugar de un modelo.
@@ -1025,7 +1025,7 @@ El pueblo está en línea. Las pruebas simulan cinco temporadas completas y revi
 ### 21. Grabador de habilidades
 - Descripción: Haces una tarea en el navegador una vez y queda lista para que la repita un agente
 - Periodo: Dic 2026
-- Mi rol: Dirección del proyecto · código escrito con Claude
+- Mi rol: Codesarrollado con agentes de IA
 - Resumen: Graba una tarea en el navegador mientras la explicas y la convierte en una habilidad que otro agente puede ejecutar con otros valores.
 - Salida: SKILL.md y un script de Playwright
 - Tecnologías: TypeScript, React, Vite, Chrome Extension, Agent Skills, Vitest, Playwright, GitHub Actions, Vercel
@@ -1038,7 +1038,7 @@ Enseñarle una tarea repetitiva a un agente suele pedir escribir instrucciones l
 
 #### Qué construí
 
-Definí y dirigí este experimento; el código lo escribió Claude.
+Codesarrollé este experimento con agentes de IA.
 
 - Una web con un portal de práctica, donde se puede grabar, editar, repetir y descargar una habilidad.
 - Una extensión de Chrome que graba en otros sitios, porque una página no puede ver lo que pasa en otra.
@@ -1066,7 +1066,7 @@ Las pruebas de punta a punta graban una tarea, descargan la habilidad y la ejecu
 ### 22. Pregúntale a Tolvanera
 - Descripción: Dudas de estudiantes con la cita exacta del reglamento de una universidad inventada
 - Periodo: Dic 2026
-- Mi rol: Dirección del proyecto · código escrito con Claude
+- Mi rol: Codesarrollado con agentes de IA
 - Resumen: Responde dudas de estudiantes con el artículo exacto del reglamento y admite cuando no encuentra la respuesta. La universidad y sus documentos son inventados.
 - Prueba de reserva: 21 de 25 con el artículo correcto
 - Tecnologías: TypeScript, Next.js, React, BM25, Zod, Vitest, GitHub Actions, Vercel
@@ -1079,7 +1079,7 @@ Las dudas sobre becas, faltas o titulación suelen estar resueltas en un reglame
 
 #### Qué construí
 
-Definí y dirigí este experimento; el código lo escribió Claude.
+Codesarrollé este experimento con agentes de IA.
 
 - Siete documentos inventados, con 106 artículos, para no usar los de ninguna institución real.
 - Un buscador BM25 que reconoce el lenguaje de estudiante («troné», «me corren») y añade las palabras del reglamento.
@@ -1107,7 +1107,7 @@ En la lista de reserva, el artículo correcto apareció entre las citas en 21 de
 ### 23. Skills mexicanas
 - Descripción: Cinco habilidades de código abierto para que un agente entienda trámites y datos de México
 - Periodo: Dic 2026
-- Mi rol: Dirección del proyecto · código escrito con Claude
+- Mi rol: Codesarrollado con agentes de IA
 - Resumen: Cinco habilidades para agentes de IA: leer facturas CFDI, validar CURP y RFC, convertir a pesos, reconocer guías de paquetería y calcular días hábiles.
 - Dependencias: Ninguna, solo Node.js
 - Tecnologías: JavaScript, Node.js, Agent Skills, GitHub Actions, Vercel
@@ -1120,7 +1120,7 @@ Un agente de IA puede equivocarse con detalles muy mexicanos: el dígito verific
 
 #### Qué construí
 
-Definí y dirigí este experimento; el código lo escribió Claude.
+Codesarrollé este experimento con agentes de IA.
 
 - `leer-cfdi`: lee y valida facturas, y consulta en el SAT si siguen vigentes.
 - `validar-curp-rfc`: revisa estructura, fecha y dígito verificador, y explica qué está mal.
@@ -1150,7 +1150,7 @@ Las cinco habilidades siguen el formato abierto Agent Skills y se instalan copia
 ### 24. El agente que te llama
 - Descripción: Un agente de voz que te cuenta tu día y mueve la agenda cuando se lo pides
 - Periodo: Dic 2026
-- Mi rol: Dirección del proyecto · código escrito con Claude
+- Mi rol: Codesarrollado con agentes de IA
 - Resumen: Una llamada en el navegador con el resumen de tu día, en la que puedes mover citas y anotar pendientes hablando. La demo contesta con reglas y no hace llamadas telefónicas.
 - Experimento: Voz contra texto, medido en segundos
 - Tecnologías: TypeScript, Next.js, React, Web Speech API, Twilio, Zod, Vitest, Playwright, GitHub Actions, Vercel
@@ -1163,7 +1163,7 @@ Hay tareas para las que abrir una app y escribir parece demasiado, como mover un
 
 #### Qué construí
 
-Definí y dirigí este experimento; el código lo escribió Claude.
+Codesarrollé este experimento con agentes de IA.
 
 - Una llamada simulada en el navegador, que lee el día y avisa si dos compromisos se enciman.
 - Encargos por voz o por escrito: agendar, mover y cancelar compromisos, anotar pendientes y tacharlos.
@@ -1191,7 +1191,7 @@ La llamada en el navegador funciona de principio a fin con una agenda de ejemplo
 ### 25. Compa, el agente de tu grupo
 - Descripción: Un agente con memoria compartida que pertenece a varios amigos a la vez
 - Periodo: Dic 2026
-- Mi rol: Dirección del proyecto · código escrito con Claude
+- Mi rol: Codesarrollado con agentes de IA
 - Resumen: Lleva las cuentas de un grupo de amigos, encuentra la fecha en que todos pueden y recuerda los acuerdos. La demo es un chat simulado que contesta con reglas.
 - Idea: Un agente con varios dueños
 - Tecnologías: TypeScript, Next.js, React, Telegram Bot API, Upstash Redis, Zod, Vitest, GitHub Actions, Vercel
@@ -1204,7 +1204,7 @@ Casi todos los agentes trabajan para una sola persona. En un grupo de amigos hay
 
 #### Qué construí
 
-Definí y dirigí este experimento; el código lo escribió Claude.
+Codesarrollé este experimento con agentes de IA.
 
 - Una memoria compartida con cuentas, fechas, planes y acuerdos, que cualquiera del grupo puede ver.
 - Reglas de permiso en el código, no en el modelo: solo tú dices qué días puedes o aceptas un acuerdo, y un pago baja la deuda cuando lo confirma quien lo recibe.

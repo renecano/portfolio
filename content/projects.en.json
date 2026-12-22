@@ -815,7 +815,7 @@
       "subtitle": "From a sentence in Spanish to a graph of steps you can edit and run",
       "badge": null,
       "period": "Dec 2026",
-      "role": "Project direction · code written with Claude",
+      "role": "Co-developed with AI agents",
       "summary": "Describe a process and it becomes a graph that runs steps in parallel, retries failures and waits for your approval. In the demo, the agents are simulated.",
       "fact": {
         "label": "Engine",
@@ -860,7 +860,7 @@
       "subtitle": "A shop's price list, turned into an MCP server",
       "badge": null,
       "period": "Dec 2026",
-      "role": "Project direction · code written with Claude",
+      "role": "Co-developed with AI agents",
       "summary": "Turns an Excel file, a CSV or a WhatsApp catalog into a server that AI agents query to check prices and reserve products. The demo shops are made up.",
       "fact": {
         "label": "Input",
@@ -905,7 +905,7 @@
       "subtitle": "San Nunca: eighteen simulated neighbors with memories, jobs and feuds",
       "badge": null,
       "period": "Dec 2026",
-      "role": "Project direction · code written with Claude",
+      "role": "Co-developed with AI agents",
       "summary": "Eighteen agents with memories and relationships live in a simulated Mexican town anyone can watch in real time. They decide with rules, not a language model.",
       "fact": {
         "label": "Server",
@@ -950,7 +950,7 @@
       "subtitle": "Do a browser task once and get a skill an agent can repeat",
       "badge": null,
       "period": "Dec 2026",
-      "role": "Project direction · code written with Claude",
+      "role": "Co-developed with AI agents",
       "summary": "Records a browser task while you explain it and turns it into a skill another agent can run with different values.",
       "fact": {
         "label": "Output",
@@ -995,7 +995,7 @@
       "subtitle": "Student questions answered with the exact rule from a made-up university",
       "badge": null,
       "period": "Dec 2026",
-      "role": "Project direction · code written with Claude",
+      "role": "Co-developed with AI agents",
       "summary": "Answers student questions with the exact article from the rulebook and admits when it can't find the answer. The university and its documents are made up.",
       "fact": {
         "label": "Held-out test",
@@ -1040,7 +1040,7 @@
       "subtitle": "Five open-source skills that help an agent handle Mexican paperwork and data",
       "badge": null,
       "period": "Dec 2026",
-      "role": "Project direction · code written with Claude",
+      "role": "Co-developed with AI agents",
       "summary": "Five skills for AI agents: read Mexican CFDI invoices, validate CURP and RFC IDs, convert to pesos, recognize tracking numbers and count business days.",
       "fact": {
         "label": "Dependencies",
@@ -1084,7 +1084,7 @@
       "subtitle": "A voice agent that tells you about your day and updates your schedule when you ask",
       "badge": null,
       "period": "Dec 2026",
-      "role": "Project direction · code written with Claude",
+      "role": "Co-developed with AI agents",
       "summary": "A call in your browser with a summary of your day, where you can move appointments and add to-dos by talking. The demo answers with rules and places no phone calls.",
       "fact": {
         "label": "Experiment",
@@ -1129,7 +1129,7 @@
       "subtitle": "An agent with shared memory that belongs to several friends at once",
       "badge": null,
       "period": "Dec 2026",
-      "role": "Project direction · code written with Claude",
+      "role": "Co-developed with AI agents",
       "summary": "Tracks who owes what in a group of friends, finds a date that works for everyone and remembers agreements. The demo is a simulated chat that answers with rules.",
       "fact": {
         "label": "Idea",
