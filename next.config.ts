@@ -48,6 +48,11 @@ const nextConfig: NextConfig = {
     // Solo WebP: AVIF pesa menos pero su decodificación en móviles lentos sube el TBT.
     formats: ["image/webp"],
     qualities: [60, 75, 90],
+    // Sin 2048 ni 3840: ninguna imagen pasa de 1600 px y Next no las agranda, así que esas variantes
+    // serían el mismo archivo. Tampoco 32, 48 ni 64: la miniatura más chica ocupa 80 px. Cada ancho se
+    // repite en el srcset de todas las imágenes, y ese HTML cuenta para el LCP del inicio.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+    imageSizes: [96, 128, 256, 384],
   },
   // El contenido MDX se lee con fs en build; se incluye por si alguna ruta se renderiza en el servidor.
   outputFileTracingIncludes: {
