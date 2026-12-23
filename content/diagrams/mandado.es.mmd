@@ -1,0 +1,9 @@
+flowchart LR
+  A["App en cada<br/>teléfono"] --> Q[("SQLite<br/>local")]
+  T(["Ticket<br/>leído en local"]) --> Q
+  Q --> P["PowerSync<br/>cola y sync"]
+  Q --> R["Sugerencias<br/>qué se acaba"]
+  P --> S[("Supabase<br/>Postgres con RLS")]
+  S --> D["Los demás<br/>teléfonos"]
+  S --> N["Avisos<br/>agrupados"]
+  S --> H["Historial<br/>del hogar"]

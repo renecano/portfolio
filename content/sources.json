@@ -31,7 +31,8 @@
     "skills-mexicanas": "https://github.com/renecano/skills-mexicanas",
     "agente-que-te-llama": "https://github.com/renecano/agente-que-te-llama",
     "agente-grupo-amigos": "https://github.com/renecano/agente-grupo-amigos",
-    "pacto": "https://github.com/renecano/pacto"
+    "pacto": "https://github.com/renecano/pacto",
+    "mandado": "https://github.com/renecano/mandado"
   },
   "claims": {
     "profile.name": {
@@ -2048,6 +2049,63 @@
       "claim": "Demo en vivo en pacto-agents.vercel.app",
       "type": "live",
       "ref": "https://pacto-agents.vercel.app (HTTP 200, comprobado 2026-12-23)",
+      "values": []
+    },
+    "mandado.what": {
+      "claim": "App Android de lista del súper compartida por hogar: escribe en SQLite local y sincroniza con PowerSync y Supabase; precios por tienda, «Voy a [tienda]», avisos, lectura del ticket en el teléfono con confirmación y «se te está acabando»",
+      "type": "repo",
+      "ref": "mandado: README.md; docs/ARCHITECTURE.md (commit d6318ae)",
+      "values": []
+    },
+    "mandado.role": {
+      "claim": "Proyecto de René, de diciembre de 2026: codesarrollado con agentes de IA",
+      "type": "repo",
+      "ref": "mandado: git log --format='%an %ad' y líneas Co-Authored-By (2026-12-23)",
+      "values": []
+    },
+    "mandado.sync": {
+      "claim": "Latencia entre dos clientes contra los servicios reales: mediana de 0.8 s; 76 operaciones sin conexión convergen a filas idénticas 5.6 s después de reconectar, con 0 altas perdidas",
+      "type": "repo",
+      "ref": "mandado: docs/RESULTS.md (GitHub Actions, WebSocket, 2026-12-15)",
+      "values": [
+        0.8,
+        76,
+        5.6
+      ]
+    },
+    "mandado.backtest": {
+      "claim": "Backtest con un año de compras de 2,469 hogares de EE. UU.: con 6 o más intervalos, el método de la app tiene el menor error de cuatro (9.75 días); en total, 14.3 contra 13.6 del intervalo fijo; «se acaba en 3 días» acierta 7.7 % contra una tasa base de 6.0 %",
+      "type": "repo",
+      "ref": "mandado: docs/EVALUACION_PREDICCIONES.md, Resultados (commit d6318ae)",
+      "values": [
+        2469,
+        6,
+        9.75,
+        13.6,
+        14.3,
+        3,
+        7.7,
+        6.0
+      ]
+    },
+    "mandado.tests": {
+      "claim": "516 pruebas unitarias y de pantallas con Jest, además de pgTAP, Maestro en emulador y Playwright sobre la demo",
+      "type": "repo",
+      "ref": "mandado: npx jest en el commit d6318ae (2026-12-23)",
+      "values": [
+        516
+      ]
+    },
+    "mandado.limits": {
+      "claim": "Sin publicar en tiendas (APK); latencia medida con dos clientes de Node en una máquina; OCR de tickets sin evaluar con fotos reales; push sin probar en un teléfono; la demo usa datos inventados y no guarda nada",
+      "type": "repo",
+      "ref": "mandado: README.md, Limits; docs/adr/0012-demo-web.md (commit d6318ae)",
+      "values": []
+    },
+    "mandado.demo": {
+      "claim": "Demo en vivo en mandado-familia.vercel.app",
+      "type": "live",
+      "ref": "https://mandado-familia.vercel.app (HTTP 200, comprobado 2026-12-23)",
       "values": []
     }
   }

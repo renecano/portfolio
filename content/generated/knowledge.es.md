@@ -1274,6 +1274,53 @@ El repositorio incluye una sesión real con dos agentes de Claude Code y 503 pru
 - [Demo en vivo](https://pacto-agents.vercel.app)
 - [Código en GitHub](https://github.com/renecano/pacto)
 
+### 27. Mandado
+- Descripción: La lista del súper de una familia, que sigue funcionando sin señal en la tienda
+- Periodo: Dic 2026
+- Mi rol: Codesarrollado con agentes de IA
+- Resumen: App Android con una lista compartida por hogar: se edita entre todos, funciona sin conexión, guarda precios por tienda y avisa qué se está acabando.
+- Un cambio llega al otro teléfono: 0.8 s (mediana)
+- Tecnologías: TypeScript, React Native, Expo, PowerSync, SQLite, Supabase, PostgreSQL, PGlite, Jest, pgTAP, Maestro, Playwright, GitHub Actions, Vercel
+- Links: demo: https://mandado-familia.vercel.app · repo: https://github.com/renecano/mandado
+- Página del caso: /es/proyectos/mandado
+
+#### El problema
+
+Una familia compra cada semana en varias tiendas y se organiza con notas y WhatsApp. Los artículos se repiten, nadie sabe qué ya se compró y dentro del súper a veces no hay señal.
+
+#### Qué construí
+
+Codesarrollé este proyecto con agentes de IA.
+
+- Una lista por hogar que todos editan a la vez. Siempre se escribe primero en el teléfono y se sincroniza después.
+- Precio de cada artículo por tienda, con la vista «Voy a [tienda]», el total estimado y un aviso a los demás.
+- Lectura del ticket en el propio teléfono: propone qué marcar como comprado y la persona confirma.
+- «Se te está acabando»: calcula cuándo toca volver a comprar cada cosa según las compras del hogar.
+- Una demo web con dos teléfonos. Corre la misma app y las mismas migraciones de la base, con Postgres dentro de la página.
+
+#### Arquitectura
+
+#### Resultados
+
+Entre dos clientes contra los servicios reales, un cambio tarda 0.8 segundos de mediana en llegar. Tras 76 operaciones sin conexión, todo queda idéntico 5.6 segundos después de reconectar, sin perder artículos agregados.
+
+Probé las predicciones con un año de compras de 2,469 hogares de Estados Unidos. Con 6 o más intervalos de historial, el método de la app es el que menos se equivoca de los cuatro que comparé: 9.75 días. Con menos historial, un intervalo fijo le gana, y también en el total (13.6 contra 14.3 días).
+
+El repositorio incluye 516 pruebas unitarias y de pantallas, además de pruebas de la base de datos, en un emulador Android y en navegador.
+
+#### Límites conocidos
+
+- No está en tiendas de apps: se instala con un APK. La demo usa una familia, precios y un ticket inventados, y no guarda nada.
+- La latencia se midió entre dos programas en una computadora, no entre dos celulares con datos móviles.
+- La lectura de tickets todavía no se evalúa con fotos reales, así que no doy una cifra de precisión.
+- Las notificaciones push no se han probado en un teléfono real.
+- «Se te está acabando» es un recordatorio, no un pronóstico: a 3 días acierta 7.7 % de las veces, contra 6.0 % de tasa base.
+
+#### Links
+
+- [Demo en vivo](https://mandado-familia.vercel.app)
+- [Código en GitHub](https://github.com/renecano/mandado)
+
 ## Certificaciones y cursos
 - Reconocimiento: 1er lugar, Prototipo digital, proyecto PD08 Croquis, Expo Ingenierías agosto-diciembre 2026
   - Emisor: Escuela de Ingeniería y Ciencias, Tecnológico de Monterrey, Campus Toluca. Emitida: 2026-12-10.

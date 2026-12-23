@@ -4,7 +4,7 @@ Bilingual site (Spanish / English) with my projects, certifications, achievement
 
 **Who it is for:**
 - **Recruiters** with 30 seconds: the home page says who I am and what I do, and shows the competitions, technologies and projects; the CV downloads with one click and the contact section is at the end.
-- **Technical teams** with 10 minutes: each of the 26 projects has a case study with the problem, what I built (and what the team did), architecture, results and known limits.
+- **Technical teams** with 10 minutes: each of the 27 projects has a case study with the problem, what I built (and what the team did), architecture, results and known limits.
 
 All the text comes from content files with verifiable backing: each published fact points to its source in [`CONTENT_SOURCES.md`](CONTENT_SOURCES.md), and the certifications are in [`CERTIFICACIONES.md`](CERTIFICACIONES.md).
 
@@ -128,7 +128,7 @@ The keys exist only in the serverless functions. The browser never talks directl
 ```
 content/                 All the site's text (see content/README.md)
   profile.{es,en}.json   Hero, bio, experience, education, achievements, skills
-  projects.{es,en}.json  Cards of the 26 projects, in ranking order
+  projects.{es,en}.json  Cards of the 27 projects, in ranking order
   projects/{es,en}/*.mdx Case studies
   ui.{es,en}.json        Interface text (menu, buttons, chat, home sections)
   certifications.json    Certification inventory
@@ -181,7 +181,7 @@ docs/brand/              Personal brand usage guide
 
 ### Lighthouse by page, language and device
 
-The Lighthouse, load time and bundle tables below are from October 8, 2026, and do not include the nine projects added in December.
+The Lighthouse, load time and bundle tables below are from October 8, 2026, and do not include the ten projects added in December.
 
 <!-- LIGHTHOUSE:START -->
 Measured in CI (Ubuntu, GitHub Actions) on a production build: 2 full CI run(s) from 2026-10-08, each page with 5 runs on mobile and 3 on desktop. Each cell shows the median and, in parentheses, the range of all the individual runs when it varies. The CI threshold (95) applies to each page's median.

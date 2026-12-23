@@ -1274,6 +1274,53 @@ The repository includes a real session with two Claude Code agents and 503 unit 
 - [Live demo](https://pacto-agents.vercel.app)
 - [Code on GitHub](https://github.com/renecano/pacto)
 
+### 27. Mandado
+- Description: A family's grocery list that keeps working with no signal in the store
+- Period: Dec 2026
+- My role: Co-developed with AI agents
+- Summary: Android app with one shared list per household: everyone edits it, it works offline, keeps prices per store and warns about what is running out.
+- A change reaches the other phone: 0.8 s (median)
+- Technologies: TypeScript, React Native, Expo, PowerSync, SQLite, Supabase, PostgreSQL, PGlite, Jest, pgTAP, Maestro, Playwright, GitHub Actions, Vercel
+- Links: demo: https://mandado-familia.vercel.app · repo: https://github.com/renecano/mandado
+- Case study page: /en/projects/mandado
+
+#### The problem
+
+A family shops at several stores each week and gets by with notes and WhatsApp. Items get duplicated, nobody knows what has already been bought, and inside the supermarket there is sometimes no signal.
+
+#### What I built
+
+I co-developed this project with AI agents.
+
+- One list per household that everyone edits at once. It always writes to the phone first and syncs later.
+- A price per item and store, with a “going to [store]” view, the estimated total and a notice to the others.
+- Receipt reading on the phone itself: it proposes what to mark as bought and the person confirms.
+- “Running out”: it works out when each item is due again from the household's purchases.
+- A web demo with two phones. It runs the same app and the same database migrations, with Postgres inside the page.
+
+#### Architecture
+
+#### Results
+
+Between two clients against the real services, a change takes a median of 0.8 seconds to arrive. After 76 offline operations, everything is identical 5.6 seconds after reconnecting, with no added items lost.
+
+I tested the predictions on a year of purchases from 2,469 US households. With 6 or more past intervals, the app's method has the lowest error of the four I compared: 9.75 days. With less history a fixed interval beats it, and also overall (13.6 against 14.3 days).
+
+The repository includes 516 unit and screen tests, plus tests of the database, in an Android emulator and in the browser.
+
+#### Known limits
+
+- It is not in app stores: it is installed from an APK. The demo is in Spanish, uses a made-up family, prices and receipt, and saves nothing.
+- Latency was measured between two programs on one computer, not between two phones on mobile data.
+- Receipt reading has not been evaluated with real photos yet, so I give no accuracy figure.
+- Push notifications have not been tried on a real phone.
+- “Running out” is a reminder, not a forecast: at 3 days it is right 7.7% of the time, against a 6.0% base rate.
+
+#### Links
+
+- [Live demo](https://mandado-familia.vercel.app)
+- [Code on GitHub](https://github.com/renecano/mandado)
+
 ## Certifications and courses
 - Recognition: 1er lugar, Prototipo digital, proyecto PD08 Croquis, Expo Ingenierías agosto-diciembre 2026
   - Issuer: Escuela de Ingeniería y Ciencias, Tecnológico de Monterrey, Campus Toluca. Issued: 2026-12-10.

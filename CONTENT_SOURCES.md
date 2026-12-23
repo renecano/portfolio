@@ -43,19 +43,20 @@ Cada dato publicado en `content/` cita uno o más respaldos de esta lista (campo
 | `agente-que-te-llama` | https://github.com/renecano/agente-que-te-llama |
 | `agente-grupo-amigos` | https://github.com/renecano/agente-grupo-amigos |
 | `pacto` | https://github.com/renecano/pacto |
+| `mandado` | https://github.com/renecano/mandado |
 
 ## Resumen por tipo de respaldo
 
 | Tipo | Respaldos |
 |---|---|
-| Archivo del repo | 145 |
+| Archivo del repo | 151 |
 | Commit | 4 |
 | Análisis de git | 29 |
 | Perfil de GitHub | 2 |
 | Sitio GitHub Pages | 3 |
 | Certificado | 8 |
 | Declarado por el autor | 24 |
-| URL comprobada | 16 |
+| URL comprobada | 17 |
 
 ## Datos declarados por el autor (sin otro respaldo documental)
 
@@ -319,3 +320,10 @@ Cada dato publicado en `content/` cita uno o más respaldos de esta lista (campo
 | `pacto.tests` | 503 pruebas unitarias y de integración, y 800 comprobaciones del lector de parches contra el Codex real; además de pruebas de punta a punta y en navegador | Archivo del repo | pacto: pnpm test en el commit b222c19 (2026-12-23) | 503, 800 | projects.en.json → pacto<br>projects.es.json → pacto<br>projects/en/pacto.mdx<br>projects/es/pacto.mdx |
 | `pacto.limits` | El radar solo entiende TypeScript y JavaScript y sigue los imports un salto; un solo servidor; sin instancia pública ni publicación en npm; en Cursor no hay bloqueo antes de editar; la demo es una room simulada en el navegador | Archivo del repo | pacto: README.md, Honest limits; docs/deploy.md (commit b222c19) | — | projects.en.json → pacto<br>projects.es.json → pacto<br>projects/en/pacto.mdx<br>projects/es/pacto.mdx |
 | `pacto.demo` | Demo en vivo en pacto-agents.vercel.app | URL comprobada | https://pacto-agents.vercel.app (HTTP 200, comprobado 2026-12-23) | — | projects.en.json → pacto<br>projects.es.json → pacto<br>projects/en/pacto.mdx<br>projects/es/pacto.mdx |
+| `mandado.what` | App Android de lista del súper compartida por hogar: escribe en SQLite local y sincroniza con PowerSync y Supabase; precios por tienda, «Voy a [tienda]», avisos, lectura del ticket en el teléfono con confirmación y «se te está acabando» | Archivo del repo | mandado: README.md; docs/ARCHITECTURE.md (commit d6318ae) | — | projects.en.json → mandado<br>projects.es.json → mandado<br>projects/en/mandado.mdx<br>projects/es/mandado.mdx |
+| `mandado.role` | Proyecto de René, de diciembre de 2026: codesarrollado con agentes de IA | Archivo del repo | mandado: git log --format='%an %ad' y líneas Co-Authored-By (2026-12-23) | — | projects.en.json → mandado<br>projects.es.json → mandado<br>projects/en/mandado.mdx<br>projects/es/mandado.mdx |
+| `mandado.sync` | Latencia entre dos clientes contra los servicios reales: mediana de 0.8 s; 76 operaciones sin conexión convergen a filas idénticas 5.6 s después de reconectar, con 0 altas perdidas | Archivo del repo | mandado: docs/RESULTS.md (GitHub Actions, WebSocket, 2026-12-15) | 0.8, 76, 5.6 | projects.en.json → mandado<br>projects.es.json → mandado<br>projects/en/mandado.mdx<br>projects/es/mandado.mdx |
+| `mandado.backtest` | Backtest con un año de compras de 2,469 hogares de EE. UU.: con 6 o más intervalos, el método de la app tiene el menor error de cuatro (9.75 días); en total, 14.3 contra 13.6 del intervalo fijo; «se acaba en 3 días» acierta 7.7 % contra una tasa base de 6.0 % | Archivo del repo | mandado: docs/EVALUACION_PREDICCIONES.md, Resultados (commit d6318ae) | 2469, 6, 9.75, 13.6, 14.3, 3, 7.7, 6 | projects.en.json → mandado<br>projects.es.json → mandado<br>projects/en/mandado.mdx<br>projects/es/mandado.mdx |
+| `mandado.tests` | 516 pruebas unitarias y de pantallas con Jest, además de pgTAP, Maestro en emulador y Playwright sobre la demo | Archivo del repo | mandado: npx jest en el commit d6318ae (2026-12-23) | 516 | projects.en.json → mandado<br>projects.es.json → mandado<br>projects/en/mandado.mdx<br>projects/es/mandado.mdx |
+| `mandado.limits` | Sin publicar en tiendas (APK); latencia medida con dos clientes de Node en una máquina; OCR de tickets sin evaluar con fotos reales; push sin probar en un teléfono; la demo usa datos inventados y no guarda nada | Archivo del repo | mandado: README.md, Limits; docs/adr/0012-demo-web.md (commit d6318ae) | — | projects.en.json → mandado<br>projects.es.json → mandado<br>projects/en/mandado.mdx<br>projects/es/mandado.mdx |
+| `mandado.demo` | Demo en vivo en mandado-familia.vercel.app | URL comprobada | https://mandado-familia.vercel.app (HTTP 200, comprobado 2026-12-23) | — | projects.en.json → mandado<br>projects.es.json → mandado<br>projects/en/mandado.mdx<br>projects/es/mandado.mdx |

@@ -49,6 +49,7 @@ export const MEDIA = [
   { src: "experimentos/agente-que-te-llama.png", slug: "agente-que-te-llama", name: "llamada" },
   { src: "experimentos/agente-grupo-amigos.png", slug: "agente-grupo-amigos", name: "chat" },
   { src: "experimentos/pacto.png", slug: "pacto", name: "aprobaciones" },
+  { src: "experimentos/mandado.png", slug: "mandado", name: "dos-telefonos" },
 ];
 
 if (import.meta.main) {

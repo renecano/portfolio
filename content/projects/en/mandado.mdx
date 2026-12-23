@@ -1,0 +1,64 @@
+---
+title: "Mandado"
+slug: "mandado"
+locale: "en"
+subtitle: "A family's grocery list that keeps working with no signal in the store"
+badge: null
+period: "Dec 2026"
+role: "Co-developed with AI agents"
+stack: ["TypeScript", "React Native", "Expo", "PowerSync", "SQLite", "Supabase", "PostgreSQL", "PGlite", "Jest", "pgTAP", "Maestro", "Playwright", "GitHub Actions", "Vercel"]
+links:
+  demo: "https://mandado-familia.vercel.app"
+  repo: "https://github.com/renecano/mandado"
+diagram:
+  src: "/diagrams/mandado.en.svg"
+  source: "content/diagrams/mandado.en.mmd"
+  alt: "Mandado diagram: the app writes to SQLite on the phone; PowerSync uploads the changes to Postgres on Supabase, where RLS rules decide what each household sees, and delivers them to the other phones; the receipt is read on the phone and the person confirms it."
+claims:
+  - mandado.what
+  - mandado.role
+  - mandado.sync
+  - mandado.backtest
+  - mandado.tests
+  - mandado.limits
+  - mandado.demo
+---
+
+## The problem
+
+A family shops at several stores each week and gets by with notes and WhatsApp. Items get duplicated, nobody knows what has already been bought, and inside the supermarket there is sometimes no signal.
+
+## What I built
+
+I co-developed this project with AI agents.
+
+- One list per household that everyone edits at once. It always writes to the phone first and syncs later.
+- A price per item and store, with a “going to [store]” view, the estimated total and a notice to the others.
+- Receipt reading on the phone itself: it proposes what to mark as bought and the person confirms.
+- “Running out”: it works out when each item is due again from the household's purchases.
+- A web demo with two phones. It runs the same app and the same database migrations, with Postgres inside the page.
+
+## Architecture
+
+![Architecture of Mandado](/diagrams/mandado.en.svg)
+
+## Results
+
+Between two clients against the real services, a change takes a median of 0.8 seconds to arrive. After 76 offline operations, everything is identical 5.6 seconds after reconnecting, with no added items lost.
+
+I tested the predictions on a year of purchases from 2,469 US households. With 6 or more past intervals, the app's method has the lowest error of the four I compared: 9.75 days. With less history a fixed interval beats it, and also overall (13.6 against 14.3 days).
+
+The repository includes 516 unit and screen tests, plus tests of the database, in an Android emulator and in the browser.
+
+## Known limits
+
+- It is not in app stores: it is installed from an APK. The demo is in Spanish, uses a made-up family, prices and receipt, and saves nothing.
+- Latency was measured between two programs on one computer, not between two phones on mobile data.
+- Receipt reading has not been evaluated with real photos yet, so I give no accuracy figure.
+- Push notifications have not been tried on a real phone.
+- “Running out” is a reminder, not a forecast: at 3 days it is right 7.7% of the time, against a 6.0% base rate.
+
+## Links
+
+- [Live demo](https://mandado-familia.vercel.app)
+- [Code on GitHub](https://github.com/renecano/mandado)

@@ -1207,6 +1207,53 @@
         "pacto.limits",
         "pacto.demo"
       ]
+    },
+    {
+      "slug": "mandado",
+      "rank": 27,
+      "size": "compact",
+      "areas": [
+        "full-stack",
+        "data"
+      ],
+      "title": "Mandado",
+      "subtitle": "A family's grocery list that keeps working with no signal in the store",
+      "badge": null,
+      "period": "Dec 2026",
+      "role": "Co-developed with AI agents",
+      "summary": "Android app with one shared list per household: everyone edits it, it works offline, keeps prices per store and warns about what is running out.",
+      "fact": {
+        "label": "A change reaches the other phone",
+        "value": "0.8 s (median)"
+      },
+      "tags": [
+        "React Native",
+        "PowerSync",
+        "Supabase",
+        "PostgreSQL"
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/mandado/dos-telefonos.webp",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Mandado demo with two phones, in Spanish: on Ana's, the “Voy a Costco” (going to Costco) view with an estimated total; on Luis's, the notification that Ana is going to Costco and the list with what is running out."
+        }
+      ],
+      "links": {
+        "demo": "https://mandado-familia.vercel.app",
+        "repo": "https://github.com/renecano/mandado"
+      },
+      "src": [
+        "mandado.what",
+        "mandado.role",
+        "mandado.sync",
+        "mandado.backtest",
+        "mandado.tests",
+        "mandado.limits",
+        "mandado.demo"
+      ]
     }
   ]
 }

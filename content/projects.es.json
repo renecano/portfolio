@@ -1207,6 +1207,53 @@
         "pacto.limits",
         "pacto.demo"
       ]
+    },
+    {
+      "slug": "mandado",
+      "rank": 27,
+      "size": "compact",
+      "areas": [
+        "full-stack",
+        "data"
+      ],
+      "title": "Mandado",
+      "subtitle": "La lista del súper de una familia, que sigue funcionando sin señal en la tienda",
+      "badge": null,
+      "period": "Dic 2026",
+      "role": "Codesarrollado con agentes de IA",
+      "summary": "App Android con una lista compartida por hogar: se edita entre todos, funciona sin conexión, guarda precios por tienda y avisa qué se está acabando.",
+      "fact": {
+        "label": "Un cambio llega al otro teléfono",
+        "value": "0.8 s (mediana)"
+      },
+      "tags": [
+        "React Native",
+        "PowerSync",
+        "Supabase",
+        "PostgreSQL"
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/mandado/dos-telefonos.webp",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Demo de Mandado con dos teléfonos: en el de Ana, la vista «Voy a Costco» con un total estimado; en el de Luis, la notificación de que Ana va a Costco y la lista con lo que se está acabando."
+        }
+      ],
+      "links": {
+        "demo": "https://mandado-familia.vercel.app",
+        "repo": "https://github.com/renecano/mandado"
+      },
+      "src": [
+        "mandado.what",
+        "mandado.role",
+        "mandado.sync",
+        "mandado.backtest",
+        "mandado.tests",
+        "mandado.limits",
+        "mandado.demo"
+      ]
     }
   ]
 }
