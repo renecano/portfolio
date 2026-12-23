@@ -30,7 +30,8 @@ test("los objetivos táctiles miden al menos 44px en móvil", async ({ page }) =
   const small = await page.evaluate(() =>
     [...document.querySelectorAll<HTMLElement>("header button, header a, header label, main button")]
       .filter((el) => el.offsetParent !== null)
-      .map((el) => ({ el: el.outerHTML.slice(0, 80), ...el.getBoundingClientRect().toJSON() }))
+      // Tamaño de layout: getBoundingClientRect incluiría la escala 0.9 con que esperan los chips antes de entrar.
+      .map((el) => ({ el: el.outerHTML.slice(0, 80), width: el.offsetWidth, height: el.offsetHeight }))
       .filter((r) => r.height < 44 || r.width < 44),
   );
   expect(small).toEqual([]);
