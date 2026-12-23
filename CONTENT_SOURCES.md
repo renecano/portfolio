@@ -42,19 +42,20 @@ Cada dato publicado en `content/` cita uno o más respaldos de esta lista (campo
 | `skills-mexicanas` | https://github.com/renecano/skills-mexicanas |
 | `agente-que-te-llama` | https://github.com/renecano/agente-que-te-llama |
 | `agente-grupo-amigos` | https://github.com/renecano/agente-grupo-amigos |
+| `pacto` | https://github.com/renecano/pacto |
 
 ## Resumen por tipo de respaldo
 
 | Tipo | Respaldos |
 |---|---|
-| Archivo del repo | 140 |
+| Archivo del repo | 145 |
 | Commit | 4 |
 | Análisis de git | 29 |
 | Perfil de GitHub | 2 |
 | Sitio GitHub Pages | 3 |
 | Certificado | 8 |
 | Declarado por el autor | 24 |
-| URL comprobada | 15 |
+| URL comprobada | 16 |
 
 ## Datos declarados por el autor (sin otro respaldo documental)
 
@@ -312,3 +313,9 @@ Cada dato publicado en `content/` cita uno o más respaldos de esta lista (campo
 | `gc.limits` | Bot sin conectar a Telegram; demo sin modelo y con personas inventadas; solo pesos mexicanos; sacar al bot no borra la memoria | Archivo del repo | agente-grupo-amigos: README.md, límites y estado (commit 04ac0f8) | — | projects.en.json → agente-grupo-amigos<br>projects.es.json → agente-grupo-amigos<br>projects/en/agente-grupo-amigos.mdx<br>projects/es/agente-grupo-amigos.mdx |
 | `gc.role` | Proyecto de René, de diciembre de 2026: codesarrollado con agentes de IA | Declarado por el autor | Declarado por René el 2026-12-22; agente-grupo-amigos: git log --format='%an %ad' (2026-12-22) | — | projects.en.json → agente-grupo-amigos<br>projects.es.json → agente-grupo-amigos<br>projects/en/agente-grupo-amigos.mdx<br>projects/es/agente-grupo-amigos.mdx |
 | `gc.demo` | Demo en vivo en agente-grupo-amigos.vercel.app | URL comprobada | https://agente-grupo-amigos.vercel.app (HTTP 200, comprobado 2026-12-22) | — | projects.en.json → agente-grupo-amigos<br>projects.es.json → agente-grupo-amigos<br>projects/en/agente-grupo-amigos.mdx<br>projects/es/agente-grupo-amigos.mdx |
+| `pacto.what` | Coordina en tiempo real a los agentes de un equipo (Claude Code, Codex, Cursor): tareas, reservas, contratos versionados con aprobación humana y un radar sobre los cambios sin commit; CLI, servidor MCP, hooks y dashboard | Archivo del repo | pacto: README.md (commit b222c19) | — | projects.en.json → pacto<br>projects.es.json → pacto<br>projects/en/pacto.mdx<br>projects/es/pacto.mdx |
+| `pacto.role` | Proyecto de René, de diciembre de 2026: codesarrollado con agentes de IA | Archivo del repo | pacto: README.md («Built with Claude Code»); git log --format='%an %ad' (2026-12-23) | — | projects.en.json → pacto<br>projects.es.json → pacto<br>projects/en/pacto.mdx<br>projects/es/pacto.mdx |
+| `pacto.bench` | Bench de 12 casos contra git: conflictos reales detectados antes del merge, 5 de 7 con Pacto y 0 de 7 con git; pasan sin verse 2 y 4; falsas alarmas, 2 de 5 en ambos; detección mediana de 1.25 s | Archivo del repo | pacto: bench/results/2026-12-23-win32.md; bench/README.md | 12, 5, 7, 0, 2, 4, 1.25 | projects.en.json → pacto<br>projects.es.json → pacto<br>projects/en/pacto.mdx<br>projects/es/pacto.mdx |
+| `pacto.tests` | 503 pruebas unitarias y de integración, y 800 comprobaciones del lector de parches contra el Codex real; además de pruebas de punta a punta y en navegador | Archivo del repo | pacto: pnpm test en el commit b222c19 (2026-12-23) | 503, 800 | projects.en.json → pacto<br>projects.es.json → pacto<br>projects/en/pacto.mdx<br>projects/es/pacto.mdx |
+| `pacto.limits` | El radar solo entiende TypeScript y JavaScript y sigue los imports un salto; un solo servidor; sin instancia pública ni publicación en npm; en Cursor no hay bloqueo antes de editar; la demo es una room simulada en el navegador | Archivo del repo | pacto: README.md, Honest limits; docs/deploy.md (commit b222c19) | — | projects.en.json → pacto<br>projects.es.json → pacto<br>projects/en/pacto.mdx<br>projects/es/pacto.mdx |
+| `pacto.demo` | Demo en vivo en pacto-agents.vercel.app | URL comprobada | https://pacto-agents.vercel.app (HTTP 200, comprobado 2026-12-23) | — | projects.en.json → pacto<br>projects.es.json → pacto<br>projects/en/pacto.mdx<br>projects/es/pacto.mdx |

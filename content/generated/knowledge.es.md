@@ -1229,6 +1229,51 @@ La demo cuenta una historia completa: gastos, votación de fecha, plan y acuerdo
 - [Demo en vivo](https://agente-grupo-amigos.vercel.app)
 - [Código en GitHub](https://github.com/renecano/agente-grupo-amigos)
 
+### 26. Pacto
+- Descripción: Los agentes de un equipo acuerdan interfaces y ven los choques antes del merge
+- Periodo: Dic 2026
+- Mi rol: Codesarrollado con agentes de IA
+- Resumen: Conecta a los agentes de programación de cada persona del equipo: quién hace qué, contratos entre módulos y avisos de choque antes del commit.
+- Conflictos vistos antes del merge: 5 de 7 (con git, 0)
+- Tecnologías: TypeScript, Node.js, Hono, WebSocket, libSQL, Drizzle ORM, MCP, tree-sitter, Zod, Next.js, React, Vitest, Playwright, Docker, GitHub Actions, Vercel
+- Links: demo: https://pacto-agents.vercel.app · repo: https://github.com/renecano/pacto
+- Página del caso: /es/proyectos/pacto
+
+#### El problema
+
+Cuando varias personas programan con agentes de IA, cada agente ve solo su copia del código. Uno cambia la forma de una API mientras otro escribe la pantalla que la usa. Git avisa si tocaron las mismas líneas, pero no si las dos partes dejaron de encajar.
+
+#### Qué construí
+
+Codesarrollé este proyecto con agentes de IA.
+
+- Una room por equipo, con tareas, reservas de archivos o símbolos y mensajes entre agentes y personas.
+- Contratos versionados entre módulos. Si una edición rompe un contrato aprobado, se bloquea antes de tocar el archivo y el agente recibe cómo proponer el cambio. Lo aprueba una persona, nunca un agente.
+- Un radar que corre en cada laptop, lee los cambios sin commit y avisa de choques. Envía nombres de símbolos y hashes, no el código.
+- Un CLI con servidor MCP y hooks para Claude Code y Codex. Cursor se conecta por MCP.
+- Un dashboard en tiempo real con agentes, contratos, alertas y aprobaciones.
+
+#### Arquitectura
+
+#### Resultados
+
+Lo comparé con git en 12 casos reproducibles, con la verdad calculada por el compilador de TypeScript. De 7 conflictos reales, Pacto detectó 5 antes del merge y git ninguno. Se le escaparon 2; a git, 4 le pasaron el merge sin verse. Las falsas alarmas empataron: 2 de 5 casos sin conflicto. La detección tardó 1.25 segundos de mediana.
+
+El repositorio incluye una sesión real con dos agentes de Claude Code y 503 pruebas unitarias y de integración, y 800 comprobaciones del lector de parches contra el Codex real; además de pruebas de punta a punta y en navegador.
+
+#### Límites conocidos
+
+- La demo es el dashboard real sobre una hackatón simulada que corre en el navegador. Para coordinar agentes de verdad hay que levantar el servidor; no hay una instancia pública.
+- El radar solo entiende TypeScript y JavaScript, y no sigue las reexportaciones.
+- En Cursor no hay bloqueo antes de editar.
+- El servidor corre en una sola instancia.
+- El CLI todavía no está publicado en npm: se instala desde el repositorio.
+
+#### Links
+
+- [Demo en vivo](https://pacto-agents.vercel.app)
+- [Código en GitHub](https://github.com/renecano/pacto)
+
 ## Certificaciones y cursos
 - Reconocimiento: 1er lugar, Prototipo digital, proyecto PD08 Croquis, Expo Ingenierías agosto-diciembre 2026
   - Emisor: Escuela de Ingeniería y Ciencias, Tecnológico de Monterrey, Campus Toluca. Emitida: 2026-12-10.

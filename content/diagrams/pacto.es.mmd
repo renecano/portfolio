@@ -1,0 +1,8 @@
+flowchart LR
+  A["Agentes<br/>de cada persona"] --> C["CLI<br/>MCP · hooks"]
+  W(["Cambios<br/>sin commit"]) --> R["Radar local<br/>símbolos y hashes"]
+  C --> S["Servidor<br/>tareas · contratos"]
+  R --> S
+  S --> B["Aviso o bloqueo<br/>al agente"]
+  S --> D["Dashboard<br/>una persona aprueba"]
+  S --> L[("Registro<br/>inmutable")]

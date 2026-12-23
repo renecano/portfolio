@@ -48,6 +48,7 @@ export const MEDIA = [
   { src: "experimentos/skills-mexicanas.png", slug: "skills-mexicanas", name: "factura" },
   { src: "experimentos/agente-que-te-llama.png", slug: "agente-que-te-llama", name: "llamada" },
   { src: "experimentos/agente-grupo-amigos.png", slug: "agente-grupo-amigos", name: "chat" },
+  { src: "experimentos/pacto.png", slug: "pacto", name: "aprobaciones" },
 ];
 
 if (import.meta.main) {

@@ -1161,6 +1161,52 @@
         "gc.limits",
         "gc.demo"
       ]
+    },
+    {
+      "slug": "pacto",
+      "rank": 26,
+      "size": "compact",
+      "areas": [
+        "ia-ml",
+        "full-stack"
+      ],
+      "title": "Pacto",
+      "subtitle": "Los agentes de un equipo acuerdan interfaces y ven los choques antes del merge",
+      "badge": null,
+      "period": "Dic 2026",
+      "role": "Codesarrollado con agentes de IA",
+      "summary": "Conecta a los agentes de programación de cada persona del equipo: quién hace qué, contratos entre módulos y avisos de choque antes del commit.",
+      "fact": {
+        "label": "Conflictos vistos antes del merge",
+        "value": "5 de 7 (con git, 0)"
+      },
+      "tags": [
+        "TypeScript",
+        "MCP",
+        "tree-sitter",
+        "WebSocket"
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/pacto/aprobaciones.webp",
+          "width": 1440,
+          "height": 900,
+          "alt": "Dashboard de Pacto: un agente propone la versión 2 del contrato users-api, con el diff línea por línea y los botones para aprobar o rechazar; abajo, otro agente espera la respuesta a una pregunta."
+        }
+      ],
+      "links": {
+        "demo": "https://pacto-agents.vercel.app",
+        "repo": "https://github.com/renecano/pacto"
+      },
+      "src": [
+        "pacto.what",
+        "pacto.role",
+        "pacto.bench",
+        "pacto.tests",
+        "pacto.limits",
+        "pacto.demo"
+      ]
     }
   ]
 }

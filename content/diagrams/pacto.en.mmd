@@ -1,0 +1,8 @@
+flowchart LR
+  A["Each person's<br/>agents"] --> C["CLI<br/>MCP · hooks"]
+  W(["Uncommitted<br/>changes"]) --> R["Local radar<br/>symbols and hashes"]
+  C --> S["Server<br/>tasks · contracts"]
+  R --> S
+  S --> B["Warning or block<br/>for the agent"]
+  S --> D["Dashboard<br/>a person approves"]
+  S --> L[("Immutable<br/>event log")]

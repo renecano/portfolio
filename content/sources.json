@@ -30,7 +30,8 @@
     "preguntale-a-tolvanera": "https://github.com/renecano/preguntale-a-tolvanera",
     "skills-mexicanas": "https://github.com/renecano/skills-mexicanas",
     "agente-que-te-llama": "https://github.com/renecano/agente-que-te-llama",
-    "agente-grupo-amigos": "https://github.com/renecano/agente-grupo-amigos"
+    "agente-grupo-amigos": "https://github.com/renecano/agente-grupo-amigos",
+    "pacto": "https://github.com/renecano/pacto"
   },
   "claims": {
     "profile.name": {
@@ -2000,6 +2001,53 @@
       "claim": "Demo en vivo en agente-grupo-amigos.vercel.app",
       "type": "live",
       "ref": "https://agente-grupo-amigos.vercel.app (HTTP 200, comprobado 2026-12-22)",
+      "values": []
+    },
+    "pacto.what": {
+      "claim": "Coordina en tiempo real a los agentes de un equipo (Claude Code, Codex, Cursor): tareas, reservas, contratos versionados con aprobación humana y un radar sobre los cambios sin commit; CLI, servidor MCP, hooks y dashboard",
+      "type": "repo",
+      "ref": "pacto: README.md (commit b222c19)",
+      "values": []
+    },
+    "pacto.role": {
+      "claim": "Proyecto de René, de diciembre de 2026: codesarrollado con agentes de IA",
+      "type": "repo",
+      "ref": "pacto: README.md («Built with Claude Code»); git log --format='%an %ad' (2026-12-23)",
+      "values": []
+    },
+    "pacto.bench": {
+      "claim": "Bench de 12 casos contra git: conflictos reales detectados antes del merge, 5 de 7 con Pacto y 0 de 7 con git; pasan sin verse 2 y 4; falsas alarmas, 2 de 5 en ambos; detección mediana de 1.25 s",
+      "type": "repo",
+      "ref": "pacto: bench/results/2026-12-23-win32.md; bench/README.md",
+      "values": [
+        12,
+        5,
+        7,
+        0,
+        2,
+        4,
+        1.25
+      ]
+    },
+    "pacto.tests": {
+      "claim": "503 pruebas unitarias y de integración, y 800 comprobaciones del lector de parches contra el Codex real; además de pruebas de punta a punta y en navegador",
+      "type": "repo",
+      "ref": "pacto: pnpm test en el commit b222c19 (2026-12-23)",
+      "values": [
+        503,
+        800
+      ]
+    },
+    "pacto.limits": {
+      "claim": "El radar solo entiende TypeScript y JavaScript y sigue los imports un salto; un solo servidor; sin instancia pública ni publicación en npm; en Cursor no hay bloqueo antes de editar; la demo es una room simulada en el navegador",
+      "type": "repo",
+      "ref": "pacto: README.md, Honest limits; docs/deploy.md (commit b222c19)",
+      "values": []
+    },
+    "pacto.demo": {
+      "claim": "Demo en vivo en pacto-agents.vercel.app",
+      "type": "live",
+      "ref": "https://pacto-agents.vercel.app (HTTP 200, comprobado 2026-12-23)",
       "values": []
     }
   }
