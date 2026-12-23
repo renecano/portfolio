@@ -1,0 +1,62 @@
+---
+title: "Traza"
+slug: "traza"
+locale: "en"
+subtitle: "Learning algorithms in Python by predicting and tracing the code step by step"
+badge: null
+period: "Dec 2026"
+role: "Co-developed with AI agents"
+stack: ["Python", "Pyodide", "JavaScript", "Web Workers", "CodeMirror", "Playwright", "GitHub Actions", "Vercel"]
+links:
+  demo: "https://traza-murex-five.vercel.app"
+  repo: "https://github.com/renecano/traza"
+diagram:
+  src: "/diagrams/traza.en.svg"
+  source: "content/diagrams/traza.en.mmd"
+  alt: "Traza diagram: lessons and problems feed the app; the person's code runs with Pyodide in a Web Worker, where the engine traces it, tests it and measures its speed; if it fails, the detector classifies the mistake and the app turns it into practice."
+claims:
+  - traza.what
+  - traza.role
+  - traza.content
+  - traza.validate
+  - traza.speed
+  - traza.limits
+  - traza.demo
+---
+
+## The problem
+
+Practice platforms tell you whether your code passed. They don't teach you to simulate it in your head, which is often what is missing. Traza was born from two easy LeetCode problems where every mistake was of that kind: replacing instead of accumulating, a condition that was always true and storing under the wrong key.
+
+## What I built
+
+I co-developed this project with AI agents.
+
+- A path of 8 units and 37 lessons, with 24 problems. Another 14 appear only in the exams, which are taken unaided.
+- Each problem goes from more help to less: recognize the pattern, predict variables, fill in the trace by hand, order lines, complete blanks and write the solution.
+- A detector that recognizes 13 types of mistake and points to the line. The most frequent ones come back as exercises.
+- Spaced review and a lab to trace any code.
+
+## Architecture
+
+![Architecture of Traza](/diagrams/traza.en.svg)
+
+It is a static page with no server of its own. Python runs in the browser, isolated from the interface: if the code loops forever, the page keeps responding.
+
+## Results
+
+The detector recognized all 24 seeded test mistakes with their correct type and flagged none in 42 correct solutions. The speed test told the reference solution apart from a naive version in 32 of 32 problems.
+
+A validator runs all the content against the real engine on every change, and another test walks through the whole app in Chromium.
+
+## Known limits
+
+- I have not measured whether it helps people learn: there is no user study.
+- The detector is rule-based and was tested with mistakes written for the project, not with real student attempts.
+- It only teaches Python and does not cover trees, graphs, heaps, recursion or dynamic programming yet.
+- The app is in Spanish. The demo does not include the AI tutor, which only works inside Claude, and it saves progress in a single browser.
+
+## Links
+
+- [Live demo](https://traza-murex-five.vercel.app)
+- [Code on GitHub](https://github.com/renecano/traza)

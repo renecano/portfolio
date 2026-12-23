@@ -1,0 +1,62 @@
+---
+title: "Traza"
+slug: "traza"
+locale: "es"
+subtitle: "Aprender algoritmos en Python prediciendo y trazando el código paso a paso"
+badge: null
+period: "Dic 2026"
+role: "Codesarrollado con agentes de IA"
+stack: ["Python", "Pyodide", "JavaScript", "Web Workers", "CodeMirror", "Playwright", "GitHub Actions", "Vercel"]
+links:
+  demo: "https://traza-murex-five.vercel.app"
+  repo: "https://github.com/renecano/traza"
+diagram:
+  src: "/diagrams/traza.es.svg"
+  source: "content/diagrams/traza.es.mmd"
+  alt: "Diagrama de Traza: las lecciones y problemas alimentan la app; el código de la persona corre con Pyodide en un Web Worker, donde el motor lo traza, lo prueba y mide su velocidad; si falla, el detector clasifica el error y la app lo convierte en práctica."
+claims:
+  - traza.what
+  - traza.role
+  - traza.content
+  - traza.validate
+  - traza.speed
+  - traza.limits
+  - traza.demo
+---
+
+## El problema
+
+Las plataformas de práctica te dicen si tu código pasó o no. No te enseñan a simularlo en la cabeza, que muchas veces es lo que falta. Traza nació de dos problemas fáciles de LeetCode en los que todos los errores fueron de ese tipo: reemplazar en vez de acumular, una condición que siempre se cumplía y guardar con la llave equivocada.
+
+## Qué construí
+
+Codesarrollé este proyecto con agentes de IA.
+
+- Una ruta de 8 unidades y 37 lecciones, con 24 problemas. Otros 14 aparecen solo en los exámenes, que se hacen sin ayuda.
+- Cada problema va de más ayuda a menos: reconocer el patrón, predecir variables, llenar la traza a mano, ordenar líneas, completar huecos y escribir la solución.
+- Un detector que reconoce 13 tipos de error y señala la línea. Los errores más frecuentes regresan como ejercicios.
+- Repaso espaciado y un laboratorio para trazar cualquier código.
+
+## Arquitectura
+
+![Arquitectura de Traza](/diagrams/traza.es.svg)
+
+Es una página estática, sin servidor propio. Python corre en el navegador, aislado de la interfaz: si el código se cicla, la página sigue respondiendo.
+
+## Resultados
+
+El detector reconoció con su tipo correcto los 24 errores sembrados de prueba y no marcó ninguno en 42 soluciones correctas. La prueba de velocidad distinguió la solución de referencia de una versión ingenua en 32 de 32 problemas.
+
+Un validador corre todo el contenido contra el motor real en cada cambio, y otra prueba recorre la app completa en Chromium.
+
+## Límites conocidos
+
+- No he medido si ayuda a aprender: no hay estudio con usuarios.
+- El detector usa reglas y se probó con errores escritos para el proyecto, no con intentos reales de estudiantes.
+- Solo enseña Python y todavía no cubre árboles, grafos, heaps, recursión ni programación dinámica.
+- La demo no incluye el tutor con IA, que solo funciona dentro de Claude, y guarda el progreso en un solo navegador.
+
+## Links
+
+- [Demo en vivo](https://traza-murex-five.vercel.app)
+- [Código en GitHub](https://github.com/renecano/traza)

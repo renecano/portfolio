@@ -50,6 +50,7 @@ export const MEDIA = [
   { src: "experimentos/agente-grupo-amigos.png", slug: "agente-grupo-amigos", name: "chat" },
   { src: "experimentos/pacto.png", slug: "pacto", name: "aprobaciones" },
   { src: "experimentos/mandado.png", slug: "mandado", name: "dos-telefonos" },
+  { src: "experimentos/traza.png", slug: "traza", name: "detector" },
 ];
 
 if (import.meta.main) {

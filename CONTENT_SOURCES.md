@@ -44,19 +44,20 @@ Cada dato publicado en `content/` cita uno o más respaldos de esta lista (campo
 | `agente-grupo-amigos` | https://github.com/renecano/agente-grupo-amigos |
 | `pacto` | https://github.com/renecano/pacto |
 | `mandado` | https://github.com/renecano/mandado |
+| `traza` | https://github.com/renecano/traza |
 
 ## Resumen por tipo de respaldo
 
 | Tipo | Respaldos |
 |---|---|
-| Archivo del repo | 151 |
+| Archivo del repo | 157 |
 | Commit | 4 |
 | Análisis de git | 29 |
 | Perfil de GitHub | 2 |
 | Sitio GitHub Pages | 3 |
 | Certificado | 8 |
 | Declarado por el autor | 24 |
-| URL comprobada | 17 |
+| URL comprobada | 18 |
 
 ## Datos declarados por el autor (sin otro respaldo documental)
 
@@ -327,3 +328,10 @@ Cada dato publicado en `content/` cita uno o más respaldos de esta lista (campo
 | `mandado.tests` | 516 pruebas unitarias y de pantallas con Jest, además de pgTAP, Maestro en emulador y Playwright sobre la demo | Archivo del repo | mandado: npx jest en el commit d6318ae (2026-12-23) | 516 | projects.en.json → mandado<br>projects.es.json → mandado<br>projects/en/mandado.mdx<br>projects/es/mandado.mdx |
 | `mandado.limits` | Sin publicar en tiendas (APK); latencia medida con dos clientes de Node en una máquina; OCR de tickets sin evaluar con fotos reales; push sin probar en un teléfono; la demo usa datos inventados y no guarda nada | Archivo del repo | mandado: README.md, Limits; docs/adr/0012-demo-web.md (commit d6318ae) | — | projects.en.json → mandado<br>projects.es.json → mandado<br>projects/en/mandado.mdx<br>projects/es/mandado.mdx |
 | `mandado.demo` | Demo en vivo en mandado-familia.vercel.app | URL comprobada | https://mandado-familia.vercel.app (HTTP 200, comprobado 2026-12-23) | — | projects.en.json → mandado<br>projects.es.json → mandado<br>projects/en/mandado.mdx<br>projects/es/mandado.mdx |
+| `traza.what` | App en español para aprender algoritmos en Python: cada problema va de más ayuda a menos (reconocer el patrón, predecir, trazar a mano, ordenar, completar, escribir sin ayuda); detector de 13 tipos de error, exámenes sin ayuda, repaso espaciado y laboratorio | Archivo del repo | traza: README.md; docs/arquitectura.md; docs/detector.md (commit d8ccf02) | 13 | projects.en.json → traza<br>projects.es.json → traza<br>projects/en/traza.mdx<br>projects/es/traza.mdx |
+| `traza.role` | Proyecto de René, de diciembre de 2026: codesarrollado con agentes de IA | Archivo del repo | traza: README.md («Made with help from Claude»); git log --format='%an %ad' (2026-12-23) | — | projects.en.json → traza<br>projects.es.json → traza<br>projects/en/traza.mdx<br>projects/es/traza.mdx |
+| `traza.content` | 8 unidades y 37 lecciones; 24 problemas en la ruta y 14 solo en 8 exámenes | Archivo del repo | traza: README.md, Content and sources; docs/contenido.md (commit d8ccf02) | 8, 37, 24, 14 | projects.en.json → traza<br>projects.es.json → traza<br>projects/en/traza.mdx<br>projects/es/traza.mdx |
+| `traza.validate` | El validador corre el contenido contra el motor real: 42 soluciones, 55 trazas y 24 errores sembrados que el detector reconoce con su tipo; 0 falsos positivos sobre las 42 soluciones correctas | Archivo del repo | traza: npm run validate en el commit d8ccf02 (2026-12-23); docs/detector.md | 42, 55, 24, 0 | projects.en.json → traza<br>projects.es.json → traza<br>projects/en/traza.mdx<br>projects/es/traza.mdx |
+| `traza.speed` | La prueba de velocidad distingue la solución de referencia de una versión ingenua en 32 de 32 problemas | Archivo del repo | traza: docs/resultados.md (tests/benchmark.py, CPython 3.13) | 32 | projects.en.json → traza<br>projects.es.json → traza<br>projects/en/traza.mdx<br>projects/es/traza.mdx |
+| `traza.limits` | Solo Python; sin árboles, grafos, heaps, recursión ni programación dinámica; detector heurístico validado con errores escritos para el proyecto; fuera de Claude no hay tutor y el progreso queda en un navegador; el efecto en el aprendizaje no está medido | Archivo del repo | traza: README.md, Limits (commit d8ccf02) | — | projects.en.json → traza<br>projects.es.json → traza<br>projects/en/traza.mdx<br>projects/es/traza.mdx |
+| `traza.demo` | Demo en vivo en traza-murex-five.vercel.app | URL comprobada | https://traza-murex-five.vercel.app (abierta en el navegador, comprobado 2026-12-23) | — | projects.en.json → traza<br>projects.es.json → traza<br>projects/en/traza.mdx<br>projects/es/traza.mdx |

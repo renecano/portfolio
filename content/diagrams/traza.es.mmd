@@ -1,0 +1,9 @@
+flowchart LR
+  L(["Lecciones<br/>y problemas"]) --> A["App<br/>pasos guiados"]
+  A --> W["Web Worker<br/>Python (Pyodide)"]
+  W --> T["Traza<br/>por variable"]
+  W --> P["Tests<br/>y velocidad"]
+  W --> D["Detector<br/>tipo y línea"]
+  T --> G[("Progreso<br/>y repasos")]
+  P --> G
+  D --> G

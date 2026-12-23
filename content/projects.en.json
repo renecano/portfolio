@@ -414,8 +414,101 @@
       }
     },
     {
-      "slug": "agentbuyer",
+      "slug": "pacto",
       "rank": 8,
+      "size": "compact",
+      "areas": [
+        "ia-ml",
+        "full-stack"
+      ],
+      "title": "Pacto",
+      "subtitle": "A team's agents agree on interfaces and see collisions before the merge",
+      "badge": null,
+      "period": "Dec 2026",
+      "role": "Co-developed with AI agents",
+      "summary": "Connects each teammate's coding agents: who is doing what, contracts between modules, and collision warnings before the commit.",
+      "fact": {
+        "label": "Conflicts caught before the merge",
+        "value": "5 of 7 (plain git: 0)"
+      },
+      "tags": [
+        "TypeScript",
+        "MCP",
+        "tree-sitter",
+        "WebSocket"
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/pacto/aprobaciones.webp",
+          "width": 1440,
+          "height": 900,
+          "alt": "Pacto dashboard, in Spanish: an agent proposes version 2 of the users-api contract, with a line-by-line diff and buttons to approve or reject; below, another agent waits for the answer to a question."
+        }
+      ],
+      "links": {
+        "demo": "https://pacto-agents.vercel.app",
+        "repo": "https://github.com/renecano/pacto"
+      },
+      "src": [
+        "pacto.what",
+        "pacto.role",
+        "pacto.bench",
+        "pacto.tests",
+        "pacto.limits",
+        "pacto.demo"
+      ]
+    },
+    {
+      "slug": "mandado",
+      "rank": 9,
+      "size": "compact",
+      "areas": [
+        "full-stack",
+        "data"
+      ],
+      "title": "Mandado",
+      "subtitle": "A family's grocery list that keeps working with no signal in the store",
+      "badge": null,
+      "period": "Dec 2026",
+      "role": "Co-developed with AI agents",
+      "summary": "Android app with one shared list per household: everyone edits it, it works offline, keeps prices per store and warns about what is running out.",
+      "fact": {
+        "label": "A change reaches the other phone",
+        "value": "0.8 s (median)"
+      },
+      "tags": [
+        "React Native",
+        "PowerSync",
+        "Supabase",
+        "PostgreSQL"
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/mandado/dos-telefonos.webp",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Mandado demo with two phones, in Spanish: on Ana's, the “Voy a Costco” (going to Costco) view with an estimated total; on Luis's, the notification that Ana is going to Costco and the list with what is running out."
+        }
+      ],
+      "links": {
+        "demo": "https://mandado-familia.vercel.app",
+        "repo": "https://github.com/renecano/mandado"
+      },
+      "src": [
+        "mandado.what",
+        "mandado.role",
+        "mandado.sync",
+        "mandado.backtest",
+        "mandado.tests",
+        "mandado.limits",
+        "mandado.demo"
+      ]
+    },
+    {
+      "slug": "agentbuyer",
+      "rank": 10,
       "size": "compact",
       "areas": [
         "full-stack",
@@ -479,7 +572,7 @@
     },
     {
       "slug": "cesvi-rat",
-      "rank": 9,
+      "rank": 11,
       "size": "compact",
       "areas": [
         "data"
@@ -521,8 +614,54 @@
       }
     },
     {
+      "slug": "traza",
+      "rank": 12,
+      "size": "compact",
+      "areas": [
+        "full-stack"
+      ],
+      "title": "Traza",
+      "subtitle": "Learning algorithms in Python by predicting and tracing the code step by step",
+      "badge": null,
+      "period": "Dec 2026",
+      "role": "Co-developed with AI agents",
+      "summary": "Web app for people who get stuck simulating code in their head: you predict each variable, fill in the trace by hand, and a detector tells you what type of mistake you made and on which line.",
+      "fact": {
+        "label": "Mistake detector",
+        "value": "24 of 24 seeded mistakes"
+      },
+      "tags": [
+        "Python",
+        "Pyodide",
+        "JavaScript",
+        "Playwright"
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "/projects/traza/detector.webp",
+          "width": 1280,
+          "height": 860,
+          "alt": "Traza, in Spanish, on the unaided step of Two Sum: on the left the code with one line highlighted; on the right the “wrong dictionary key” notice and the failing tests."
+        }
+      ],
+      "links": {
+        "demo": "https://traza-murex-five.vercel.app",
+        "repo": "https://github.com/renecano/traza"
+      },
+      "src": [
+        "traza.what",
+        "traza.role",
+        "traza.content",
+        "traza.validate",
+        "traza.speed",
+        "traza.limits",
+        "traza.demo"
+      ]
+    },
+    {
       "slug": "packflow",
-      "rank": 10,
+      "rank": 13,
       "size": "compact",
       "areas": [
         "ia-ml",
@@ -561,7 +700,7 @@
     },
     {
       "slug": "home-inventory",
-      "rank": 11,
+      "rank": 14,
       "size": "compact",
       "areas": [
         "full-stack",
@@ -596,7 +735,7 @@
     },
     {
       "slug": "fork-join-visualizer",
-      "rank": 12,
+      "rank": 15,
       "size": "compact",
       "areas": [
         "systems"
@@ -634,7 +773,7 @@
     },
     {
       "slug": "fakenews-detector",
-      "rank": 13,
+      "rank": 16,
       "size": "compact",
       "areas": [
         "ia-ml"
@@ -668,7 +807,7 @@
     },
     {
       "slug": "anfitrion",
-      "rank": 14,
+      "rank": 17,
       "size": "compact",
       "areas": [
         "full-stack"
@@ -703,7 +842,7 @@
     },
     {
       "slug": "neurofocus",
-      "rank": 15,
+      "rank": 18,
       "size": "compact",
       "areas": [
         "ia-ml"
@@ -737,7 +876,7 @@
     },
     {
       "slug": "ventas-inventario",
-      "rank": 16,
+      "rank": 19,
       "size": "compact",
       "areas": [
         "full-stack",
@@ -771,7 +910,7 @@
     },
     {
       "slug": "iot-plant-monitoring",
-      "rank": 17,
+      "rank": 20,
       "size": "compact",
       "areas": [
         "systems"
@@ -805,7 +944,7 @@
     },
     {
       "slug": "flujos-dag",
-      "rank": 18,
+      "rank": 21,
       "size": "compact",
       "areas": [
         "full-stack",
@@ -850,7 +989,7 @@
     },
     {
       "slug": "catalogos-para-agentes",
-      "rank": 19,
+      "rank": 22,
       "size": "compact",
       "areas": [
         "full-stack",
@@ -895,7 +1034,7 @@
     },
     {
       "slug": "pueblo-de-agentes",
-      "rank": 20,
+      "rank": 23,
       "size": "compact",
       "areas": [
         "ia-ml",
@@ -940,7 +1079,7 @@
     },
     {
       "slug": "grabador-de-habilidades",
-      "rank": 21,
+      "rank": 24,
       "size": "compact",
       "areas": [
         "full-stack",
@@ -985,7 +1124,7 @@
     },
     {
       "slug": "preguntale-a-tolvanera",
-      "rank": 22,
+      "rank": 25,
       "size": "compact",
       "areas": [
         "ia-ml",
@@ -1030,7 +1169,7 @@
     },
     {
       "slug": "skills-mexicanas",
-      "rank": 23,
+      "rank": 26,
       "size": "compact",
       "areas": [
         "full-stack",
@@ -1074,7 +1213,7 @@
     },
     {
       "slug": "agente-que-te-llama",
-      "rank": 24,
+      "rank": 27,
       "size": "compact",
       "areas": [
         "full-stack",
@@ -1119,7 +1258,7 @@
     },
     {
       "slug": "agente-grupo-amigos",
-      "rank": 25,
+      "rank": 28,
       "size": "compact",
       "areas": [
         "full-stack",
@@ -1160,99 +1299,6 @@
         "gc.tests",
         "gc.limits",
         "gc.demo"
-      ]
-    },
-    {
-      "slug": "pacto",
-      "rank": 26,
-      "size": "compact",
-      "areas": [
-        "ia-ml",
-        "full-stack"
-      ],
-      "title": "Pacto",
-      "subtitle": "A team's agents agree on interfaces and see collisions before the merge",
-      "badge": null,
-      "period": "Dec 2026",
-      "role": "Co-developed with AI agents",
-      "summary": "Connects each teammate's coding agents: who is doing what, contracts between modules, and collision warnings before the commit.",
-      "fact": {
-        "label": "Conflicts caught before the merge",
-        "value": "5 of 7 (plain git: 0)"
-      },
-      "tags": [
-        "TypeScript",
-        "MCP",
-        "tree-sitter",
-        "WebSocket"
-      ],
-      "media": [
-        {
-          "type": "image",
-          "src": "/projects/pacto/aprobaciones.webp",
-          "width": 1440,
-          "height": 900,
-          "alt": "Pacto dashboard, in Spanish: an agent proposes version 2 of the users-api contract, with a line-by-line diff and buttons to approve or reject; below, another agent waits for the answer to a question."
-        }
-      ],
-      "links": {
-        "demo": "https://pacto-agents.vercel.app",
-        "repo": "https://github.com/renecano/pacto"
-      },
-      "src": [
-        "pacto.what",
-        "pacto.role",
-        "pacto.bench",
-        "pacto.tests",
-        "pacto.limits",
-        "pacto.demo"
-      ]
-    },
-    {
-      "slug": "mandado",
-      "rank": 27,
-      "size": "compact",
-      "areas": [
-        "full-stack",
-        "data"
-      ],
-      "title": "Mandado",
-      "subtitle": "A family's grocery list that keeps working with no signal in the store",
-      "badge": null,
-      "period": "Dec 2026",
-      "role": "Co-developed with AI agents",
-      "summary": "Android app with one shared list per household: everyone edits it, it works offline, keeps prices per store and warns about what is running out.",
-      "fact": {
-        "label": "A change reaches the other phone",
-        "value": "0.8 s (median)"
-      },
-      "tags": [
-        "React Native",
-        "PowerSync",
-        "Supabase",
-        "PostgreSQL"
-      ],
-      "media": [
-        {
-          "type": "image",
-          "src": "/projects/mandado/dos-telefonos.webp",
-          "width": 1600,
-          "height": 1000,
-          "alt": "Mandado demo with two phones, in Spanish: on Ana's, the “Voy a Costco” (going to Costco) view with an estimated total; on Luis's, the notification that Ana is going to Costco and the list with what is running out."
-        }
-      ],
-      "links": {
-        "demo": "https://mandado-familia.vercel.app",
-        "repo": "https://github.com/renecano/mandado"
-      },
-      "src": [
-        "mandado.what",
-        "mandado.role",
-        "mandado.sync",
-        "mandado.backtest",
-        "mandado.tests",
-        "mandado.limits",
-        "mandado.demo"
       ]
     }
   ]

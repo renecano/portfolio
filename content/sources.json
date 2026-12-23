@@ -32,7 +32,8 @@
     "agente-que-te-llama": "https://github.com/renecano/agente-que-te-llama",
     "agente-grupo-amigos": "https://github.com/renecano/agente-grupo-amigos",
     "pacto": "https://github.com/renecano/pacto",
-    "mandado": "https://github.com/renecano/mandado"
+    "mandado": "https://github.com/renecano/mandado",
+    "traza": "https://github.com/renecano/traza"
   },
   "claims": {
     "profile.name": {
@@ -2106,6 +2107,62 @@
       "claim": "Demo en vivo en mandado-familia.vercel.app",
       "type": "live",
       "ref": "https://mandado-familia.vercel.app (HTTP 200, comprobado 2026-12-23)",
+      "values": []
+    },
+    "traza.what": {
+      "claim": "App en español para aprender algoritmos en Python: cada problema va de más ayuda a menos (reconocer el patrón, predecir, trazar a mano, ordenar, completar, escribir sin ayuda); detector de 13 tipos de error, exámenes sin ayuda, repaso espaciado y laboratorio",
+      "type": "repo",
+      "ref": "traza: README.md; docs/arquitectura.md; docs/detector.md (commit d8ccf02)",
+      "values": [
+        13
+      ]
+    },
+    "traza.role": {
+      "claim": "Proyecto de René, de diciembre de 2026: codesarrollado con agentes de IA",
+      "type": "repo",
+      "ref": "traza: README.md («Made with help from Claude»); git log --format='%an %ad' (2026-12-23)",
+      "values": []
+    },
+    "traza.content": {
+      "claim": "8 unidades y 37 lecciones; 24 problemas en la ruta y 14 solo en 8 exámenes",
+      "type": "repo",
+      "ref": "traza: README.md, Content and sources; docs/contenido.md (commit d8ccf02)",
+      "values": [
+        8,
+        37,
+        24,
+        14
+      ]
+    },
+    "traza.validate": {
+      "claim": "El validador corre el contenido contra el motor real: 42 soluciones, 55 trazas y 24 errores sembrados que el detector reconoce con su tipo; 0 falsos positivos sobre las 42 soluciones correctas",
+      "type": "repo",
+      "ref": "traza: npm run validate en el commit d8ccf02 (2026-12-23); docs/detector.md",
+      "values": [
+        42,
+        55,
+        24,
+        0
+      ]
+    },
+    "traza.speed": {
+      "claim": "La prueba de velocidad distingue la solución de referencia de una versión ingenua en 32 de 32 problemas",
+      "type": "repo",
+      "ref": "traza: docs/resultados.md (tests/benchmark.py, CPython 3.13)",
+      "values": [
+        32
+      ]
+    },
+    "traza.limits": {
+      "claim": "Solo Python; sin árboles, grafos, heaps, recursión ni programación dinámica; detector heurístico validado con errores escritos para el proyecto; fuera de Claude no hay tutor y el progreso queda en un navegador; el efecto en el aprendizaje no está medido",
+      "type": "repo",
+      "ref": "traza: README.md, Limits (commit d8ccf02)",
+      "values": []
+    },
+    "traza.demo": {
+      "claim": "Demo en vivo en traza-murex-five.vercel.app",
+      "type": "live",
+      "ref": "https://traza-murex-five.vercel.app (abierta en el navegador, comprobado 2026-12-23)",
       "values": []
     }
   }

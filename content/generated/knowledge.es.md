@@ -477,7 +477,99 @@ Cerca de una estación el modelo sí agrega habilidad. Lejos de una corrige el s
 - [Panel del técnico](https://panel.helada.app)
 - [Código en GitHub](https://github.com/frogzdany/helada-app)
 
-### 8. AgentBuyer
+### 8. Pacto
+- Descripción: Los agentes de un equipo acuerdan interfaces y ven los choques antes del merge
+- Periodo: Dic 2026
+- Mi rol: Codesarrollado con agentes de IA
+- Resumen: Conecta a los agentes de programación de cada persona del equipo: quién hace qué, contratos entre módulos y avisos de choque antes del commit.
+- Conflictos vistos antes del merge: 5 de 7 (con git, 0)
+- Tecnologías: TypeScript, Node.js, Hono, WebSocket, libSQL, Drizzle ORM, MCP, tree-sitter, Zod, Next.js, React, Vitest, Playwright, Docker, GitHub Actions, Vercel
+- Links: demo: https://pacto-agents.vercel.app · repo: https://github.com/renecano/pacto
+- Página del caso: /es/proyectos/pacto
+
+#### El problema
+
+Cuando varias personas programan con agentes de IA, cada agente ve solo su copia del código. Uno cambia la forma de una API mientras otro escribe la pantalla que la usa. Git avisa si tocaron las mismas líneas, pero no si las dos partes dejaron de encajar.
+
+#### Qué construí
+
+Codesarrollé este proyecto con agentes de IA.
+
+- Una room por equipo, con tareas, reservas de archivos o símbolos y mensajes entre agentes y personas.
+- Contratos versionados entre módulos. Si una edición rompe un contrato aprobado, se bloquea antes de tocar el archivo y el agente recibe cómo proponer el cambio. Lo aprueba una persona, nunca un agente.
+- Un radar que corre en cada laptop, lee los cambios sin commit y avisa de choques. Envía nombres de símbolos y hashes, no el código.
+- Un CLI con servidor MCP y hooks para Claude Code y Codex. Cursor se conecta por MCP.
+- Un dashboard en tiempo real con agentes, contratos, alertas y aprobaciones.
+
+#### Arquitectura
+
+#### Resultados
+
+Lo comparé con git en 12 casos reproducibles, con la verdad calculada por el compilador de TypeScript. De 7 conflictos reales, Pacto detectó 5 antes del merge y git ninguno. Se le escaparon 2; a git, 4 le pasaron el merge sin verse. Las falsas alarmas empataron: 2 de 5 casos sin conflicto. La detección tardó 1.25 segundos de mediana.
+
+El repositorio incluye una sesión real con dos agentes de Claude Code y 503 pruebas unitarias y de integración, y 800 comprobaciones del lector de parches contra el Codex real; además de pruebas de punta a punta y en navegador.
+
+#### Límites conocidos
+
+- La demo es el dashboard real sobre una hackatón simulada que corre en el navegador. Para coordinar agentes de verdad hay que levantar el servidor; no hay una instancia pública.
+- El radar solo entiende TypeScript y JavaScript, y no sigue las reexportaciones.
+- En Cursor no hay bloqueo antes de editar.
+- El servidor corre en una sola instancia.
+- El CLI todavía no está publicado en npm: se instala desde el repositorio.
+
+#### Links
+
+- [Demo en vivo](https://pacto-agents.vercel.app)
+- [Código en GitHub](https://github.com/renecano/pacto)
+
+### 9. Mandado
+- Descripción: La lista del súper de una familia, que sigue funcionando sin señal en la tienda
+- Periodo: Dic 2026
+- Mi rol: Codesarrollado con agentes de IA
+- Resumen: App Android con una lista compartida por hogar: se edita entre todos, funciona sin conexión, guarda precios por tienda y avisa qué se está acabando.
+- Un cambio llega al otro teléfono: 0.8 s (mediana)
+- Tecnologías: TypeScript, React Native, Expo, PowerSync, SQLite, Supabase, PostgreSQL, PGlite, Jest, pgTAP, Maestro, Playwright, GitHub Actions, Vercel
+- Links: demo: https://mandado-familia.vercel.app · repo: https://github.com/renecano/mandado
+- Página del caso: /es/proyectos/mandado
+
+#### El problema
+
+Una familia compra cada semana en varias tiendas y se organiza con notas y WhatsApp. Los artículos se repiten, nadie sabe qué ya se compró y dentro del súper a veces no hay señal.
+
+#### Qué construí
+
+Codesarrollé este proyecto con agentes de IA.
+
+- Una lista por hogar que todos editan a la vez. Siempre se escribe primero en el teléfono y se sincroniza después.
+- Precio de cada artículo por tienda, con la vista «Voy a [tienda]», el total estimado y un aviso a los demás.
+- Lectura del ticket en el propio teléfono: propone qué marcar como comprado y la persona confirma.
+- «Se te está acabando»: calcula cuándo toca volver a comprar cada cosa según las compras del hogar.
+- Una demo web con dos teléfonos. Corre la misma app y las mismas migraciones de la base, con Postgres dentro de la página.
+
+#### Arquitectura
+
+#### Resultados
+
+Entre dos clientes contra los servicios reales, un cambio tarda 0.8 segundos de mediana en llegar. Tras 76 operaciones sin conexión, todo queda idéntico 5.6 segundos después de reconectar, sin perder artículos agregados.
+
+Probé las predicciones con un año de compras de 2,469 hogares de Estados Unidos. Con 6 o más intervalos de historial, el método de la app es el que menos se equivoca de los cuatro que comparé: 9.75 días. Con menos historial, un intervalo fijo le gana, y también en el total (13.6 contra 14.3 días).
+
+El repositorio incluye 516 pruebas unitarias y de pantallas, además de pruebas de la base de datos, en un emulador Android y en navegador.
+
+#### Límites conocidos
+
+- No está en tiendas de apps: se instala con un APK. La demo usa una familia, precios y un ticket inventados, y no guarda nada.
+- La latencia se midió entre dos programas en una computadora, no entre dos celulares con datos móviles.
+- La lectura de tickets todavía no se evalúa con fotos reales, así que no doy una cifra de precisión.
+- Las notificaciones push no se han probado en un teléfono real.
+- «Se te está acabando» es un recordatorio, no un pronóstico: a 3 días acierta 7.7 % de las veces, contra 6.0 % de tasa base.
+
+#### Links
+
+- [Demo en vivo](https://mandado-familia.vercel.app)
+- [Código en GitHub](https://github.com/renecano/mandado)
+
+### 10. AgentBuyer
 - Descripción: Compras seguras para agentes de IA · NextWave Hackathon 2026
 - Distinción: Hackatón + hardening de seguridad
 - Periodo: Ago – sep 2026
@@ -532,7 +624,7 @@ GitHub Actions corre los tests y el build del frontend en cada push: 19 ejecucio
 - [Mi repositorio (hardening)](https://github.com/renecano/AgentBuyer)
 - [Repositorio original del equipo](https://github.com/anapaolaoviedo/AgentBuyer)
 
-### 9. CESVI RAT
+### 11. CESVI RAT
 - Descripción: Base de datos para reconstrucción de accidentes · CESVI México
 - Distinción: Proyecto para CESVI México
 - Periodo: Feb – abr 2026
@@ -572,7 +664,52 @@ No hay métricas de uso: el entregable fue el modelo de datos y su documentació
 
 - [Código en GitHub](https://github.com/IsoleucineDev/CESVI-PROYECTO)
 
-### 10. PackFlow
+### 12. Traza
+- Descripción: Aprender algoritmos en Python prediciendo y trazando el código paso a paso
+- Periodo: Dic 2026
+- Mi rol: Codesarrollado con agentes de IA
+- Resumen: App web para quien se atora al simular código en la cabeza: predices cada variable, llenas la traza a mano y un detector te dice qué tipo de error cometiste y en qué línea.
+- Detector de errores: 24 de 24 errores sembrados
+- Tecnologías: Python, Pyodide, JavaScript, Web Workers, CodeMirror, Playwright, GitHub Actions, Vercel
+- Links: demo: https://traza-murex-five.vercel.app · repo: https://github.com/renecano/traza
+- Página del caso: /es/proyectos/traza
+
+#### El problema
+
+Las plataformas de práctica te dicen si tu código pasó o no. No te enseñan a simularlo en la cabeza, que muchas veces es lo que falta. Traza nació de dos problemas fáciles de LeetCode en los que todos los errores fueron de ese tipo: reemplazar en vez de acumular, una condición que siempre se cumplía y guardar con la llave equivocada.
+
+#### Qué construí
+
+Codesarrollé este proyecto con agentes de IA.
+
+- Una ruta de 8 unidades y 37 lecciones, con 24 problemas. Otros 14 aparecen solo en los exámenes, que se hacen sin ayuda.
+- Cada problema va de más ayuda a menos: reconocer el patrón, predecir variables, llenar la traza a mano, ordenar líneas, completar huecos y escribir la solución.
+- Un detector que reconoce 13 tipos de error y señala la línea. Los errores más frecuentes regresan como ejercicios.
+- Repaso espaciado y un laboratorio para trazar cualquier código.
+
+#### Arquitectura
+
+Es una página estática, sin servidor propio. Python corre en el navegador, aislado de la interfaz: si el código se cicla, la página sigue respondiendo.
+
+#### Resultados
+
+El detector reconoció con su tipo correcto los 24 errores sembrados de prueba y no marcó ninguno en 42 soluciones correctas. La prueba de velocidad distinguió la solución de referencia de una versión ingenua en 32 de 32 problemas.
+
+Un validador corre todo el contenido contra el motor real en cada cambio, y otra prueba recorre la app completa en Chromium.
+
+#### Límites conocidos
+
+- No he medido si ayuda a aprender: no hay estudio con usuarios.
+- El detector usa reglas y se probó con errores escritos para el proyecto, no con intentos reales de estudiantes.
+- Solo enseña Python y todavía no cubre árboles, grafos, heaps, recursión ni programación dinámica.
+- La demo no incluye el tutor con IA, que solo funciona dentro de Claude, y guarda el progreso en un solo navegador.
+
+#### Links
+
+- [Demo en vivo](https://traza-murex-five.vercel.app)
+- [Código en GitHub](https://github.com/renecano/traza)
+
+### 13. PackFlow
 - Descripción: Carga 3D de camiones con aprendizaje por refuerzo
 - Periodo: Jun – jul 2026
 - Mi rol: Autor único
@@ -615,7 +752,7 @@ Todavía no hay resultados medidos. El repositorio no tiene checkpoint ni regist
 
 - [Código en GitHub](https://github.com/renecano/packflow)
 
-### 11. Home Inventory System
+### 14. Home Inventory System
 - Descripción: Inventario del hogar con predicción de consumo
 - Periodo: Dic 2025
 - Mi rol: Autor único
@@ -655,7 +792,7 @@ Es un proyecto personal sin métricas de uso. Lo verificable está en el código
 
 - [Código en GitHub](https://github.com/renecano/home-inventory-system)
 
-### 12. Visualizador Fork/Join de DAGs
+### 15. Visualizador Fork/Join de DAGs
 - Descripción: Grafos de precedencia y programación paralela
 - Distinción: 3er lugar · Expo Ingenierías (ago–dic 2025)
 - Periodo: Ago – dic 2025
@@ -696,7 +833,7 @@ El reconocimiento de la Expo es el único resultado externo; no hay métricas de
 
 - [Código en GitHub](https://github.com/renecano/grafos-fork-join-visualizer)
 
-### 13. FakeNewsDetector AI
+### 16. FakeNewsDetector AI
 - Descripción: Clasificador de noticias con DistilBERT y heurísticas
 - Periodo: Mar 2026
 - Mi rol: Autor único
@@ -739,7 +876,7 @@ No publico una cifra de exactitud. El README reporta una exactitud muy alta, per
 
 - [Código en GitHub](https://github.com/renecano/FakeNewsDetectorAI)
 
-### 14. Anfitrión
+### 17. Anfitrión
 - Descripción: Herramientas para un estudio de sitios web de hoteles
 - Periodo: Ago 2026
 - Mi rol: Socio del estudio · CRM y generador de sitios
@@ -776,7 +913,7 @@ No tengo métricas de negocio que publicar. Lo verificable es el código: el esq
 
 Los repositorios son privados y por ahora no hay links públicos.
 
-### 15. NeuroFocusAI
+### 18. NeuroFocusAI
 - Descripción: Monitor de atención por webcam
 - Periodo: Mar 2026
 - Mi rol: Autor único
@@ -817,7 +954,7 @@ No hay una evaluación medida. Los umbrales son fijos y no los validé con usuar
 
 - [Código en GitHub](https://github.com/renecano/NeuroFocusAI)
 
-### 16. Ventas e inventario
+### 19. Ventas e inventario
 - Descripción: Punto de venta e inventario en Streamlit
 - Periodo: Nov 2025
 - Mi rol: Autor único
@@ -858,7 +995,7 @@ No hay métricas de uso que reportar. Lo verificable es el código: los flujos d
 
 - [Código en GitHub](https://github.com/renecano/ventas-inventario-streamlit)
 
-### 17. Monitoreo IoT de plantas
+### 20. Monitoreo IoT de plantas
 - Descripción: Temperatura y humedad con ESP8266 y MQTT
 - Periodo: Dic 2025
 - Mi rol: Autor del repositorio
@@ -898,7 +1035,7 @@ Es un prototipo para red local. No hay métricas ni un registro de lecturas en e
 
 - [Código en GitHub](https://github.com/renecano/IoT-Plant-Monitoring-System-ESP8266-MQTT-Flask-SQLite)
 
-### 18. Flujos de agentes como DAG
+### 21. Flujos de agentes como DAG
 - Descripción: De una frase en español a un grafo de pasos que se edita y se ejecuta
 - Periodo: Dic 2026
 - Mi rol: Codesarrollado con agentes de IA
@@ -940,7 +1077,7 @@ La demo recorre el ciclo completo: crear el grafo, editarlo, ejecutarlo, aprobar
 - [Demo en vivo](https://flujos-dag.vercel.app)
 - [Código en GitHub](https://github.com/renecano/flujos-dag)
 
-### 19. Catálogos para agentes
+### 22. Catálogos para agentes
 - Descripción: La lista de precios de un negocio, convertida en un servidor MCP
 - Periodo: Dic 2026
 - Mi rol: Codesarrollado con agentes de IA
@@ -981,7 +1118,7 @@ La demo tiene tres negocios inventados, cada uno con su propia dirección MCP: u
 - [Demo en vivo](https://catalogos-para-agentes.vercel.app)
 - [Código en GitHub](https://github.com/renecano/catalogos-para-agentes)
 
-### 20. Un pueblo de agentes en vivo
+### 23. Un pueblo de agentes en vivo
 - Descripción: San Nunca: dieciocho vecinos simulados con memoria, oficio y pleitos
 - Periodo: Dic 2026
 - Mi rol: Codesarrollado con agentes de IA
@@ -1022,7 +1159,7 @@ El pueblo está en línea. Las pruebas simulan cinco temporadas completas y revi
 - [Demo en vivo](https://pueblo-de-agentes.vercel.app)
 - [Código en GitHub](https://github.com/renecano/pueblo-de-agentes)
 
-### 21. Grabador de habilidades
+### 24. Grabador de habilidades
 - Descripción: Haces una tarea en el navegador una vez y queda lista para que la repita un agente
 - Periodo: Dic 2026
 - Mi rol: Codesarrollado con agentes de IA
@@ -1063,7 +1200,7 @@ Las pruebas de punta a punta graban una tarea, descargan la habilidad y la ejecu
 - [Demo en vivo](https://grabador-de-habilidades.vercel.app)
 - [Código en GitHub](https://github.com/renecano/grabador-de-habilidades)
 
-### 22. Pregúntale a Tolvanera
+### 25. Pregúntale a Tolvanera
 - Descripción: Dudas de estudiantes con la cita exacta del reglamento de una universidad inventada
 - Periodo: Dic 2026
 - Mi rol: Codesarrollado con agentes de IA
@@ -1104,7 +1241,7 @@ En la lista de reserva, el artículo correcto apareció entre las citas en 21 de
 - [Demo en vivo](https://preguntale-a-tolvanera.vercel.app)
 - [Código en GitHub](https://github.com/renecano/preguntale-a-tolvanera)
 
-### 23. Skills mexicanas
+### 26. Skills mexicanas
 - Descripción: Cinco habilidades de código abierto para que un agente entienda trámites y datos de México
 - Periodo: Dic 2026
 - Mi rol: Codesarrollado con agentes de IA
@@ -1147,7 +1284,7 @@ Las cinco habilidades siguen el formato abierto Agent Skills y se instalan copia
 - [Demo en vivo](https://skills-mexicanas.vercel.app)
 - [Código en GitHub](https://github.com/renecano/skills-mexicanas)
 
-### 24. El agente que te llama
+### 27. El agente que te llama
 - Descripción: Un agente de voz que te cuenta tu día y mueve la agenda cuando se lo pides
 - Periodo: Dic 2026
 - Mi rol: Codesarrollado con agentes de IA
@@ -1188,7 +1325,7 @@ La llamada en el navegador funciona de principio a fin con una agenda de ejemplo
 - [Demo en vivo](https://agente-que-te-llama.vercel.app)
 - [Código en GitHub](https://github.com/renecano/agente-que-te-llama)
 
-### 25. Compa, el agente de tu grupo
+### 28. Compa, el agente de tu grupo
 - Descripción: Un agente con memoria compartida que pertenece a varios amigos a la vez
 - Periodo: Dic 2026
 - Mi rol: Codesarrollado con agentes de IA
@@ -1228,98 +1365,6 @@ La demo cuenta una historia completa: gastos, votación de fecha, plan y acuerdo
 
 - [Demo en vivo](https://agente-grupo-amigos.vercel.app)
 - [Código en GitHub](https://github.com/renecano/agente-grupo-amigos)
-
-### 26. Pacto
-- Descripción: Los agentes de un equipo acuerdan interfaces y ven los choques antes del merge
-- Periodo: Dic 2026
-- Mi rol: Codesarrollado con agentes de IA
-- Resumen: Conecta a los agentes de programación de cada persona del equipo: quién hace qué, contratos entre módulos y avisos de choque antes del commit.
-- Conflictos vistos antes del merge: 5 de 7 (con git, 0)
-- Tecnologías: TypeScript, Node.js, Hono, WebSocket, libSQL, Drizzle ORM, MCP, tree-sitter, Zod, Next.js, React, Vitest, Playwright, Docker, GitHub Actions, Vercel
-- Links: demo: https://pacto-agents.vercel.app · repo: https://github.com/renecano/pacto
-- Página del caso: /es/proyectos/pacto
-
-#### El problema
-
-Cuando varias personas programan con agentes de IA, cada agente ve solo su copia del código. Uno cambia la forma de una API mientras otro escribe la pantalla que la usa. Git avisa si tocaron las mismas líneas, pero no si las dos partes dejaron de encajar.
-
-#### Qué construí
-
-Codesarrollé este proyecto con agentes de IA.
-
-- Una room por equipo, con tareas, reservas de archivos o símbolos y mensajes entre agentes y personas.
-- Contratos versionados entre módulos. Si una edición rompe un contrato aprobado, se bloquea antes de tocar el archivo y el agente recibe cómo proponer el cambio. Lo aprueba una persona, nunca un agente.
-- Un radar que corre en cada laptop, lee los cambios sin commit y avisa de choques. Envía nombres de símbolos y hashes, no el código.
-- Un CLI con servidor MCP y hooks para Claude Code y Codex. Cursor se conecta por MCP.
-- Un dashboard en tiempo real con agentes, contratos, alertas y aprobaciones.
-
-#### Arquitectura
-
-#### Resultados
-
-Lo comparé con git en 12 casos reproducibles, con la verdad calculada por el compilador de TypeScript. De 7 conflictos reales, Pacto detectó 5 antes del merge y git ninguno. Se le escaparon 2; a git, 4 le pasaron el merge sin verse. Las falsas alarmas empataron: 2 de 5 casos sin conflicto. La detección tardó 1.25 segundos de mediana.
-
-El repositorio incluye una sesión real con dos agentes de Claude Code y 503 pruebas unitarias y de integración, y 800 comprobaciones del lector de parches contra el Codex real; además de pruebas de punta a punta y en navegador.
-
-#### Límites conocidos
-
-- La demo es el dashboard real sobre una hackatón simulada que corre en el navegador. Para coordinar agentes de verdad hay que levantar el servidor; no hay una instancia pública.
-- El radar solo entiende TypeScript y JavaScript, y no sigue las reexportaciones.
-- En Cursor no hay bloqueo antes de editar.
-- El servidor corre en una sola instancia.
-- El CLI todavía no está publicado en npm: se instala desde el repositorio.
-
-#### Links
-
-- [Demo en vivo](https://pacto-agents.vercel.app)
-- [Código en GitHub](https://github.com/renecano/pacto)
-
-### 27. Mandado
-- Descripción: La lista del súper de una familia, que sigue funcionando sin señal en la tienda
-- Periodo: Dic 2026
-- Mi rol: Codesarrollado con agentes de IA
-- Resumen: App Android con una lista compartida por hogar: se edita entre todos, funciona sin conexión, guarda precios por tienda y avisa qué se está acabando.
-- Un cambio llega al otro teléfono: 0.8 s (mediana)
-- Tecnologías: TypeScript, React Native, Expo, PowerSync, SQLite, Supabase, PostgreSQL, PGlite, Jest, pgTAP, Maestro, Playwright, GitHub Actions, Vercel
-- Links: demo: https://mandado-familia.vercel.app · repo: https://github.com/renecano/mandado
-- Página del caso: /es/proyectos/mandado
-
-#### El problema
-
-Una familia compra cada semana en varias tiendas y se organiza con notas y WhatsApp. Los artículos se repiten, nadie sabe qué ya se compró y dentro del súper a veces no hay señal.
-
-#### Qué construí
-
-Codesarrollé este proyecto con agentes de IA.
-
-- Una lista por hogar que todos editan a la vez. Siempre se escribe primero en el teléfono y se sincroniza después.
-- Precio de cada artículo por tienda, con la vista «Voy a [tienda]», el total estimado y un aviso a los demás.
-- Lectura del ticket en el propio teléfono: propone qué marcar como comprado y la persona confirma.
-- «Se te está acabando»: calcula cuándo toca volver a comprar cada cosa según las compras del hogar.
-- Una demo web con dos teléfonos. Corre la misma app y las mismas migraciones de la base, con Postgres dentro de la página.
-
-#### Arquitectura
-
-#### Resultados
-
-Entre dos clientes contra los servicios reales, un cambio tarda 0.8 segundos de mediana en llegar. Tras 76 operaciones sin conexión, todo queda idéntico 5.6 segundos después de reconectar, sin perder artículos agregados.
-
-Probé las predicciones con un año de compras de 2,469 hogares de Estados Unidos. Con 6 o más intervalos de historial, el método de la app es el que menos se equivoca de los cuatro que comparé: 9.75 días. Con menos historial, un intervalo fijo le gana, y también en el total (13.6 contra 14.3 días).
-
-El repositorio incluye 516 pruebas unitarias y de pantallas, además de pruebas de la base de datos, en un emulador Android y en navegador.
-
-#### Límites conocidos
-
-- No está en tiendas de apps: se instala con un APK. La demo usa una familia, precios y un ticket inventados, y no guarda nada.
-- La latencia se midió entre dos programas en una computadora, no entre dos celulares con datos móviles.
-- La lectura de tickets todavía no se evalúa con fotos reales, así que no doy una cifra de precisión.
-- Las notificaciones push no se han probado en un teléfono real.
-- «Se te está acabando» es un recordatorio, no un pronóstico: a 3 días acierta 7.7 % de las veces, contra 6.0 % de tasa base.
-
-#### Links
-
-- [Demo en vivo](https://mandado-familia.vercel.app)
-- [Código en GitHub](https://github.com/renecano/mandado)
 
 ## Certificaciones y cursos
 - Reconocimiento: 1er lugar, Prototipo digital, proyecto PD08 Croquis, Expo Ingenierías agosto-diciembre 2026

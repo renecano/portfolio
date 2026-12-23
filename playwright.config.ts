@@ -20,6 +20,8 @@ const NO_KEYS = { ANTHROPIC_API_KEY: "", ELEVENLABS_API_KEY: "", ELEVENLABS_VOIC
 export default defineConfig({
   testDir: "e2e",
   outputDir: "test-results",
+  // Corre con los servidores ya arriba: deja en caché las imágenes que piden las páginas.
+  globalSetup: "./e2e/warm-images.ts",
   fullyParallel: true,
   // Dos workers también en local: con más, Chrome headless se queda sin cuadros y las pruebas fallan por carga.
   workers: 2,
