@@ -85,9 +85,8 @@ export async function ProjectRow({ project, locale, index }: { project: Project;
         <span aria-hidden="true" className={`size-1.5 rounded-full ${AREA_DOT[area]}`} />
         {t(`areas.${area}`)}
       </span>
-      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="hidden text-accent-text transition-transform group-hover:translate-x-1 sm:block">
-        <path d="M5 12h14M13 6l6 6-6 6" />
-      </svg>
+      {/* La flecha es CSS (globals.css): como SVG en cada fila, su HTML se repetía por proyecto y retrasaba el LCP. */}
+      <span aria-hidden="true" className="row-arrow" />
     </li>
   );
 }
